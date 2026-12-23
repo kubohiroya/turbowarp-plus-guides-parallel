@@ -1,0 +1,412 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：4人で絵を描こう</title><style>:root{color-scheme:light dark;--card:light-dark(white,#24273b);--line:light-dark(#ddd,#50536a);--quote:light-dark(#eeeaff,#363054);--hit:light-dark(#fff3c4,#59400a);--muted:light-dark(#596079,#c3c7dc)}body{font:1rem/1.8 system-ui;margin:auto;max-width:54rem;padding:1rem;overflow-wrap:anywhere;background:light-dark(#f6f6fc,#171726)}article{padding:1rem;background:var(--card);border-radius:1rem;margin:1rem auto}a{color:light-dark(#493998,#beb5ff)}article:target{scroll-margin:1rem}ul{padding-left:1.2rem}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><main><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Ftalk-lessons%2Fparallel-06.sb3">作品をエディターで開く</a></nav><h1>台本：4人で絵を描こう</h1><p>作品に入っている紙芝居の台本（<code>parallel-06.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：</p><pre><span class="ln" id="L1">1</span>{
+<span class="ln" id="L2">2</span>  &quot;kamishibai&quot;: &quot;4.0&quot;,
+<span class="ln" id="L3">3</span>  &quot;stage&quot;: {
+<span class="ln" id="L4">4</span>    &quot;width&quot;: 480,
+<span class="ln" id="L5">5</span>    &quot;height&quot;: 360,
+<span class="ln" id="L6">6</span>    &quot;mode&quot;: &quot;short&quot;,
+<span class="ln" id="L7">7</span>    &quot;fit&quot;: &quot;contain&quot;
+<span class="ln" id="L8">8</span>  },
+<span class="ln" id="L9">9</span>  &quot;presentation&quot;: {
+<span class="ln" id="L10">10</span>    &quot;layout&quot;: &quot;chat&quot;,
+<span class="ln" id="L11">11</span>    &quot;history&quot;: true,
+<span class="ln" id="L12">12</span>    &quot;chatTitle&quot;: &quot;プラとモコ&quot;,
+<span class="ln" id="L13">13</span>    &quot;speakers&quot;: {
+<span class="ln" id="L14">14</span>      &quot;Pura&quot;: {
+<span class="ln" id="L15">15</span>        &quot;name&quot;: &quot;プラ&quot;,
+<span class="ln" id="L16">16</span>        &quot;side&quot;: &quot;left&quot;
+<span class="ln" id="L17">17</span>      },
+<span class="ln" id="L18">18</span>      &quot;Moko&quot;: {
+<span class="ln" id="L19">19</span>        &quot;name&quot;: &quot;モコ&quot;,
+<span class="ln" id="L20">20</span>        &quot;side&quot;: &quot;right&quot;
+<span class="ln" id="L21">21</span>      }
+<span class="ln" id="L22">22</span>    }
+<span class="ln" id="L23">23</span>  },
+<span class="ln" id="L24">24</span>  &quot;inlineStyles&quot;: {
+<span class="ln" id="L25">25</span>    &quot;keyword&quot;: {
+<span class="ln" id="L26">26</span>      &quot;color&quot;: &quot;#1d4ed8&quot;,
+<span class="ln" id="L27">27</span>      &quot;fontWeight&quot;: &quot;bold&quot;
+<span class="ln" id="L28">28</span>    },
+<span class="ln" id="L29">29</span>    &quot;important&quot;: {
+<span class="ln" id="L30">30</span>      &quot;fontWeight&quot;: &quot;bold&quot;
+<span class="ln" id="L31">31</span>    }
+<span class="ln" id="L32">32</span>  },
+<span class="ln" id="L33">33</span>  &quot;variables&quot;: {
+<span class="ln" id="L34">34</span>    &quot;title&quot;: &quot;4人で絵を描こう&quot;,
+<span class="ln" id="L35">35</span>    &quot;summary&quot;: &quot;範囲を漏れなく分ける&quot;,
+<span class="ln" id="L36">36</span>    &quot;motivation_title&quot;: &quot;動機&quot;,
+<span class="ln" id="L37">37</span>    &quot;feature_title&quot;: &quot;機能&quot;,
+<span class="ln" id="L38">38</span>    &quot;practice_title&quot;: &quot;使い方&quot;,
+<span class="ln" id="L39">39</span>    &quot;more_title&quot;: &quot;補足&quot;
+<span class="ln" id="L40">40</span>  },
+<span class="ln" id="L41">41</span>  &quot;scenes&quot;: {
+<span class="ln" id="L42">42</span>    &quot;motivation&quot;: [
+<span class="ln" id="L43">43</span>      {
+<span class="ln" id="L44">44</span>        &quot;stage&quot;: &quot;board&quot;
+<span class="ln" id="L45">45</span>      },
+<span class="ln" id="L46">46</span>      {
+<span class="ln" id="L47">47</span>        &quot;Pura.show&quot;: {
+<span class="ln" id="L48">48</span>          &quot;skin&quot;: &quot;PuraExplain&quot;,
+<span class="ln" id="L49">49</span>          &quot;x&quot;: -85,
+<span class="ln" id="L50">50</span>          &quot;y&quot;: -95,
+<span class="ln" id="L51">51</span>          &quot;scale&quot;: 22
+<span class="ln" id="L52">52</span>        }
+<span class="ln" id="L53">53</span>      },
+<span class="ln" id="L54">54</span>      {
+<span class="ln" id="L55">55</span>        &quot;Moko.show&quot;: {
+<span class="ln" id="L56">56</span>          &quot;skin&quot;: &quot;MokoThink&quot;,
+<span class="ln" id="L57">57</span>          &quot;x&quot;: 85,
+<span class="ln" id="L58">58</span>          &quot;y&quot;: -95,
+<span class="ln" id="L59">59</span>          &quot;scale&quot;: 22
+<span class="ln" id="L60">60</span>        }
+<span class="ln" id="L61">61</span>      },
+<span class="ln" id="L62">62</span>      {
+<span class="ln" id="L63">63</span>        &quot;Heading.show&quot;: {
+<span class="ln" id="L64">64</span>          &quot;skin&quot;: &quot;Heading&quot;,
+<span class="ln" id="L65">65</span>          &quot;x&quot;: 0,
+<span class="ln" id="L66">66</span>          &quot;y&quot;: 146,
+<span class="ln" id="L67">67</span>          &quot;scale&quot;: 100
+<span class="ln" id="L68">68</span>        }
+<span class="ln" id="L69">69</span>      },
+<span class="ln" id="L70">70</span>      {
+<span class="ln" id="L71">71</span>        &quot;Heading.setText&quot;: {
+<span class="ln" id="L72">72</span>          &quot;style&quot;: &quot;heading&quot;,
+<span class="ln" id="L73">73</span>          &quot;text&quot;: {
+<span class="ln" id="L74">74</span>            &quot;interpolate&quot;: {
+<span class="ln" id="L75">75</span>              &quot;join&quot;: [
+<span class="ln" id="L76">76</span>                {
+<span class="ln" id="L77">77</span>                  &quot;variable&quot;: &quot;title&quot;
+<span class="ln" id="L78">78</span>                },
+<span class="ln" id="L79">79</span>                {
+<span class="ln" id="L80">80</span>                  &quot;join&quot;: [
+<span class="ln" id="L81">81</span>                    &quot;\n1 &quot;,
+<span class="ln" id="L82">82</span>                    {
+<span class="ln" id="L83">83</span>                      &quot;variable&quot;: &quot;motivation_title&quot;
+<span class="ln" id="L84">84</span>                    }
+<span class="ln" id="L85">85</span>                  ]
+<span class="ln" id="L86">86</span>                }
+<span class="ln" id="L87">87</span>              ]
+<span class="ln" id="L88">88</span>            }
+<span class="ln" id="L89">89</span>          }
+<span class="ln" id="L90">90</span>        }
+<span class="ln" id="L91">91</span>      },
+<span class="ln" id="L92">92</span>      {
+<div class="action" id="u06-motivation-0"><a class="say" href="../../talk-lessons/06.html#parallel-06--u06-motivation-0">会話で読む</a><span class="ln" id="L93">93</span>        &quot;Moko.say&quot;: {
+<span class="ln" id="L94">94</span>          &quot;anchor&quot;: &quot;u06-motivation-0&quot;,
+<span class="ln" id="L95">95</span>          &quot;text&quot;: &quot;81行は4で割り切れないね。最後の行は余るの？&quot;,
+<span class="ln" id="L96">96</span>          &quot;styles&quot;: [
+<span class="ln" id="L97">97</span>            &quot;moko&quot;
+<span class="ln" id="L98">98</span>          ],
+<span class="ln" id="L99">99</span>          &quot;waitFor&quot;: &quot;advance&quot;
+<span class="ln" id="L100">100</span>        }
+</div><span class="ln" id="L101">101</span>      },
+<span class="ln" id="L102">102</span>      {
+<div class="action" id="u06-motivation-1"><a class="say" href="../../talk-lessons/06.html#parallel-06--u06-motivation-1">会話で読む</a><span class="ln" id="L103">103</span>        &quot;Pura.say&quot;: {
+<span class="ln" id="L104">104</span>          &quot;anchor&quot;: &quot;u06-motivation-1&quot;,
+<span class="ln" id="L105">105</span>          &quot;text&quot;: &quot;最後の1行は誰の担当？&quot;,
+<span class="ln" id="L106">106</span>          &quot;styles&quot;: [
+<span class="ln" id="L107">107</span>            &quot;pura&quot;
+<span class="ln" id="L108">108</span>          ],
+<span class="ln" id="L109">109</span>          &quot;waitFor&quot;: &quot;advance&quot;
+<span class="ln" id="L110">110</span>        }
+</div><span class="ln" id="L111">111</span>      },
+<span class="ln" id="L112">112</span>      {
+<div class="action" id="u06-motivation-2"><a class="say" href="../../talk-lessons/06.html#parallel-06--u06-motivation-2">会話で読む</a><span class="ln" id="L113">113</span>        &quot;Moko.say&quot;: {
+<span class="ln" id="L114">114</span>          &quot;anchor&quot;: &quot;u06-motivation-2&quot;,
+<span class="ln" id="L115">115</span>          &quot;text&quot;: &quot;中央は20行ずつの二人に任せよう。&quot;,
+<span class="ln" id="L116">116</span>          &quot;styles&quot;: [
+<span class="ln" id="L117">117</span>            &quot;moko&quot;
+<span class="ln" id="L118">118</span>          ],
+<span class="ln" id="L119">119</span>          &quot;waitFor&quot;: &quot;advance&quot;
+<span class="ln" id="L120">120</span>        }
+</div><span class="ln" id="L121">121</span>      },
+<span class="ln" id="L122">122</span>      {
+<span class="ln" id="L123">123</span>        &quot;goto&quot;: &quot;feature&quot;
+<span class="ln" id="L124">124</span>      }
+<span class="ln" id="L125">125</span>    ],
+<span class="ln" id="L126">126</span>    &quot;feature&quot;: [
+<span class="ln" id="L127">127</span>      {
+<span class="ln" id="L128">128</span>        &quot;stage&quot;: &quot;board&quot;
+<span class="ln" id="L129">129</span>      },
+<span class="ln" id="L130">130</span>      {
+<span class="ln" id="L131">131</span>        &quot;Pura.show&quot;: {
+<span class="ln" id="L132">132</span>          &quot;skin&quot;: &quot;PuraExplain&quot;,
+<span class="ln" id="L133">133</span>          &quot;x&quot;: -85,
+<span class="ln" id="L134">134</span>          &quot;y&quot;: -95,
+<span class="ln" id="L135">135</span>          &quot;scale&quot;: 22
+<span class="ln" id="L136">136</span>        }
+<span class="ln" id="L137">137</span>      },
+<span class="ln" id="L138">138</span>      {
+<span class="ln" id="L139">139</span>        &quot;Moko.show&quot;: {
+<span class="ln" id="L140">140</span>          &quot;skin&quot;: &quot;MokoThink&quot;,
+<span class="ln" id="L141">141</span>          &quot;x&quot;: 85,
+<span class="ln" id="L142">142</span>          &quot;y&quot;: -95,
+<span class="ln" id="L143">143</span>          &quot;scale&quot;: 22
+<span class="ln" id="L144">144</span>        }
+<span class="ln" id="L145">145</span>      },
+<span class="ln" id="L146">146</span>      {
+<span class="ln" id="L147">147</span>        &quot;Heading.show&quot;: {
+<span class="ln" id="L148">148</span>          &quot;skin&quot;: &quot;Heading&quot;,
+<span class="ln" id="L149">149</span>          &quot;x&quot;: 0,
+<span class="ln" id="L150">150</span>          &quot;y&quot;: 146,
+<span class="ln" id="L151">151</span>          &quot;scale&quot;: 100
+<span class="ln" id="L152">152</span>        }
+<span class="ln" id="L153">153</span>      },
+<span class="ln" id="L154">154</span>      {
+<span class="ln" id="L155">155</span>        &quot;Heading.setText&quot;: {
+<span class="ln" id="L156">156</span>          &quot;style&quot;: &quot;heading&quot;,
+<span class="ln" id="L157">157</span>          &quot;text&quot;: {
+<span class="ln" id="L158">158</span>            &quot;interpolate&quot;: {
+<span class="ln" id="L159">159</span>              &quot;join&quot;: [
+<span class="ln" id="L160">160</span>                {
+<span class="ln" id="L161">161</span>                  &quot;variable&quot;: &quot;title&quot;
+<span class="ln" id="L162">162</span>                },
+<span class="ln" id="L163">163</span>                {
+<span class="ln" id="L164">164</span>                  &quot;join&quot;: [
+<span class="ln" id="L165">165</span>                    &quot;\n2 &quot;,
+<span class="ln" id="L166">166</span>                    {
+<span class="ln" id="L167">167</span>                      &quot;variable&quot;: &quot;feature_title&quot;
+<span class="ln" id="L168">168</span>                    }
+<span class="ln" id="L169">169</span>                  ]
+<span class="ln" id="L170">170</span>                }
+<span class="ln" id="L171">171</span>              ]
+<span class="ln" id="L172">172</span>            }
+<span class="ln" id="L173">173</span>          }
+<span class="ln" id="L174">174</span>        }
+<span class="ln" id="L175">175</span>      },
+<span class="ln" id="L176">176</span>      {
+<div class="action" id="u06-feature-0"><a class="say" href="../../talk-lessons/06.html#parallel-06--u06-feature-0">会話で読む</a><span class="ln" id="L177">177</span>        &quot;Pura.say&quot;: {
+<span class="ln" id="L178">178</span>          &quot;anchor&quot;: &quot;u06-feature-0&quot;,
+<span class="ln" id="L179">179</span>          &quot;text&quot;: [
+<span class="ln" id="L180">180</span>            {
+<span class="ln" id="L181">181</span>              &quot;span&quot;: {
+<span class="ln" id="L182">182</span>                &quot;style&quot;: &quot;keyword&quot;,
+<span class="ln" id="L183">183</span>                &quot;text&quot;: &quot;行番号は0から。&quot;
+<span class="ln" id="L184">184</span>              }
+<span class="ln" id="L185">185</span>            },
+<span class="ln" id="L186">186</span>            &quot;上端を含み、下端を含まない範囲で区切ると、端が重ならないよ。&quot;
+<span class="ln" id="L187">187</span>          ],
+<span class="ln" id="L188">188</span>          &quot;styles&quot;: [
+<span class="ln" id="L189">189</span>            &quot;pura&quot;
+<span class="ln" id="L190">190</span>          ],
+<span class="ln" id="L191">191</span>          &quot;waitFor&quot;: &quot;advance&quot;,
+<span class="ln" id="L192">192</span>          &quot;figure&quot;: {
+<span class="ln" id="L193">193</span>            &quot;asset&quot;: &quot;schedule&quot;,
+<span class="ln" id="L194">194</span>            &quot;caption&quot;: &quot;範囲を漏れなく分ける&quot;,
+<span class="ln" id="L195">195</span>            &quot;alt&quot;: &quot;0 ～ 19 → 20 ～ 59 → 60 ～ 80&quot;
+<span class="ln" id="L196">196</span>          }
+<span class="ln" id="L197">197</span>        }
+</div><span class="ln" id="L198">198</span>      },
+<span class="ln" id="L199">199</span>      {
+<span class="ln" id="L200">200</span>        &quot;goto&quot;: &quot;practice&quot;
+<span class="ln" id="L201">201</span>      }
+<span class="ln" id="L202">202</span>    ],
+<span class="ln" id="L203">203</span>    &quot;practice&quot;: [
+<span class="ln" id="L204">204</span>      {
+<span class="ln" id="L205">205</span>        &quot;stage&quot;: &quot;board&quot;
+<span class="ln" id="L206">206</span>      },
+<span class="ln" id="L207">207</span>      {
+<span class="ln" id="L208">208</span>        &quot;Pura.show&quot;: {
+<span class="ln" id="L209">209</span>          &quot;skin&quot;: &quot;PuraExplain&quot;,
+<span class="ln" id="L210">210</span>          &quot;x&quot;: -85,
+<span class="ln" id="L211">211</span>          &quot;y&quot;: -95,
+<span class="ln" id="L212">212</span>          &quot;scale&quot;: 22
+<span class="ln" id="L213">213</span>        }
+<span class="ln" id="L214">214</span>      },
+<span class="ln" id="L215">215</span>      {
+<span class="ln" id="L216">216</span>        &quot;Moko.show&quot;: {
+<span class="ln" id="L217">217</span>          &quot;skin&quot;: &quot;MokoThink&quot;,
+<span class="ln" id="L218">218</span>          &quot;x&quot;: 85,
+<span class="ln" id="L219">219</span>          &quot;y&quot;: -95,
+<span class="ln" id="L220">220</span>          &quot;scale&quot;: 22
+<span class="ln" id="L221">221</span>        }
+<span class="ln" id="L222">222</span>      },
+<span class="ln" id="L223">223</span>      {
+<span class="ln" id="L224">224</span>        &quot;Heading.show&quot;: {
+<span class="ln" id="L225">225</span>          &quot;skin&quot;: &quot;Heading&quot;,
+<span class="ln" id="L226">226</span>          &quot;x&quot;: 0,
+<span class="ln" id="L227">227</span>          &quot;y&quot;: 146,
+<span class="ln" id="L228">228</span>          &quot;scale&quot;: 100
+<span class="ln" id="L229">229</span>        }
+<span class="ln" id="L230">230</span>      },
+<span class="ln" id="L231">231</span>      {
+<span class="ln" id="L232">232</span>        &quot;Heading.setText&quot;: {
+<span class="ln" id="L233">233</span>          &quot;style&quot;: &quot;heading&quot;,
+<span class="ln" id="L234">234</span>          &quot;text&quot;: {
+<span class="ln" id="L235">235</span>            &quot;interpolate&quot;: {
+<span class="ln" id="L236">236</span>              &quot;join&quot;: [
+<span class="ln" id="L237">237</span>                {
+<span class="ln" id="L238">238</span>                  &quot;variable&quot;: &quot;title&quot;
+<span class="ln" id="L239">239</span>                },
+<span class="ln" id="L240">240</span>                {
+<span class="ln" id="L241">241</span>                  &quot;join&quot;: [
+<span class="ln" id="L242">242</span>                    &quot;\n3 &quot;,
+<span class="ln" id="L243">243</span>                    {
+<span class="ln" id="L244">244</span>                      &quot;variable&quot;: &quot;practice_title&quot;
+<span class="ln" id="L245">245</span>                    }
+<span class="ln" id="L246">246</span>                  ]
+<span class="ln" id="L247">247</span>                }
+<span class="ln" id="L248">248</span>              ]
+<span class="ln" id="L249">249</span>            }
+<span class="ln" id="L250">250</span>          }
+<span class="ln" id="L251">251</span>        }
+<span class="ln" id="L252">252</span>      },
+<span class="ln" id="L253">253</span>      {
+<div class="action" id="u06-practice-0"><a class="say" href="../../talk-lessons/06.html#parallel-06--u06-practice-0">会話で読む</a><span class="ln" id="L254">254</span>        &quot;Pura.say&quot;: {
+<span class="ln" id="L255">255</span>          &quot;anchor&quot;: &quot;u06-practice-0&quot;,
+<span class="ln" id="L256">256</span>          &quot;text&quot;: &quot;紙に4人の範囲を書き、static の担当領域と比べよう。最初と最後の行、画素一致を確かめて。&quot;,
+<span class="ln" id="L257">257</span>          &quot;styles&quot;: [
+<span class="ln" id="L258">258</span>            &quot;pura&quot;
+<span class="ln" id="L259">259</span>          ],
+<span class="ln" id="L260">260</span>          &quot;waitFor&quot;: &quot;advance&quot;
+<span class="ln" id="L261">261</span>        }
+</div><span class="ln" id="L262">262</span>      },
+<span class="ln" id="L263">263</span>      {
+<div class="action" id="u06-practice-1"><a class="say" href="../../talk-lessons/06.html#parallel-06--u06-practice-1">会話で読む</a><span class="ln" id="L264">264</span>        &quot;Moko.say&quot;: {
+<span class="ln" id="L265">265</span>          &quot;anchor&quot;: &quot;u06-practice-1&quot;,
+<span class="ln" id="L266">266</span>          &quot;text&quot;: &quot;3人は20行ずつ、残りは21行なら全部で81行だ。&quot;,
+<span class="ln" id="L267">267</span>          &quot;styles&quot;: [
+<span class="ln" id="L268">268</span>            &quot;moko&quot;
+<span class="ln" id="L269">269</span>          ],
+<span class="ln" id="L270">270</span>          &quot;waitFor&quot;: &quot;advance&quot;
+<span class="ln" id="L271">271</span>        }
+</div><span class="ln" id="L272">272</span>      },
+<span class="ln" id="L273">273</span>      {
+<span class="ln" id="L274">274</span>        &quot;goto&quot;: &quot;more&quot;
+<span class="ln" id="L275">275</span>      }
+<span class="ln" id="L276">276</span>    ],
+<span class="ln" id="L277">277</span>    &quot;more&quot;: [
+<span class="ln" id="L278">278</span>      {
+<span class="ln" id="L279">279</span>        &quot;stage&quot;: &quot;board&quot;
+<span class="ln" id="L280">280</span>      },
+<span class="ln" id="L281">281</span>      {
+<span class="ln" id="L282">282</span>        &quot;Pura.show&quot;: {
+<span class="ln" id="L283">283</span>          &quot;skin&quot;: &quot;PuraExplain&quot;,
+<span class="ln" id="L284">284</span>          &quot;x&quot;: -85,
+<span class="ln" id="L285">285</span>          &quot;y&quot;: -95,
+<span class="ln" id="L286">286</span>          &quot;scale&quot;: 22
+<span class="ln" id="L287">287</span>        }
+<span class="ln" id="L288">288</span>      },
+<span class="ln" id="L289">289</span>      {
+<span class="ln" id="L290">290</span>        &quot;Moko.show&quot;: {
+<span class="ln" id="L291">291</span>          &quot;skin&quot;: &quot;MokoThink&quot;,
+<span class="ln" id="L292">292</span>          &quot;x&quot;: 85,
+<span class="ln" id="L293">293</span>          &quot;y&quot;: -95,
+<span class="ln" id="L294">294</span>          &quot;scale&quot;: 22
+<span class="ln" id="L295">295</span>        }
+<span class="ln" id="L296">296</span>      },
+<span class="ln" id="L297">297</span>      {
+<span class="ln" id="L298">298</span>        &quot;Heading.show&quot;: {
+<span class="ln" id="L299">299</span>          &quot;skin&quot;: &quot;Heading&quot;,
+<span class="ln" id="L300">300</span>          &quot;x&quot;: 0,
+<span class="ln" id="L301">301</span>          &quot;y&quot;: 146,
+<span class="ln" id="L302">302</span>          &quot;scale&quot;: 100
+<span class="ln" id="L303">303</span>        }
+<span class="ln" id="L304">304</span>      },
+<span class="ln" id="L305">305</span>      {
+<span class="ln" id="L306">306</span>        &quot;Heading.setText&quot;: {
+<span class="ln" id="L307">307</span>          &quot;style&quot;: &quot;heading&quot;,
+<span class="ln" id="L308">308</span>          &quot;text&quot;: {
+<span class="ln" id="L309">309</span>            &quot;interpolate&quot;: {
+<span class="ln" id="L310">310</span>              &quot;join&quot;: [
+<span class="ln" id="L311">311</span>                {
+<span class="ln" id="L312">312</span>                  &quot;variable&quot;: &quot;title&quot;
+<span class="ln" id="L313">313</span>                },
+<span class="ln" id="L314">314</span>                {
+<span class="ln" id="L315">315</span>                  &quot;join&quot;: [
+<span class="ln" id="L316">316</span>                    &quot;\n4 &quot;,
+<span class="ln" id="L317">317</span>                    {
+<span class="ln" id="L318">318</span>                      &quot;variable&quot;: &quot;more_title&quot;
+<span class="ln" id="L319">319</span>                    }
+<span class="ln" id="L320">320</span>                  ]
+<span class="ln" id="L321">321</span>                }
+<span class="ln" id="L322">322</span>              ]
+<span class="ln" id="L323">323</span>            }
+<span class="ln" id="L324">324</span>          }
+<span class="ln" id="L325">325</span>        }
+<span class="ln" id="L326">326</span>      },
+<span class="ln" id="L327">327</span>      {
+<div class="action" id="u06-more-0"><a class="say" href="../../talk-lessons/06.html#parallel-06--u06-more-0">会話で読む</a><span class="ln" id="L328">328</span>        &quot;Pura.say&quot;: {
+<span class="ln" id="L329">329</span>          &quot;anchor&quot;: &quot;u06-more-0&quot;,
+<span class="ln" id="L330">330</span>          &quot;text&quot;: &quot;境界を0、20、40、60、81と置く。最後は60から80まで。20行ずつ4回だけだと80番の行が抜けるね。&quot;,
+<span class="ln" id="L331">331</span>          &quot;styles&quot;: [
+<span class="ln" id="L332">332</span>            &quot;pura&quot;
+<span class="ln" id="L333">333</span>          ],
+<span class="ln" id="L334">334</span>          &quot;waitFor&quot;: &quot;advance&quot;
+<span class="ln" id="L335">335</span>        }
+</div><span class="ln" id="L336">336</span>      },
+<span class="ln" id="L337">337</span>      {
+<div class="action" id="u06-more-1"><a class="say" href="../../talk-lessons/06.html#parallel-06--u06-more-1">会話で読む</a><span class="ln" id="L338">338</span>        &quot;Moko.say&quot;: {
+<span class="ln" id="L339">339</span>          &quot;anchor&quot;: &quot;u06-more-1&quot;,
+<span class="ln" id="L340">340</span>          &quot;text&quot;: &quot;両方の SIZE を83にして、各境界を83×番号÷4の切り捨てで予想しよう。&quot;,
+<span class="ln" id="L341">341</span>          &quot;styles&quot;: [
+<span class="ln" id="L342">342</span>            &quot;moko&quot;
+<span class="ln" id="L343">343</span>          ],
+<span class="ln" id="L344">344</span>          &quot;waitFor&quot;: &quot;advance&quot;
+<span class="ln" id="L345">345</span>        }
+</div><span class="ln" id="L346">346</span>      }
+<span class="ln" id="L347">347</span>    ]
+<span class="ln" id="L348">348</span>  },
+<span class="ln" id="L349">349</span>  &quot;bubbleStyles&quot;: {
+<span class="ln" id="L350">350</span>    &quot;pura&quot;: {
+<span class="ln" id="L351">351</span>      &quot;fillColor&quot;: &quot;#cfe2ff&quot;
+<span class="ln" id="L352">352</span>    },
+<span class="ln" id="L353">353</span>    &quot;moko&quot;: {
+<span class="ln" id="L354">354</span>      &quot;fillColor&quot;: &quot;#d3f1c8&quot;
+<span class="ln" id="L355">355</span>    }
+<span class="ln" id="L356">356</span>  },
+<span class="ln" id="L357">357</span>  &quot;textStyles&quot;: {
+<span class="ln" id="L358">358</span>    &quot;heading&quot;: {
+<span class="ln" id="L359">359</span>      &quot;background&quot;: &quot;#343c78&quot;,
+<span class="ln" id="L360">360</span>      &quot;color&quot;: &quot;#ffffff&quot;,
+<span class="ln" id="L361">361</span>      &quot;size&quot;: 115,
+<span class="ln" id="L362">362</span>      &quot;align&quot;: &quot;center&quot;
+<span class="ln" id="L363">363</span>    }
+<span class="ln" id="L364">364</span>  },
+<span class="ln" id="L365">365</span>  &quot;assets&quot;: {
+<span class="ln" id="L366">366</span>    &quot;PuraExplain&quot;: {
+<span class="ln" id="L367">367</span>      &quot;kind&quot;: &quot;costume&quot;,
+<span class="ln" id="L368">368</span>      &quot;target&quot;: &quot;Pura&quot;,
+<span class="ln" id="L369">369</span>      &quot;name&quot;: &quot;PuraExplain&quot;
+<span class="ln" id="L370">370</span>    },
+<span class="ln" id="L371">371</span>    &quot;MokoThink&quot;: {
+<span class="ln" id="L372">372</span>      &quot;kind&quot;: &quot;costume&quot;,
+<span class="ln" id="L373">373</span>      &quot;target&quot;: &quot;Moko&quot;,
+<span class="ln" id="L374">374</span>      &quot;name&quot;: &quot;MokoThink&quot;
+<span class="ln" id="L375">375</span>    },
+<span class="ln" id="L376">376</span>    &quot;board&quot;: {
+<span class="ln" id="L377">377</span>      &quot;kind&quot;: &quot;backdrop&quot;,
+<span class="ln" id="L378">378</span>      &quot;name&quot;: &quot;board&quot;
+<span class="ln" id="L379">379</span>    },
+<span class="ln" id="L380">380</span>    &quot;Heading&quot;: {
+<span class="ln" id="L381">381</span>      &quot;kind&quot;: &quot;costume&quot;,
+<span class="ln" id="L382">382</span>      &quot;target&quot;: &quot;Heading&quot;,
+<span class="ln" id="L383">383</span>      &quot;name&quot;: &quot;Heading&quot;
+<span class="ln" id="L384">384</span>    },
+<span class="ln" id="L385">385</span>    &quot;schedule&quot;: {
+<span class="ln" id="L386">386</span>      &quot;kind&quot;: &quot;image&quot;,
+<span class="ln" id="L387">387</span>      &quot;file&quot;: &quot;06.svg&quot;,
+<span class="ln" id="L388">388</span>      &quot;delivery&quot;: &quot;embedded&quot;,
+<span class="ln" id="L389">389</span>      &quot;loading&quot;: &quot;eager&quot;,
+<span class="ln" id="L390">390</span>      &quot;retention&quot;: &quot;story&quot;
+<span class="ln" id="L391">391</span>    }
+<span class="ln" id="L392">392</span>  },
+<span class="ln" id="L393">393</span>  &quot;actors&quot;: {
+<span class="ln" id="L394">394</span>    &quot;Pura&quot;: &quot;PuraExplain&quot;,
+<span class="ln" id="L395">395</span>    &quot;Moko&quot;: &quot;MokoThink&quot;,
+<span class="ln" id="L396">396</span>    &quot;Heading&quot;: &quot;Heading&quot;
+<span class="ln" id="L397">397</span>  },
+<span class="ln" id="L398">398</span>  &quot;cover&quot;: {
+<span class="ln" id="L399">399</span>    &quot;backdrop&quot;: &quot;board&quot;
+<span class="ln" id="L400">400</span>  },
+<span class="ln" id="L401">401</span>  &quot;controls&quot;: {
+<span class="ln" id="L402">402</span>    &quot;keymaps&quot;: {
+<span class="ln" id="L403">403</span>      &quot;tutorial&quot;: {
+<span class="ln" id="L404">404</span>        &quot;ArrowLeft&quot;: &quot;history.previousAction&quot;,
+<span class="ln" id="L405">405</span>        &quot;ArrowRight&quot;: &quot;navigation.nextAction&quot;,
+<span class="ln" id="L406">406</span>        &quot;ArrowUp&quot;: &quot;history.previousScene&quot;,
+<span class="ln" id="L407">407</span>        &quot;ArrowDown&quot;: &quot;navigation.nextScene&quot;
+<span class="ln" id="L408">408</span>      }
+<span class="ln" id="L409">409</span>    }
+<span class="ln" id="L410">410</span>  }
+<span class="ln" id="L411">411</span>}
+</pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

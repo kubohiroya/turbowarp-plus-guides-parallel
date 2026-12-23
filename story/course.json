@@ -101,5 +101,6 @@
       "label": "実験シート",
       "href": "sheet.html"
     }
-  ]
+  ],
+  "externalGlossary": true
 }

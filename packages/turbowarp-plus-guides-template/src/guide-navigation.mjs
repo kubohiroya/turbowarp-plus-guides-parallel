@@ -35,6 +35,7 @@ export async function addGuideNavigation(root, course) {
         const original = await readFile(filename, 'utf8');
         const clean = original.replace(/<div role="navigation" aria-label="上位の目次" data-guide-up[^>]*>.*?<\/div>/g, '');
         const anchor = clean.includes('<main') ? /<main\b[^>]*>/ : /<body\b[^>]*>/;
+        if (file.startsWith('talk-lessons/scripts/') || (file==='glossary.html' && !anchor.test(clean))) continue;
         if (!anchor.test(clean)) throw new Error('Missing guide container in ' + file);
         const result = clean.replace(anchor, tag => tag + navigation(file.replaceAll('\\', '/'), course === 'intro'));
         if (result !== original) await writeFile(filename, result);

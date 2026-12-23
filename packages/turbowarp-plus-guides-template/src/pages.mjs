@@ -70,7 +70,7 @@ export async function render(root,course,lessons){
     const pages=[{href:'talk-lessons/index.html',label:'単元の目次'},{href:'learning-path.html',label:'学習パス'},{href:'practice-guide.html',label:'練習環境・短縮コース・確認票'},{href:'glossary.html',label:'用語索引'},...extras];
     const page=(file,title,content)=>{
         const prefix=file.includes('/')?'../':'';
-        const nav=pages.filter(x=>x.href!==file).map(x=>`<a href="${prefix+x.href}">${esc(x.label)}</a>`).join('　');
+        const nav=pages.filter(x=>x.href!==file && !(course.externalGlossary && file.endsWith('index.html') && x.href==='glossary.html')).map(x=>`<a href="${prefix+x.href}">${esc(x.label)}</a>`).join('　');
         return put(file,`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title===course.title?title:title+"｜"+course.title)}</title><link rel="stylesheet" href="${prefix}guide.css"><main><header><h1>${esc(title)}</h1><p>${esc(course.summary)}</p><nav>${nav}</nav></header>${content}</main></html>\n`);
     };
     const parts=[...new Set(units.map(x=>x.topic))];
@@ -93,7 +93,7 @@ export async function render(root,course,lessons){
     await page('index.html',course.title,instructions+diagramIndex(units,byId,'talk-lessons/'));
     await page('learning-path.html','学習パス',partsNav+groups((u,i)=>`<article><h3>${link(u,i)}</h3><p>${esc(u.summary)}</p><p>${esc(lessons[i].manifest.practice)}</p><details><summary>説明できたか確かめる</summary>${esc(lessons[i].manifest.rubric)}</details></article>`));
     await page('practice-guide.html','練習環境・短縮コース・確認票',instructions+'<h2>短縮コース</h2><p>各編の最初の単元を順に試し、説明できないところから続きを読みます。</p>'+parts.map(p=>{const i=units.findIndex(u=>u.topic===p);return '<p>'+link(units[i],i)+'</p>'}).join('')+'<h2>確認票</h2>'+units.map((u,i)=>`<p>${link(u,i)}<br><label><input type="checkbox"> ${esc(lessons[i].manifest.rubric)}</label></p>`).join(''));
-    await page('glossary.html','用語索引','<dl>'+lessons.map(({manifest:m},i)=>`<dt id="term-${num(i)}">${esc(m.term)}</dt><dd>${esc(m.definition)}　${link(units[i],i)}</dd>`).join('')+'</dl>');
+    if(!course.externalGlossary)await page('glossary.html','用語索引','<dl>'+lessons.map(({manifest:m},i)=>`<dt id="term-${num(i)}">${esc(m.term)}</dt><dd>${esc(m.definition)}　${link(units[i],i)}</dd>`).join('')+'</dl>');
     await put('talk-lessons/index.json',{version:1,course:course.id,title:course.title,lessons:units});
     await put('talk-lessons/practice-checks.json',lessons.map(({manifest:m})=>({id:m.id,fixture:'../'+m.project,check:m.rubric})));
     await addGuideNavigation(root,course.id);

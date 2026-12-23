@@ -38,7 +38,7 @@ npm run build
 python -B scripts/check.py
 ```
 
-正本は [course.tsv](story/course.tsv)、[terms.tsv](story/terms.tsv)、[初回の台本](story/lessons/parallel-start.k4.yml)、[02〜15の会話](story/dialogue.tsv)、[実験補足](scripts/supplements.py)。単独版と会話付き作品では実習の開始操作が異なります。
+正本は [course.tsv](story/course.tsv)、[図解用語](story/diagram-terms.tsv)、[初回の台本](story/lessons/parallel-start.k4.yml)、[02〜15の会話](story/dialogue.tsv)、[実験補足](scripts/supplements.py)。単独版と会話付き作品では実習の開始操作が異なります。
 
 [実習生成器](scripts/labs.py) は02のSB3に記録されたJavaScriptと [SHA-256](docs/talk-lessons/extension.sha256) を照合してから、02〜15のSB3を生成する。CIは外部から最新版を自動取得しない。明示的な拡張更新に限り、検証済みの拡張リポジトリのビルド結果を渡す。配布用のサンドボックス宣言を含むハッシュと作品を一緒に更新する。
 
@@ -57,3 +57,9 @@ python -B scripts/check.py
 Copyright 2026 Hiroya Kubo. [MPL-2.0](LICENSE.MPL-2.0)。プラとモコのSVG、[生成記録](story/asset-generation.json)、台本の構成、App版記録は [Git講座 b437142](https://github.com/kubohiroya/turbowarp-plus-guides-git/tree/b437142349057321563998f6050c02cb76baaca6) から継承。原画と台本・制作支援コードにAI支援を使用した。教材は独立リポジトリ turbowarp-plus-guides-parallel 向けで、拡張本体や依存パッケージを同梱しない。
 
 [TurboWarp-Parallel](https://github.com/kubohiroya/turbowarp-parallel) の配布コードはMPL-2.0、組み込みコードのライセンスは配布元の記載に従う。GPUの保存記録は[同拡張の計測資料](https://github.com/kubohiroya/turbowarp-parallel/blob/main/docs/webgpu.ja.md)を利用した。
+
+### 用語索引の更新
+
+各単元の会話を対象に、`story/terms.tsv` の各行を ID、見出し語、ひらがなの読み、定義の順にタブで区切ります。見出し語は台本の表記に合わせます。長い一致を優先し、Web版の最初の出現に説明を添えます。Node.js 24以降を用意して `npm run build` で再生成し、`npm run check:glossary` で全語・全単元・会話と台本のリンク先を検査します。
+
+生成・検査の正本は [Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git) です。版は `glossary.lock.json` に固定しています。更新時のみ、レビュー済みの版を隣にチェックアウトし、`node scripts/sync-glossary.mjs ../turbowarp-plus-guides-git` で取り込み、再生成・検査します。

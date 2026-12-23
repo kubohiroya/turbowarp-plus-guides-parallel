@@ -2,11 +2,14 @@
   "name": "turbowarp-plus-guides-parallel",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24"},
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "python -B scripts/build.py && npm run build:course",
-    "build:course": "pura-guides prepare && pura-guides build",
-    "test": "node --test packages/turbowarp-plus-guides-template/test/*.mjs && python -B scripts/check.py"
+    "build:course": "pura-guides prepare && pura-guides build && node scripts/finish.mjs",
+    "test": "npm run check:glossary && node --test packages/turbowarp-plus-guides-template/test/*.mjs && python -B scripts/check.py",
+    "check:glossary": "node scripts/sync-glossary.mjs && node scripts/load-specialist.mjs --check"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.124",

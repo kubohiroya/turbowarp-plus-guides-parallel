@@ -155,9 +155,10 @@ catalog=dict(version=1,id='parallel',title='プラとモコの並列プログラ
              summary='ブラウザで仕事の分け方と計算方式を比較する',legacyName='parallel',lessons=[])
 def write_json(file,value):
     file.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
-terms=[line.split('\t') for line in (story/'terms.tsv').read_text().splitlines()]
+terms=[line.split('\t') for line in (story/'diagram-terms.tsv').read_text().splitlines()]
 assert len(terms)==len(rows)
 catalog['extras']=[dict(label='実験シート',href='sheet.html')]
+catalog['externalGlossary']=True
 for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
     unit=f'{n:02}'
     ident=f'parallel-{unit}'

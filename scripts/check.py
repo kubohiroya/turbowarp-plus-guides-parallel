@@ -34,8 +34,8 @@ with sync_playwright() as p:
                 if url.startswith("https:"):continue
                 path,_,fragment=url.partition('#')
                 dest=file.parent/path if path else file
-                assert dest.exists(),url
-                if fragment: assert f'id="{fragment}"' in dest.read_text()
+                assert dest.is_file(),url
+                if fragment: assert f'id="{fragment}"' in dest.read_text(),(file,url)
         page.goto((out/'learning-path.html').as_uri())
         assert page.locator('article').count()==15
         page.locator('article summary').first.click()

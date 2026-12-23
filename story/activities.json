@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "speed-1",
+      "lesson": "parallel-12",
+      "anchor": "u12-practice-0",
+      "version": 1,
+      "type": "number",
+      "difficulty": "標準",
+      "minutes": 1,
+      "unit": "秒",
+      "answer": 100,
+      "tolerance": 0,
+      "prompt": "1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、1人で何秒？",
+      "hints": [
+        "分けられるのは何秒かな？",
+        "分けられない40秒は何人でも必要だよ。"
+      ],
+      "retry": "全体を人数で割らず、分けられる60秒だけを割ってみよう。",
+      "explanation": "40 ＋ 60 ÷ 1 ＝ 100 秒。"
+    },
+    {
+      "id": "speed-2",
+      "lesson": "parallel-12",
+      "anchor": "u12-practice-0",
+      "version": 1,
+      "type": "number",
+      "difficulty": "標準",
+      "minutes": 1,
+      "unit": "秒",
+      "answer": 70,
+      "tolerance": 0,
+      "prompt": "1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、2人で何秒？",
+      "hints": [
+        "分けられるのは何秒かな？",
+        "分けられない40秒は何人でも必要だよ。"
+      ],
+      "retry": "全体を人数で割らず、分けられる60秒だけを割ってみよう。",
+      "explanation": "40 ＋ 60 ÷ 2 ＝ 70 秒。"
+    },
+    {
+      "id": "speed-4",
+      "lesson": "parallel-12",
+      "anchor": "u12-practice-0",
+      "version": 1,
+      "type": "number",
+      "difficulty": "標準",
+      "minutes": 1,
+      "unit": "秒",
+      "answer": 55,
+      "tolerance": 0,
+      "prompt": "1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、4人で何秒？",
+      "hints": [
+        "分けられるのは何秒かな？",
+        "分けられない40秒は何人でも必要だよ。"
+      ],
+      "retry": "全体を人数で割らず、分けられる60秒だけを割ってみよう。",
+      "explanation": "40 ＋ 60 ÷ 4 ＝ 55 秒。"
+    },
+    {
+      "id": "speed-8",
+      "lesson": "parallel-12",
+      "anchor": "u12-practice-0",
+      "version": 1,
+      "type": "number",
+      "difficulty": "標準",
+      "minutes": 1,
+      "unit": "秒",
+      "answer": 47.5,
+      "tolerance": 0,
+      "prompt": "1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、8人で何秒？",
+      "hints": [
+        "分けられるのは何秒かな？",
+        "分けられない40秒は何人でも必要だよ。"
+      ],
+      "retry": "全体を人数で割らず、分けられる60秒だけを割ってみよう。",
+      "explanation": "40 ＋ 60 ÷ 8 ＝ 47.5 秒。"
+    },
+    {
+      "id": "speed-limit",
+      "lesson": "parallel-12",
+      "anchor": "u12-practice-0",
+      "version": 1,
+      "type": "number",
+      "difficulty": "標準",
+      "minutes": 1,
+      "unit": "倍",
+      "answer": 2.5,
+      "tolerance": 0,
+      "prompt": "1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、高速化率の上限は何倍？",
+      "hints": [
+        "分けられるのは何秒かな？",
+        "分けられない40秒は何人でも必要だよ。"
+      ],
+      "retry": "どうしても残る時間で、最初の所要時間を割ろう。",
+      "explanation": "分けられる部分の時間が0に近づいても40秒は残るので、100 ÷ 40 ＝ 2.5 倍だよ。"
+    },
+    {
+      "id": "compare-time",
+      "lesson": "parallel-12",
+      "anchor": "u12-practice-1",
+      "version": 1,
+      "type": "task",
+      "difficulty": "発展",
+      "minutes": 8,
+      "prompt": "自分の端末では何Workerを選ぶ？",
+      "record": "同じ入力で1・2・4 Workerを各3回試し、結果の一致、各条件の時間の中央値、高速化率（1 Workerの中央値 ÷ 各条件の中央値）を記録。実行できなければ班の記録を借りたと明記しよう。",
+      "rubric": "先ほどの40秒は例題の条件。実測での逐次部分や受け渡し時間は同じとは限らない。処理の偏りや追加の費用を考え、選んだ数を測定値から説明できたか。"
+    }
+  ]
+}

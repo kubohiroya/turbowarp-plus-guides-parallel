@@ -1,10 +1,16 @@
 # プラとモコの並列プログラミング講座
 
-[開発課題 #264](https://github.com/kubohiroya/turbowarp-plus-packages/issues/264) に対応する P0 体験版。配布元はこのディレクトリの `docs/` 一式。展開して [入口](docs/index.html) をブラウザで開く。紙芝居の会話を静的HTMLで読める。練習作品は標準Scratchブロックで動く。Plus Editorを開くときはネット接続が必要。
+[Epic #255](https://github.com/kubohiroya/turbowarp-plus-packages/issues/255) の全15単元。配布元は `docs/` 一式です。[単元一覧](docs/talk-lessons/index.html) で会話を読み、Plus Editor で作品を開きます。公開前やオフラインで使う場合はSB3を保存し、利用可能なEditorに読み込んでください。
 
-- [学習パス](docs/learning-path.html) に全15単元の前提、目標、問い、操作、評価観点、端末条件を掲載。02〜15は制作計画。
-- [初回](docs/talk-lessons/index.html) は [DSL4台本](story/lessons/parallel-start.k4.yml) の会話を表示し、[練習用SB3](docs/talk-lessons/parallel-01.sb3) を別配布する。App上の会話と練習を結線したSB3は #265 で扱う。
-- [実験シート](docs/sheet.html) と [CSV](docs/sheet.csv) を条件ごとに使う。回答は自動送信されない。
+| 編 | 内容 | 課題 |
+|---|---|---|
+| [前編 01〜05](docs/talk-lessons/index.html#p1) | 同時進行・画面の応答性・非同期の依頼 | [#265](https://github.com/kubohiroya/turbowarp-plus-packages/issues/265) |
+| [中編 06〜10](docs/talk-lessons/index.html#p2) | 分割・固定割当・動的割当・所有権・集約 | [#268](https://github.com/kubohiroya/turbowarp-plus-packages/issues/268) |
+| [後編 11〜15](docs/talk-lessons/index.html#p3) | Wasm・高速化率・WebGPU・授業内発表 | [#266](https://github.com/kubohiroya/turbowarp-plus-packages/issues/266) |
+
+[学習パス](docs/learning-path.html) に各単元の前提、目標、問い、操作、評価観点、端末条件を掲載しています。01は標準ブロックを使います。02以降のSB3は配布元を確認できる場合だけ TurboWarp-Parallel のサンドボックス外実行を許可してください。実行できない場合は「未実施」と記録してください。[13](docs/talk-lessons/13.html)・[14](docs/talk-lessons/14.html) にはソフトウェア実行の記録と考察問題もあります。物理GPUの測定値とは区別します。
+
+[実験シート](docs/sheet.html) と [CSV](docs/sheet.csv) を条件ごとに使います。回答は自動送信されません。観察後に解答例を開き、条件を変えて再試行します。授業中の実験では、初回値と3回の中央値、画素の一致と差分、経過時間と画面の応答性を分けて記録します。未計測値をゼロとして扱いません。
 
 ## 第1回の授業例（12分）
 
@@ -28,13 +34,24 @@ Python 3、PyYAML、ブラウザ試験用にPlaywrightとChromiumを使用する
 
 ```sh
 python -B scripts/build.py
-python scripts/check.py
+python -B scripts/check.py
 ```
 
-全単元の正本は [course.tsv](story/course.tsv)。初回の図版は台本と同じディレクトリの figures に置く。窓幅320・768・1280で内部リンク、レイアウト、図、入力欄を検証し、SB3の構造を検査する。ブラウザ実測の取り直しは `python scripts/reference.py` を明示実行し、本文の数値と測定環境も更新する。
+正本は [course.tsv](story/course.tsv)、[初回の台本](story/lessons/parallel-start.k4.yml)、[02〜15の会話](story/dialogue.tsv)、[実験補足](scripts/supplements.py)。共通のDSL 4構成から全15単元の会話・図を生成し、同じ内容を静的HTMLで読む。各単元の「台本」はJSON表記のYAML 1.2。図は台本と同じ階層のSVGを参照する。会話はWebページ、練習はEditorの別タブで扱い、SB3には紙芝居ランタイムを組み込まない。
 
-[App版記録](app-release.json) は参照講座から継承した統合候補版4.0.124で、今回の静的プレビューはランタイムに依存しない。公開時に使用した版・ハッシュを記録する。共通ランタイムの更新だけでは教材を再生成しない。
+[実習生成器](scripts/labs.py) は02のSB3に記録されたJavaScriptと [SHA-256](docs/talk-lessons/extension.sha256) を照合してから、02〜15のSB3を生成する。CIは外部から最新版を自動取得しない。明示的な拡張更新に限り、検証済みの拡張リポジトリのビルド結果を渡す。配布用のサンドボックス宣言を含むハッシュと作品を一緒に更新する。
+
+```sh
+python -B scripts/build.py ../turbowarp-parallel/dist/parallel.js
+python -B scripts/check.py
+```
+
+窓幅320・768・1280で内部リンク、レイアウト、図、入力欄を検証し、SB3の構造を検査する。ブラウザ実測の取り直しは `python scripts/reference.py` を明示実行し、本文の数値と測定環境も更新する。
+
+[App版記録](app-release.json) は参照講座から継承した統合候補版4.0.124で、この講座のブラウザ表示はランタイムに依存しない。公開時に使用した版・ハッシュを記録する。共通ランタイムの更新だけでは教材を再生成しない。
 
 ## 出典
 
 Copyright 2026 Hiroya Kubo. [MPL-2.0](LICENSE.MPL-2.0)。プラとモコのSVG、[生成記録](story/asset-generation.json)、台本の構成、App版記録は [Git講座 b437142](https://github.com/kubohiroya/turbowarp-plus-guides-git/tree/b437142349057321563998f6050c02cb76baaca6) から継承。原画と台本・制作支援コードにAI支援を使用した。教材は独立リポジトリ turbowarp-plus-guides-parallel 向けで、拡張本体や依存パッケージを同梱しない。
+
+[TurboWarp-Parallel](https://github.com/kubohiroya/turbowarp-parallel) の配布コードはMPL-2.0、組み込みコードのライセンスは配布元の記載に従う。GPUの保存記録は[同拡張の計測資料](https://github.com/kubohiroya/turbowarp-parallel/blob/main/docs/webgpu.ja.md)を利用した。

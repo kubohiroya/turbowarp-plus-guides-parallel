@@ -1,16 +1,9 @@
 from pathlib import Path
-import os, json, zipfile
+import os
+from verify import verify
 from playwright.sync_api import sync_playwright
 out=Path(__file__).resolve().parents[1]/'docs'
-with zipfile.ZipFile(out/'talk-lessons/parallel-01.sb3') as z:
-    data=json.loads(z.read('project.json'))
-    assert len(data['targets'])==3
-    for sprite in data['targets'][1:]:
-        assert sprite['blocks']['wait']['opcode']=='control_wait'
-        assert sprite['costumes'][0]['md5ext'] in z.namelist()
-        for block in sprite['blocks'].values():
-            for key in ('next','parent'):
-                assert not block[key] or block[key] in sprite['blocks']
+verify(out)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM'),args=['--no-sandbox'])
     page=b.new_page()
@@ -18,7 +11,12 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':w,'height':800})
         for file in out.rglob('*.html'):
             page.goto(file.as_uri())
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            if file.stem.isnumeric():
+                assert page.locator('.answer').count()==1
+                page.locator('.answer summary').click()
+                assert page.locator('.answer[open]').count()==1
+                assert 'project_url=' in page.locator('a.action').get_attribute('href')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(file,w)
             assert page.evaluate('[...document.images].every(i=>i.naturalWidth>0)')
             for link in page.locator("a").all():
                 url=link.get_attribute("href")

@@ -1,0 +1,411 @@
+{
+  "kamishibai": "4.0",
+  "stage": {
+    "width": 480,
+    "height": 360,
+    "mode": "short",
+    "fit": "contain"
+  },
+  "presentation": {
+    "layout": "chat",
+    "history": true,
+    "chatTitle": "プラとモコ",
+    "speakers": {
+      "Pura": {
+        "name": "プラ",
+        "side": "left"
+      },
+      "Moko": {
+        "name": "モコ",
+        "side": "right"
+      }
+    }
+  },
+  "inlineStyles": {
+    "keyword": {
+      "color": "#1d4ed8",
+      "fontWeight": "bold"
+    },
+    "important": {
+      "fontWeight": "bold"
+    }
+  },
+  "variables": {
+    "title": "荷物を渡すのにも時間がかかる",
+    "summary": "所有権の移転を理解する",
+    "motivation_title": "動機",
+    "feature_title": "機能",
+    "practice_title": "使い方",
+    "more_title": "補足"
+  },
+  "scenes": {
+    "motivation": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n1 ",
+                    {
+                      "variable": "motivation_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u09-motivation-0",
+          "text": "計算が終われば、そのまま画面に絵が届くの？",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u09-motivation-1",
+          "text": "送った配列をまた使える？",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u09-motivation-2",
+          "text": "同じ絵でも、送った後の手元は違うんだ。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "goto": "feature"
+      }
+    ],
+    "feature": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n2 ",
+                    {
+                      "variable": "feature_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u09-feature-0",
+          "text": [
+            {
+              "span": {
+                "style": "keyword",
+                "text": "copy は受け手に複製を作る。"
+              }
+            },
+            "transfer はバッファを渡すと送った側からその領域を使えなくなるよ。"
+          ],
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "schedule",
+            "caption": "所有権の移転を理解する",
+            "alt": "送信元 → 所有権を移転 → 受信先"
+          }
+        }
+      },
+      {
+        "goto": "practice"
+      }
+    ],
+    "practice": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n3 ",
+                    {
+                      "variable": "practice_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u09-practice-0",
+          "text": "二つの dynamic の send を確認して、ms と往復計を比較しよう。bytes は画像のデータ量だよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u09-practice-1",
+          "text": "転送しても絵の大きさは変わらないね。往復計は通信だけの時間かな。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "goto": "more"
+      }
+    ],
+    "more": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n4 ",
+                    {
+                      "variable": "more_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u09-more-0",
+          "text": "往復には計算も含まれ、並行した区間が重なる。寸法320なら出力は320×320×4バイト。移転しても出力サイズは同じだよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u09-more-1",
+          "text": "三つの SIZE を640にして両方式の差を調べよう。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      }
+    ]
+  },
+  "bubbleStyles": {
+    "pura": {
+      "fillColor": "#cfe2ff"
+    },
+    "moko": {
+      "fillColor": "#d3f1c8"
+    }
+  },
+  "textStyles": {
+    "heading": {
+      "background": "#343c78",
+      "color": "#ffffff",
+      "size": 115,
+      "align": "center"
+    }
+  },
+  "assets": {
+    "PuraExplain": {
+      "kind": "costume",
+      "target": "Pura",
+      "name": "PuraExplain"
+    },
+    "MokoThink": {
+      "kind": "costume",
+      "target": "Moko",
+      "name": "MokoThink"
+    },
+    "board": {
+      "kind": "backdrop",
+      "name": "board"
+    },
+    "Heading": {
+      "kind": "costume",
+      "target": "Heading",
+      "name": "Heading"
+    },
+    "schedule": {
+      "kind": "image",
+      "file": "09.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    }
+  },
+  "actors": {
+    "Pura": "PuraExplain",
+    "Moko": "MokoThink",
+    "Heading": "Heading"
+  },
+  "cover": {
+    "backdrop": "board"
+  },
+  "controls": {
+    "keymaps": {
+      "tutorial": {
+        "ArrowLeft": "history.previousAction",
+        "ArrowRight": "navigation.nextAction",
+        "ArrowUp": "history.previousScene",
+        "ArrowDown": "navigation.nextScene"
+      }
+    }
+  }
+}

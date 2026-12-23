@@ -1,0 +1,410 @@
+{
+  "kamishibai": "4.0",
+  "stage": {
+    "width": 480,
+    "height": 360,
+    "mode": "short",
+    "fit": "contain"
+  },
+  "presentation": {
+    "layout": "chat",
+    "history": true,
+    "chatTitle": "プラとモコ",
+    "speakers": {
+      "Pura": {
+        "name": "プラ",
+        "side": "left"
+      },
+      "Moko": {
+        "name": "モコ",
+        "side": "right"
+      }
+    }
+  },
+  "inlineStyles": {
+    "keyword": {
+      "color": "#1d4ed8",
+      "fontWeight": "bold"
+    },
+    "important": {
+      "fontWeight": "bold"
+    }
+  },
+  "variables": {
+    "title": "同じ計算でも速さが違う",
+    "summary": "処理系の影響を比べる",
+    "motivation_title": "動機",
+    "feature_title": "機能",
+    "practice_title": "使い方",
+    "more_title": "補足"
+  },
+  "scenes": {
+    "motivation": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n1 ",
+                    {
+                      "variable": "motivation_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u11-motivation-0",
+          "text": "同じ計算を別の言葉で書いたら、答えも速さも同じかな。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u11-motivation-1",
+          "text": "初回と2回目で差が出る理由は？",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u11-motivation-2",
+          "text": "初めて使うときだけ準備に時間がかかるかな。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "goto": "feature"
+      }
+    ],
+    "feature": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n2 ",
+                    {
+                      "variable": "feature_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u11-feature-0",
+          "text": [
+            {
+              "span": {
+                "style": "keyword",
+                "text": "AssemblyScriptを事前にWebAssemblyへ変換したものがここで使うWasmだよ。"
+              }
+            }
+          ],
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "schedule",
+            "caption": "処理系の影響を比べる",
+            "alt": "AssemblyScript → 事前に変換 → Wasmを実行"
+          }
+        }
+      },
+      {
+        "goto": "practice"
+      }
+    ],
+    "practice": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n3 ",
+                    {
+                      "variable": "practice_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u11-practice-0",
+          "text": "dynamic と wasm-dynamic を4人、帯幅10で比べる。最初の値と後の3回は分けて書こう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u11-practice-1",
+          "text": "毎回Workerを作り直すなら、準備もやり直すね。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "goto": "more"
+      }
+    ],
+    "more": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n4 ",
+                    {
+                      "variable": "more_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u11-more-0",
+          "text": "測るのは初期化や通信を含む全体の時間。繰り返しただけで初期化が消えるとは限らない。画素一致も確かめよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u11-more-1",
+          "text": "dynamic を static、wasm-dynamic を wasm-static にして再比較しよう。主だけなら main と wasm-main で試せるよ。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      }
+    ]
+  },
+  "bubbleStyles": {
+    "pura": {
+      "fillColor": "#cfe2ff"
+    },
+    "moko": {
+      "fillColor": "#d3f1c8"
+    }
+  },
+  "textStyles": {
+    "heading": {
+      "background": "#343c78",
+      "color": "#ffffff",
+      "size": 115,
+      "align": "center"
+    }
+  },
+  "assets": {
+    "PuraExplain": {
+      "kind": "costume",
+      "target": "Pura",
+      "name": "PuraExplain"
+    },
+    "MokoThink": {
+      "kind": "costume",
+      "target": "Moko",
+      "name": "MokoThink"
+    },
+    "board": {
+      "kind": "backdrop",
+      "name": "board"
+    },
+    "Heading": {
+      "kind": "costume",
+      "target": "Heading",
+      "name": "Heading"
+    },
+    "schedule": {
+      "kind": "image",
+      "file": "figures/11.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    }
+  },
+  "actors": {
+    "Pura": "PuraExplain",
+    "Moko": "MokoThink",
+    "Heading": "Heading"
+  },
+  "cover": {
+    "backdrop": "board"
+  },
+  "controls": {
+    "keymaps": {
+      "tutorial": {
+        "ArrowLeft": "history.previousAction",
+        "ArrowRight": "navigation.nextAction",
+        "ArrowUp": "history.previousScene",
+        "ArrowDown": "navigation.nextScene"
+      }
+    }
+  }
+}

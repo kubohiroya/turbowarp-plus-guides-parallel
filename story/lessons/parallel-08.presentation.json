@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-08",
+  "title": "終わった人から次の仕事へ",
+  "goal": "分割幅を選ぶ",
+  "practice": "動的割当で800行を1・5・10・50・100行ずつ渡す。",
+  "question": "小さいほどよい？",
+  "rubric": "待ち時間と受け渡し回数の両方を使う。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-08.sb3",
+  "page": "talk-lessons/08.html"
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-04",
+  "title": "計算を別の人にお願いしよう",
+  "goal": "画面と計算の役割を分ける",
+  "practice": "実行場所だけを主からWorker 1個に切り替える。",
+  "question": "同じ画像で操作感は変わる？",
+  "rubric": "準備・通信も含む時間に言及する。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-04.sb3",
+  "page": "talk-lessons/04.html"
+}

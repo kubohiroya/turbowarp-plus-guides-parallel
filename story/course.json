@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "id": "parallel",
+  "title": "プラとモコの並列プログラミング講座",
+  "summary": "ブラウザで仕事の分け方と計算方式を比較する",
+  "legacyName": "parallel",
+  "lessons": [
+    {
+      "id": "parallel-01",
+      "topic": "ふたりでやれば2倍速い？",
+      "source": "lessons/parallel-01.k4.yml",
+      "presentation": "lessons/parallel-01.presentation.json"
+    },
+    {
+      "id": "parallel-02",
+      "topic": "プラが計算するとモコが止まる！",
+      "source": "lessons/parallel-02.k4.yml",
+      "presentation": "lessons/parallel-02.presentation.json"
+    },
+    {
+      "id": "parallel-03",
+      "topic": "少しずつ計算すればいい？",
+      "source": "lessons/parallel-03.k4.yml",
+      "presentation": "lessons/parallel-03.presentation.json"
+    },
+    {
+      "id": "parallel-04",
+      "topic": "計算を別の人にお願いしよう",
+      "source": "lessons/parallel-04.k4.yml",
+      "presentation": "lessons/parallel-04.presentation.json"
+    },
+    {
+      "id": "parallel-05",
+      "topic": "返事を待つ？ 先に進む？",
+      "source": "lessons/parallel-05.k4.yml",
+      "presentation": "lessons/parallel-05.presentation.json"
+    },
+    {
+      "id": "parallel-06",
+      "topic": "4人で絵を描こう",
+      "source": "lessons/parallel-06.k4.yml",
+      "presentation": "lessons/parallel-06.presentation.json"
+    },
+    {
+      "id": "parallel-07",
+      "topic": "同じ大きさに分けたのに！",
+      "source": "lessons/parallel-07.k4.yml",
+      "presentation": "lessons/parallel-07.presentation.json"
+    },
+    {
+      "id": "parallel-08",
+      "topic": "終わった人から次の仕事へ",
+      "source": "lessons/parallel-08.k4.yml",
+      "presentation": "lessons/parallel-08.presentation.json"
+    },
+    {
+      "id": "parallel-09",
+      "topic": "荷物を渡すのにも時間がかかる",
+      "source": "lessons/parallel-09.k4.yml",
+      "presentation": "lessons/parallel-09.presentation.json"
+    },
+    {
+      "id": "parallel-10",
+      "topic": "みんなの答えをひとつにしよう",
+      "source": "lessons/parallel-10.k4.yml",
+      "presentation": "lessons/parallel-10.presentation.json"
+    },
+    {
+      "id": "parallel-11",
+      "topic": "同じ計算でも速さが違う",
+      "source": "lessons/parallel-11.k4.yml",
+      "presentation": "lessons/parallel-11.presentation.json"
+    },
+    {
+      "id": "parallel-12",
+      "topic": "CPUを増やせばどこまで速くなる？",
+      "source": "lessons/parallel-12.k4.yml",
+      "presentation": "lessons/parallel-12.presentation.json"
+    },
+    {
+      "id": "parallel-13",
+      "topic": "GPUに計算をお願いしよう",
+      "source": "lessons/parallel-13.k4.yml",
+      "presentation": "lessons/parallel-13.presentation.json"
+    },
+    {
+      "id": "parallel-14",
+      "topic": "GPUが負けることもある？",
+      "source": "lessons/parallel-14.k4.yml",
+      "presentation": "lessons/parallel-14.presentation.json"
+    },
+    {
+      "id": "parallel-15",
+      "topic": "最速の作戦を考えよう",
+      "source": "lessons/parallel-15.k4.yml",
+      "presentation": "lessons/parallel-15.presentation.json"
+    }
+  ]
+}

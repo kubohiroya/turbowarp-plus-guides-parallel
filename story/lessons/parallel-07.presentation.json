@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-07",
+  "title": "同じ大きさに分けたのに！",
+  "goal": "負荷の偏りを読む",
+  "practice": "帯を固定割当し、担当色と待機時間を見る。",
+  "question": "最後まで働いたのは誰？",
+  "rubric": "行数と反復回数の違いを指摘する。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-07.sb3",
+  "page": "talk-lessons/07.html"
+}

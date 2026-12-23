@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-10",
+  "title": "みんなの答えをひとつにしよう",
+  "goal": "部分和を集約する",
+  "practice": "リストに部分和を記録し、番号順と順不同で足す。",
+  "question": "同じ仕事が2度届いたら？",
+  "rubric": "整数の和とIDの重複・欠落を検査する。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-10.sb3",
+  "page": "talk-lessons/10.html"
+}

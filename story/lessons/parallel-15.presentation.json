@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-15",
+  "title": "最速の作戦を考えよう",
+  "goal": "目的に合う方式を提案する",
+  "practice": "一つの変数を変えて再実行し、結果と条件を発表する。",
+  "question": "別の端末でも同じ選択をする？",
+  "rubric": "正しさ・応答性・時間・端末差で判断する。",
+  "device": "主",
+  "project": "talk-lessons/parallel-15.sb3",
+  "page": "talk-lessons/15.html"
+}

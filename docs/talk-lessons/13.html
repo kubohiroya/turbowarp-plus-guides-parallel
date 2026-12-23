@@ -1,0 +1,18 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPUに計算をお願いしよう｜プラとモコの並列プログラミング</title>
+<link rel="stylesheet" href="../course.css">
+<header><a href="../index.html">プラとモコの並列プログラミング</a>
+<nav><a href="../learning-path.html">学習パス</a><a href="../talk-lessons/index.html">単元一覧</a><a href="../sheet.html">実験シート</a></nav></header>
+<main><a href="index.html#p3">← 速さの理由を調べる</a><h1>13　GPUに計算をお願いしよう</h1><b>GPU　／　画素と実行単位を対応させる</b><h2>1　動機</h2><p class="Moko"><b>モコ</b>　257個の画素は8個ずつにきっちり分けられないよ。</p><p class="Pura"><b>プラ</b>　端の余分な仕事はどうする？</p><p class="Moko"><b>モコ</b>　最後の組では1列しか使わないんだね。</p><h2>2　機能</h2><p class="Pura"><b>プラ</b>　<strong>GPUの計算ではWGSLの一つの実行単位が画素一つを担当する。</strong>ここでは8×8個ずつまとめて起動するよ。</p><a href="13.svg" target="_blank" rel="noopener"><img class="figure" alt="257列 → 33組 × 8 → 264列ぶん" src="13.svg">図を拡大 ↗</a><h2>3　使い方</h2><article><p>幅を257から256に変えてGPUで計算する。</p><a class="action" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Ftalk-lessons%2Fparallel-13.sb3">Plus Editor で開く ↗</a>　<a download href="parallel-13.sb3">練習作品を保存</a><p>作品と拡張の提供元を確認し、信頼できる場合だけ TurboWarp-Parallel のサンドボックス外実行を許可します。ステージのコードを開き、緑の旗で開始。最初の main が比較基準です。変更する場合は上下の同じ入力欄に注意しましょう。</p>
+<details><summary>入力欄と表示の読み方</summary>
+<p>Mandelbrot 直後の数が SIZE（一辺）、iterations は反復上限、rows は開始行と終了行（−1 は最後まで）、workers は人数、band は動的割当の行数です。上から順に同じ画像を計算します。</p>
+<p>done は完了、failed は失敗。空欄は未計測。基準と同じ入力で画素一致が yes かを確認し、最大間隔 frame、総時間 ms を記録します。再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details></article><p class="Pura"><b>プラ</b>　幅と高さが257のとき、グループ数を予想して gpu を実行し、mismatch を確認しよう。</p><p class="Moko"><b>モコ</b>　描画の外にはみ出す担当は、どうなるの？</p><aside><b>最初の差を追う</b><p>firstMismatch は最初に色が違った画素の x,y です。座標の原点は左上。状態が done で画素一致が yes の場合、この欄は空になります。</p></aside><aside><h3>GPUが使えないときの資料</h3>
+<p>Linux・Chromium 141・SwiftShaderでの保存記録。CPUでWebGPUを再現したもので、実機GPUの速さは表しません。拡張の正方形の練習作品とは別に、240×180、128反復、描画なしで測定。</p>
+<table><tr><th>方式</th><th>初回</th><th>2回目</th><th>3回目</th></tr>
+<tr><td>JS（ms）</td><td>17.0</td><td>9.5</td><td>10.3</td></tr>
+<tr><td>WebGPU（ms）</td><td>94.7</td><td>54.7</td><td>77.6</td></tr></table>
+<p>2回目は初期化34.3、転送0.4、完了待ち込み17.8、読戻し1.3、その他0.9 ms。32ビット浮動小数点の基準との差は0、JSの64ビット基準とは43,200画素中49画素で差がありました。</p>
+<p>8列ずつなら何組必要？　2回目で最も長い工程は？　記録欄に「資料」と書いて説明しよう。</p>
+<details><summary>照合</summary>横30組、縦23組。最も長い工程は初期化です。実機でどちらが速いかはここから決まりません。</details>
+<a href="https://github.com/kubohiroya/turbowarp-parallel/blob/main/docs/webgpu.ja.md">出典と測定方法</a></aside><details class="answer"><summary>予想と比べる・解答例を開く</summary><h2>4　補足</h2><p class="Pura"><b>プラ</b>　各軸に33組。xかyが257以上なら書き込み前に戻る。境界の色の差は小数の精度によっても生じるので、差分画素数だけで範囲外とは決められないよ。</p><p class="Moko"><b>モコ</b>　両方の SIZE を256に変更し、各軸が32組で足りることを確かめよう。</p><p>確かめよう　画像外を参照しない条件を書く。</p></details><p><a href="../sheet.html" target="_blank" rel="noopener">実験シートに記録 ↗</a></p><nav><a href="12.html">← 前の単元</a><a href="index.html">一覧</a><a download href="13.k4.yml">台本</a><a href="14.html">次の単元 →</a></nav></main><footer><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">入門講座の専門講座一覧</a>　<a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">ダッシュボードの講座一覧</a></footer></html>

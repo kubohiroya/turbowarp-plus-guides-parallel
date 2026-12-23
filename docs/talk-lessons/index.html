@@ -1,0 +1,8 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第1回｜プラとモコの並列プログラミング</title>
+<link rel="stylesheet" href="../course.css">
+<header><a href="../index.html">プラとモコの並列プログラミング</a>
+<nav><a href="../learning-path.html">学習パス</a><a href="../talk-lessons/index.html">第1回</a><a href="../sheet.html">実験シート</a></nav></header>
+<main><h1>01　ふたりでやれば2倍速い？</h1><p>会話を読み、実習を始める前に予想を書こう。</p><h2>1　動機</h2><p class="Moko"><b>モコ</b>　緑の旗で、ふたりとも一歩ずつ進むんだね。CPUもふたり分働いているのかな？</p><p class="Pura"><b>プラ</b>　同時に動いて見えたら、計算も同じ瞬間に進んでいるのかな。予想とその理由を書こう。</p><h2>2　機能</h2><p class="Pura"><b>プラ</b>　AとBが交代しながら進むときも、ふたつの仕事は<strong>並行</strong>して進むよ。</p><a href="schedule.svg"><img class="figure" alt="上段ではAとBが交代し、下段では同時に計算する。" src="schedule.svg">図を拡大</a><p class="Moko"><b>モコ</b>　下の図は、AとBが同じ瞬間に別々の場所で計算しているね。</p><p class="Pura"><b>プラ</b>　これが<strong>並列処理</strong>の例だよ。図の時間は説明用。実際の速さは測って確かめよう。</p><h2>3　使い方</h2><article><a class="action" download href="parallel-01.sb3">練習作品を保存</a>
+<p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">Plus Editor</a>の新しいタブで作品を読み込む。Aは上、Bは下のコースを走るよ。緑の旗を押すとスタート位置に戻るよ。</p></article><p class="Moko"><b>モコ</b>　練習作品を開いて、緑の旗を押そう。青いAと緑のBはどんな順番で動く？</p><p class="Pura"><b>プラ</b>　Bだけ「0.2秒待つ」を「0.4秒待つ」にして、もう一度緑の旗を押そう。どちらが先に着くかな。</p><p class="Moko"><b>モコ</b>　待っている間もAは進んだよ。ふたりが交代しても、同じ見え方になるかも。</p><h2>4　補足</h2><p class="Pura"><b>プラ</b>　画面だけを見て「CPUを2個使った」と言えるかな。理由も考えてね。</p><p class="Moko"><b>モコ</b>　交代でもこの動きは作れるから、いくつ使ったかは決められないね。</p><p class="Pura"><b>プラ</b>　Bの待ち時間を0.2秒に戻そう。次は、計算を続けている間も画面が動くか試すよ。</p><p><a href="../sheet.html">記録して、待ち時間を変えてもう一度試す →</a></p></main></html>

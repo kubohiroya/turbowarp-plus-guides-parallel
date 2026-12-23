@@ -1,0 +1,12 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>実験シート｜プラとモコの並列プログラミング</title>
+<link rel="stylesheet" href="course.css">
+<header><a href="index.html">プラとモコの並列プログラミング</a>
+<nav><a href="learning-path.html">学習パス</a><a href="talk-lessons/index.html">第1回</a><a href="sheet.html">実験シート</a></nav></header>
+<main><h1>実験シート</h1><p>条件ごとに1枚。測っていない欄には「未計測」。01ではAとBの到着順を記録しよう。入力は自動保存されません。移動前に印刷してね。</p>
+<a download href="sheet.csv">表計算用CSV</a>　<button onclick="window.print()">印刷・PDF保存</button>
+<form><label>単元・実測／資料／未実施<textarea rows="2"></textarea></label><label>予想と理由<textarea rows="2"></textarea></label><label>端末・ブラウザ・版・入力<textarea rows="2"></textarea></label><label>変えた条件・固定条件<textarea rows="2"></textarea></label><label>結果の一致・違い<textarea rows="2"></textarea></label><label>画面の応答性と指標<textarea rows="2"></textarea></label><label>初回・3回の時間と中央値（ms）<textarea rows="2"></textarea></label><label>ばらつきと予想との差<textarea rows="2"></textarea></label><label>次に変える条件<textarea rows="2"></textarea></label></form>
+<section class="reference"><h2>03の参考記録</h2><p>Headless Chromium 141.0.7390.0 で別途測った例。教材拡張での実測値とは区別しよう。120×80画素、上限256回、JSで反復数の合計は全回567994。描画なし。指定した行数ごとにタイマーで処理を再開したよ。</p>
+<table><tr><th>回</th><th>行数</th><th>総時間 ms</th><th>最長間隔 ms</th></tr><tr><td>初回</td><td>80</td><td>8.3</td><td>8.3</td></tr><tr><td>初回</td><td>1</td><td>318.2</td><td>5.8</td></tr><tr><td>1</td><td>80</td><td>9.6</td><td>9.6</td></tr><tr><td>1</td><td>1</td><td>334.7</td><td>5.1</td></tr><tr><td>2</td><td>80</td><td>5.9</td><td>5.9</td></tr><tr><td>2</td><td>1</td><td>339.8</td><td>7.1</td></tr><tr><td>3</td><td>80</td><td>8.1</td><td>8.1</td></tr><tr><td>3</td><td>1</td><td>355.5</td><td>19.4</td></tr></table>
+<p>最長間隔は計算開始から最初の再開、または連続する再開の間の最大値。画面の更新間隔は未計測。初回を除き、中央の値で比べよう。最後の1回だけで判断するとどうなる？</p></section></main></html>

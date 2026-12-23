@@ -1,0 +1,272 @@
+kamishibai: '4.0'
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura:
+      name: プラ
+      side: left
+    Moko:
+      name: モコ
+      side: right
+inlineStyles:
+  keyword:
+    color: '#1d4ed8'
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: ふたりでやれば2倍速い？
+  summary: 同時に動いて見えることから何がわかるか、二つのスクリプトで確かめます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              1 '
+            - variable: motivation_title
+  - Moko.say:
+      styles:
+      - moko
+      anchor: motivation-0
+      text: 緑の旗で、ふたりとも一歩ずつ進むんだね。CPUもふたり分働いているのかな？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: motivation-1
+      text: 同時に動いて見えたら、計算も同じ瞬間に進んでいるのかな。予想とその理由を書こう。
+      waitFor: advance
+  - goto: feature
+  feature:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              2 '
+            - variable: feature_title
+  - Pura.say:
+      styles:
+      - pura
+      anchor: feature-0
+      text:
+      - AとBが交代しながら進むときも、ふたつの仕事は
+      - span:
+          text: 並行
+          style: keyword
+      - して進むよ。
+      waitFor: advance
+      figure:
+        asset: schedule
+        alt: 上段ではAとBが交代し、下段では同時に計算する。
+        caption: 計算の順序を比べよう
+  - Moko.say:
+      styles:
+      - moko
+      anchor: feature-1
+      text: 下の図は、AとBが同じ瞬間に別々の場所で計算しているね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: feature-2
+      text:
+      - これが
+      - span:
+          text: 並列処理
+          style: keyword
+      - の例だよ。図の時間は説明用。実際の速さは測って確かめよう。
+      waitFor: advance
+  - goto: practice
+  practice:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              3 '
+            - variable: practice_title
+  - Moko.say:
+      styles:
+      - moko
+      anchor: practice-0
+      text: 練習作品を開いて、緑の旗を押そう。青いAと緑のBはどんな順番で動く？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: practice-1
+      text: Bだけ「0.2秒待つ」を「0.4秒待つ」にして、もう一度緑の旗を押そう。どちらが先に着くかな。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: practice-2
+      text: 待っている間もAは進んだよ。ふたりが交代しても、同じ見え方になるかも。
+      waitFor: advance
+  - goto: more
+  more:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              4 '
+            - variable: more_title
+  - Pura.say:
+      styles:
+      - pura
+      anchor: more-0
+      text: 画面だけを見て「CPUを2個使った」と言えるかな。理由も考えてね。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: more-1
+      text: 交代でもこの動きは作れるから、いくつ使ったかは決められないね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: more-2
+      text: Bの待ち時間を0.2秒に戻そう。次は、計算を続けている間も画面が動くか試すよ。
+      waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: '#cfe2ff'
+  moko:
+    fillColor: '#d3f1c8'
+textStyles:
+  heading:
+    background: '#343c78'
+    color: '#ffffff'
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/schedule.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

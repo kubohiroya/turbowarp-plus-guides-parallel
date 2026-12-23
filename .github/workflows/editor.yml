@@ -1,0 +1,23 @@
+name: Open published works in Plus Editor
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tests/editor.py'
+      - '.github/workflows/editor.yml'
+permissions:
+  contents: read
+jobs:
+  open:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/editor.py

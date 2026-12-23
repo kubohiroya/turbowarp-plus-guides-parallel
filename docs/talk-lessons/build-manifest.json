@@ -42,7 +42,7 @@
     "docs/learning-path.html": "e42b3d65774f500aada17addb84490c768b49f844933945514a5158276c573e5",
     "docs/practice-guide.html": "fafb6fb3e8a3b0ddd66a7c5b1d1dec2e3618aa93536808cda3846ddd2d81f57b",
     "docs/glossary.html": "7b3ef2320d182d1002d892762f75395bec069ebe9053edabd3d1be48a9ba7a6c",
-    "docs/sheet.html": "2307e3fdcf6e6604c805d907de7929673278c029e664179833e2eec47774d332",
+    "docs/sheet.html": "d07787bb25d867ffeadd22ca7188698cdfb7c6e313efcd2b940dfaf12ef9fed8",
     "docs/talk-lessons/parallel-01.json": "9bd50367fd8de9ac11514272b3a60e422829562e0ca2610d378b8e81ce77d955",
     "docs/talk-lessons/parallel-02.json": "ce5929f82948fe5097fa1b1d2d840a5dec18278081d62937859c19d4242e070b",
     "docs/talk-lessons/parallel-03.json": "ed6df8bc8aab1b5c9d3fc415d8546ce11d3a1986d51469919560b00667aef6c3",
@@ -61,7 +61,7 @@
   },
   "template": {
     "name": "@kubohiroya/turbowarp-plus-guides-template",
-    "version": "0.3.1",
-    "integrity": "sha512-tO63l1zQRmiRNfauxm52hNl/tf0e+jKJ5fUMVNzOjHqV5IvVvID8D8eNZvCfQSgypdMw3ND9MNcMICVK0doAFA=="
+    "version": "0.4.1",
+    "integrity": "sha512-t5dRnK0Ez0vif1Dlee9WH9ULoEmzzZKxfL/aUgkH4pKN73+c9+ZZK94QjLvueiKSS47ob/i9mAq7g6ANtcDokw=="
   }
 }

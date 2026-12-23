@@ -100,6 +100,10 @@
     {
       "label": "実験シート",
       "href": "sheet.html"
+    },
+    {
+      "label": "システム実験室",
+      "href": "systems.html"
     }
   ],
   "externalGlossary": true

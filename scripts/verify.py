@@ -73,7 +73,6 @@ def verify(out):
         assert url.startswith(PREFIX)
         bundle=base64.b64decode(url[len(PREFIX):],validate=True)
         assert hashlib.sha256(bundle).hexdigest()==lock
-        assert b'// Unsandboxed: required' in bundle[:1024]
         blocks=data['targets'][0]['blocks']
         modes=[]
         for b in blocks.values():

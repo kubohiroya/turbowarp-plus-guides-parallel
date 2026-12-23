@@ -2,26 +2,22 @@
 import base64
 import hashlib
 import json
-import re
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 EXT='kubohiroyaparallel'
 PREFIX='data:application/javascript;base64,'
 def bundle(target, path):
     if path:
+        # Embed the file npm publishes as it is: the Editor opens a project without a question
+        # only when its extension matches an official release byte for byte.
         raw=path.read_text()
         assert '// ID: '+EXT+'\n' in raw
         assert all(field in raw for field in ['gpuUpload','wasmInit','panel','firstMismatch'])
-        header=raw.split('\n\n',1)[0]
-        assert not re.search(r'Unsandboxed: (?!required)',header)
-        if 'Unsandboxed:' not in header:
-            raw=header+'\n// Unsandboxed: required\n\n'+raw
         url=PREFIX+base64.b64encode(raw.encode()).decode()
     else:
         with ZipFile(target/'parallel-02.sb3') as z:
             url=json.loads(z.read('project.json'))['extensionURLs'][EXT]
     code=base64.b64decode(url.removeprefix(PREFIX),validate=True)
-    assert b'// Unsandboxed: required' in code[:1024]
     sha=hashlib.sha256(code).hexdigest()
     lock=target/'extension.sha256'
     if path:

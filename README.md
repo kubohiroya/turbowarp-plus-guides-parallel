@@ -59,10 +59,12 @@ python -B scripts/check.py
 
 正本は [course.tsv](story/course.tsv)、[図解用語](story/diagram-terms.tsv)、[初回の台本](story/lessons/parallel-start.k4.yml)、[02〜15の会話](story/dialogue.tsv)、[実験補足](scripts/supplements.py)。単独版と会話付き作品では実習の開始操作が異なります。
 
-[実習生成器](scripts/labs.py) は02のSB3に記録されたJavaScriptと [SHA-256](docs/talk-lessons/extension.sha256) を照合してから、02〜15のSB3を生成する。CIは外部から最新版を自動取得しない。明示的な拡張更新に限り、検証済みの拡張リポジトリのビルド結果を渡す。配布用のサンドボックス宣言を含むハッシュと作品を一緒に更新する。
+[実習生成器](scripts/labs.py) は02のSB3に記録されたJavaScriptと [SHA-256](docs/talk-lessons/extension.sha256) を照合してから、02〜15のSB3を生成する。CIは外部から最新版を自動取得しない。明示的な拡張更新に限り、npmで公開された `@kubohiroya/turbowarp-parallel` のファイルを取得して渡す。公式の公開版と1バイトでも違うとEditorで確認画面が出るため、内容は書き換えない。
 
 ```sh
-python -B scripts/build.py ../turbowarp-parallel/dist/parallel.js
+npm pack @kubohiroya/turbowarp-parallel@0.2.0 --pack-destination /tmp
+tar xzf /tmp/kubohiroya-turbowarp-parallel-0.2.0.tgz -C /tmp
+python -B scripts/build.py /tmp/package/dist/parallel.js
 npm run build:course
 python -B scripts/check.py
 ```

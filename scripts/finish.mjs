@@ -7,6 +7,12 @@ for (const script of ['sync-glossary','load-specialist']) {
 }
 const path='docs/talk-lessons/build-manifest.json';
 const manifest=JSON.parse(readFileSync(path,'utf8'));
+// Record the exact published template used to generate this course.
+const template = '@kubohiroya/turbowarp-plus-guides-template';
+const installed = JSON.parse(readFileSync(new URL(import.meta.resolve(template + '/package.json')), 'utf8'));
+const locked = JSON.parse(readFileSync('package-lock.json', 'utf8')).packages['node_modules/' + template];
+if (installed.version !== locked.version) throw Error('Template version differs from package-lock.json');
+manifest.template = {name: template, version: installed.version, integrity: locked.integrity};
 for(const file of Object.keys(manifest.files)) {
     manifest.files[file]=createHash('sha256').update(readFileSync(file)).digest('hex');
 }

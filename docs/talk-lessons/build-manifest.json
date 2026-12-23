@@ -37,12 +37,12 @@
     "story/lessons/parallel-15.presentation.json": "320f04fef0b04559333089102c951060a17ea4f8fae0daca765572a3d942efc4"
   },
   "files": {
-    "docs/index.html": "0296d580d4d2fede0786905d2d68f574335b6cf5d599d5658d98ba8fa97d5a5a",
-    "docs/talk-lessons/index.html": "f87aaea0b3a120f89e11b810bfc811edc355e3ec60f1bc6358176298c84e17b3",
-    "docs/learning-path.html": "e0a2f22f7c0d494b4e1d3df601ba8b46a73fe7e2d58d5ae68d70666501f1bdc1",
-    "docs/practice-guide.html": "56521df74ccf1fd593f5e1c623d011715c3b154077593f206f5110fbba2593ee",
-    "docs/glossary.html": "f55db4ee4b6e47f45432538b7ca7ddfe3588a4d51234bda0536da652fffe9ccb",
-    "docs/sheet.html": "d3402619501d7ebf5ae818cd95eac52ad1df4a79b6a43d5a12694092dd637594",
+    "docs/index.html": "1ef9f91e5cb352e7ca5d75c08e48cf6b5d71dada3171268f4999a2ccd525f8c2",
+    "docs/talk-lessons/index.html": "0cc505786c711582f292f62cde9dbad65f2e9d2916861639cf8cd10a37dcc11d",
+    "docs/learning-path.html": "e42b3d65774f500aada17addb84490c768b49f844933945514a5158276c573e5",
+    "docs/practice-guide.html": "fafb6fb3e8a3b0ddd66a7c5b1d1dec2e3618aa93536808cda3846ddd2d81f57b",
+    "docs/glossary.html": "7b3ef2320d182d1002d892762f75395bec069ebe9053edabd3d1be48a9ba7a6c",
+    "docs/sheet.html": "2307e3fdcf6e6604c805d907de7929673278c029e664179833e2eec47774d332",
     "docs/talk-lessons/parallel-01.json": "9bd50367fd8de9ac11514272b3a60e422829562e0ca2610d378b8e81ce77d955",
     "docs/talk-lessons/parallel-02.json": "ce5929f82948fe5097fa1b1d2d840a5dec18278081d62937859c19d4242e070b",
     "docs/talk-lessons/parallel-03.json": "ed6df8bc8aab1b5c9d3fc415d8546ce11d3a1986d51469919560b00667aef6c3",
@@ -61,7 +61,7 @@
   },
   "template": {
     "name": "@kubohiroya/turbowarp-plus-guides-template",
-    "version": "0.3.0",
-    "integrity": "sha512-NFJZ0smcXgEhTCi9wXRD+E6gvEtnw0D/mDmxJdvnEqEhQh2KXN8xudqdKoTRl9G/J/tnWFMVLmw1rXXa6cms1Q=="
+    "version": "0.3.1",
+    "integrity": "sha512-tO63l1zQRmiRNfauxm52hNl/tf0e+jKJ5fUMVNzOjHqV5IvVvID8D8eNZvCfQSgypdMw3ND9MNcMICVK0doAFA=="
   }
 }

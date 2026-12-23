@@ -187,3 +187,8 @@ for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
         project=f'talk-lessons/{ident}.sb3',page=f'talk-lessons/{unit}.html'))
     catalog['lessons'].append(dict(id=ident,topic=title,source=source,presentation=presentation))
 write_json(story/'course.json',catalog)
+
+# The glossary uses the same pinned generator as the other courses.
+import subprocess
+subprocess.run(['node', 'scripts/sync-glossary.mjs'], cwd=root, check=True)
+subprocess.run(['node', 'scripts/load-specialist.mjs'], cwd=root, check=True)

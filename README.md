@@ -14,12 +14,12 @@
 
 ## 共通テンプレート
 
-[プラとモコの講座テンプレート](https://github.com/kubohiroya/turbowarp-plus-guides-template) を利用します。生成器、キャラクター、図解目次、会話付きSB3の組み立てと雛形のテストはテンプレート側で管理します。この講座は単元の内容、並列拡張、実験用作品、用語索引、実験シートと統合検査を管理します。
+[プラとモコの講座テンプレート](https://www.npmjs.com/package/@kubohiroya/turbowarp-plus-guides-template/v/0.2.0) を利用します。生成器、キャラクター、図解目次、会話付きSB3の組み立てと雛形のテストはテンプレート側で管理します。この講座は単元の内容、並列拡張、実験用作品、用語索引、実験シートと統合検査を管理します。
 
-依存先は package.json のコミット指定と package-lock.json のハッシュで固定します。隣にテンプレートを置く必要はありません。更新時はレビュー済みのコミットを指定してから、次の手順で再生成・検査します。
+依存先は package.json の npm バージョン指定と package-lock.json のハッシュで固定します。隣にテンプレートを置く必要はありません。更新時はレビュー済みの公開バージョンを指定してから、次の手順で再生成・検査します。
 
 ```sh
-npm install --save-exact "https://codeload.github.com/kubohiroya/turbowarp-plus-guides-template/tar.gz/${TEMPLATE_SHA:?}"
+npm install --save-exact @kubohiroya/turbowarp-plus-guides-template@0.2.0
 npm run build
 npm test
 git diff --stat -- docs story

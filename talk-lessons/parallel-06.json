@@ -3,7 +3,8 @@
   "id": "parallel-06",
   "title": "4人で絵を描こう",
   "goal": "範囲を漏れなく分ける",
-  "requires": "前編で、仕事を依頼して結果を待つ操作を学んだ。",
+  "requires": "05で、依頼番号を使って結果を見分けた。",
+  "focus": "Mandelbrot の static、観察パネル",
   "sequence": [
     "0 ～ 19",
     "20 ～ 59",

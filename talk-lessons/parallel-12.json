@@ -3,7 +3,8 @@
   "id": "parallel-12",
   "title": "CPUを増やせばどこまで速くなる？",
   "goal": "高速化率と効率を求める",
-  "requires": "中編で、同じ入力を分割して正しく集められた。",
+  "requires": "08で同じ仕事を分け、測定値の中央値を求められる。",
+  "focus": "workers、speedup、efficiency",
   "sequence": [
     "1人の時間",
     "÷ p人の時間",

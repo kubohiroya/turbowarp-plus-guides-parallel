@@ -3,7 +3,8 @@
   "id": "parallel-04",
   "title": "計算を別の人にお願いしよう",
   "goal": "画面と計算の役割を分ける",
-  "requires": "緑の旗、繰り返し、メッセージを使ったことがある。",
+  "requires": "03で、一括計算と行ごとの計算を比べた。",
+  "focus": "Mandelbrot の dynamic、workers を 1 に設定",
   "sequence": [
     "計算を依頼",
     "別の場所で計算",

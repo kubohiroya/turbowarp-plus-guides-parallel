@@ -16,9 +16,6 @@ jobs:
     outputs:
       source: ${{ steps.mode.outputs.source }}
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
       - run: cp -R docs _site

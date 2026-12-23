@@ -12,14 +12,20 @@
 
 [実験シート](docs/sheet.html) と [CSV](docs/sheet.csv) を条件ごとに使います。回答は自動送信されません。観察後に解答例を開き、条件を変えて再試行します。授業中の実験では、初回値と3回の中央値、画素の一致と差分、経過時間と画面の応答性を分けて記録します。未計測値をゼロとして扱いません。
 
+## Webの学習記録
+
+[第12単元の「自分で試す」](https://kubohiroya.github.io/turbowarp-plus-guides-parallel/talk-lessons/#chapter-12) では、問題を開く前に「この単元の学習記録」で保存欄 A〜D を選ぶと、正誤・回答回数・利用したヒント・実習の自己申告をこのブラウザーに残せます。再開するときは同じ欄を選んでください。一時利用のままならページを閉じると記録は消えます。
+
+保存欄は同じブラウザーを使う人にも見えます。共有端末では必要に応じて単元の記録をJSONに書き出し、「この欄を消す」で削除してください。同じ教材版で読み込めます。入力した答えや作品は保存されず、教員への自動送信もありません。
+
 ## 共通テンプレート
 
-[プラとモコの講座テンプレート](https://www.npmjs.com/package/@kubohiroya/turbowarp-plus-guides-template/v/0.4.1) を利用します。生成器、キャラクター、図解目次、会話付きSB3の組み立てと雛形のテストはテンプレート側で管理します。この講座は単元の内容、並列拡張、実験用作品、用語索引、実験シートと統合検査を管理します。
+[プラとモコの講座テンプレート](https://www.npmjs.com/package/@kubohiroya/turbowarp-plus-guides-template/v/0.5.0) を利用します。生成器、キャラクター、図解目次、会話付きSB3の組み立てと雛形のテストはテンプレート側で管理します。この講座は単元の内容、並列拡張、実験用作品、用語索引、実験シートと統合検査を管理します。
 
 依存先は package.json の npm バージョン指定と package-lock.json のハッシュで固定します。隣にテンプレートを置く必要はありません。更新時はレビュー済みの公開バージョンを指定してから、次の手順で再生成・検査します。
 
 ```sh
-npm install --save-exact @kubohiroya/turbowarp-plus-guides-template@0.4.1
+npm install --save-exact @kubohiroya/turbowarp-plus-guides-template@0.5.0
 npm run build
 npm test
 git diff --stat -- docs story

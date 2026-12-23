@@ -4,6 +4,7 @@
   "lessons": 15,
   "sources": {
     "story/course.json": "2394086fa2622185653efc1101d20d42fd5d04a2357505181a8b6fabefe6dbb4",
+    "story/activities.json": "c2de83dbd177f103b21a21c9c2aef02c66a8c0471cb1b4f5cedb85be4fa1655c",
     "story/lessons/parallel-01.k4.yml": "24ca0546d6433f9666a11a2a223bd0cd960f859ffcb2e36928a9ebabff127051",
     "story/lessons/parallel-01.presentation.json": "896b34c3da06c14861e96bec9bad06db3658f26a0496e756f8f889bfe57909fb",
     "story/lessons/parallel-02.k4.yml": "78fafe1055440c58b59b436cafd362920235afa4103a753eebfdae53b28ae58d",
@@ -37,7 +38,7 @@
   },
   "files": {
     "docs/index.html": "0296d580d4d2fede0786905d2d68f574335b6cf5d599d5658d98ba8fa97d5a5a",
-    "docs/talk-lessons/index.html": "20ea9de892ffaf89633b38c62ebbb44fe24f9bc0ba06ab389cb55c0ed8481029",
+    "docs/talk-lessons/index.html": "f87aaea0b3a120f89e11b810bfc811edc355e3ec60f1bc6358176298c84e17b3",
     "docs/learning-path.html": "e0a2f22f7c0d494b4e1d3df601ba8b46a73fe7e2d58d5ae68d70666501f1bdc1",
     "docs/practice-guide.html": "56521df74ccf1fd593f5e1c623d011715c3b154077593f206f5110fbba2593ee",
     "docs/glossary.html": "f55db4ee4b6e47f45432538b7ca7ddfe3588a4d51234bda0536da652fffe9ccb",
@@ -60,7 +61,7 @@
   },
   "template": {
     "name": "@kubohiroya/turbowarp-plus-guides-template",
-    "version": "0.2.1",
-    "integrity": "sha512-hf6jCRn0SuhW2eT9PalxXOENLlmcI57SGH9YmY3MvKNCUvjC5RFyDBSG5PIelWKaysWV6RJbGqcCxICadwD2FQ=="
+    "version": "0.3.0",
+    "integrity": "sha512-NFJZ0smcXgEhTCi9wXRD+E6gvEtnw0D/mDmxJdvnEqEhQh2KXN8xudqdKoTRl9G/J/tnWFMVLmw1rXXa6cms1Q=="
   }
 }

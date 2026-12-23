@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-15",
+  "title": "最速の作戦を考えよう",
+  "goal": "目的に合う方式を提案する",
+  "requires": "中編で、同じ入力を分割して正しく集められた。",
+  "sequence": [
+    "正しさを照合",
+    "応答性と時間",
+    "理由を発表"
+  ],
+  "term": "再現性",
+  "definition": "ほかの人も同じ条件で確かめ、結果の違いを説明できること。",
+  "part": "速さの理由を調べる",
+  "practice": "一つの変数を変えて再実行し、結果と条件を発表する。",
+  "question": "別の端末でも同じ選択をする？",
+  "rubric": "正しさ・応答性・時間・端末差で判断する。",
+  "device": "主",
+  "project": "talk-lessons/parallel-15.sb3",
+  "page": "talk-lessons/15.html",
+  "summary": "目的に合う方式を提案する",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u15-motivation-0",
+          "actor": "moko",
+          "text": "教室で動かす作品と、提出用の一枚絵。同じ作戦でいい？"
+        },
+        {
+          "id": "u15-motivation-1",
+          "actor": "pura",
+          "text": "別の端末でも同じ選択をする？"
+        },
+        {
+          "id": "u15-motivation-2",
+          "actor": "moko",
+          "text": "私は動かしながら見たい。最大間隔を短くしたいな。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u15-feature-0",
+          "actor": "pura",
+          "text": "先に大切な条件を決めよう。操作のしやすさと完成までの時間で、選ぶ方法が変わるかもしれないよ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-15",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u15-practice-0",
+          "actor": "pura",
+          "text": "基準、static、dynamic を比較しよう。最後の方式で frame が読めるよ。方式を変えて、条件ごとに3回測ろう。"
+        },
+        {
+          "id": "u15-practice-1",
+          "actor": "moko",
+          "text": "同じ端末でよくても、別の端末では順番が変わりそう。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u15-more-0",
+          "actor": "pura",
+          "text": "例えば画像が一致し、最大間隔の中央値が短い方式を選ぶ。サイズ、試行数、総時間の差、別の端末では未検証だという点も添えよう。"
+        },
+        {
+          "id": "u15-more-1",
+          "actor": "moko",
+          "text": "別の入力サイズでも同じ結論になるか試そう。Workerがなければ main と yield を比べよう。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-15-0.svg",
+      "title": "最速の作戦を考えよう",
+      "description": "目的に合う方式を提案する",
+      "captions": [
+        "正しさを照合",
+        "応答性と時間",
+        "理由を発表"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-15-1.svg",
+      "title": "再現性",
+      "description": "ほかの人も同じ条件で確かめ、結果の違いを説明できること。",
+      "captions": [
+        "再現性",
+        "ほかの人も同じ条件で確かめ、結果の違いを説明できること。",
+        "目的に合う方式を提案する"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-15-2.svg",
+      "title": "最速の作戦を考えようの操作",
+      "description": "一つの変数を変えて再実行し、結果と条件を発表する。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "一つの変数を変えて再実行し、結果と条件を発表する。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-15-3.svg",
+      "title": "別の端末でも同じ選択をする？",
+      "description": "正しさ・応答性・時間・端末差で判断する。",
+      "captions": [
+        "別の端末でも同じ選択をする？",
+        "ほかの人も同じ条件で確かめ、結果の違いを説明できること。",
+        "正しさ・応答性・時間・端末差で判断する。"
+      ]
+    }
+  ]
+}

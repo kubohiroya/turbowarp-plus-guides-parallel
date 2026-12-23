@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-07",
+  "title": "同じ大きさに分けたのに！",
+  "goal": "負荷の偏りを読む",
+  "requires": "前編で、仕事を依頼して結果を待つ操作を学んだ。",
+  "sequence": [
+    "外側の帯",
+    "中央の帯",
+    "外側の帯"
+  ],
+  "term": "静的割当",
+  "definition": "計算の開始前に担当範囲を決めておく方法。同じ行数でも計算量は違う。",
+  "part": "分担して集める",
+  "practice": "帯を固定割当し、担当色と待機時間を見る。",
+  "question": "最後まで働いたのは誰？",
+  "rubric": "行数と反復回数の違いを指摘する。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-07.sb3",
+  "page": "talk-lessons/07.html",
+  "summary": "負荷の偏りを読む",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u07-motivation-0",
+          "actor": "moko",
+          "text": "同じ80行なのに、どうして終わる時刻が違うの？"
+        },
+        {
+          "id": "u07-motivation-1",
+          "actor": "pura",
+          "text": "最後まで働いたのは誰？"
+        },
+        {
+          "id": "u07-motivation-2",
+          "actor": "moko",
+          "text": "中央の黒い部分には、反復上限まで計算する点が多そう。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u07-feature-0",
+          "actor": "pura",
+          "text": "マンデルブロ集合では、点によって色を決めるまでの反復回数が変わるよ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-07",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u07-practice-0",
+          "actor": "pura",
+          "text": "static で4分割し、各帯の計算の長さと最後に完了した担当を図で探そう。"
+        },
+        {
+          "id": "u07-practice-1",
+          "actor": "moko",
+          "text": "wait はキューでの待ち時間の合計だね。担当ごとの空き時間も図で見たい。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u07-more-0",
+          "actor": "pura",
+          "text": "同じ行数でも各画素の計算量が違う。さらに起動時刻にも差があるから、最終時刻だけで判断せず計算区間も比べよう。"
+        },
+        {
+          "id": "u07-more-1",
+          "actor": "moko",
+          "text": "両方の iterations を64にして偏りが残るか調べよう。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-07-0.svg",
+      "title": "同じ大きさに分けたのに！",
+      "description": "負荷の偏りを読む",
+      "captions": [
+        "外側の帯",
+        "中央の帯",
+        "外側の帯"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-07-1.svg",
+      "title": "静的割当",
+      "description": "計算の開始前に担当範囲を決めておく方法。同じ行数でも計算量は違う。",
+      "captions": [
+        "静的割当",
+        "計算の開始前に担当範囲を決めておく方法。同じ行数でも計算量は違う。",
+        "負荷の偏りを読む"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-07-2.svg",
+      "title": "同じ大きさに分けたのに！の操作",
+      "description": "帯を固定割当し、担当色と待機時間を見る。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "帯を固定割当し、担当色と待機時間を見る。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-07-3.svg",
+      "title": "最後まで働いたのは誰？",
+      "description": "行数と反復回数の違いを指摘する。",
+      "captions": [
+        "最後まで働いたのは誰？",
+        "計算の開始前に担当範囲を決めておく方法。同じ行数でも計算量は違う。",
+        "行数と反復回数の違いを指摘する。"
+      ]
+    }
+  ]
+}

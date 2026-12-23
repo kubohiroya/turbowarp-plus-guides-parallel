@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-04",
+  "title": "計算を別の人にお願いしよう",
+  "goal": "画面と計算の役割を分ける",
+  "requires": "緑の旗、繰り返し、メッセージを使ったことがある。",
+  "sequence": [
+    "計算を依頼",
+    "別の場所で計算",
+    "結果を受領"
+  ],
+  "term": "Worker",
+  "definition": "画面を担当する処理とは別のスレッドで計算し、メッセージで結果を返す仕組み。",
+  "part": "同時に進める",
+  "practice": "実行場所だけを主からWorker 1個に切り替える。",
+  "question": "同じ画像で操作感は変わる？",
+  "rubric": "準備・通信も含む時間に言及する。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-04.sb3",
+  "page": "talk-lessons/04.html",
+  "summary": "画面と計算の役割を分ける",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u04-motivation-0",
+          "actor": "moko",
+          "text": "計算を頼めば、画面の係は何ができるかな。"
+        },
+        {
+          "id": "u04-motivation-1",
+          "actor": "pura",
+          "text": "同じ画像で操作感は変わる？"
+        },
+        {
+          "id": "u04-motivation-2",
+          "actor": "moko",
+          "text": "ひとりに頼むだけでも、時計は止まりにくくなる？"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u04-feature-0",
+          "actor": "pura",
+          "text": "Workerは別の場所で計算を進める。メインスレッドは依頼を出した後も画面の更新を続けられるよ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-04",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u04-practice-0",
+          "actor": "pura",
+          "text": "dynamic の workers が1になっていることを確かめよう。基準と同じ絵になるかな。"
+        },
+        {
+          "id": "u04-practice-1",
+          "actor": "moko",
+          "text": "画素一致と最大間隔を比べて、総時間もメモするね。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u04-more-0",
+          "actor": "pura",
+          "text": "Workerを一つ使うだけでも画面と計算を分けられる。起動や受け渡しが増えるので、早く終わる保証はないよ。"
+        },
+        {
+          "id": "u04-more-1",
+          "actor": "moko",
+          "text": "band を10から40に変え、やりとりの回数の影響を調べよう。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-04-0.svg",
+      "title": "計算を別の人にお願いしよう",
+      "description": "画面と計算の役割を分ける",
+      "captions": [
+        "計算を依頼",
+        "別の場所で計算",
+        "結果を受領"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-04-1.svg",
+      "title": "Worker",
+      "description": "画面を担当する処理とは別のスレッドで計算し、メッセージで結果を返す仕組み。",
+      "captions": [
+        "Worker",
+        "画面を担当する処理とは別のスレッドで計算し、メッセージで結果を返す仕組み。",
+        "画面と計算の役割を分ける"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-04-2.svg",
+      "title": "計算を別の人にお願いしようの操作",
+      "description": "実行場所だけを主からWorker 1個に切り替える。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "実行場所だけを主からWorker 1個に切り替える。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-04-3.svg",
+      "title": "同じ画像で操作感は変わる？",
+      "description": "準備・通信も含む時間に言及する。",
+      "captions": [
+        "同じ画像で操作感は変わる？",
+        "画面を担当する処理とは別のスレッドで計算し、メッセージで結果を返す仕組み。",
+        "準備・通信も含む時間に言及する。"
+      ]
+    }
+  ]
+}

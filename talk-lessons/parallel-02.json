@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-02",
+  "title": "プラが計算するとモコが止まる！",
+  "goal": "所要時間と応答性を分ける",
+  "requires": "緑の旗、繰り返し、メッセージを使ったことがある。",
+  "sequence": [
+    "時計を表示",
+    "全画素を計算",
+    "次の表示"
+  ],
+  "term": "応答性",
+  "definition": "入力を受けたり、表示を更新したりするまでの待ちの短さ。",
+  "part": "同時に進める",
+  "practice": "時計と一括計算を同時に開始し、最大更新間隔を読む。",
+  "question": "時計の針が飛んだ理由は？",
+  "rubric": "計算時間と画面の更新を分けて説明する。",
+  "device": "主",
+  "project": "talk-lessons/parallel-02.sb3",
+  "page": "talk-lessons/02.html",
+  "summary": "所要時間と応答性を分ける",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u02-motivation-0",
+          "actor": "moko",
+          "text": "時計は勝手に進むはずなのに、表示が飛んだよ。"
+        },
+        {
+          "id": "u02-motivation-1",
+          "actor": "pura",
+          "text": "時計の針が飛んだ理由は？"
+        },
+        {
+          "id": "u02-motivation-2",
+          "actor": "moko",
+          "text": "針が止まっても、時間は進んでいるはず。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u02-feature-0",
+          "actor": "pura",
+          "text": "画面の更新も計算も同じメインスレッドを使うよ。長い計算の間に描き直せるかな。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-02",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u02-practice-0",
+          "actor": "pura",
+          "text": "mainでマンデルブロ集合の画像を作ろう。色を決める計算の上限が iterations だよ。"
+        },
+        {
+          "id": "u02-practice-1",
+          "actor": "moko",
+          "text": "時計の数字と frame を見るね。frame は更新の最大間隔の目安だね。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u02-more-0",
+          "actor": "pura",
+          "text": "計算の間に描き直せないと、次の表示までに何秒も進んで見える場合がある。総時間 ms と最大間隔 frame は別の量だよ。"
+        },
+        {
+          "id": "u02-more-1",
+          "actor": "moko",
+          "text": "両方の iterations を1024から256に変えて試そう。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-02-0.svg",
+      "title": "プラが計算するとモコが止まる！",
+      "description": "所要時間と応答性を分ける",
+      "captions": [
+        "時計を表示",
+        "全画素を計算",
+        "次の表示"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-02-1.svg",
+      "title": "応答性",
+      "description": "入力を受けたり、表示を更新したりするまでの待ちの短さ。",
+      "captions": [
+        "応答性",
+        "入力を受けたり、表示を更新したりするまでの待ちの短さ。",
+        "所要時間と応答性を分ける"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-02-2.svg",
+      "title": "プラが計算するとモコが止まる！の操作",
+      "description": "時計と一括計算を同時に開始し、最大更新間隔を読む。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "時計と一括計算を同時に開始し、最大更新間隔を読む。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-02-3.svg",
+      "title": "時計の針が飛んだ理由は？",
+      "description": "計算時間と画面の更新を分けて説明する。",
+      "captions": [
+        "時計の針が飛んだ理由は？",
+        "入力を受けたり、表示を更新したりするまでの待ちの短さ。",
+        "計算時間と画面の更新を分けて説明する。"
+      ]
+    }
+  ]
+}

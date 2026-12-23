@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-03",
+  "title": "少しずつ計算すればいい？",
+  "goal": "制御を返す効果を調べる",
+  "requires": "緑の旗、繰り返し、メッセージを使ったことがある。",
+  "sequence": [
+    "1行を計算",
+    "制御を返す",
+    "次の1行"
+  ],
+  "term": "制御を返す",
+  "definition": "計算を小分けにし、次の計算に移る前に画面の処理が進む機会を作ること。",
+  "part": "同時に進める",
+  "practice": "同じ範囲を一括、次に行単位で実行する。",
+  "question": "短い間隔で時計が動けば速い？",
+  "rubric": "総時間と更新間隔を両方比較する。",
+  "device": "主",
+  "project": "talk-lessons/parallel-03.sb3",
+  "page": "talk-lessons/03.html",
+  "summary": "制御を返す効果を調べる",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u03-motivation-0",
+          "actor": "moko",
+          "text": "一行ごとに画面に戻ったら、全部の計算も早く終わる？"
+        },
+        {
+          "id": "u03-motivation-1",
+          "actor": "pura",
+          "text": "短い間隔で時計が動けば速い？"
+        },
+        {
+          "id": "u03-motivation-2",
+          "actor": "moko",
+          "text": "こまめに返せば、時計は滑らかになるかな。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u03-feature-0",
+          "actor": "pura",
+          "text": "yield は一行ごとにブラウザへ制御を返すよ。そのたびに再開を待つ時間も生じるんだ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-03",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u03-practice-0",
+          "actor": "pura",
+          "text": "基準の main と yield の時間と最大間隔を、同じサイズで記録しよう。"
+        },
+        {
+          "id": "u03-practice-1",
+          "actor": "moko",
+          "text": "時間が長くなっても frame は小さくなるかもしれないね。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u03-more-0",
+          "actor": "pura",
+          "text": "制御を返すと画面を更新する機会が増える。一方で再開の待ち時間も増えるから、総時間は延びうるよ。"
+        },
+        {
+          "id": "u03-more-1",
+          "actor": "moko",
+          "text": "両方の SIZE を128にして、実験シートの別記録とも比べよう。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-03-0.svg",
+      "title": "少しずつ計算すればいい？",
+      "description": "制御を返す効果を調べる",
+      "captions": [
+        "1行を計算",
+        "制御を返す",
+        "次の1行"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-03-1.svg",
+      "title": "制御を返す",
+      "description": "計算を小分けにし、次の計算に移る前に画面の処理が進む機会を作ること。",
+      "captions": [
+        "制御を返す",
+        "計算を小分けにし、次の計算に移る前に画面の処理が進む機会を作ること。",
+        "制御を返す効果を調べる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-03-2.svg",
+      "title": "少しずつ計算すればいい？の操作",
+      "description": "同じ範囲を一括、次に行単位で実行する。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "同じ範囲を一括、次に行単位で実行する。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-03-3.svg",
+      "title": "短い間隔で時計が動けば速い？",
+      "description": "総時間と更新間隔を両方比較する。",
+      "captions": [
+        "短い間隔で時計が動けば速い？",
+        "計算を小分けにし、次の計算に移る前に画面の処理が進む機会を作ること。",
+        "総時間と更新間隔を両方比較する。"
+      ]
+    }
+  ]
+}

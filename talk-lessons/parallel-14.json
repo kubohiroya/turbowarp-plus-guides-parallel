@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-14",
+  "title": "GPUが負けることもある？",
+  "goal": "転送費用の影響を調べる",
+  "requires": "中編で、同じ入力を分割して正しく集められた。",
+  "sequence": [
+    "gpuUpload",
+    "gpuCompute",
+    "gpuReadback"
+  ],
+  "term": "読戻し",
+  "definition": "GPUの計算結果をCPU側から読み取れるようにする処理。",
+  "part": "速さの理由を調べる",
+  "practice": "CPUとGPUで解像度を変更し、読戻し込みの時間を比べる。",
+  "question": "小さい画像にもGPUを使う？",
+  "rubric": "差分画素と読戻しを含めて説明する。",
+  "device": "GPU",
+  "project": "talk-lessons/parallel-14.sb3",
+  "page": "talk-lessons/14.html",
+  "summary": "転送費用の影響を調べる",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u14-motivation-0",
+          "actor": "moko",
+          "text": "GPUの計算が短ければ、画面に届くのも早いよね？"
+        },
+        {
+          "id": "u14-motivation-1",
+          "actor": "pura",
+          "text": "小さい画像にもGPUを使う？"
+        },
+        {
+          "id": "u14-motivation-2",
+          "actor": "moko",
+          "text": "小さな画像だと、準備の方が長いかもしれない。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u14-feature-0",
+          "actor": "pura",
+          "text": "データの準備、投入から完了待ち、結果の読戻しが必要だよ。これらはブラウザ側から測った時間だよ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-14",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u14-practice-0",
+          "actor": "pura",
+          "text": "両方の SIZE を128と512で試し、基準 ms と gpu ms、差分画素数と3区間を記録しよう。"
+        },
+        {
+          "id": "u14-practice-1",
+          "actor": "moko",
+          "text": "gpuCompute には完了を待つ時間も入るね。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u14-more-0",
+          "actor": "pura",
+          "text": "3区間のほかに初期化もある。内部の演算時間だけと解釈せず、同じ解像度で総時間と差分画素数を比較しよう。"
+        },
+        {
+          "id": "u14-more-1",
+          "actor": "moko",
+          "text": "どちらかのサイズで iterations だけを倍にしても順位は同じかな。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-14-0.svg",
+      "title": "GPUが負けることもある？",
+      "description": "転送費用の影響を調べる",
+      "captions": [
+        "gpuUpload",
+        "gpuCompute",
+        "gpuReadback"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-14-1.svg",
+      "title": "読戻し",
+      "description": "GPUの計算結果をCPU側から読み取れるようにする処理。",
+      "captions": [
+        "読戻し",
+        "GPUの計算結果をCPU側から読み取れるようにする処理。",
+        "転送費用の影響を調べる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-14-2.svg",
+      "title": "GPUが負けることもある？の操作",
+      "description": "CPUとGPUで解像度を変更し、読戻し込みの時間を比べる。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "CPUとGPUで解像度を変更し、読戻し込みの時間を比べる。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-14-3.svg",
+      "title": "小さい画像にもGPUを使う？",
+      "description": "差分画素と読戻しを含めて説明する。",
+      "captions": [
+        "小さい画像にもGPUを使う？",
+        "GPUの計算結果をCPU側から読み取れるようにする処理。",
+        "差分画素と読戻しを含めて説明する。"
+      ]
+    }
+  ]
+}

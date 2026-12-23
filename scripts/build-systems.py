@@ -73,13 +73,13 @@ for key,name,order in [('1','競合','ABAB'),('2','排他','AABB')]:
             commands.extend([put('受付数',block('operator_add',NUM1=k,NUM2=1)),record(p+' 書く')])
     script(int(key)*490,block('event_whenkeypressed',{'KEY_OPTION':[key,None]}),*reset(name),*commands)
 for key,name in [('3','再送'),('4','重複排除')]:
-    retry=chain(inc('受付数'),record('再送分を加算'))
+    retry=[inc('受付数'),record('再送分を加算')]
     if key=='4':
-        retry=block('control_if_else',CONDITION=compare('equals','受理済み','R1'),
-                    SUBSTACK=record('同じIDを確認'),SUBSTACK2=retry)
+        retry=[block('control_if_else',CONDITION=compare('equals','受理済み','R1'),
+                    SUBSTACK=record('同じIDを確認'),SUBSTACK2=chain(*retry))]
     script(int(key)*490,block('event_whenkeypressed',{'KEY_OPTION':[key,None]}),
            *reset(name),inc('受付数'),put('受理済み','R1'),record('R1を受理'),
-           record('応答消失'),record('R1を再送'),retry,record('応答到着'))
+           record('応答消失'),record('R1を再送'),*retry,record('応答到着'))
 svg="""<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">
 <rect width="480" height="360" fill="#153d49"/>
 <g fill="white" font-size="16" font-family="sans-serif">

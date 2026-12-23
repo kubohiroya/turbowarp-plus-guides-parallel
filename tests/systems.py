@@ -60,4 +60,6 @@ with sync_playwright() as pw:
         count,events=page.evaluate("()=>['受付数','events'].map(k=>window.vm.runtime.getTargetForStage().variables[k].value)")
         print(key,count,events,flush=True)
         assert count==expected and len(events)==(4 if key in '12' else 5)
+        if key in '34':
+            assert events[3]==('再送分を加算 → 2' if key=='3' else '同じIDを確認 → 1')
     browser.close()

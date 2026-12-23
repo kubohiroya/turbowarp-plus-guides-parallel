@@ -58,6 +58,6 @@ def verify(out):
             if code==EXT+'_metric':
                 assert b['inputs']['FIELD'][1][1].encode() in bundle
         assert modes[0]=='main' and len(modes)>1
-        if n in (6,7,8):assert any(b['opcode']==EXT+'_inspect' for b in blocks.values())
+        if n in (6,7,8):assert any(b['opcode']==EXT+'_panel' for b in blocks.values())
         if n==11:assert 'wasm-dynamic' in modes
         if n in (13,14):assert 'gpu' in modes

@@ -1,0 +1,11 @@
+{
+  "name": "turbowarp-plus-guides-parallel",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check:glossary": "node scripts/sync-glossary.mjs && node scripts/load-specialist.mjs --check"
+  }
+}

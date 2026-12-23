@@ -8,7 +8,7 @@
 | [中編 06〜10](docs/talk-lessons/index.html#p2) | 分割・固定割当・動的割当・所有権・集約 | [#268](https://github.com/kubohiroya/turbowarp-plus-packages/issues/268) |
 | [後編 11〜15](docs/talk-lessons/index.html#p3) | Wasm・高速化率・WebGPU・授業内発表 | [#266](https://github.com/kubohiroya/turbowarp-plus-packages/issues/266) |
 
-[学習パス](docs/learning-path.html) に各単元の前提、目標、問い、操作、評価観点、端末条件を掲載しています。01は標準ブロックを使います。02以降のSB3は配布元を確認できる場合だけ TurboWarp-Parallel のサンドボックス外実行を許可してください。実行できない場合は「未実施」と記録してください。[13](docs/talk-lessons/13.html)・[14](docs/talk-lessons/14.html) にはソフトウェア実行の記録と考察問題もあります。物理GPUの測定値とは区別します。
+[学習パス](docs/learning-path.html) では、各編のリンクから5単元ずつ確認できます。各単元に前提知識、目標、注目するブロックと設定、操作、問い、端末条件を示し、「説明できたか確かめる」で評価の観点を確認できます。01は標準ブロックを使います。02以降のSB3は配布元を確認できる場合だけ TurboWarp-Parallel のサンドボックス外実行を許可してください。実行できない場合は「未実施」と記録してください。[13](docs/talk-lessons/13.html)・[14](docs/talk-lessons/14.html) にはソフトウェア実行の記録と考察問題もあります。物理GPUの測定値とは区別します。
 
 [実験シート](docs/sheet.html) と [CSV](docs/sheet.csv) を条件ごとに使います。回答は自動送信されません。観察後に解答例を開き、条件を変えて再試行します。授業中の実験では、初回値と3回の中央値、画素の一致と差分、経過時間と画面の応答性を分けて記録します。未計測値をゼロとして扱いません。
 
@@ -30,6 +30,8 @@ npm run build
 npm test
 git diff --stat -- docs story
 ```
+
+単元ごとの条件は [story/course.tsv](story/course.tsv) で編集します。共通テンプレートの学習パスに [scripts/learning-path.mjs](scripts/learning-path.mjs) が実験条件と手順へのリンクを加え、生成後の検査で全15単元を照合します。第15単元も固定割当と動的割当を使うため Web Worker が必要です。
 
 ## 第1回の授業例（12分）
 
@@ -62,8 +64,8 @@ python -B scripts/check.py
 [実習生成器](scripts/labs.py) は02のSB3に記録されたJavaScriptと [SHA-256](docs/talk-lessons/extension.sha256) を照合してから、02〜15のSB3を生成する。CIは外部から最新版を自動取得しない。明示的な拡張更新に限り、npmで公開された `@kubohiroya/turbowarp-parallel` のファイルを取得して渡す。公式の公開版と1バイトでも違うとEditorで確認画面が出るため、内容は書き換えない。
 
 ```sh
-npm pack @kubohiroya/turbowarp-parallel@0.2.0 --pack-destination /tmp
-tar xzf /tmp/kubohiroya-turbowarp-parallel-0.2.0.tgz -C /tmp
+npm pack @kubohiroya/turbowarp-parallel@0.2.1 --pack-destination /tmp
+tar xzf /tmp/kubohiroya-turbowarp-parallel-0.2.1.tgz -C /tmp
 python -B scripts/build.py /tmp/package/dist/parallel.js
 npm run build:course
 python -B scripts/check.py

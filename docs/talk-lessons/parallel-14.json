@@ -3,7 +3,8 @@
   "id": "parallel-14",
   "title": "GPUが負けることもある？",
   "goal": "転送費用の影響を調べる",
-  "requires": "中編で、同じ入力を分割して正しく集められた。",
+  "requires": "13で、画像の端を担当する計算と差分画素を調べた。",
+  "focus": "gpuInit、gpuUpload、gpuCompute、gpuReadback",
   "sequence": [
     "gpuUpload",
     "gpuCompute",

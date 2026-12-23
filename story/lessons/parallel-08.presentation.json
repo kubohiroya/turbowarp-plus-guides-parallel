@@ -3,7 +3,8 @@
   "id": "parallel-08",
   "title": "終わった人から次の仕事へ",
   "goal": "分割幅を選ぶ",
-  "requires": "前編で、仕事を依頼して結果を待つ操作を学んだ。",
+  "requires": "07で、担当ごとに計算時間が違う理由を考えた。",
+  "focus": "Mandelbrot の dynamic、band、tasks",
   "sequence": [
     "未処理の帯",
     "空いた担当",

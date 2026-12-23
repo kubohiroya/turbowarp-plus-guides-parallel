@@ -8,8 +8,27 @@ def verify(out):
     folder=out/'talk-lessons'
     lock=(folder/'extension.sha256').read_text().strip()
     assert len(list(folder.glob('parallel-*.sb3')))==15
+    work=out/'work'
+    manifest=json.loads((work/'dsl-build-manifest.json').read_text())
+    artifacts={item['filename']:item for item in manifest['artifacts']}
+    assert len(artifacts)==len(manifest['artifacts'])==15
+    assert set(artifacts)=={p.name for p in work.glob('*.sb3')}
     for n in range(1,16):
         unit=f'{n:02}'
+        # Exercise the template's output contract without importing its private tests.
+        filename=f'parallel-{unit}-4.0.sb3'
+        record=artifacts[filename]
+        assert record['sections']==4
+        assert hashlib.sha256((work/filename).read_bytes()).hexdigest()==record['sha256']
+        with ZipFile(work/filename) as chat:
+            assert 'tw-plus/workspace.json' in chat.namelist()
+            project=json.loads(chat.read('project.json'))
+            assert {'Pura','Moko'} <= {t['name'] for t in project['targets']}
+            runtime=next(e for e in project['turboWarpPlus']['extensions'] if e['id']=='kubohiroyakamishibai4')
+            assert runtime['sha256']==manifest['app']['runtimeSha256']
+            blocks=[b for t in project['targets'][1:] for b in t['blocks'].values()]
+            assert any(b['opcode']=='event_broadcast' for b in blocks)
+            assert any(b['opcode']=='event_whenbroadcastreceived' for b in blocks)
         lesson=json.loads((folder/f'{unit}.k4.yml').read_text())
         assert lesson['kamishibai']=='4.0'
         assert (folder/lesson['assets']['schedule']['file']).is_file()
@@ -35,6 +54,7 @@ def verify(out):
                 for key,block in scripts.items():
                     if block['topLevel']:visit(key)
                 assert reached==set(scripts)
+        assert project.get('extensionURLs',{}).get(EXT)==data.get('extensionURLs',{}).get(EXT)
         if n==1:
             assert len(data['targets'])==3 and not data['extensions']
             for sprite in data['targets'][1:]:

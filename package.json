@@ -8,11 +8,11 @@
   "scripts": {
     "build": "python -B scripts/build.py && npm run build:course",
     "build:course": "pura-guides prepare && pura-guides build && node scripts/finish.mjs",
-    "test": "npm run check:glossary && node --test packages/turbowarp-plus-guides-template/test/*.mjs && python -B scripts/check.py",
+    "test": "npm run check:glossary && python -B scripts/check.py",
     "check:glossary": "node scripts/sync-glossary.mjs && node scripts/load-specialist.mjs --check"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.124",
-    "@kubohiroya/turbowarp-plus-guides-template": "file:packages/turbowarp-plus-guides-template"
+    "@kubohiroya/turbowarp-plus-guides-template": "https://codeload.github.com/kubohiroya/turbowarp-plus-guides-template/tar.gz/207c3b0f144838d51d695d59f2ec6cac832414a3"
   }
 }

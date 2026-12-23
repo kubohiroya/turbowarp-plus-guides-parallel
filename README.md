@@ -12,6 +12,19 @@
 
 [実験シート](docs/sheet.html) と [CSV](docs/sheet.csv) を条件ごとに使います。回答は自動送信されません。観察後に解答例を開き、条件を変えて再試行します。授業中の実験では、初回値と3回の中央値、画素の一致と差分、経過時間と画面の応答性を分けて記録します。未計測値をゼロとして扱いません。
 
+## 共通テンプレート
+
+[プラとモコの講座テンプレート](https://github.com/kubohiroya/turbowarp-plus-guides-template) を利用します。生成器、キャラクター、図解目次、会話付きSB3の組み立てと雛形のテストはテンプレート側で管理します。この講座は単元の内容、並列拡張、実験用作品、用語索引、実験シートと統合検査を管理します。
+
+依存先は package.json のコミット指定と package-lock.json のハッシュで固定します。隣にテンプレートを置く必要はありません。更新時はレビュー済みのコミットを指定してから、次の手順で再生成・検査します。
+
+```sh
+npm install --save-exact "https://codeload.github.com/kubohiroya/turbowarp-plus-guides-template/tar.gz/${TEMPLATE_SHA:?}"
+npm run build
+npm test
+git diff --stat -- docs story
+```
+
 ## 第1回の授業例（12分）
 
 1. 予想（2分） 緑の旗を押したときのA・Bの到着順と理由を記入する。

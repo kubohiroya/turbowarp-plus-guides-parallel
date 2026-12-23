@@ -57,5 +57,10 @@
     "docs/talk-lessons/parallel-13.json": "04b6e9c79e67fcfd1f2b59a94e4f20808b94e918664367538e685712322daffe",
     "docs/talk-lessons/parallel-14.json": "3bf9270a0cd3ae77f435c2c0754168fbb43065008ac72d58d76e1d848811f4a0",
     "docs/talk-lessons/parallel-15.json": "f5bbd8da000a145c1533906307440a6d76cf49b86f26bd53d44c7e50e000526f"
+  },
+  "template": {
+    "name": "@kubohiroya/turbowarp-plus-guides-template",
+    "version": "0.2.0",
+    "integrity": "sha512-It0lJh4INGyH36phFBmNYnS+MoRHus0NIcoUTvK/JUBOLoEiw1uKG9Mg8nRSg7MExTXzQ+39frB6FalorVsOCg=="
   }
 }

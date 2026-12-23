@@ -29,9 +29,8 @@ def page(path,title,body,base=''):
 <main>{body}</main><footer><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">入門講座の専門講座一覧</a>　<a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">ダッシュボードの講座一覧</a></footer></html>''')
 
 parts=['同時に進める','分担して集める','速さの理由を調べる']
-needs=['緑の旗、繰り返し、メッセージを使ったことがある。','前編で、仕事を依頼して結果を待つ操作を学んだ。','中編で、同じ入力を分割して正しく集められた。']
 rows=list(csv.reader((story/'course.tsv').read_text().splitlines(),delimiter='\t'))[1:]
-assert len(rows)==15 and all(len(r)==6 and all(r) for r in rows)
+assert len(rows)==15 and all(len(r)==8 and all(r) for r in rows)
 
 url=bundle(target,Path(sys.argv[1]) if len(sys.argv)>1 else None)
 dialogue=list(csv.reader((story/'dialogue.tsv').read_text().splitlines(),delimiter='\t'))[1:]
@@ -78,7 +77,7 @@ def conversation(n,title,goal,question):
         book['scenes'][key]=actions
     return book
 
-for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
+for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
     unit=f'{n:02}'
     book=conversation(n,title,goal,q)
     assert book['kamishibai']=='4.0'
@@ -159,7 +158,7 @@ terms=[line.split('\t') for line in (story/'diagram-terms.tsv').read_text().spli
 assert len(terms)==len(rows)
 catalog['extras']=[dict(label='実験シート',href='sheet.html'),dict(label='システム実験室',href='systems.html')]
 catalog['externalGlossary']=True
-for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
+for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
     unit=f'{n:02}'
     ident=f'parallel-{unit}'
     source=f'lessons/{ident}.k4.yml'
@@ -176,7 +175,7 @@ for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
     book['scenes']['practice'].insert(5,{'Pura.say':dict(anchor='try-'+unit,point={'block':'puraSend'},text='右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。',styles=['pura'],waitFor='advance')})
     write_json(story/source,book)
     write_json(story/presentation,dict(version=1,id=ident,title=title,goal=goal,
-        requires=needs[(n-1)//5],sequence=dialogue[n-2][3:6] if n>1 else ['Aの一歩','Bの一歩','同時に見える'],term=terms[n-1][0],definition=terms[n-1][1],part=parts[(n-1)//5],practice=act.replace('緑の旗','実習スタート'),question=q,rubric=rubric,device=device,
+        requires=requires,focus=focus,sequence=dialogue[n-2][3:6] if n>1 else ['Aの一歩','Bの一歩','同時に見える'],term=terms[n-1][0],definition=terms[n-1][1],part=parts[(n-1)//5],practice=act.replace('緑の旗','実習スタート'),question=q,rubric=rubric,device=device,
         project=f'talk-lessons/{ident}.sb3',page=f'talk-lessons/{unit}.html'))
     catalog['lessons'].append(dict(id=ident,topic=title,source=source,presentation=presentation))
 write_json(story/'course.json',catalog)

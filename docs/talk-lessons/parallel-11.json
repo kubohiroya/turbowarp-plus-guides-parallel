@@ -3,7 +3,8 @@
   "id": "parallel-11",
   "title": "同じ計算でも速さが違う",
   "goal": "処理系の影響を比べる",
-  "requires": "中編で、同じ入力を分割して正しく集められた。",
+  "requires": "08で、Worker 数と帯幅を固定して比較できた。",
+  "focus": "dynamic と wasm-dynamic、wasmInit、wasmCopy",
   "sequence": [
     "AssemblyScript",
     "事前に変換",

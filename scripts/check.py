@@ -1,9 +1,33 @@
 from pathlib import Path
-import os
+import os, json
 from verify import verify
 from playwright.sync_api import sync_playwright
 out=Path(__file__).resolve().parents[1]/'docs'
 verify(out)
+def check_path(page):
+    for part in range(1, 4):
+        assert page.locator(f'nav a[href="#p{part}"]').count() == 1
+        assert page.locator(f'#p{part} article').count() == 5
+    cards = page.locator('article').evaluate_all("""articles => articles.map(card => ({
+        link: card.querySelector('h3 a').getAttribute('href'),
+        labels: [...card.querySelectorAll('dt')].map(node => node.textContent),
+        values: [...card.querySelectorAll('dd')].map(node => node.textContent),
+        check: card.querySelector('details').textContent,
+        lab: card.querySelector('dl + a').getAttribute('href')
+    }))""")
+    assert len(cards) == 15
+    for n, card in enumerate(cards, 1):
+        unit = f'{n:02}'
+        m = json.loads((out / f'talk-lessons/parallel-{unit}.json').read_text())
+        assert card['link'] == 'talk-lessons/index.html#chapter-' + unit
+        assert card['lab'] == f'talk-lessons/{unit}.html'
+        assert card['labels'] == ['前提知識', '目標', '注目するブロックと設定', '操作', '問い', '端末条件']
+        assert card['values'][:-1] == [m[k] for k in ('requires', 'goal', 'focus', 'practice', 'question')]
+        assert m['rubric'] in card['check']
+        expected = {1: '標準ブロック', 2: 'メインスレッド', 3: 'メインスレッド',
+                    11: 'WebAssembly', 13: 'WebGPU', 14: 'WebGPU'}.get(n, 'Web Worker')
+        assert expected in card['values'][-1], unit
+
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM'),args=['--no-sandbox'])
     page=b.new_page()
@@ -37,7 +61,7 @@ with sync_playwright() as p:
                 assert dest.is_file(),url
                 if fragment: assert f'id="{fragment}"' in dest.read_text(),(file,url)
         page.goto((out/'learning-path.html').as_uri())
-        assert page.locator('article').count()==15
+        check_path(page)
         page.locator('article summary').first.click()
         assert page.locator('details[open]').count()==1
         page.goto((out/'sheet.html').as_uri())

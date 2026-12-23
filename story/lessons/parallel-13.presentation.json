@@ -3,7 +3,8 @@
   "id": "parallel-13",
   "title": "GPUに計算をお願いしよう",
   "goal": "画素と実行単位を対応させる",
-  "requires": "中編で、同じ入力を分割して正しく集められた。",
+  "requires": "06で、画素の位置から担当範囲を決めた。",
+  "focus": "Mandelbrot の gpu、mismatch、firstMismatch",
   "sequence": [
     "257列",
     "33組 × 8",

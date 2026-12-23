@@ -3,7 +3,8 @@
   "id": "parallel-09",
   "title": "荷物を渡すのにも時間がかかる",
   "goal": "所有権の移転を理解する",
-  "requires": "前編で、仕事を依頼して結果を待つ操作を学んだ。",
+  "requires": "08で、分割幅と受け渡し回数の関係を調べた。",
+  "focus": "send の copy と transfer、roundtrip、bytes",
   "sequence": [
     "送信元",
     "所有権を移転",

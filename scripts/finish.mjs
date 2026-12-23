@@ -3,6 +3,8 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {addGuideNavigation} from '@kubohiroya/turbowarp-plus-guides-template/src/guide-navigation.mjs';
+import {addExperimentPlan} from './learning-path.mjs';
+addExperimentPlan();
 for (const script of ['sync-glossary','load-specialist']) {
     execFileSync(process.execPath,['scripts/'+script+'.mjs'],{stdio:'inherit'});
 }

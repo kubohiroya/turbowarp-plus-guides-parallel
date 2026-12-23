@@ -3,7 +3,8 @@
   "id": "parallel-03",
   "title": "少しずつ計算すればいい？",
   "goal": "制御を返す効果を調べる",
-  "requires": "緑の旗、繰り返し、メッセージを使ったことがある。",
+  "requires": "02で、計算時間と時計の更新間隔を読み分けた。",
+  "focus": "Mandelbrot の main と yield、frame",
   "sequence": [
     "1行を計算",
     "制御を返す",

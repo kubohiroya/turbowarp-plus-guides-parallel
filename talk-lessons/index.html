@@ -232,7 +232,114 @@
         <nav class="unit-flow"><a href="#chapter-10">← 前の単元</a><a href="#diagram-index">図解目次に戻る</a><a href="../talk-lessons/11.html">実験手順・解答例</a><a href="#chapter-12">次の単元 →</a></nav></article><article id="chapter-12"><h2>12　CPUを増やせばどこまで速くなる？</h2>
         <a data-project="../work/parallel-12-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-12-4.0.sb3" target="_blank" rel="noopener">CPUを増やせばどこまで速くなる？を開いて始める ↗</a>
         <dl><dt>開始条件</dt><dd>中編で、同じ入力を分割して正しく集められた。</dd><dt>実習</dt><dd>1・2・4 Workerで中央値を取り T₁/Tₚ を計算する。</dd><dt>終了条件</dt><dd>アムダールの法則で理想上限2倍を説明する。</dd><dt>確認の問い</dt><dd>並列化できない部分が半分なら？</dd></dl>
-        <details><summary>会話を読む</summary><h3>動機</h3><ol><li><strong>モコ</strong>　8人いれば8倍、16人いれば16倍になるかな。</li><li><strong>プラ</strong>　並列化できない部分が半分なら？</li><li><strong>モコ</strong>　全員で分けられない仕事が残るよね。</li></ol><h3>機能</h3><ol><li><strong>プラ</strong>　1人の時間をp人の時間で割ると高速化率。さらにpで割ると効率だよ。</li></ol><h3>使い方</h3><ol><li><strong>プラ</strong>　右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。</li><li><strong>プラ</strong>　one、two、dynamic は同じ dynamic を1、2、4人で実行した値。3回の中央値で比べよう。</li><li><strong>モコ</strong>　画面の speedup はその回の比率だね。半分が一人でしかできないなら？</li></ol><h3>補足</h3><ol><li><strong>プラ</strong>　アムダールの法則では半分が逐次なら理想の高速化率は1÷(0.5＋0.5÷p)。4人で1.6倍、人数を増やしても上限は2倍だよ。</li><li><strong>モコ</strong>　最後の workers を8にし、通信や端末の影響で理想と違う理由を考えよう。</li></ol></details>
+        <section class="activities"><h3>自分で試す</h3><details id="activity-speed-1" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、1人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-1&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:100,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、1人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 1 ＝ 100 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 1 ＝ 100 秒。</details></noscript></form></details><details id="activity-speed-2" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、2人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-2&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:70,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、2人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 2 ＝ 70 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 2 ＝ 70 秒。</details></noscript></form></details><details id="activity-speed-4" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、4人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-4&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:55,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、4人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 4 ＝ 55 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 4 ＝ 55 秒。</details></noscript></form></details><details id="activity-speed-8" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、8人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-8&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:47.5,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、8人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 8 ＝ 47.5 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 8 ＝ 47.5 秒。</details></noscript></form></details><details id="activity-speed-limit" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、高速化率の上限は何倍？</summary><form data-question="{&quot;id&quot;:&quot;speed-limit&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;倍&quot;,&quot;answer&quot;:2.5,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、高速化率の上限は何倍？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;どうしても残る時間で、最初の所要時間を割ろう。&quot;,&quot;explanation&quot;:&quot;分けられる部分の時間が0に近づいても40秒は残るので、100 ÷ 40 ＝ 2.5 倍だよ。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>分けられる部分の時間が0に近づいても40秒は残るので、100 ÷ 40 ＝ 2.5 倍だよ。</details></noscript></form></details><details id="activity-compare-time" data-version="1"><summary>発展 ・ 8分　自分の端末では何Workerを選ぶ？</summary><p>記録すること　同じ入力で1・2・4 Workerを各3回試し、結果の一致、各条件の時間の中央値、高速化率（1 Workerの中央値 ÷ 各条件の中央値）を記録。実行できなければ班の記録を借りたと明記しよう。</p><p>確認の観点　先ほどの40秒は例題の条件。実測での逐次部分や受け渡し時間は同じとは限らない。処理の偏りや追加の費用を考え、選んだ数を測定値から説明できたか。</p></details></section><script type="module">
+function judge(q, value) {
+    if (q.type === 'task') return {status:'review', message:q.rubric};
+    const invalid = {status:'invalid', message:'回答の形式を確認してください。'};
+    let ok, feedback;
+    if (q.type === 'number') {
+        if (typeof value !== 'string' || !/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value.trim()) ||
+            !Number.isFinite(Number(value))) return invalid;
+        const x = Number(value);
+        const roundoff = Math.min(q.tolerance, Number.EPSILON * Math.max(Math.abs(x), Math.abs(q.answer)));
+        ok = Math.abs(x-q.answer) <= q.tolerance + roundoff;
+    } else {
+        if (!Array.isArray(value) || !value.length || new Set(value).size !== value.length ||
+            value.some(id => !q.options.some(o => o.id === id))) return invalid;
+        if (q.type === 'order') {
+            if (value.length !== q.options.length) return invalid;
+            ok = q.before.every(([a,b]) => value.indexOf(a) < value.indexOf(b));
+        } else {
+            if (q.type === 'single' && value.length !== 1) return invalid;
+            ok = value.length === q.answer.length && value.every(id => q.answer.includes(id));
+            feedback = value.filter(id => !q.answer.includes(id)).map(id => q.options.find(o=>o.id===id).feedback).join(' ');
+        }
+    }
+    return {status:ok?'correct':'retry', message:ok?q.explanation:(feedback || q.retry)};
+}
+function attempt(q) {
+    let turn = 1, result = null, hints = 0;
+    return {
+        submit(value, token) {
+            if (token !== turn || result) return null;
+            const r = judge(q,value);
+            if (r.status !== 'invalid') result = r;
+            return {...r, turn, hints};
+        },
+        hint() { return q.hints?.[hints] ? q.hints[hints++] : null; },
+        reset() { result = null; return ++turn; }
+    };
+}
+function mount(form,q) {
+    const state=attempt(q);
+    let turn=1;
+    const field=form.querySelector('fieldset');
+    function add(tag,label,parent=form) {
+        const node=document.createElement(tag);
+        node.textContent=label;
+        parent.append(node);
+        return node;
+    }
+    const entries=[];
+    if(q.type==='number') {
+        const label=add('label','答え（'+q.unit+'） ',field);
+        const input=add('input','',label);
+        input.inputMode='decimal';
+        entries.push(input);
+    } else {
+        for(const option of q.options) {
+            const label=add('label','',field);
+            label.style.display='block';
+            const input=add(q.type==='order'?'select':'input','',label);
+            if(q.type==='order') {
+                add('option','順番',input).value='';
+                q.options.forEach((_,i)=>add('option',String(i+1),input));
+            } else {
+                input.type=q.type==='single'?'radio':'checkbox';
+                input.name='answer';
+                input.value=option.id;
+            }
+            entries.push(input);
+            label.append(' '+option.label);
+        }
+    }
+    const submit=add('button','答えを確かめる');
+    const hint=add('button','ヒント');
+    const reset=add('button','もう一度');
+    hint.type=reset.type='button';
+    hint.hidden=!q.hints;
+    const tips=add('div','');
+    const output=add('p','');
+    output.setAttribute('role','status');
+    hint.onclick=()=>{
+        const tip=state.hint();
+        if(tip) add('p',tip,tips);
+        hint.disabled=tips.children.length===q.hints.length;
+    };
+    reset.onclick=()=>{
+        turn=state.reset();
+        form.reset();
+        field.disabled=submit.disabled=false;
+        output.textContent='もう一度考えてみよう。';
+        entries[0].focus();
+    };
+    form.onsubmit=event=>{
+        event.preventDefault();
+        let value;
+        if(q.type==='number') value=entries[0].value.normalize('NFKC');
+        else if(q.type==='order') {
+            const ranks=entries.map(x=>Number(x.value));
+            value=ranks.includes(0)||new Set(ranks).size!==ranks.length?[]:
+                ranks.map((_,i)=>q.options[ranks.indexOf(i+1)].id);
+        } else value=entries.filter(x=>x.checked).map(x=>x.value);
+        const result=state.submit(value,turn);
+        if(!result) return;
+        output.textContent=({correct:'正解です。',retry:'もう一度考えてみよう。',invalid:''})[result.status]+result.message;
+        if(result.status!=='invalid') field.disabled=submit.disabled=true;
+    };
+}
+for(const form of document.querySelectorAll('form[data-question]')) mount(form,JSON.parse(form.dataset.question));
+</script><details><summary>会話を読む</summary><h3>動機</h3><ol><li><strong>モコ</strong>　8人いれば8倍、16人いれば16倍になるかな。</li><li><strong>プラ</strong>　並列化できない部分が半分なら？</li><li><strong>モコ</strong>　全員で分けられない仕事が残るよね。</li></ol><h3>機能</h3><ol><li><strong>プラ</strong>　1人の時間をp人の時間で割ると高速化率。さらにpで割ると効率だよ。</li></ol><h3>使い方</h3><ol><li><strong>プラ</strong>　右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。</li><li><strong>プラ</strong>　one、two、dynamic は同じ dynamic を1、2、4人で実行した値。3回の中央値で比べよう。</li><li><strong>モコ</strong>　画面の speedup はその回の比率だね。半分が一人でしかできないなら？</li></ol><h3>補足</h3><ol><li><strong>プラ</strong>　アムダールの法則では半分が逐次なら理想の高速化率は1÷(0.5＋0.5÷p)。4人で1.6倍、人数を増やしても上限は2倍だよ。</li><li><strong>モコ</strong>　最後の workers を8にし、通信や端末の影響で理想と違う理由を考えよう。</li></ol></details>
         <details><summary>この教材を別の方法で使う</summary><a download href="../work/parallel-12-4.0.sb3">会話付き作品</a> ・ <a href="../work/parallel-12.k4.yml">台本</a> ・ <a download href="../talk-lessons/parallel-12.sb3">実習のみ（緑の旗）</a></details>
         <nav class="unit-flow"><a href="#chapter-11">← 前の単元</a><a href="#diagram-index">図解目次に戻る</a><a href="../talk-lessons/12.html">実験手順・解答例</a><a href="#chapter-13">次の単元 →</a></nav></article><article id="chapter-13"><h2>13　GPUに計算をお願いしよう</h2>
         <a data-project="../work/parallel-13-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-13-4.0.sb3" target="_blank" rel="noopener">GPUに計算をお願いしようを開いて始める ↗</a>

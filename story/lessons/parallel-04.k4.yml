@@ -252,6 +252,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-04",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u04-practice-0",
           "text": "dynamic の workers が1になっていることを確かめよう。基準と同じ絵になるかな。",
           "styles": [

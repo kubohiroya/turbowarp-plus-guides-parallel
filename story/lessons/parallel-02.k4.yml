@@ -252,6 +252,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-02",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u02-practice-0",
           "text": "mainでマンデルブロ集合の画像を作ろう。色を決める計算の上限が iterations だよ。",
           "styles": [

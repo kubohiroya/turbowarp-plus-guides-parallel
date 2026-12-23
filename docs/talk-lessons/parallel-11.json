@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-11",
+  "title": "同じ計算でも速さが違う",
+  "goal": "処理系の影響を比べる",
+  "requires": "中編で、同じ入力を分割して正しく集められた。",
+  "sequence": [
+    "AssemblyScript",
+    "事前に変換",
+    "Wasmを実行"
+  ],
+  "term": "WebAssembly",
+  "definition": "AssemblyScriptなどから変換したプログラムをブラウザで実行するための形式。",
+  "part": "速さの理由を調べる",
+  "practice": "同一Worker数でJSとWasmを切り替える。",
+  "question": "初回と2回目で差が出る理由は？",
+  "rubric": "初期化を分けて記録する。",
+  "device": "Wasm",
+  "project": "talk-lessons/parallel-11.sb3",
+  "page": "talk-lessons/11.html",
+  "summary": "処理系の影響を比べる",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u11-motivation-0",
+          "actor": "moko",
+          "text": "同じ計算を別の言葉で書いたら、答えも速さも同じかな。"
+        },
+        {
+          "id": "u11-motivation-1",
+          "actor": "pura",
+          "text": "初回と2回目で差が出る理由は？"
+        },
+        {
+          "id": "u11-motivation-2",
+          "actor": "moko",
+          "text": "初めて使うときだけ準備に時間がかかるかな。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u11-feature-0",
+          "actor": "pura",
+          "text": "AssemblyScriptを事前にWebAssemblyへ変換したものがここで使うWasmだよ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-11",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u11-practice-0",
+          "actor": "pura",
+          "text": "dynamic と wasm-dynamic を4人、帯幅10で比べる。最初の値と後の3回は分けて書こう。"
+        },
+        {
+          "id": "u11-practice-1",
+          "actor": "moko",
+          "text": "毎回Workerを作り直すなら、準備もやり直すね。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u11-more-0",
+          "actor": "pura",
+          "text": "測るのは初期化や通信を含む全体の時間。繰り返しただけで初期化が消えるとは限らない。画素一致も確かめよう。"
+        },
+        {
+          "id": "u11-more-1",
+          "actor": "moko",
+          "text": "dynamic を static、wasm-dynamic を wasm-static にして再比較しよう。主だけなら main と wasm-main で試せるよ。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-11-0.svg",
+      "title": "同じ計算でも速さが違う",
+      "description": "処理系の影響を比べる",
+      "captions": [
+        "AssemblyScript",
+        "事前に変換",
+        "Wasmを実行"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-11-1.svg",
+      "title": "WebAssembly",
+      "description": "AssemblyScriptなどから変換したプログラムをブラウザで実行するための形式。",
+      "captions": [
+        "WebAssembly",
+        "AssemblyScriptなどから変換したプログラムをブラウザで実行するための形式。",
+        "処理系の影響を比べる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-11-2.svg",
+      "title": "同じ計算でも速さが違うの操作",
+      "description": "同一Worker数でJSとWasmを切り替える。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "同一Worker数でJSとWasmを切り替える。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-11-3.svg",
+      "title": "初回と2回目で差が出る理由は？",
+      "description": "初期化を分けて記録する。",
+      "captions": [
+        "初回と2回目で差が出る理由は？",
+        "AssemblyScriptなどから変換したプログラムをブラウザで実行するための形式。",
+        "初期化を分けて記録する。"
+      ]
+    }
+  ]
+}

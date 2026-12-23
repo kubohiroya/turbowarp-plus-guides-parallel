@@ -251,6 +251,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-08",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u08-practice-0",
           "text": "static はそのまま。dynamic の band を1、5、10、50、100と変え、各回の tasks と時間を記録しよう。",
           "styles": [

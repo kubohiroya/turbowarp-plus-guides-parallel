@@ -1,12 +1,177 @@
-<!doctype html><html lang="ja"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>講座案内｜プラとモコの並列プログラミング</title>
-<link rel="stylesheet" href="course.css">
-<header><a href="index.html">プラとモコの並列プログラミング</a>
-<nav><a href="learning-path.html">学習パス</a><a href="talk-lessons/index.html">単元一覧</a><a href="sheet.html">実験シート</a></nav></header>
-<main><section class="hero"><img src="pura-explain.svg" alt="プラ"><img src="moko-think.svg" alt="モコ">
-<b>並列プログラミング　全15単元</b><h1>ふたりでやれば<br>2倍速い？</h1>
-<p>同じ旗で出発するふたつのスプライト。動きから、計算の順序はわかるかな？</p>
-<a class="action" href="talk-lessons/index.html">単元一覧を試す →</a></section>
-<h2>どこから始める？</h2><a class="part" href="learning-path.html#p1">01–05　同時に進める</a><a class="part" href="learning-path.html#p2">06–10　分担して集める</a><a class="part" href="learning-path.html#p3">11–15　速さの理由を調べる</a>
-<p>緑の旗やメッセージを復習するなら、<a href="https://kubohiroya.github.io/turbowarp-plus-guides-events/talk-lessons/index.html">イベント・メッセージ講座</a>へ。</p></main><footer><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">入門講座の専門講座一覧</a>　<a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">ダッシュボードの講座一覧</a></footer></html>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>プラとモコの並列プログラミング講座</title><link rel="stylesheet" href="guide.css"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a></div><header><h1>プラとモコの並列プログラミング講座</h1><p>ブラウザで仕事の分け方と計算方式を比較する</p><nav><a href="talk-lessons/index.html">単元の目次</a>　<a href="learning-path.html">学習パス</a>　<a href="practice-guide.html">練習環境・短縮コース・確認票</a>　<a href="glossary.html">用語索引</a>　<a href="sheet.html">実験シート</a></nav></header><p>「単元を開く」でPlus Editorの会話と実習コードが開きます。拡張の提供元を確認し、信頼できる場合だけ実行してください。ステージをクリックして会話を進め、図はクリックで拡大、Escで閉じます。実習では右上の「ステージ」に切り替え、コードの左上にある「実習スタートを送る」をクリックします。「チャット」で会話に戻れます。緑の旗で会話をやり直せます。結果だけを大きく見るには、単元の説明から実習のみの作品を開きます。</p><link rel="stylesheet" href="talk-lessons/diagram-index.css">
+    <section id="diagram-index" aria-labelledby="di-title">
+        <h2 id="di-title">動く図解目次</h2>
+        <div class="di-tools" hidden>
+            <div role="group" aria-label="図解の切り口" class="di-tabs"><button type="button" data-category="0" aria-pressed="true">仕組み</button><button type="button" data-category="1" aria-pressed="false">用語</button><button type="button" data-category="2" aria-pressed="false">Plus Editorの操作</button><button type="button" data-category="3" aria-pressed="false">FAQ</button></div><div class="di-filter">
+        <label>分野 <select><option value="">すべての分野</option><option>同時に進める</option><option>分担して集める</option><option>速さの理由を調べる</option></select></label>
+        <input type="search" aria-label="単元を検索" placeholder="単元名やキーワードで検索">
+        <span role="status"></span></div>
+        </div>
+        <ul class="di-grid"><li class="di-card" data-topic="同時に進める">
+            <div class="di-sub"><span>01</span>同時に進める</div>
+            <h3>ふたりでやれば2倍速い？</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">並行と並列を区別する</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-01-4.0.sb3" data-di-project="talk-lessons/../work/parallel-01-4.0.sb3" target="_blank" rel="noopener" aria-label="単元01　ふたりでやれば2倍速い？を開く">単元01<span class="di-name" hidden>　ふたりでやれば2倍速い？</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-01" aria-label="単元01の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="同時に進める">
+            <div class="di-sub"><span>02</span>同時に進める</div>
+            <h3>プラが計算するとモコが止まる！</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">所要時間と応答性を分ける</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-02-4.0.sb3" data-di-project="talk-lessons/../work/parallel-02-4.0.sb3" target="_blank" rel="noopener" aria-label="単元02　プラが計算するとモコが止まる！を開く">単元02<span class="di-name" hidden>　プラが計算するとモコが止まる！</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-02" aria-label="単元02の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="同時に進める">
+            <div class="di-sub"><span>03</span>同時に進める</div>
+            <h3>少しずつ計算すればいい？</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">制御を返す効果を調べる</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-03-4.0.sb3" data-di-project="talk-lessons/../work/parallel-03-4.0.sb3" target="_blank" rel="noopener" aria-label="単元03　少しずつ計算すればいい？を開く">単元03<span class="di-name" hidden>　少しずつ計算すればいい？</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-03" aria-label="単元03の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="同時に進める">
+            <div class="di-sub"><span>04</span>同時に進める</div>
+            <h3>計算を別の人にお願いしよう</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">画面と計算の役割を分ける</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-04-4.0.sb3" data-di-project="talk-lessons/../work/parallel-04-4.0.sb3" target="_blank" rel="noopener" aria-label="単元04　計算を別の人にお願いしようを開く">単元04<span class="di-name" hidden>　計算を別の人にお願いしよう</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-04" aria-label="単元04の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="同時に進める">
+            <div class="di-sub"><span>05</span>同時に進める</div>
+            <h3>返事を待つ？ 先に進む？</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">非同期の結果を識別する</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-05-4.0.sb3" data-di-project="talk-lessons/../work/parallel-05-4.0.sb3" target="_blank" rel="noopener" aria-label="単元05　返事を待つ？ 先に進む？を開く">単元05<span class="di-name" hidden>　返事を待つ？ 先に進む？</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-05" aria-label="単元05の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="分担して集める">
+            <div class="di-sub"><span>06</span>分担して集める</div>
+            <h3>4人で絵を描こう</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">範囲を漏れなく分ける</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-06-4.0.sb3" data-di-project="talk-lessons/../work/parallel-06-4.0.sb3" target="_blank" rel="noopener" aria-label="単元06　4人で絵を描こうを開く">単元06<span class="di-name" hidden>　4人で絵を描こう</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-06" aria-label="単元06の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="分担して集める">
+            <div class="di-sub"><span>07</span>分担して集める</div>
+            <h3>同じ大きさに分けたのに！</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">負荷の偏りを読む</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-07-4.0.sb3" data-di-project="talk-lessons/../work/parallel-07-4.0.sb3" target="_blank" rel="noopener" aria-label="単元07　同じ大きさに分けたのに！を開く">単元07<span class="di-name" hidden>　同じ大きさに分けたのに！</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-07" aria-label="単元07の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="分担して集める">
+            <div class="di-sub"><span>08</span>分担して集める</div>
+            <h3>終わった人から次の仕事へ</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">分割幅を選ぶ</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-08-4.0.sb3" data-di-project="talk-lessons/../work/parallel-08-4.0.sb3" target="_blank" rel="noopener" aria-label="単元08　終わった人から次の仕事へを開く">単元08<span class="di-name" hidden>　終わった人から次の仕事へ</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-08" aria-label="単元08の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="分担して集める">
+            <div class="di-sub"><span>09</span>分担して集める</div>
+            <h3>荷物を渡すのにも時間がかかる</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">所有権の移転を理解する</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-09-4.0.sb3" data-di-project="talk-lessons/../work/parallel-09-4.0.sb3" target="_blank" rel="noopener" aria-label="単元09　荷物を渡すのにも時間がかかるを開く">単元09<span class="di-name" hidden>　荷物を渡すのにも時間がかかる</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-09" aria-label="単元09の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="分担して集める">
+            <div class="di-sub"><span>10</span>分担して集める</div>
+            <h3>みんなの答えをひとつにしよう</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">部分和を集約する</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-10-4.0.sb3" data-di-project="talk-lessons/../work/parallel-10-4.0.sb3" target="_blank" rel="noopener" aria-label="単元10　みんなの答えをひとつにしようを開く">単元10<span class="di-name" hidden>　みんなの答えをひとつにしよう</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-10" aria-label="単元10の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="速さの理由を調べる">
+            <div class="di-sub"><span>11</span>速さの理由を調べる</div>
+            <h3>同じ計算でも速さが違う</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">処理系の影響を比べる</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-11-4.0.sb3" data-di-project="talk-lessons/../work/parallel-11-4.0.sb3" target="_blank" rel="noopener" aria-label="単元11　同じ計算でも速さが違うを開く">単元11<span class="di-name" hidden>　同じ計算でも速さが違う</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-11" aria-label="単元11の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="速さの理由を調べる">
+            <div class="di-sub"><span>12</span>速さの理由を調べる</div>
+            <h3>CPUを増やせばどこまで速くなる？</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">高速化率と効率を求める</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-12-4.0.sb3" data-di-project="talk-lessons/../work/parallel-12-4.0.sb3" target="_blank" rel="noopener" aria-label="単元12　CPUを増やせばどこまで速くなる？を開く">単元12<span class="di-name" hidden>　CPUを増やせばどこまで速くなる？</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-12" aria-label="単元12の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="速さの理由を調べる">
+            <div class="di-sub"><span>13</span>速さの理由を調べる</div>
+            <h3>GPUに計算をお願いしよう</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">画素と実行単位を対応させる</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-13-4.0.sb3" data-di-project="talk-lessons/../work/parallel-13-4.0.sb3" target="_blank" rel="noopener" aria-label="単元13　GPUに計算をお願いしようを開く">単元13<span class="di-name" hidden>　GPUに計算をお願いしよう</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-13" aria-label="単元13の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="速さの理由を調べる">
+            <div class="di-sub"><span>14</span>速さの理由を調べる</div>
+            <h3>GPUが負けることもある？</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">転送費用の影響を調べる</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-14-4.0.sb3" data-di-project="talk-lessons/../work/parallel-14-4.0.sb3" target="_blank" rel="noopener" aria-label="単元14　GPUが負けることもある？を開く">単元14<span class="di-name" hidden>　GPUが負けることもある？</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-14" aria-label="単元14の説明を読む">説明を読む</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="速さの理由を調べる">
+            <div class="di-sub"><span>15</span>速さの理由を調べる</div>
+            <h3>最速の作戦を考えよう</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">目的に合う方式を提案する</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-15-4.0.sb3" data-di-project="talk-lessons/../work/parallel-15-4.0.sb3" target="_blank" rel="noopener" aria-label="単元15　最速の作戦を考えようを開く">単元15<span class="di-name" hidden>　最速の作戦を考えよう</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="talk-lessons/index.html#chapter-15" aria-label="単元15の説明を読む">説明を読む</a>
+            </div>
+        </li></ul>
+        <script type="application/json">[[{"category":"仕組み","src":"talk-lessons/assets/parallel-01-0.svg","title":"ふたりでやれば2倍速い？","description":"並行と並列を区別する","captions":["Aの一歩","Bの一歩","同時に見える"]},{"category":"用語","src":"talk-lessons/assets/parallel-01-1.svg","title":"並行と並列","description":"複数の仕事を交互に進めることも並行に含む。複数の仕事を同時に実行すると並列になる。","captions":["並行と並列","複数の仕事を交互に進めることも並行に含む。複数の仕事を同時に実行すると並列になる。","並行と並列を区別する"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-01-2.svg","title":"ふたりでやれば2倍速い？の操作","description":"実習スタート・繰り返す・待つ。Bだけ待ち時間を倍にする。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","実習スタート・繰り返す・待つ。Bだけ待ち時間を倍にする。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-01-3.svg","title":"動きからCPUの個数はわかる？","description":"交代でも同じ動きになる例を示す。","captions":["動きからCPUの個数はわかる？","複数の仕事を交互に進めることも並行に含む。複数の仕事を同時に実行すると並列になる。","交代でも同じ動きになる例を示す。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-02-0.svg","title":"プラが計算するとモコが止まる！","description":"所要時間と応答性を分ける","captions":["時計を表示","全画素を計算","次の表示"]},{"category":"用語","src":"talk-lessons/assets/parallel-02-1.svg","title":"応答性","description":"入力を受けたり、表示を更新したりするまでの待ちの短さ。","captions":["応答性","入力を受けたり、表示を更新したりするまでの待ちの短さ。","所要時間と応答性を分ける"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-02-2.svg","title":"プラが計算するとモコが止まる！の操作","description":"時計と一括計算を同時に開始し、最大更新間隔を読む。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","時計と一括計算を同時に開始し、最大更新間隔を読む。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-02-3.svg","title":"時計の針が飛んだ理由は？","description":"計算時間と画面の更新を分けて説明する。","captions":["時計の針が飛んだ理由は？","入力を受けたり、表示を更新したりするまでの待ちの短さ。","計算時間と画面の更新を分けて説明する。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-03-0.svg","title":"少しずつ計算すればいい？","description":"制御を返す効果を調べる","captions":["1行を計算","制御を返す","次の1行"]},{"category":"用語","src":"talk-lessons/assets/parallel-03-1.svg","title":"制御を返す","description":"計算を小分けにし、次の計算に移る前に画面の処理が進む機会を作ること。","captions":["制御を返す","計算を小分けにし、次の計算に移る前に画面の処理が進む機会を作ること。","制御を返す効果を調べる"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-03-2.svg","title":"少しずつ計算すればいい？の操作","description":"同じ範囲を一括、次に行単位で実行する。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","同じ範囲を一括、次に行単位で実行する。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-03-3.svg","title":"短い間隔で時計が動けば速い？","description":"総時間と更新間隔を両方比較する。","captions":["短い間隔で時計が動けば速い？","計算を小分けにし、次の計算に移る前に画面の処理が進む機会を作ること。","総時間と更新間隔を両方比較する。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-04-0.svg","title":"計算を別の人にお願いしよう","description":"画面と計算の役割を分ける","captions":["計算を依頼","別の場所で計算","結果を受領"]},{"category":"用語","src":"talk-lessons/assets/parallel-04-1.svg","title":"Worker","description":"画面を担当する処理とは別のスレッドで計算し、メッセージで結果を返す仕組み。","captions":["Worker","画面を担当する処理とは別のスレッドで計算し、メッセージで結果を返す仕組み。","画面と計算の役割を分ける"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-04-2.svg","title":"計算を別の人にお願いしようの操作","description":"実行場所だけを主からWorker 1個に切り替える。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","実行場所だけを主からWorker 1個に切り替える。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-04-3.svg","title":"同じ画像で操作感は変わる？","description":"準備・通信も含む時間に言及する。","captions":["同じ画像で操作感は変わる？","画面を担当する処理とは別のスレッドで計算し、メッセージで結果を返す仕組み。","準備・通信も含む時間に言及する。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-05-0.svg","title":"返事を待つ？ 先に進む？","description":"非同期の結果を識別する","captions":["依頼 A","取消・依頼 B","B の完了待ち"]},{"category":"用語","src":"talk-lessons/assets/parallel-05-1.svg","title":"Promise","description":"後で成功の値か失敗の理由を受け取るためのオブジェクト。","captions":["Promise","後で成功の値か失敗の理由を受け取るためのオブジェクト。","非同期の結果を識別する"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-05-2.svg","title":"返事を待つ？ 先に進む？の操作","description":"投入・完了待ち・取消・再投入でIDを確認する。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","投入・完了待ち・取消・再投入でIDを確認する。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-05-3.svg","title":"古い返事をどう見分ける？","description":"結果と依頼のIDを照合する。","captions":["古い返事をどう見分ける？","後で成功の値か失敗の理由を受け取るためのオブジェクト。","結果と依頼のIDを照合する。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-06-0.svg","title":"4人で絵を描こう","description":"範囲を漏れなく分ける","captions":["0 ～ 19","20 ～ 59","60 ～ 80"]},{"category":"用語","src":"talk-lessons/assets/parallel-06-1.svg","title":"分割","description":"計算の範囲を、重なりも抜けもない小さな担当範囲に分けること。","captions":["分割","計算の範囲を、重なりも抜けもない小さな担当範囲に分けること。","範囲を漏れなく分ける"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-06-2.svg","title":"4人で絵を描こうの操作","description":"81行を4分割して投入・回収し、逐次画像と照合する。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","81行を4分割して投入・回収し、逐次画像と照合する。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-06-3.svg","title":"最後の1行は誰の担当？","description":"終了行を含めず端数を割り当てる。","captions":["最後の1行は誰の担当？","計算の範囲を、重なりも抜けもない小さな担当範囲に分けること。","終了行を含めず端数を割り当てる。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-07-0.svg","title":"同じ大きさに分けたのに！","description":"負荷の偏りを読む","captions":["外側の帯","中央の帯","外側の帯"]},{"category":"用語","src":"talk-lessons/assets/parallel-07-1.svg","title":"静的割当","description":"計算の開始前に担当範囲を決めておく方法。同じ行数でも計算量は違う。","captions":["静的割当","計算の開始前に担当範囲を決めておく方法。同じ行数でも計算量は違う。","負荷の偏りを読む"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-07-2.svg","title":"同じ大きさに分けたのに！の操作","description":"帯を固定割当し、担当色と待機時間を見る。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","帯を固定割当し、担当色と待機時間を見る。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-07-3.svg","title":"最後まで働いたのは誰？","description":"行数と反復回数の違いを指摘する。","captions":["最後まで働いたのは誰？","計算の開始前に担当範囲を決めておく方法。同じ行数でも計算量は違う。","行数と反復回数の違いを指摘する。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-08-0.svg","title":"終わった人から次の仕事へ","description":"分割幅を選ぶ","captions":["未処理の帯","空いた担当","完了・再取得"]},{"category":"用語","src":"talk-lessons/assets/parallel-08-1.svg","title":"動的割当","description":"担当が空くたびに待ち行列から次の仕事を渡す方法。","captions":["動的割当","担当が空くたびに待ち行列から次の仕事を渡す方法。","分割幅を選ぶ"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-08-2.svg","title":"終わった人から次の仕事への操作","description":"動的割当で800行を1・5・10・50・100行ずつ渡す。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","動的割当で800行を1・5・10・50・100行ずつ渡す。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-08-3.svg","title":"小さいほどよい？","description":"待ち時間と受け渡し回数の両方を使う。","captions":["小さいほどよい？","担当が空くたびに待ち行列から次の仕事を渡す方法。","待ち時間と受け渡し回数の両方を使う。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-09-0.svg","title":"荷物を渡すのにも時間がかかる","description":"所有権の移転を理解する","captions":["送信元","所有権を移転","受信先"]},{"category":"用語","src":"talk-lessons/assets/parallel-09-1.svg","title":"所有権移転","description":"送信側がそのバッファを使えなくなる代わりに、受信側へデータをコピーせずに渡すこと。","captions":["所有権移転","送信側がそのバッファを使えなくなる代わりに、受信側へデータをコピーせずに渡すこと。","所有権の移転を理解する"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-09-2.svg","title":"荷物を渡すのにも時間がかかるの操作","description":"コピーと移転の往復時間を比較し、送信元を図で追う。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","コピーと移転の往復時間を比較し、送信元を図で追う。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-09-3.svg","title":"送った配列をまた使える？","description":"移転で元のバッファが切り離されると説明する。","captions":["送った配列をまた使える？","送信側がそのバッファを使えなくなる代わりに、受信側へデータをコピーせずに渡すこと。","移転で元のバッファが切り離されると説明する。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-10-0.svg","title":"みんなの答えをひとつにしよう","description":"部分和を集約する","captions":["終了 − 開始","4個の部分和","行数の合計"]},{"category":"用語","src":"talk-lessons/assets/parallel-10-1.svg","title":"集約","description":"別々に求めた結果から、合計など一つの結果を作ること。","captions":["集約","別々に求めた結果から、合計など一つの結果を作ること。","部分和を集約する"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-10-2.svg","title":"みんなの答えをひとつにしようの操作","description":"リストに部分和を記録し、番号順と順不同で足す。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","リストに部分和を記録し、番号順と順不同で足す。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-10-3.svg","title":"同じ仕事が2度届いたら？","description":"整数の和とIDの重複・欠落を検査する。","captions":["同じ仕事が2度届いたら？","別々に求めた結果から、合計など一つの結果を作ること。","整数の和とIDの重複・欠落を検査する。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-11-0.svg","title":"同じ計算でも速さが違う","description":"処理系の影響を比べる","captions":["AssemblyScript","事前に変換","Wasmを実行"]},{"category":"用語","src":"talk-lessons/assets/parallel-11-1.svg","title":"WebAssembly","description":"AssemblyScriptなどから変換したプログラムをブラウザで実行するための形式。","captions":["WebAssembly","AssemblyScriptなどから変換したプログラムをブラウザで実行するための形式。","処理系の影響を比べる"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-11-2.svg","title":"同じ計算でも速さが違うの操作","description":"同一Worker数でJSとWasmを切り替える。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","同一Worker数でJSとWasmを切り替える。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-11-3.svg","title":"初回と2回目で差が出る理由は？","description":"初期化を分けて記録する。","captions":["初回と2回目で差が出る理由は？","AssemblyScriptなどから変換したプログラムをブラウザで実行するための形式。","初期化を分けて記録する。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-12-0.svg","title":"CPUを増やせばどこまで速くなる？","description":"高速化率と効率を求める","captions":["1人の時間","÷ p人の時間","高速化率"]},{"category":"用語","src":"talk-lessons/assets/parallel-12-1.svg","title":"並列化効率","description":"同じ条件での高速化率をWorker数で割った値。分配や待ち時間にも左右される。","captions":["並列化効率","同じ条件での高速化率をWorker数で割った値。分配や待ち時間にも左右される。","高速化率と効率を求める"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-12-2.svg","title":"CPUを増やせばどこまで速くなる？の操作","description":"1・2・4 Workerで中央値を取り T₁/Tₚ を計算する。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","1・2・4 Workerで中央値を取り T₁/Tₚ を計算する。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-12-3.svg","title":"並列化できない部分が半分なら？","description":"アムダールの法則で理想上限2倍を説明する。","captions":["並列化できない部分が半分なら？","同じ条件での高速化率をWorker数で割った値。分配や待ち時間にも左右される。","アムダールの法則で理想上限2倍を説明する。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-13-0.svg","title":"GPUに計算をお願いしよう","description":"画素と実行単位を対応させる","captions":["257列","33組 × 8","264列ぶん"]},{"category":"用語","src":"talk-lessons/assets/parallel-13-1.svg","title":"ワークグループ","description":"GPUがまとめて扱う実行単位の集まり。この実験では縦横8画素ずつを担当する。","captions":["ワークグループ","GPUがまとめて扱う実行単位の集まり。この実験では縦横8画素ずつを担当する。","画素と実行単位を対応させる"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-13-2.svg","title":"GPUに計算をお願いしようの操作","description":"幅を257から256に変えてGPUで計算する。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","幅を257から256に変えてGPUで計算する。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-13-3.svg","title":"端の余分な仕事はどうする？","description":"画像外を参照しない条件を書く。","captions":["端の余分な仕事はどうする？","GPUがまとめて扱う実行単位の集まり。この実験では縦横8画素ずつを担当する。","画像外を参照しない条件を書く。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-14-0.svg","title":"GPUが負けることもある？","description":"転送費用の影響を調べる","captions":["gpuUpload","gpuCompute","gpuReadback"]},{"category":"用語","src":"talk-lessons/assets/parallel-14-1.svg","title":"読戻し","description":"GPUの計算結果をCPU側から読み取れるようにする処理。","captions":["読戻し","GPUの計算結果をCPU側から読み取れるようにする処理。","転送費用の影響を調べる"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-14-2.svg","title":"GPUが負けることもある？の操作","description":"CPUとGPUで解像度を変更し、読戻し込みの時間を比べる。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","CPUとGPUで解像度を変更し、読戻し込みの時間を比べる。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-14-3.svg","title":"小さい画像にもGPUを使う？","description":"差分画素と読戻しを含めて説明する。","captions":["小さい画像にもGPUを使う？","GPUの計算結果をCPU側から読み取れるようにする処理。","差分画素と読戻しを含めて説明する。"]}],[{"category":"仕組み","src":"talk-lessons/assets/parallel-15-0.svg","title":"最速の作戦を考えよう","description":"目的に合う方式を提案する","captions":["正しさを照合","応答性と時間","理由を発表"]},{"category":"用語","src":"talk-lessons/assets/parallel-15-1.svg","title":"再現性","description":"ほかの人も同じ条件で確かめ、結果の違いを説明できること。","captions":["再現性","ほかの人も同じ条件で確かめ、結果の違いを説明できること。","目的に合う方式を提案する"]},{"category":"Plus Editorの操作","src":"talk-lessons/assets/parallel-15-2.svg","title":"最速の作戦を考えようの操作","description":"一つの変数を変えて再実行し、結果と条件を発表する。","captions":["会話を開いて、ステージをクリック","「実習スタートを送る」をクリック","一つの変数を変えて再実行し、結果と条件を発表する。"]},{"category":"FAQ","src":"talk-lessons/assets/parallel-15-3.svg","title":"別の端末でも同じ選択をする？","description":"正しさ・応答性・時間・端末差で判断する。","captions":["別の端末でも同じ選択をする？","ほかの人も同じ条件で確かめ、結果の違いを説明できること。","正しさ・応答性・時間・端末差で判断する。"]}]]</script>
+    </section>
+    <script defer src="talk-lessons/diagram-index.js"></script></main></html>

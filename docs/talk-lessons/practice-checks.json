@@ -1,0 +1,77 @@
+[
+  {
+    "id": "parallel-01",
+    "fixture": "../talk-lessons/parallel-01.sb3",
+    "check": "交代でも同じ動きになる例を示す。"
+  },
+  {
+    "id": "parallel-02",
+    "fixture": "../talk-lessons/parallel-02.sb3",
+    "check": "計算時間と画面の更新を分けて説明する。"
+  },
+  {
+    "id": "parallel-03",
+    "fixture": "../talk-lessons/parallel-03.sb3",
+    "check": "総時間と更新間隔を両方比較する。"
+  },
+  {
+    "id": "parallel-04",
+    "fixture": "../talk-lessons/parallel-04.sb3",
+    "check": "準備・通信も含む時間に言及する。"
+  },
+  {
+    "id": "parallel-05",
+    "fixture": "../talk-lessons/parallel-05.sb3",
+    "check": "結果と依頼のIDを照合する。"
+  },
+  {
+    "id": "parallel-06",
+    "fixture": "../talk-lessons/parallel-06.sb3",
+    "check": "終了行を含めず端数を割り当てる。"
+  },
+  {
+    "id": "parallel-07",
+    "fixture": "../talk-lessons/parallel-07.sb3",
+    "check": "行数と反復回数の違いを指摘する。"
+  },
+  {
+    "id": "parallel-08",
+    "fixture": "../talk-lessons/parallel-08.sb3",
+    "check": "待ち時間と受け渡し回数の両方を使う。"
+  },
+  {
+    "id": "parallel-09",
+    "fixture": "../talk-lessons/parallel-09.sb3",
+    "check": "移転で元のバッファが切り離されると説明する。"
+  },
+  {
+    "id": "parallel-10",
+    "fixture": "../talk-lessons/parallel-10.sb3",
+    "check": "整数の和とIDの重複・欠落を検査する。"
+  },
+  {
+    "id": "parallel-11",
+    "fixture": "../talk-lessons/parallel-11.sb3",
+    "check": "初期化を分けて記録する。"
+  },
+  {
+    "id": "parallel-12",
+    "fixture": "../talk-lessons/parallel-12.sb3",
+    "check": "アムダールの法則で理想上限2倍を説明する。"
+  },
+  {
+    "id": "parallel-13",
+    "fixture": "../talk-lessons/parallel-13.sb3",
+    "check": "画像外を参照しない条件を書く。"
+  },
+  {
+    "id": "parallel-14",
+    "fixture": "../talk-lessons/parallel-14.sb3",
+    "check": "差分画素と読戻しを含めて説明する。"
+  },
+  {
+    "id": "parallel-15",
+    "fixture": "../talk-lessons/parallel-15.sb3",
+    "check": "正しさ・応答性・時間・端末差で判断する。"
+  }
+]

@@ -252,6 +252,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-15",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u15-practice-0",
           "text": "基準、static、dynamic を比較しよう。最後の方式で frame が読めるよ。方式を変えて、条件ごとに3回測ろう。",
           "styles": [

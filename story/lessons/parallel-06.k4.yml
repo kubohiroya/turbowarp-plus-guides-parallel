@@ -252,6 +252,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-06",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u06-practice-0",
           "text": "紙に4人の範囲を書き、static の担当領域と比べよう。最初と最後の行、画素一致を確かめて。",
           "styles": [

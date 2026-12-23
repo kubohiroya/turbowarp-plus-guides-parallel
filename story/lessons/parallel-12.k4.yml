@@ -252,6 +252,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-12",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u12-practice-0",
           "text": "one、two、dynamic は同じ dynamic を1、2、4人で実行した値。3回の中央値で比べよう。",
           "styles": [

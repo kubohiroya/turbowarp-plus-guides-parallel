@@ -251,6 +251,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-07",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u07-practice-0",
           "text": "static で4分割し、各帯の計算の長さと最後に完了した担当を図で探そう。",
           "styles": [

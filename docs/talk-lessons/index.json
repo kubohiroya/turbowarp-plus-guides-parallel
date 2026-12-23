@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "course": "parallel",
+  "title": "プラとモコの並列プログラミング講座",
+  "lessons": [
+    {
+      "id": "parallel-01",
+      "number": 1,
+      "title": "ふたりでやれば2倍速い？",
+      "topic": "同時に進める",
+      "summary": "同時に動いて見えることから何がわかるか、二つのスクリプトで確かめます。",
+      "file": "parallel-01.json",
+      "project": "../work/parallel-01-4.0.sb3",
+      "script": "../work/parallel-01.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-01-4.0.sb3"
+    },
+    {
+      "id": "parallel-02",
+      "number": 2,
+      "title": "プラが計算するとモコが止まる！",
+      "topic": "同時に進める",
+      "summary": "所要時間と応答性を分ける",
+      "file": "parallel-02.json",
+      "project": "../work/parallel-02-4.0.sb3",
+      "script": "../work/parallel-02.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-02-4.0.sb3"
+    },
+    {
+      "id": "parallel-03",
+      "number": 3,
+      "title": "少しずつ計算すればいい？",
+      "topic": "同時に進める",
+      "summary": "制御を返す効果を調べる",
+      "file": "parallel-03.json",
+      "project": "../work/parallel-03-4.0.sb3",
+      "script": "../work/parallel-03.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-03-4.0.sb3"
+    },
+    {
+      "id": "parallel-04",
+      "number": 4,
+      "title": "計算を別の人にお願いしよう",
+      "topic": "同時に進める",
+      "summary": "画面と計算の役割を分ける",
+      "file": "parallel-04.json",
+      "project": "../work/parallel-04-4.0.sb3",
+      "script": "../work/parallel-04.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-04-4.0.sb3"
+    },
+    {
+      "id": "parallel-05",
+      "number": 5,
+      "title": "返事を待つ？ 先に進む？",
+      "topic": "同時に進める",
+      "summary": "非同期の結果を識別する",
+      "file": "parallel-05.json",
+      "project": "../work/parallel-05-4.0.sb3",
+      "script": "../work/parallel-05.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-05-4.0.sb3"
+    },
+    {
+      "id": "parallel-06",
+      "number": 6,
+      "title": "4人で絵を描こう",
+      "topic": "分担して集める",
+      "summary": "範囲を漏れなく分ける",
+      "file": "parallel-06.json",
+      "project": "../work/parallel-06-4.0.sb3",
+      "script": "../work/parallel-06.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-06-4.0.sb3"
+    },
+    {
+      "id": "parallel-07",
+      "number": 7,
+      "title": "同じ大きさに分けたのに！",
+      "topic": "分担して集める",
+      "summary": "負荷の偏りを読む",
+      "file": "parallel-07.json",
+      "project": "../work/parallel-07-4.0.sb3",
+      "script": "../work/parallel-07.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-07-4.0.sb3"
+    },
+    {
+      "id": "parallel-08",
+      "number": 8,
+      "title": "終わった人から次の仕事へ",
+      "topic": "分担して集める",
+      "summary": "分割幅を選ぶ",
+      "file": "parallel-08.json",
+      "project": "../work/parallel-08-4.0.sb3",
+      "script": "../work/parallel-08.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-08-4.0.sb3"
+    },
+    {
+      "id": "parallel-09",
+      "number": 9,
+      "title": "荷物を渡すのにも時間がかかる",
+      "topic": "分担して集める",
+      "summary": "所有権の移転を理解する",
+      "file": "parallel-09.json",
+      "project": "../work/parallel-09-4.0.sb3",
+      "script": "../work/parallel-09.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-09-4.0.sb3"
+    },
+    {
+      "id": "parallel-10",
+      "number": 10,
+      "title": "みんなの答えをひとつにしよう",
+      "topic": "分担して集める",
+      "summary": "部分和を集約する",
+      "file": "parallel-10.json",
+      "project": "../work/parallel-10-4.0.sb3",
+      "script": "../work/parallel-10.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-10-4.0.sb3"
+    },
+    {
+      "id": "parallel-11",
+      "number": 11,
+      "title": "同じ計算でも速さが違う",
+      "topic": "速さの理由を調べる",
+      "summary": "処理系の影響を比べる",
+      "file": "parallel-11.json",
+      "project": "../work/parallel-11-4.0.sb3",
+      "script": "../work/parallel-11.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-11-4.0.sb3"
+    },
+    {
+      "id": "parallel-12",
+      "number": 12,
+      "title": "CPUを増やせばどこまで速くなる？",
+      "topic": "速さの理由を調べる",
+      "summary": "高速化率と効率を求める",
+      "file": "parallel-12.json",
+      "project": "../work/parallel-12-4.0.sb3",
+      "script": "../work/parallel-12.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-12-4.0.sb3"
+    },
+    {
+      "id": "parallel-13",
+      "number": 13,
+      "title": "GPUに計算をお願いしよう",
+      "topic": "速さの理由を調べる",
+      "summary": "画素と実行単位を対応させる",
+      "file": "parallel-13.json",
+      "project": "../work/parallel-13-4.0.sb3",
+      "script": "../work/parallel-13.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-13-4.0.sb3"
+    },
+    {
+      "id": "parallel-14",
+      "number": 14,
+      "title": "GPUが負けることもある？",
+      "topic": "速さの理由を調べる",
+      "summary": "転送費用の影響を調べる",
+      "file": "parallel-14.json",
+      "project": "../work/parallel-14-4.0.sb3",
+      "script": "../work/parallel-14.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-14-4.0.sb3"
+    },
+    {
+      "id": "parallel-15",
+      "number": 15,
+      "title": "最速の作戦を考えよう",
+      "topic": "速さの理由を調べる",
+      "summary": "目的に合う方式を提案する",
+      "file": "parallel-15.json",
+      "project": "../work/parallel-15-4.0.sb3",
+      "script": "../work/parallel-15.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-15-4.0.sb3"
+    }
+  ]
+}

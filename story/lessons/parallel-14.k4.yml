@@ -252,6 +252,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-14",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u14-practice-0",
           "text": "両方の SIZE を128と512で試し、基準 ms と gpu ms、差分画素数と3区間を記録しよう。",
           "styles": [

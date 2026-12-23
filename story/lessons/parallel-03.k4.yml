@@ -252,6 +252,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-03",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u03-practice-0",
           "text": "基準の main と yield の時間と最大間隔を、同じサイズで記録しよう。",
           "styles": [

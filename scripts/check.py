@@ -11,18 +11,29 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':w,'height':800})
         for file in out.rglob('*.html'):
             page.goto(file.as_uri())
+            if file==out/'talk-lessons/index.html':
+                assert page.locator('.di-card').count()==15
+                assert page.locator('a[data-project]').count()==15
+                for mode in range(4):
+                    page.locator(f'button[data-category="{mode}"]').click()
+                    page.locator(".di-card").first.scroll_into_view_if_needed()
+                    page.locator('.di-card img').first.wait_for(state='attached')
+                    page.wait_for_function('document.querySelector(".di-card img")?.naturalWidth > 0')
+                page.get_by_role('searchbox').fill('WebAssembly')
+                assert page.locator('.di-card:visible').count()==1
+                page.get_by_role('searchbox').fill('')
             if file.stem.isnumeric():
                 assert page.locator('.answer').count()==1
                 page.locator('.answer summary').click()
                 assert page.locator('.answer[open]').count()==1
                 assert 'project_url=' in page.locator('a.action').get_attribute('href')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(file,w)
-            assert page.evaluate('[...document.images].every(i=>i.naturalWidth>0)')
+            assert page.wait_for_function('[...document.images].every(i=>i.naturalWidth>0)',timeout=5000)
             for link in page.locator("a").all():
                 url=link.get_attribute("href")
                 if url.startswith("https:"):continue
                 path,_,fragment=url.partition('#')
-                dest=file.parent/path
+                dest=file.parent/path if path else file
                 assert dest.exists(),url
                 if fragment: assert f'id="{fragment}"' in dest.read_text()
         page.goto((out/'learning-path.html').as_uri())

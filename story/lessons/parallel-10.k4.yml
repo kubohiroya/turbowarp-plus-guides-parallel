@@ -251,6 +251,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-10",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u10-practice-0",
           "text": "4、2、3、1の順で end から start を引き、リストの最後を足すブロックを追おう。これは到着順の一例だよ。",
           "styles": [

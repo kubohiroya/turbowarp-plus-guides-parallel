@@ -251,6 +251,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-11",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u11-practice-0",
           "text": "dynamic と wasm-dynamic を4人、帯幅10で比べる。最初の値と後の3回は分けて書こう。",
           "styles": [

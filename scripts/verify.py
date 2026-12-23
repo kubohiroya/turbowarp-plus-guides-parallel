@@ -24,6 +24,14 @@ def verify(out):
             assert 'tw-plus/workspace.json' in chat.namelist()
             project=json.loads(chat.read('project.json'))
             assert {'Pura','Moko'} <= {t['name'] for t in project['targets']}
+            marker=' // _twconfig_'
+            chat_config=next(json.loads(line[:-len(marker)])['plusPresentation']
+                             for c in project['targets'][0]['comments'].values()
+                             for line in c['text'].splitlines() if line.endswith(marker))
+            assert chat_config['guideAutoPopout'] is True
+            practice=chat_config['guidePractices']['parallel-'+unit]
+            target=next(t for t in project['targets'][1:] if t['name']==practice['name'])
+            assert target['blocks'][practice['prefix']+'puraSend']['opcode']=='event_broadcast'
             runtime=next(e for e in project['turboWarpPlus']['extensions'] if e['id']=='kubohiroyakamishibai4')
             assert runtime['sha256']==manifest['app']['runtimeSha256']
             blocks=[b for t in project['targets'][1:] for b in t['blocks'].values()]

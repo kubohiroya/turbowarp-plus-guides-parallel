@@ -232,7 +232,7 @@
         <nav class="unit-flow"><a href="#chapter-10">← 前の単元</a><a href="#diagram-index">図解目次に戻る</a><a href="../talk-lessons/11.html">実験手順・解答例</a><a href="#chapter-12">次の単元 →</a></nav></article><article id="chapter-12"><h2>12　CPUを増やせばどこまで速くなる？</h2>
         <a data-project="../work/parallel-12-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-12-4.0.sb3" target="_blank" rel="noopener">CPUを増やせばどこまで速くなる？を開いて始める ↗</a>
         <dl><dt>開始条件</dt><dd>中編で、同じ入力を分割して正しく集められた。</dd><dt>実習</dt><dd>1・2・4 Workerで中央値を取り T₁/Tₚ を計算する。</dd><dt>終了条件</dt><dd>アムダールの法則で理想上限2倍を説明する。</dd><dt>確認の問い</dt><dd>並列化できない部分が半分なら？</dd></dl>
-        <section class="activities"><h3>自分で試す</h3><details id="activity-speed-1" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、1人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-1&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:100,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、1人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 1 ＝ 100 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 1 ＝ 100 秒。</details></noscript></form></details><details id="activity-speed-2" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、2人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-2&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:70,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、2人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 2 ＝ 70 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 2 ＝ 70 秒。</details></noscript></form></details><details id="activity-speed-4" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、4人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-4&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:55,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、4人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 4 ＝ 55 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 4 ＝ 55 秒。</details></noscript></form></details><details id="activity-speed-8" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、8人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-8&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:47.5,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、8人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 8 ＝ 47.5 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 8 ＝ 47.5 秒。</details></noscript></form></details><details id="activity-speed-limit" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、高速化率の上限は何倍？</summary><form data-question="{&quot;id&quot;:&quot;speed-limit&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;倍&quot;,&quot;answer&quot;:2.5,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、高速化率の上限は何倍？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;どうしても残る時間で、最初の所要時間を割ろう。&quot;,&quot;explanation&quot;:&quot;分けられる部分の時間が0に近づいても40秒は残るので、100 ÷ 40 ＝ 2.5 倍だよ。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>分けられる部分の時間が0に近づいても40秒は残るので、100 ÷ 40 ＝ 2.5 倍だよ。</details></noscript></form></details><details id="activity-compare-time" data-version="1"><summary>発展 ・ 8分　自分の端末では何Workerを選ぶ？</summary><p>記録すること　同じ入力で1・2・4 Workerを各3回試し、結果の一致、各条件の時間の中央値、高速化率（1 Workerの中央値 ÷ 各条件の中央値）を記録。実行できなければ班の記録を借りたと明記しよう。</p><p>確認の観点　先ほどの40秒は例題の条件。実測での逐次部分や受け渡し時間は同じとは限らない。処理の偏りや追加の費用を考え、選んだ数を測定値から説明できたか。</p></details></section><script type="module">
+        <section class="activities" data-records="{&quot;course&quot;:&quot;parallel&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;revision&quot;:&quot;edd9b9ac4c26b958d1186591c148dc61ec3c94e6177f02d56216531138b4ce6b&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;speed-1&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;hints&quot;:2},{&quot;id&quot;:&quot;speed-2&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;hints&quot;:2},{&quot;id&quot;:&quot;speed-4&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;hints&quot;:2},{&quot;id&quot;:&quot;speed-8&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;hints&quot;:2},{&quot;id&quot;:&quot;speed-limit&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;hints&quot;:2},{&quot;id&quot;:&quot;compare-time&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;task&quot;,&quot;hints&quot;:0}]}"><h3>自分で試す</h3><details id="activity-speed-1" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、1人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-1&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:100,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、1人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 1 ＝ 100 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 1 ＝ 100 秒。</details></noscript></form></details><details id="activity-speed-2" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、2人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-2&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:70,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、2人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 2 ＝ 70 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 2 ＝ 70 秒。</details></noscript></form></details><details id="activity-speed-4" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、4人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-4&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:55,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、4人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 4 ＝ 55 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 4 ＝ 55 秒。</details></noscript></form></details><details id="activity-speed-8" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、8人で何秒？</summary><form data-question="{&quot;id&quot;:&quot;speed-8&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;秒&quot;,&quot;answer&quot;:47.5,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、8人で何秒？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;全体を人数で割らず、分けられる60秒だけを割ってみよう。&quot;,&quot;explanation&quot;:&quot;40 ＋ 60 ÷ 8 ＝ 47.5 秒。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>40 ＋ 60 ÷ 8 ＝ 47.5 秒。</details></noscript></form></details><details id="activity-speed-limit" data-version="1"><summary>標準 ・ 1分　1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、高速化率の上限は何倍？</summary><form data-question="{&quot;id&quot;:&quot;speed-limit&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;標準&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;倍&quot;,&quot;answer&quot;:2.5,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;1人で100秒、うち40秒は分けられません。追加の待ち時間がないとき、高速化率の上限は何倍？&quot;,&quot;hints&quot;:[&quot;分けられるのは何秒かな？&quot;,&quot;分けられない40秒は何人でも必要だよ。&quot;],&quot;retry&quot;:&quot;どうしても残る時間で、最初の所要時間を割ろう。&quot;,&quot;explanation&quot;:&quot;分けられる部分の時間が0に近づいても40秒は残るので、100 ÷ 40 ＝ 2.5 倍だよ。&quot;}"><fieldset><legend>数値を入力しよう</legend></fieldset><noscript><ol></ol><details><summary>解説</summary>分けられる部分の時間が0に近づいても40秒は残るので、100 ÷ 40 ＝ 2.5 倍だよ。</details></noscript></form></details><details id="activity-compare-time" data-version="1"><summary>発展 ・ 8分　自分の端末では何Workerを選ぶ？</summary><p>記録すること　同じ入力で1・2・4 Workerを各3回試し、結果の一致、各条件の時間の中央値、高速化率（1 Workerの中央値 ÷ 各条件の中央値）を記録。実行できなければ班の記録を借りたと明記しよう。</p><p>確認の観点　先ほどの40秒は例題の条件。実測での逐次部分や受け渡し時間は同じとは限らない。処理の偏りや追加の費用を考え、選んだ数を測定値から説明できたか。</p></details></section><script type="module">
 function judge(q, value) {
     if (q.type === 'task') return {status:'review', message:q.rubric};
     const invalid = {status:'invalid', message:'回答の形式を確認してください。'};
@@ -270,7 +270,7 @@ function attempt(q) {
         reset() { result = null; return ++turn; }
     };
 }
-function mount(form,q) {
+function mount(form,q,record,previousHints) {
     const state=attempt(q);
     let turn=1;
     const field=form.querySelector('fieldset');
@@ -311,10 +311,15 @@ function mount(form,q) {
     const tips=add('div','');
     const output=add('p','');
     output.setAttribute('role','status');
-    hint.onclick=()=>{
+    function reveal() {
         const tip=state.hint();
         if(tip) add('p',tip,tips);
         hint.disabled=tips.children.length===q.hints.length;
+    }
+    for(let i=0;i<previousHints;i++) reveal();
+    hint.onclick=()=>{
+        reveal();
+        record('hint',tips.children.length);
     };
     reset.onclick=()=>{
         turn=state.reset();
@@ -335,10 +340,218 @@ function mount(form,q) {
         const result=state.submit(value,turn);
         if(!result) return;
         output.textContent=({correct:'正解です。',retry:'もう一度考えてみよう。',invalid:''})[result.status]+result.message;
-        if(result.status!=='invalid') field.disabled=submit.disabled=true;
+        if(result.status!=='invalid') {
+            field.disabled=submit.disabled=true;
+            record(result.status,result.hints);
+        }
     };
 }
-for(const form of document.querySelectorAll('form[data-question]')) mount(form,JSON.parse(form.dataset.question));
+function mergeRecords(scope, current, incoming) {
+    const failure = () => { throw Error('記録の形式・課題の版・重複を確認してください。'); };
+    const exact = (obj, keys) => obj && typeof obj==='object' && !Array.isArray(obj) &&
+        Object.keys(obj).length===keys.length && keys.every(k=>Object.hasOwn(obj,k));
+    const rows = new Map();
+    for (const packet of [current,incoming]) {
+        if (!exact(packet,['schema','course','lesson','revision','events']) ||
+            packet.schema!==1 || packet.course!==scope.course || packet.lesson!==scope.lesson ||
+            packet.revision!==scope.revision || !Array.isArray(packet.events)) failure();
+        const seen = new Set();
+        for (const row of packet.events) {
+            const keys=['id','activity','version','at','kind','hints'];
+            if (!exact(row,keys)) failure();
+            const q=scope.items.find(x=>x.id===row.activity);
+            const allowed=q?.type==='task'?['view','practice']:['view','hint','correct','retry'];
+            if (!q || row.version!==q.version || !allowed.includes(row.kind) ||
+                typeof row.id!=='string' || !/^[0-9a-f]{32}$/.test(row.id) || seen.has(row.id) ||
+                !Number.isSafeInteger(row.at) || row.at<0 || row.at>8640000000000000 ||
+                !Number.isInteger(row.hints) || row.hints<0 || row.hints>q.hints ||
+                (row.kind==='hint' && row.hints===0)) failure();
+            const prev=rows.get(row.id);
+            if (prev && keys.some(k=>prev[k]!==row[k])) failure();
+            seen.add(row.id);
+            rows.set(row.id,row);
+        }
+    }
+    return {...current,events:[...rows.values()]};
+}
+function recordStore() {
+    return new Promise((resolve,reject)=>{
+        const request=indexedDB.open('pura-moko-exercises',1);
+        request.onupgradeneeded=()=>request.result.createObjectStore('records');
+        request.onerror=request.onblocked=()=>reject(Error('端末に保存できません。'));
+        request.onsuccess=()=>{
+            const db=request.result;
+            db.onversionchange=()=>db.close();
+            resolve((key,update)=>new Promise((done,fail)=>{
+                const tx=db.transaction('records',update?'readwrite':'readonly');
+                const store=tx.objectStore('records');
+                const get=store.get(key);
+                let value;
+                get.onsuccess=()=>{
+                    try {
+                        value=get.result;
+                        if(update) {
+                            value=update(value);
+                            if(value===undefined) store.delete(key);
+                            else store.put(value,key);
+                        }
+                    } catch(e) { tx.abort(); fail(e); }
+                };
+                tx.oncomplete=()=>done(value);
+                tx.onabort=()=>fail(tx.error||Error('保存を中止しました。'));
+            }));
+        };
+    });
+}
+function recordPanel(section) {
+    const scope=JSON.parse(section.dataset.records);
+    const {course,lesson,revision}=scope;
+    const empty=()=>({schema:1,course,lesson,revision,events:[]});
+    let data=empty(), slot='', store, pending=Promise.resolve();
+    const controls=document.createElement('details');
+    section.querySelector('h3').after(controls);
+    const add=(tag,label)=>{
+        const el=document.createElement(tag);
+        el.textContent=label;
+        controls.append(el);
+        return el;
+    };
+    const summary=add('summary','この単元の学習記録');
+    add('p','初期状態ではページを閉じると消えます。共有端末では使い終わったら一時利用に戻してください。保存欄は他の利用者も開けます。');
+    const select=add('select','');
+    select.setAttribute('aria-label','この単元の保存先');
+    select.add(new Option('一時利用',''));
+    for(const n of ['A','B','C','D']) select.add(new Option('この端末に保存 '+n,n));
+    const erase=add('button','この欄を消す');
+    const save=add('button','この単元を書き出す');
+    const load=add('button','記録を読み込む');
+    for(const node of [select,erase,save,load]) {
+        node.style.margin='0.25rem';
+        node.style.maxWidth='100%';
+        if(node!==select) node.type='button';
+    }
+    const file=add('input','');
+    file.type='file';
+    file.accept='.json';
+    file.hidden=true;
+    const message=add('p','');
+    message.setAttribute('role','status');
+    add('small','書き出しはこの単元だけです。解答や氏名は含みません。記録は編集でき、成績の証明には使えません。');
+    const key=()=>[course,lesson,revision,slot];
+    const cards=[...section.querySelectorAll('details[data-version]')];
+    const originals=cards.map(c=>c.cloneNode(true));
+    const info=[];
+    function show() {
+        let solved=0;
+        for(const [i,q] of scope.items.entries()) {
+            const events=data.events.filter(e=>e.activity===q.id);
+            const results=events.filter(e=>['retry','correct'].includes(e.kind));
+            const ok=results.some(e=>e.kind==='correct');
+            if(ok) solved++;
+            const hints=events.reduce((max,e)=>Math.max(max,e.hints),0);
+            info[i].textContent=!events.length?'未着手':q.type==='task'?
+                (events.some(e=>e.kind==='practice')?'実習済み（自己申告）':'閲覧済み'):
+                (ok?'正答あり':results.length?'再挑戦':'閲覧済み')+' ・ 回答 '+results.length+' 回 ・ ヒント '+hints+' 件';
+        }
+        const total=scope.items.filter(q=>q.type!=='task').length;
+        const score=total?'正答 '+solved+' / '+total+' 問　':'';
+        summary.textContent='この単元の学習記録　'+score+(slot?'保存欄 '+slot:'一時利用');
+    }
+    function log(q,kind,hints=0) {
+        const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+        const event={id,activity:q.id,version:q.version,at:Date.now(),kind,hints};
+        data.events.push(event);
+        show();
+        if(!slot) return;
+        const place=key();
+        pending=pending.then(async()=>{
+            if(!slot) return;
+            try { await store(place,old=>mergeRecords(scope,old||empty(),{...empty(),events:[event]})); }
+            catch { fallback(); }
+        });
+    }
+    function fallback() {
+        slot=select.value='';
+        message.textContent='端末に保存できないため、一時利用中です。必要なら書き出してください。';
+        show();
+    }
+    function mountCards() {
+        for(const [i,q] of scope.items.entries()) {
+            const card=originals[i].cloneNode(true);
+            cards[i].replaceWith(card);
+            cards[i]=card;
+            const status=document.createElement('small');
+            card.querySelector('summary').after(status);
+            info[i]=status;
+            card.ontoggle=()=>{if(card.open && card.isConnected) log(q,'view');};
+            const form=card.querySelector('form');
+            if(form) {
+                const count=data.events.reduce((n,e)=>e.activity===q.id?Math.max(n,e.hints):n,0);
+                mount(form,JSON.parse(form.dataset.question),(kind,n)=>log(q,kind,n),count);
+            } else {
+                const mark=document.createElement('button');
+                mark.type='button';
+                mark.textContent='実習したことを記録';
+                mark.onclick=()=>log(q,'practice');
+                card.append(mark);
+            }
+        }
+        show();
+    }
+    // Disable the question controls while switching slots or confirming an import.
+    const lock=action=>async()=>{
+        section.inert=true;
+        try { await pending; await action(); }
+        catch(e) { message.textContent='操作できませんでした。記録は変更していません。'; }
+        finally { section.inert=false; }
+    };
+    select.onchange=lock(async()=>{
+        const next=select.value;
+        if(!slot && data.events.length && !confirm('一時記録を破棄し、保存欄を開きますか？ 残す場合はキャンセルして書き出してください。')) {
+            select.value=slot;
+            return;
+        }
+        try {
+            if(next) store ||= await recordStore();
+            const saved=next?await store([course,lesson,revision,next]):null;
+            data=mergeRecords(scope,empty(),saved||empty());
+            slot=next;
+            message.textContent=slot?'この単元の記録を開きました。':'一時利用に戻りました。';
+            mountCards();
+        } catch { fallback(); }
+    });
+    erase.onclick=lock(async()=>{
+        if(!confirm('この単元の選択中の記録を削除しますか？')) return;
+        if(slot) await store(key(),()=>undefined);
+        data=empty();
+        mountCards();
+        message.textContent='削除しました。';
+    });
+    save.onclick=()=>{
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+        a.download='practice-'+lesson+'.json';
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    };
+    load.onclick=()=>file.click();
+    file.onchange=lock(async()=>{
+        const input=file.files[0];
+        file.value='';
+        if(!input) return;
+        if(input.size>2000000) throw Error('size');
+        const packet=JSON.parse(await input.text());
+        const merged=mergeRecords(scope,data,packet);
+        const diff=merged.events.length-data.events.length;
+        if(!diff) { message.textContent='新しい記録はありません。'; return; }
+        if(!confirm(lesson+' の記録 '+packet.events.length+' 件中、新しい '+diff+' 件を追加しますか？')) return;
+        data=slot?await store(key(),old=>mergeRecords(scope,old||empty(),packet)):merged;
+        mountCards();
+        message.textContent='記録を取り込みました。';
+    });
+    mountCards();
+}
+for(const section of document.querySelectorAll('.activities[data-records]')) recordPanel(section);
 </script><details><summary>会話を読む</summary><h3>動機</h3><ol><li><strong>モコ</strong>　8人いれば8倍、16人いれば16倍になるかな。</li><li><strong>プラ</strong>　並列化できない部分が半分なら？</li><li><strong>モコ</strong>　全員で分けられない仕事が残るよね。</li></ol><h3>機能</h3><ol><li><strong>プラ</strong>　1人の時間をp人の時間で割ると高速化率。さらにpで割ると効率だよ。</li></ol><h3>使い方</h3><ol><li><strong>プラ</strong>　右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。</li><li><strong>プラ</strong>　one、two、dynamic は同じ dynamic を1、2、4人で実行した値。3回の中央値で比べよう。</li><li><strong>モコ</strong>　画面の speedup はその回の比率だね。半分が一人でしかできないなら？</li></ol><h3>補足</h3><ol><li><strong>プラ</strong>　アムダールの法則では半分が逐次なら理想の高速化率は1÷(0.5＋0.5÷p)。4人で1.6倍、人数を増やしても上限は2倍だよ。</li><li><strong>モコ</strong>　最後の workers を8にし、通信や端末の影響で理想と違う理由を考えよう。</li></ol></details>
         <details><summary>この教材を別の方法で使う</summary><a download href="../work/parallel-12-4.0.sb3">会話付き作品</a> ・ <a href="../work/parallel-12.k4.yml">台本</a> ・ <a download href="../talk-lessons/parallel-12.sb3">実習のみ（緑の旗）</a></details>
         <nav class="unit-flow"><a href="#chapter-11">← 前の単元</a><a href="#diagram-index">図解目次に戻る</a><a href="../talk-lessons/12.html">実験手順・解答例</a><a href="#chapter-13">次の単元 →</a></nav></article><article id="chapter-13"><h2>13　GPUに計算をお願いしよう</h2>

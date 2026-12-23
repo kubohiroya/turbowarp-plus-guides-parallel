@@ -253,6 +253,9 @@
       {
         "Pura.say": {
           "anchor": "try-02",
+          "point": {
+            "block": "puraSend"
+          },
           "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
           "styles": [
             "pura"

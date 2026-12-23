@@ -173,7 +173,7 @@ for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
             for key,value in action.items():
                 if key.endswith('.say') and isinstance(value['text'],str):
                     value['text']=value['text'].replace('練習作品を開いて、緑の旗を押そう','「実習スタート」を送ろう').replace('緑の旗を押そう','「実習スタート」を送ろう').replace('緑の旗で','スタートで')
-    book['scenes']['practice'].insert(5,{'Pura.say':dict(anchor='try-'+unit,text='右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。',styles=['pura'],waitFor='advance')})
+    book['scenes']['practice'].insert(5,{'Pura.say':dict(anchor='try-'+unit,point={'block':'puraSend'},text='右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。',styles=['pura'],waitFor='advance')})
     write_json(story/source,book)
     write_json(story/presentation,dict(version=1,id=ident,title=title,goal=goal,
         requires=needs[(n-1)//5],sequence=dialogue[n-2][3:6] if n>1 else ['Aの一歩','Bの一歩','同時に見える'],term=terms[n-1][0],definition=terms[n-1][1],part=parts[(n-1)//5],practice=act.replace('緑の旗','実習スタート'),question=q,rubric=rubric,device=device,

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-13",
+  "title": "GPUに計算をお願いしよう",
+  "goal": "画素と実行単位を対応させる",
+  "practice": "幅を257から256に変えてGPUで計算する。",
+  "question": "端の余分な仕事はどうする？",
+  "rubric": "画像外を参照しない条件を書く。",
+  "device": "GPU",
+  "project": "talk-lessons/parallel-13.sb3",
+  "page": "talk-lessons/13.html"
+}

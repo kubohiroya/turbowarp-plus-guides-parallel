@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-05",
+  "title": "返事を待つ？ 先に進む？",
+  "goal": "非同期の結果を識別する",
+  "practice": "投入・完了待ち・取消・再投入でIDを確認する。",
+  "question": "古い返事をどう見分ける？",
+  "rubric": "結果と依頼のIDを照合する。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-05.sb3",
+  "page": "talk-lessons/05.html"
+}

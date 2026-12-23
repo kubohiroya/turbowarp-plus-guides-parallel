@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-03",
+  "title": "少しずつ計算すればいい？",
+  "goal": "制御を返す効果を調べる",
+  "practice": "同じ範囲を一括、次に行単位で実行する。",
+  "question": "短い間隔で時計が動けば速い？",
+  "rubric": "総時間と更新間隔を両方比較する。",
+  "device": "主",
+  "project": "talk-lessons/parallel-03.sb3",
+  "page": "talk-lessons/03.html"
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-14",
+  "title": "GPUが負けることもある？",
+  "goal": "転送費用の影響を調べる",
+  "practice": "CPUとGPUで解像度を変更し、読戻し込みの時間を比べる。",
+  "question": "小さい画像にもGPUを使う？",
+  "rubric": "差分画素と読戻しを含めて説明する。",
+  "device": "GPU",
+  "project": "talk-lessons/parallel-14.sb3",
+  "page": "talk-lessons/14.html"
+}

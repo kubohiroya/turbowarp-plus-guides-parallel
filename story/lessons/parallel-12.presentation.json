@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-12",
+  "title": "CPUを増やせばどこまで速くなる？",
+  "goal": "高速化率と効率を求める",
+  "practice": "1・2・4 Workerで中央値を取り T₁/Tₚ を計算する。",
+  "question": "並列化できない部分が半分なら？",
+  "rubric": "アムダールの法則で理想上限2倍を説明する。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-12.sb3",
+  "page": "talk-lessons/12.html"
+}

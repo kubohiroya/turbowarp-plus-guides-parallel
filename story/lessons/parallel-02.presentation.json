@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-02",
+  "title": "プラが計算するとモコが止まる！",
+  "goal": "所要時間と応答性を分ける",
+  "practice": "時計と一括計算を同時に開始し、最大更新間隔を読む。",
+  "question": "時計の針が飛んだ理由は？",
+  "rubric": "計算時間と画面の更新を分けて説明する。",
+  "device": "主",
+  "project": "talk-lessons/parallel-02.sb3",
+  "page": "talk-lessons/02.html"
+}

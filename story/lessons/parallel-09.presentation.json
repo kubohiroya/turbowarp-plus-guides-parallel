@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "parallel-09",
+  "title": "荷物を渡すのにも時間がかかる",
+  "goal": "所有権の移転を理解する",
+  "practice": "コピーと移転の往復時間を比較し、送信元を図で追う。",
+  "question": "送った配列をまた使える？",
+  "rubric": "移転で元のバッファが切り離されると説明する。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-09.sb3",
+  "page": "talk-lessons/09.html"
+}

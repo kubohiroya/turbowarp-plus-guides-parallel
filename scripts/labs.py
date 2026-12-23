@@ -11,7 +11,7 @@ def bundle(target, path):
     if path:
         raw=path.read_text()
         assert '// ID: '+EXT+'\n' in raw
-        assert all(field in raw for field in ['gpuUpload','wasmInit','inspect','firstMismatch'])
+        assert all(field in raw for field in ['gpuUpload','wasmInit','panel','firstMismatch'])
         header=raw.split('\n\n',1)[0]
         assert not re.search(r'Unsandboxed: (?!required)',header)
         if 'Unsandboxed:' not in header:
@@ -125,7 +125,7 @@ def lab(target,n,title,url):
             change=add('data_changevariableby',fields={'VARIABLE':['行の合計','行の合計']})
             item=add('data_itemoflist',inputs={'INDEX':inp('last')},fields=fields,parent=change)
             blocks[change]['inputs']['VALUE']=[3,item,[4,'1']]
-    command('inspect' if n in (6,7,8) else 'show',ID='last')
+    command('panel' if n in (6,7,8) else 'show',ID='last')
     previous=None
     if n in (2,3,4):
         add('event_whenflagclicked',x=1250)

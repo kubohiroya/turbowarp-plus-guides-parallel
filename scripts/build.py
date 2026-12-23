@@ -122,6 +122,8 @@ for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
 <details><summary>入力欄と表示の読み方</summary>
 <p>Mandelbrot 直後の数が SIZE（一辺）、iterations は反復上限、rows は開始行と終了行（−1 は最後まで）、workers は人数、band は動的割当の行数です。上から順に同じ画像を計算します。</p>
 <p>done は完了、failed は失敗。空欄は未計測。基準と同じ入力で画素一致が yes かを確認し、最大間隔 frame、総時間 ms を記録します。再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>'''
+            if n in (6,7,8):
+                body+='<p>実行画面が別窓に開いたら、エディターのウィンドウに戻りましょう。右下の「並列処理の記録」で「最新」を押し、最後の担当番号と行を記録します。「前へ」「次へ」で、最後の仕事が終わる前後を比べてみよう。</p>'
             body+='</article>'
         for row in scene:
             action,msg=next(iter(row.items()))

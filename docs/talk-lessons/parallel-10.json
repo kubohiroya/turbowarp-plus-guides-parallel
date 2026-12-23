@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-10",
+  "title": "みんなの答えをひとつにしよう",
+  "goal": "部分和を集約する",
+  "requires": "前編で、仕事を依頼して結果を待つ操作を学んだ。",
+  "sequence": [
+    "終了 − 開始",
+    "4個の部分和",
+    "行数の合計"
+  ],
+  "term": "集約",
+  "definition": "別々に求めた結果から、合計など一つの結果を作ること。",
+  "part": "分担して集める",
+  "practice": "リストに部分和を記録し、番号順と順不同で足す。",
+  "question": "同じ仕事が2度届いたら？",
+  "rubric": "整数の和とIDの重複・欠落を検査する。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-10.sb3",
+  "page": "talk-lessons/10.html",
+  "summary": "部分和を集約する",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u10-motivation-0",
+          "actor": "moko",
+          "text": "4番が先に届いても、合計を出せるかな。"
+        },
+        {
+          "id": "u10-motivation-1",
+          "actor": "pura",
+          "text": "同じ仕事が2度届いたら？"
+        },
+        {
+          "id": "u10-motivation-2",
+          "actor": "moko",
+          "text": "4番が21行。順番を入れ替えても足せそうだね。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u10-feature-0",
+          "actor": "pura",
+          "text": "各帯から行数を取り出すのがMap、足して一つの値に集めるのがReduceの例だよ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-10",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u10-practice-0",
+          "actor": "pura",
+          "text": "4、2、3、1の順で end から start を引き、リストの最後を足すブロックを追おう。これは到着順の一例だよ。"
+        },
+        {
+          "id": "u10-practice-1",
+          "actor": "moko",
+          "text": "合計が81なら重複も欠落もないのかな。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u10-more-0",
+          "actor": "pura",
+          "text": "21＋20＋20＋20は81。ただし1番を2番に置き換えても81になる。番号が一度ずつ現れたかも必ず確かめよう。"
+        },
+        {
+          "id": "u10-more-1",
+          "actor": "moko",
+          "text": "末尾の二つの task 1 を task 2 に変更し、欠落と重複を探そう。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-10-0.svg",
+      "title": "みんなの答えをひとつにしよう",
+      "description": "部分和を集約する",
+      "captions": [
+        "終了 − 開始",
+        "4個の部分和",
+        "行数の合計"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-10-1.svg",
+      "title": "集約",
+      "description": "別々に求めた結果から、合計など一つの結果を作ること。",
+      "captions": [
+        "集約",
+        "別々に求めた結果から、合計など一つの結果を作ること。",
+        "部分和を集約する"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-10-2.svg",
+      "title": "みんなの答えをひとつにしようの操作",
+      "description": "リストに部分和を記録し、番号順と順不同で足す。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "リストに部分和を記録し、番号順と順不同で足す。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-10-3.svg",
+      "title": "同じ仕事が2度届いたら？",
+      "description": "整数の和とIDの重複・欠落を検査する。",
+      "captions": [
+        "同じ仕事が2度届いたら？",
+        "別々に求めた結果から、合計など一つの結果を作ること。",
+        "整数の和とIDの重複・欠落を検査する。"
+      ]
+    }
+  ]
+}

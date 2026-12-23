@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "course": "parallel",
+  "app": {
+    "version": "4.0.124",
+    "baseSha256": "b10bc849b7f7c385a184e1eebc3ce777e1de787803cd106f836cb05bb681f4f6",
+    "runtimeSha256": "9fbb0695c5d720e959317eaf4503e23dc340f892d2afb3e986679f59c334c3f3",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.124/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "artifacts": [
+    {
+      "filename": "parallel-01-4.0.sb3",
+      "bytes": 84399,
+      "sha256": "c53f6a45ef554da85e18c9e2f4860e4a7fa33e4e5a749210a36ffcd28857e641",
+      "source": "story/lessons/parallel-01.k4.yml",
+      "sourceSha256": "bdc83e439e793b93dc55e7be3c76524e46be4f6c354310abddea45ad0025a5fa",
+      "sections": 4,
+      "speeches": 12,
+      "targets": [
+        "Stage",
+        "A",
+        "B",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-02-4.0.sb3",
+      "bytes": 114849,
+      "sha256": "ce239d0db2f96a646c7da176984626ce3e22d9199ddcaf10a582f7e23021a0f2",
+      "source": "story/lessons/parallel-02.k4.yml",
+      "sourceSha256": "c22d9b58b5bcef6bf47d999264ba8e1d64ebf89bd8bacd6f6ced23b2105b91de",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-03-4.0.sb3",
+      "bytes": 114792,
+      "sha256": "e198db983998bec197178cde3aa3f7189eed6fba992537bd9515d690b2900980",
+      "source": "story/lessons/parallel-03.k4.yml",
+      "sourceSha256": "ee9d4beaac168101237653d47d50d38ac9a8683ffee92ad14e2545815f591c36",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-04-4.0.sb3",
+      "bytes": 114931,
+      "sha256": "a64aef3e3ad2a9c800c2f6e0138c6f34450e9246d531f72edab72b701d29c127",
+      "source": "story/lessons/parallel-04.k4.yml",
+      "sourceSha256": "819c21637223a42e263abb032c8ae90b117b8b23445f8cc9aca55631b2f6a52a",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-05-4.0.sb3",
+      "bytes": 114890,
+      "sha256": "316bb2578810d3754b352a8577b08cf2b2bf115e625bc7294e7ccba0bd5c1ad1",
+      "source": "story/lessons/parallel-05.k4.yml",
+      "sourceSha256": "ae11bd1328342858231aedad3b208f310c1f5cf3bc0ca75ad98b8d1a8eb43c20",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-06-4.0.sb3",
+      "bytes": 114387,
+      "sha256": "f60fa8bde04113ab22c759ac924be654c332a73476bf47e2f6c751931a3d550e",
+      "source": "story/lessons/parallel-06.k4.yml",
+      "sourceSha256": "ae33266b2c5921d8cf725d6b32ce78509671d31559422d72a4beaa58d83fa738",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-07-4.0.sb3",
+      "bytes": 114676,
+      "sha256": "cc1919821b802faa8c42c3bfce7768ab1e22198cc7b0f0e30c1229a5a78a0a07",
+      "source": "story/lessons/parallel-07.k4.yml",
+      "sourceSha256": "b0a437b059e38ef5a32b1a17e4873ed3dfb5b7812b894eaa7d78ee20aabe847e",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-08-4.0.sb3",
+      "bytes": 114804,
+      "sha256": "b5df0fc709d9fa9a2b16483d2fa50cc10265ead00ba58b0af232f1b08b067326",
+      "source": "story/lessons/parallel-08.k4.yml",
+      "sourceSha256": "65fceffc7d2c5b6e6dda14f39b72551a5696c637c0cff1b4ea6164675eddba84",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-09-4.0.sb3",
+      "bytes": 114980,
+      "sha256": "700f153cd408f16aee7fe17c06ecc88dec668a8b6037da52afd72f85a436b769",
+      "source": "story/lessons/parallel-09.k4.yml",
+      "sourceSha256": "ea60654bfe2e9f85175d72ea8cd64dd5e78f0931f4f8d3d1ece04a3e3e49088b",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-10-4.0.sb3",
+      "bytes": 115087,
+      "sha256": "9049d0e21cd1a864efbee63fafa85d6fbb73810f776c8df1106fa7f2cb03e72f",
+      "source": "story/lessons/parallel-10.k4.yml",
+      "sourceSha256": "68c23e52e44f8bc01bc553b3495392e5d00c38eb5efda136c8d611eb2750dae8",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-11-4.0.sb3",
+      "bytes": 114887,
+      "sha256": "cc0942c63f47794ea5e443ea4fbf6b11c1cd87d36ea9c5394024be76e0e91360",
+      "source": "story/lessons/parallel-11.k4.yml",
+      "sourceSha256": "51b57b05c247b50c31925c0367dd4c71021850a7b5d8fc4c5584a8cb4be3c81f",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-12-4.0.sb3",
+      "bytes": 114790,
+      "sha256": "a3d5f617335970d37a5be177c15ba5f655308f69abf6968bae6efca483a4c865",
+      "source": "story/lessons/parallel-12.k4.yml",
+      "sourceSha256": "fb4ecb5300ab9c95f82036c083113070bdbf82f9448b702e253e8eb944ba3213",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-13-4.0.sb3",
+      "bytes": 114731,
+      "sha256": "1f2cb5c31ba92548192fa573f9babfa3692a9719017fd9f8673cc44b8dcc7080",
+      "source": "story/lessons/parallel-13.k4.yml",
+      "sourceSha256": "a88ccbff16f35451ecd0850448e3eb981ad883303f4d547e0d6862ea82163a6a",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-14-4.0.sb3",
+      "bytes": 114902,
+      "sha256": "f10fd584f7992e16d9054f9c7672e1ecabb76a0ad07cd7262f328070129c5b74",
+      "source": "story/lessons/parallel-14.k4.yml",
+      "sourceSha256": "733a5497395ebd173fe13ce0ba6b5a9856121eccc9d0befa51815c145e7c57fe",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-15-4.0.sb3",
+      "bytes": 115060,
+      "sha256": "462c5f14f9fbeeeb76b12f8eb423ff46a60c720a9aca0400c1a24eadb3ca5202",
+      "source": "story/lessons/parallel-15.k4.yml",
+      "sourceSha256": "ac50d8dd71a410fb27e47273b4a9e4c14cd62b50e9948b61492bac58d026960c",
+      "sections": 4,
+      "speeches": 9,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    }
+  ]
+}

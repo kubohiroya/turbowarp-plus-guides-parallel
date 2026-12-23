@@ -32,25 +32,7 @@ parts=['同時に進める','分担して集める','速さの理由を調べる
 needs=['緑の旗、繰り返し、メッセージを使ったことがある。','前編で、仕事を依頼して結果を待つ操作を学んだ。','中編で、同じ入力を分割して正しく集められた。']
 rows=list(csv.reader((story/'course.tsv').read_text().splitlines(),delimiter='\t'))[1:]
 assert len(rows)==15 and all(len(r)==6 and all(r) for r in rows)
-links=''.join(f'<a class="part" href="learning-path.html#p{i+1}">{i*5+1:02}–{i*5+5:02}　{p}</a>' for i,p in enumerate(parts))
-page(out/'index.html','講座案内',f'''<section class="hero"><img src="pura-explain.svg" alt="プラ"><img src="moko-think.svg" alt="モコ">
-<b>並列プログラミング　全15単元</b><h1>ふたりでやれば<br>2倍速い？</h1>
-<p>同じ旗で出発するふたつのスプライト。動きから、計算の順序はわかるかな？</p>
-<a class="action" href="talk-lessons/index.html">単元一覧を試す →</a></section>
-<h2>どこから始める？</h2>{links}
-<p>緑の旗やメッセージを復習するなら、<a href="https://kubohiroya.github.io/turbowarp-plus-guides-events/talk-lessons/index.html">イベント・メッセージ講座</a>へ。</p>''')
-body=f'''<h1>学習パス</h1>{links}
-<p>各編から直接始められます。会話と図を読み、実験前の予想を記録してから、作品のブロックを編集してください。</p>
-<p>標準はScratchの基本ブロック、主はJavaScriptでのメインスレッド計算。Worker・Wasm・GPUは各機能が使えるブラウザで試します。使えないときは「未実施」と書き、記録の読解と区別しましょう。</p>'''
-for i,(title,goal,act,q,rubric,device) in enumerate(rows):
-    if i%5==0:
-        body+=f'<h2 id="p{i//5+1}">{parts[i//5]}</h2><p>始める目安　{needs[i//5]}</p>'
-    body+=f'<article id="u{i+1}"><b>{device}　／　{goal}</b><h3>{i+1:02}　{title}</h3><p>{act}</p><strong>{q}</strong><details><summary>説明できたか確かめる</summary>{rubric}</details>'
-    body+=f'<a href="talk-lessons/{i+1:02}.html">会話と実習へ →</a>'
-    body+='</article>'
-page(out/'learning-path.html','学習パス',body)
 
-page(target/'index.html','単元一覧',body.replace('学習パス','単元一覧').replace('href="talk-lessons/','href="').replace('href="learning-path.html','href="../learning-path.html'),'../')
 url=bundle(target,Path(sys.argv[1]) if len(sys.argv)>1 else None)
 dialogue=list(csv.reader((story/'dialogue.tsv').read_text().splitlines(),delimiter='\t'))[1:]
 assert len(dialogue)==14
@@ -107,6 +89,7 @@ for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
     filename=f'parallel-{unit}.sb3'
     editor='https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url='+quote('https://kubohiroya.github.io/turbowarp-plus-guides-parallel/talk-lessons/'+filename,safe='')
     body=f'<a href="index.html#p{(n-1)//5+1}">← {parts[(n-1)//5]}</a><h1>{unit}　{title}</h1><b>{device}　／　{goal}</b>'
+    body+=f'<a href="index.html#chapter-{unit}">会話付き作品・確認課題へ</a>'
     for i,key in enumerate(keys):
         scene=book['scenes'][key]
         if i<3: assert scene[-1]=={'goto':keys[i+1]}
@@ -114,7 +97,7 @@ for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
             body+='<details class="answer"><summary>予想と比べる・解答例を開く</summary>'
         body+=f'<h2>{i+1}　'+book['variables'][key+'_title']+'</h2>'
         if key=='practice':
-            body+=f'''<article><p>{act}</p><a class="action" target="_blank" rel="noopener" href="{editor}">Plus Editor で開く ↗</a>　<a download href="{filename}">練習作品を保存</a>'''
+            body+=f'''<article><p>{act}</p><a class="action" target="_blank" rel="noopener" href="{editor}">実習だけを開く ↗</a>　<a download href="{filename}">練習作品を保存</a>'''
             if n==1:
                 body+='<p>Aは上、Bは下のコース。緑の旗でスタート位置に戻ります。</p>'
             else:
@@ -172,6 +155,10 @@ catalog=dict(version=1,id='parallel',title='プラとモコの並列プログラ
              summary='ブラウザで仕事の分け方と計算方式を比較する',legacyName='parallel',lessons=[])
 def write_json(file,value):
     file.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
+terms=[line.split('\t') for line in (story/'diagram-terms.tsv').read_text().splitlines()]
+assert len(terms)==len(rows)
+catalog['extras']=[dict(label='実験シート',href='sheet.html')]
+catalog['externalGlossary']=True
 for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
     unit=f'{n:02}'
     ident=f'parallel-{unit}'
@@ -181,14 +168,15 @@ for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
     fig=book['assets']['schedule']['file']
     book['assets']['schedule']['file']='figures/'+fig
     shutil.copyfile(target/fig,story/'lessons/figures'/fig)
+    for scene in book['scenes'].values():
+        for action in scene:
+            for key,value in action.items():
+                if key.endswith('.say') and isinstance(value['text'],str):
+                    value['text']=value['text'].replace('練習作品を開いて、緑の旗を押そう','「実習スタート」を送ろう').replace('緑の旗を押そう','「実習スタート」を送ろう').replace('緑の旗で','スタートで')
+    book['scenes']['practice'].insert(5,{'Pura.say':dict(anchor='try-'+unit,text='右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。',styles=['pura'],waitFor='advance')})
     write_json(story/source,book)
     write_json(story/presentation,dict(version=1,id=ident,title=title,goal=goal,
-        practice=act,question=q,rubric=rubric,device=device,
+        requires=needs[(n-1)//5],sequence=dialogue[n-2][3:6] if n>1 else ['Aの一歩','Bの一歩','同時に見える'],term=terms[n-1][0],definition=terms[n-1][1],part=parts[(n-1)//5],practice=act.replace('緑の旗','実習スタート'),question=q,rubric=rubric,device=device,
         project=f'talk-lessons/{ident}.sb3',page=f'talk-lessons/{unit}.html'))
     catalog['lessons'].append(dict(id=ident,topic=title,source=source,presentation=presentation))
 write_json(story/'course.json',catalog)
-
-# The glossary uses the same pinned generator as the other courses.
-import subprocess
-subprocess.run(['node', 'scripts/sync-glossary.mjs'], cwd=root, check=True)
-subprocess.run(['node', 'scripts/load-specialist.mjs'], cwd=root, check=True)

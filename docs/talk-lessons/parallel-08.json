@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-08",
+  "title": "終わった人から次の仕事へ",
+  "goal": "分割幅を選ぶ",
+  "requires": "前編で、仕事を依頼して結果を待つ操作を学んだ。",
+  "sequence": [
+    "未処理の帯",
+    "空いた担当",
+    "完了・再取得"
+  ],
+  "term": "動的割当",
+  "definition": "担当が空くたびに待ち行列から次の仕事を渡す方法。",
+  "part": "分担して集める",
+  "practice": "動的割当で800行を1・5・10・50・100行ずつ渡す。",
+  "question": "小さいほどよい？",
+  "rubric": "待ち時間と受け渡し回数の両方を使う。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-08.sb3",
+  "page": "talk-lessons/08.html",
+  "summary": "分割幅を選ぶ",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u08-motivation-0",
+          "actor": "moko",
+          "text": "早く終わった人が、ほかの人の分も受け取れたら？"
+        },
+        {
+          "id": "u08-motivation-1",
+          "actor": "pura",
+          "text": "小さいほどよい？"
+        },
+        {
+          "id": "u08-motivation-2",
+          "actor": "moko",
+          "text": "1行ずつなら、最後まで全員が働けそう。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u08-feature-0",
+          "actor": "pura",
+          "text": "動的割当では、仕事をキューに入れて、空いたWorkerに次の帯を渡すんだ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-08",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u08-practice-0",
+          "actor": "pura",
+          "text": "static はそのまま。dynamic の band を1、5、10、50、100と変え、各回の tasks と時間を記録しよう。"
+        },
+        {
+          "id": "u08-practice-1",
+          "actor": "moko",
+          "text": "800行を10行ずつにすれば80件だね。何件が一番速いかな。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u08-more-0",
+          "actor": "pura",
+          "text": "1行ずつだと800件、100行ずつだと8件。細かくすると偏りは減らしやすいけれど、受け渡しが増えるよ。"
+        },
+        {
+          "id": "u08-more-1",
+          "actor": "moko",
+          "text": "最も短かった幅とその隣を再試行し、順番が変わらないか確かめよう。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-08-0.svg",
+      "title": "終わった人から次の仕事へ",
+      "description": "分割幅を選ぶ",
+      "captions": [
+        "未処理の帯",
+        "空いた担当",
+        "完了・再取得"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-08-1.svg",
+      "title": "動的割当",
+      "description": "担当が空くたびに待ち行列から次の仕事を渡す方法。",
+      "captions": [
+        "動的割当",
+        "担当が空くたびに待ち行列から次の仕事を渡す方法。",
+        "分割幅を選ぶ"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-08-2.svg",
+      "title": "終わった人から次の仕事への操作",
+      "description": "動的割当で800行を1・5・10・50・100行ずつ渡す。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "動的割当で800行を1・5・10・50・100行ずつ渡す。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-08-3.svg",
+      "title": "小さいほどよい？",
+      "description": "待ち時間と受け渡し回数の両方を使う。",
+      "captions": [
+        "小さいほどよい？",
+        "担当が空くたびに待ち行列から次の仕事を渡す方法。",
+        "待ち時間と受け渡し回数の両方を使う。"
+      ]
+    }
+  ]
+}

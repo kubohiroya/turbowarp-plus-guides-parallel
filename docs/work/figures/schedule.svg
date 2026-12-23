@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="225" viewBox="0 0 560 225" font-family="sans-serif" font-size="16" fill="#12344b">
+<rect width="560" height="225" rx="12" fill="#f0f7ff"/>
+<text x="20" y="30">1つの実行場所で交代する例</text>
+<g fill="#285db1"><rect x="20" y="45" width="128" height="32"/><rect x="280" y="45" width="128" height="32"/><rect x="20" y="125" width="258" height="32"/></g>
+<g fill="#08685c"><rect x="150" y="45" width="128" height="32"/><rect x="410" y="45" width="128" height="32"/><rect x="20" y="159" width="258" height="32"/></g>
+<text x="20" y="112">2つの実行場所で同時に計算する例</text>
+<g fill="white" text-anchor="middle"><text x="84" y="67">A1</text><text x="214" y="67">B1</text><text x="344" y="67">A2</text><text x="474" y="67">B2</text>
+<text x="149" y="147">A1　　 A2</text><text x="149" y="181">B1　　 B2</text></g>
+<text x="20" y="216">説明用の図（実測ではありません）</text><text x="462" y="216">時間 →</text>
+</svg>

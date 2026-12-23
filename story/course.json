@@ -95,5 +95,12 @@
       "source": "lessons/parallel-15.k4.yml",
       "presentation": "lessons/parallel-15.presentation.json"
     }
-  ]
+  ],
+  "extras": [
+    {
+      "label": "実験シート",
+      "href": "sheet.html"
+    }
+  ],
+  "externalGlossary": true
 }

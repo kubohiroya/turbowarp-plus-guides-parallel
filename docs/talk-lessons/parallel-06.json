@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-06",
+  "title": "4人で絵を描こう",
+  "goal": "範囲を漏れなく分ける",
+  "requires": "前編で、仕事を依頼して結果を待つ操作を学んだ。",
+  "sequence": [
+    "0 ～ 19",
+    "20 ～ 59",
+    "60 ～ 80"
+  ],
+  "term": "分割",
+  "definition": "計算の範囲を、重なりも抜けもない小さな担当範囲に分けること。",
+  "part": "分担して集める",
+  "practice": "81行を4分割して投入・回収し、逐次画像と照合する。",
+  "question": "最後の1行は誰の担当？",
+  "rubric": "終了行を含めず端数を割り当てる。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-06.sb3",
+  "page": "talk-lessons/06.html",
+  "summary": "範囲を漏れなく分ける",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u06-motivation-0",
+          "actor": "moko",
+          "text": "81行は4で割り切れないね。最後の行は余るの？"
+        },
+        {
+          "id": "u06-motivation-1",
+          "actor": "pura",
+          "text": "最後の1行は誰の担当？"
+        },
+        {
+          "id": "u06-motivation-2",
+          "actor": "moko",
+          "text": "中央は20行ずつの二人に任せよう。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u06-feature-0",
+          "actor": "pura",
+          "text": "行番号は0から。上端を含み、下端を含まない範囲で区切ると、端が重ならないよ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-06",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u06-practice-0",
+          "actor": "pura",
+          "text": "紙に4人の範囲を書き、static の担当領域と比べよう。最初と最後の行、画素一致を確かめて。"
+        },
+        {
+          "id": "u06-practice-1",
+          "actor": "moko",
+          "text": "3人は20行ずつ、残りは21行なら全部で81行だ。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u06-more-0",
+          "actor": "pura",
+          "text": "境界を0、20、40、60、81と置く。最後は60から80まで。20行ずつ4回だけだと80番の行が抜けるね。"
+        },
+        {
+          "id": "u06-more-1",
+          "actor": "moko",
+          "text": "両方の SIZE を83にして、各境界を83×番号÷4の切り捨てで予想しよう。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-06-0.svg",
+      "title": "4人で絵を描こう",
+      "description": "範囲を漏れなく分ける",
+      "captions": [
+        "0 ～ 19",
+        "20 ～ 59",
+        "60 ～ 80"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-06-1.svg",
+      "title": "分割",
+      "description": "計算の範囲を、重なりも抜けもない小さな担当範囲に分けること。",
+      "captions": [
+        "分割",
+        "計算の範囲を、重なりも抜けもない小さな担当範囲に分けること。",
+        "範囲を漏れなく分ける"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-06-2.svg",
+      "title": "4人で絵を描こうの操作",
+      "description": "81行を4分割して投入・回収し、逐次画像と照合する。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "81行を4分割して投入・回収し、逐次画像と照合する。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-06-3.svg",
+      "title": "最後の1行は誰の担当？",
+      "description": "終了行を含めず端数を割り当てる。",
+      "captions": [
+        "最後の1行は誰の担当？",
+        "計算の範囲を、重なりも抜けもない小さな担当範囲に分けること。",
+        "終了行を含めず端数を割り当てる。"
+      ]
+    }
+  ]
+}

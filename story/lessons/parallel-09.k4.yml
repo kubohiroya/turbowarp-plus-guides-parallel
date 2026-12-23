@@ -252,6 +252,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-09",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u09-practice-0",
           "text": "二つの dynamic の send を確認して、ms と往復計を比較しよう。bytes は画像のデータ量だよ。",
           "styles": [

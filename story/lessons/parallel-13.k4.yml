@@ -252,6 +252,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-13",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u13-practice-0",
           "text": "幅と高さが257のとき、グループ数を予想して gpu を実行し、mismatch を確認しよう。",
           "styles": [

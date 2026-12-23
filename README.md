@@ -1,6 +1,6 @@
 # プラとモコの並列プログラミング講座
 
-[Epic #255](https://github.com/kubohiroya/turbowarp-plus-packages/issues/255) の全15単元。配布元は `docs/` 一式です。[単元一覧](docs/talk-lessons/index.html) で会話を読み、Plus Editor で作品を開きます。公開前やオフラインで使う場合はSB3を保存し、利用可能なEditorに読み込んでください。
+[Epic #255](https://github.com/kubohiroya/turbowarp-plus-packages/issues/255) の全15単元。[図解目次](docs/talk-lessons/index.html) から会話付き作品を開きます。右上の「ステージ」に切り替え、左上の「実習スタートを送る」ブロックをクリックします。実験手順のページからは、緑の旗で実行する従来の実習単独版も開けます。
 
 | 編 | 内容 | 課題 |
 |---|---|---|
@@ -30,25 +30,27 @@
 
 ## 再生成と検証
 
-Python 3、PyYAML、ブラウザ試験用にPlaywrightとChromiumを使用する。初回に `python -m pip install PyYAML playwright` と `python -m playwright install chromium` を実行する。既存のChromiumは環境変数 CHROMIUM で指定できる。
+Node.js 24以上、Python 3、PyYAML、PlaywrightとChromiumを使用します。講座固有の生成器が演習と台本を作り、共通テンプレートが目次・用語索引・会話付き作品を生成します。
 
 ```sh
-python -B scripts/build.py
+npm ci
+npm run build
 python -B scripts/check.py
 ```
 
-正本は [course.tsv](story/course.tsv)、[初回の台本](story/lessons/parallel-start.k4.yml)、[02〜15の会話](story/dialogue.tsv)、[実験補足](scripts/supplements.py)。共通のDSL 4構成から全15単元の会話・図を生成し、同じ内容を静的HTMLで読む。各単元の「台本」はJSON表記のYAML 1.2。図は台本と同じ階層のSVGを参照する。会話はWebページ、練習はEditorの別タブで扱い、SB3には紙芝居ランタイムを組み込まない。
+正本は [course.tsv](story/course.tsv)、[図解用語](story/diagram-terms.tsv)、[初回の台本](story/lessons/parallel-start.k4.yml)、[02〜15の会話](story/dialogue.tsv)、[実験補足](scripts/supplements.py)。単独版と会話付き作品では実習の開始操作が異なります。
 
 [実習生成器](scripts/labs.py) は02のSB3に記録されたJavaScriptと [SHA-256](docs/talk-lessons/extension.sha256) を照合してから、02〜15のSB3を生成する。CIは外部から最新版を自動取得しない。明示的な拡張更新に限り、検証済みの拡張リポジトリのビルド結果を渡す。配布用のサンドボックス宣言を含むハッシュと作品を一緒に更新する。
 
 ```sh
 python -B scripts/build.py ../turbowarp-parallel/dist/parallel.js
+npm run build:course
 python -B scripts/check.py
 ```
 
 窓幅320・768・1280で内部リンク、レイアウト、図、入力欄を検証し、SB3の構造を検査する。ブラウザ実測の取り直しは `python scripts/reference.py` を明示実行し、本文の数値と測定環境も更新する。
 
-[App版記録](app-release.json) は参照講座から継承した統合候補版4.0.124で、この講座のブラウザ表示はランタイムに依存しない。公開時に使用した版・ハッシュを記録する。共通ランタイムの更新だけでは教材を再生成しない。
+[App版記録](app-release.json) は4.0.124。公式ベース作品とハッシュを照合し、再生ランタイムはバージョンとSHA-256を固定した参照で利用します。初回読込にはネットワークが必要です。
 
 ## 出典
 
@@ -58,6 +60,6 @@ Copyright 2026 Hiroya Kubo. [MPL-2.0](LICENSE.MPL-2.0)。プラとモコのSVG�
 
 ### 用語索引の更新
 
-各単元の会話を対象に、`story/terms.tsv` の各行を ID、見出し語、ひらがなの読み、定義の順にタブで区切ります。見出し語は台本の表記に合わせます。長い一致を優先し、Web版の最初の出現に説明を添えます。Node.js 22.18以降を用意して `python -B scripts/build.py` で再生成し、`npm run check:glossary` で全語・全単元・会話と台本のリンク先を検査します。
+各単元の会話を対象に、`story/terms.tsv` の各行を ID、見出し語、ひらがなの読み、定義の順にタブで区切ります。見出し語は台本の表記に合わせます。長い一致を優先し、Web版の最初の出現に説明を添えます。Node.js 24以降を用意して `npm run build` で再生成し、`npm run check:glossary` で全語・全単元・会話と台本のリンク先を検査します。
 
 生成・検査の正本は [Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git) です。版は `glossary.lock.json` に固定しています。更新時のみ、レビュー済みの版を隣にチェックアウトし、`node scripts/sync-glossary.mjs ../turbowarp-plus-guides-git` で取り込み、再生成・検査します。

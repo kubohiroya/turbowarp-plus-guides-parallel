@@ -3,6 +3,15 @@
   "id": "parallel-11",
   "title": "同じ計算でも速さが違う",
   "goal": "処理系の影響を比べる",
+  "requires": "中編で、同じ入力を分割して正しく集められた。",
+  "sequence": [
+    "AssemblyScript",
+    "事前に変換",
+    "Wasmを実行"
+  ],
+  "term": "WebAssembly",
+  "definition": "AssemblyScriptなどから変換したプログラムをブラウザで実行するための形式。",
+  "part": "速さの理由を調べる",
   "practice": "同一Worker数でJSとWasmを切り替える。",
   "question": "初回と2回目で差が出る理由は？",
   "rubric": "初期化を分けて記録する。",

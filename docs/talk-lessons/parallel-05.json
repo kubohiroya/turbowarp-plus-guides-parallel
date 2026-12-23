@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-05",
+  "title": "返事を待つ？ 先に進む？",
+  "goal": "非同期の結果を識別する",
+  "requires": "緑の旗、繰り返し、メッセージを使ったことがある。",
+  "sequence": [
+    "依頼 A",
+    "取消・依頼 B",
+    "B の完了待ち"
+  ],
+  "term": "Promise",
+  "definition": "後で成功の値か失敗の理由を受け取るためのオブジェクト。",
+  "part": "同時に進める",
+  "practice": "投入・完了待ち・取消・再投入でIDを確認する。",
+  "question": "古い返事をどう見分ける？",
+  "rubric": "結果と依頼のIDを照合する。",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-05.sb3",
+  "page": "talk-lessons/05.html",
+  "summary": "非同期の結果を識別する",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u05-motivation-0",
+          "actor": "moko",
+          "text": "頼み直したら、最初の返事を間違えて使わないかな。"
+        },
+        {
+          "id": "u05-motivation-1",
+          "actor": "pura",
+          "text": "古い返事をどう見分ける？"
+        },
+        {
+          "id": "u05-motivation-2",
+          "actor": "moko",
+          "text": "AとBに番号を付けたら見分けられるね。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u05-feature-0",
+          "actor": "pura",
+          "text": "非同期の依頼は送った順に終わるとは限らない。Comlinkで関数を呼ぶと、後で受け取る結果をPromiseで扱えるよ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-05",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u05-practice-0",
+          "actor": "pura",
+          "text": "最初の dynamic の直後でIDを保存して cancel、次の dynamic は wait で待つ順番を追おう。"
+        },
+        {
+          "id": "u05-practice-1",
+          "actor": "moko",
+          "text": "取消IDと再投入IDは違うかな。取消結果が done になる場合もある？"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u05-more-0",
+          "actor": "pura",
+          "text": "取消前に完了する場合もある。依頼ごとの番号で結果を照合しよう。last は今のスクリプトで最後に依頼した番号だよ。"
+        },
+        {
+          "id": "u05-more-1",
+          "actor": "moko",
+          "text": "cancel の前に「1秒待つ」を入れ、結果の変化を確認しよう。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-05-0.svg",
+      "title": "返事を待つ？ 先に進む？",
+      "description": "非同期の結果を識別する",
+      "captions": [
+        "依頼 A",
+        "取消・依頼 B",
+        "B の完了待ち"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-05-1.svg",
+      "title": "Promise",
+      "description": "後で成功の値か失敗の理由を受け取るためのオブジェクト。",
+      "captions": [
+        "Promise",
+        "後で成功の値か失敗の理由を受け取るためのオブジェクト。",
+        "非同期の結果を識別する"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-05-2.svg",
+      "title": "返事を待つ？ 先に進む？の操作",
+      "description": "投入・完了待ち・取消・再投入でIDを確認する。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "投入・完了待ち・取消・再投入でIDを確認する。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-05-3.svg",
+      "title": "古い返事をどう見分ける？",
+      "description": "結果と依頼のIDを照合する。",
+      "captions": [
+        "古い返事をどう見分ける？",
+        "後で成功の値か失敗の理由を受け取るためのオブジェクト。",
+        "結果と依頼のIDを照合する。"
+      ]
+    }
+  ]
+}

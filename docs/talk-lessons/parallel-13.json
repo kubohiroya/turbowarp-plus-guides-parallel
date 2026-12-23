@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "parallel-13",
+  "title": "GPUに計算をお願いしよう",
+  "goal": "画素と実行単位を対応させる",
+  "requires": "中編で、同じ入力を分割して正しく集められた。",
+  "sequence": [
+    "257列",
+    "33組 × 8",
+    "264列ぶん"
+  ],
+  "term": "ワークグループ",
+  "definition": "GPUがまとめて扱う実行単位の集まり。この実験では縦横8画素ずつを担当する。",
+  "part": "速さの理由を調べる",
+  "practice": "幅を257から256に変えてGPUで計算する。",
+  "question": "端の余分な仕事はどうする？",
+  "rubric": "画像外を参照しない条件を書く。",
+  "device": "GPU",
+  "project": "talk-lessons/parallel-13.sb3",
+  "page": "talk-lessons/13.html",
+  "summary": "画素と実行単位を対応させる",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "u13-motivation-0",
+          "actor": "moko",
+          "text": "257個の画素は8個ずつにきっちり分けられないよ。"
+        },
+        {
+          "id": "u13-motivation-1",
+          "actor": "pura",
+          "text": "端の余分な仕事はどうする？"
+        },
+        {
+          "id": "u13-motivation-2",
+          "actor": "moko",
+          "text": "最後の組では1列しか使わないんだね。"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "u13-feature-0",
+          "actor": "pura",
+          "text": "GPUの計算ではWGSLの一つの実行単位が画素一つを担当する。ここでは8×8個ずつまとめて起動するよ。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "try-13",
+          "actor": "pura",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+        },
+        {
+          "id": "u13-practice-0",
+          "actor": "pura",
+          "text": "幅と高さが257のとき、グループ数を予想して gpu を実行し、mismatch を確認しよう。"
+        },
+        {
+          "id": "u13-practice-1",
+          "actor": "moko",
+          "text": "描画の外にはみ出す担当は、どうなるの？"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "u13-more-0",
+          "actor": "pura",
+          "text": "各軸に33組。xかyが257以上なら書き込み前に戻る。境界の色の差は小数の精度によっても生じるので、差分画素数だけで範囲外とは決められないよ。"
+        },
+        {
+          "id": "u13-more-1",
+          "actor": "moko",
+          "text": "両方の SIZE を256に変更し、各軸が32組で足りることを確かめよう。"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "src": "assets/parallel-13-0.svg",
+      "title": "GPUに計算をお願いしよう",
+      "description": "画素と実行単位を対応させる",
+      "captions": [
+        "257列",
+        "33組 × 8",
+        "264列ぶん"
+      ]
+    },
+    {
+      "category": "用語",
+      "src": "assets/parallel-13-1.svg",
+      "title": "ワークグループ",
+      "description": "GPUがまとめて扱う実行単位の集まり。この実験では縦横8画素ずつを担当する。",
+      "captions": [
+        "ワークグループ",
+        "GPUがまとめて扱う実行単位の集まり。この実験では縦横8画素ずつを担当する。",
+        "画素と実行単位を対応させる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "src": "assets/parallel-13-2.svg",
+      "title": "GPUに計算をお願いしようの操作",
+      "description": "幅を257から256に変えてGPUで計算する。",
+      "captions": [
+        "会話を開いて、ステージをクリック",
+        "「実習スタートを送る」をクリック",
+        "幅を257から256に変えてGPUで計算する。"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-13-3.svg",
+      "title": "端の余分な仕事はどうする？",
+      "description": "画像外を参照しない条件を書く。",
+      "captions": [
+        "端の余分な仕事はどうする？",
+        "GPUがまとめて扱う実行単位の集まり。この実験では縦横8画素ずつを担当する。",
+        "画像外を参照しない条件を書く。"
+      ]
+    }
+  ]
+}

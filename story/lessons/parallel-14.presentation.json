@@ -3,6 +3,15 @@
   "id": "parallel-14",
   "title": "GPUが負けることもある？",
   "goal": "転送費用の影響を調べる",
+  "requires": "中編で、同じ入力を分割して正しく集められた。",
+  "sequence": [
+    "gpuUpload",
+    "gpuCompute",
+    "gpuReadback"
+  ],
+  "term": "読戻し",
+  "definition": "GPUの計算結果をCPU側から読み取れるようにする処理。",
+  "part": "速さの理由を調べる",
   "practice": "CPUとGPUで解像度を変更し、読戻し込みの時間を比べる。",
   "question": "小さい画像にもGPUを使う？",
   "rubric": "差分画素と読戻しを含めて説明する。",

@@ -252,6 +252,16 @@
       },
       {
         "Pura.say": {
+          "anchor": "try-05",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
           "anchor": "u05-practice-0",
           "text": "最初の dynamic の直後でIDを保存して cancel、次の dynamic は wait で待つ順番を追おう。",
           "styles": [

@@ -22,3 +22,10 @@ textarea{display:block;width:100%;font:inherit;border:1px solid #9ab9b4;border-r
 .Moko{background:#dff5e9;margin-left:auto}
 .figure{width:min(100%,35rem);display:block}
 @media print{header,a,button,.reference{display:none}body{font:11pt/1.4 sans-serif}textarea{field-sizing:content;min-height:6em}form{grid-template-columns:1fr 1fr}label{break-inside:avoid}}
+footer{border-top:1px solid #bad2ce;margin:2rem 0;padding:1rem 0}
+.answer,aside{padding:1rem;background:#fff;border-radius:.75rem;margin-top:1.5rem}
+article a,.answer summary{font-size:1rem}
+.Pura strong{color:#194592}
+.Pura b,.Moko b{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
+.Pura b:before,.Moko b:before{content:'';display:inline-block;width:3rem;height:3rem;background:url(pura-explain.svg) center/contain no-repeat}
+.Moko b:before{background-image:url(moko-think.svg)}

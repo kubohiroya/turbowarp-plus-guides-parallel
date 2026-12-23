@@ -3,7 +3,7 @@
   "course": "parallel",
   "lessons": 15,
   "sources": {
-    "story/course.json": "2394086fa2622185653efc1101d20d42fd5d04a2357505181a8b6fabefe6dbb4",
+    "story/course.json": "eada1bc12187ffab8a9f1db74fc737b181f2c8eba110bf036257d5711fb96d04",
     "story/activities.json": "c2de83dbd177f103b21a21c9c2aef02c66a8c0471cb1b4f5cedb85be4fa1655c",
     "story/lessons/parallel-01.k4.yml": "24ca0546d6433f9666a11a2a223bd0cd960f859ffcb2e36928a9ebabff127051",
     "story/lessons/parallel-01.presentation.json": "896b34c3da06c14861e96bec9bad06db3658f26a0496e756f8f889bfe57909fb",
@@ -37,12 +37,13 @@
     "story/lessons/parallel-15.presentation.json": "320f04fef0b04559333089102c951060a17ea4f8fae0daca765572a3d942efc4"
   },
   "files": {
-    "docs/index.html": "1ef9f91e5cb352e7ca5d75c08e48cf6b5d71dada3171268f4999a2ccd525f8c2",
-    "docs/talk-lessons/index.html": "182e92a93edfe67228b0ff5cda5407d954265580fdceebdca2eaabc13a219fed",
-    "docs/learning-path.html": "e42b3d65774f500aada17addb84490c768b49f844933945514a5158276c573e5",
-    "docs/practice-guide.html": "fafb6fb3e8a3b0ddd66a7c5b1d1dec2e3618aa93536808cda3846ddd2d81f57b",
+    "docs/index.html": "5b68cf718de80590bbb512b950ddb47fdc3f9870fb0960e15361080a3613e300",
+    "docs/talk-lessons/index.html": "28249c06fcdc694e0ed58211d73ad08b0396e4dd9ed8862633beeef5b695dba3",
+    "docs/learning-path.html": "0f7a4c4bf4613dce046672db6f95f9c0fa996cb0c3c8efbcc770dffcfd006149",
+    "docs/practice-guide.html": "9c4c5fe8d6a2c7bd9f197f0c43db841baa4c50546ff5091784b85c98f380432a",
     "docs/glossary.html": "7b3ef2320d182d1002d892762f75395bec069ebe9053edabd3d1be48a9ba7a6c",
     "docs/sheet.html": "d07787bb25d867ffeadd22ca7188698cdfb7c6e313efcd2b940dfaf12ef9fed8",
+    "docs/systems.html": "a6035aa008a4278f6ab7ba83e554b3923838f708f921fe8e822c7ef7f591bb8d",
     "docs/talk-lessons/parallel-01.json": "9bd50367fd8de9ac11514272b3a60e422829562e0ca2610d378b8e81ce77d955",
     "docs/talk-lessons/parallel-02.json": "ce5929f82948fe5097fa1b1d2d840a5dec18278081d62937859c19d4242e070b",
     "docs/talk-lessons/parallel-03.json": "ed6df8bc8aab1b5c9d3fc415d8546ce11d3a1986d51469919560b00667aef6c3",

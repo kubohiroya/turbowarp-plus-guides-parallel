@@ -1,0 +1,66 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上映会の受付は何人？｜プラとモコのシステム実験室</title><link rel="stylesheet" href="systems/style.css"></head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">講座トップ</a></div>
+<header><small>並列プログラミング　発展実習　｜　50分 × 5</small>
+<h1>上映会の受付は何人？</h1>
+<p>モコ「1人来たら、受付数に1を足すだけでしょ？」<br>プラ「その1回の中で、何が起きているか追ってみよう。二つの窓口が同時に動いたらどうなるかな」</p>
+<nav><a href="#u1">① 命令</a><a href="#u2">② 記憶</a><a href="#u3">③ OS</a><a href="#u4">④ 並列</a><a href="#u5">⑤ 通信</a><a href="#editor">ブロック作品</a></nav></header>
+<p>①〜③・⑤は<strong>模擬実験</strong>。時間の単位は仮の値。④だけはこの端末でミリ秒を測る。各表は別の小さなモデルで、設定を変えるとその表だけ最初に戻る。表は横にスクロールできる。</p>
+<section id="u1"><h2>① 1を足すのに何命令？</h2>
+<p>モコ「14人からなら15人。15人の次は？」　プラ「この受付機は4ビット。0から15までしか覚えられないんだ」</p>
+<p>PCは命令番号、Rは計算に使うレジスタ。PCの位置の命令を取り出し、意味を読み、実行する。表のPCは実行前、Rとメモリは実行後の値。最初のRは0。</p>
+<label>メモリ0の初期値 <select id="initial"><option>14</option><option>15</option></select></label>
+<div id="cpu"></div>
+<details><summary>検算と課題</summary>LOADはメモリ0をRに写し、ADDはRに1を足して16で割った余りを残す。STOREで初めてメモリ0も変わり、HALTで止まる。初期値15ならRは15→0→0→0。実際の受付なら上限を検知して通知しよう。<a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/digital/">4ビット加算器と命令実習</a>で桁上がりも調べよう。</details></section>
+<section id="u2"><h2>② 同じ番地なのに、なぜ遅い？</h2>
+<p>モコ「さっき読んだ0番地なら速いはず」　プラ「2番地のデータを置く場所に注目してみて」</p>
+<h3>キャッシュ　すぐ使えるコピーを置く</h3>
+<p>0、1、0、2、0、1の順で読む。最初は空。1枠に1語を置き、番地を枠数で割った余りで置き場所を決める。ヒットは1、ミスは確認1と読込5で計6。5回目を予想しよう。</p>
+<label>枠数 <select id="slots"><option>2</option><option>4</option></select></label>
+<div id="cache"></div>
+<details><summary>検算と課題</summary>2枠では0と2が競合し、4回ミス。平均は(4×6＋2×1)÷6＝約4.33。4枠なら3回ミスで平均3.50。枠を増やす費用と、最近読んだ番地を再利用できる利点の両方を説明しよう。</details>
+<h3>仮想記憶　番地を対応付ける</h3>
+<p>仮想番地0、1、4、0、2、4、0を読む。1ページは2語。番地を2で割った商がページ番号、余りが位置。表の枠は左から物理枠0、1、…。物理番地＝枠番号×2＋位置。必要なページがなければ空き枠へ、満杯なら最後に使ったのが最も古いページを交換する（LRU）。</p>
+<label>物理枠数 <select id="frames"><option>2</option><option>3</option></select></label>
+<div id="paging"></div>
+<details><summary>検算と課題</summary>2枠ではページ不在5回。5回目の参照では直前に使ったページ0を残し、ページ2を外す。最後の仮想番地0は物理番地2。3枠では不在3回で交換不要。キャッシュのミスとページ不在は別の出来事で、ここでは合算しない。</details></section>
+<section id="u3"><h2>③ どちらを先に動かす？</h2>
+<p>プラ「CPUが一つでも、Bを早く始められる？」　モコ「でも、交代が増えるね」</p>
+<p>プロセスは実行中のプログラムとその状態。ここではAとBが時刻0に実行可能になり、CPUをそれぞれ3単位、2単位必要とする。先着順はAから終了まで、ラウンドロビンは1単位ごとに実行可能な列の末尾へ戻す。表示時刻は各区間の終了時。切替費用は0とする。</p>
+<label>方針 <select id="quantum"><option value="3">先着順</option><option value="1">ラウンドロビン</option></select></label>
+<div id="scheduler"></div>
+<details><summary>検算と課題</summary>先着順はAAABB、交代制はABABA。Bの初回実行まで3から1に短縮する。切替に0.5単位かかるとすれば全体は5.5と7になる。応答を急ぐ操作と一括集計では、どちらを選ぶ？</details>
+<h3>同期　別の2人を正しく数える</h3>
+<p>ここからは同じ受付数を共有する二つの処理を考える。別々のプロセスの変数は通常、自動で共有されない。各担当は「共有値を控える」「控えに1を足して書く」の2手。交互に実行して本当に2になる？</p>
+<label><input type="checkbox" id="lock"> 読み始めから書き終わりまで排他する</label>
+<div id="sync"></div>
+<details><summary>検算と課題</summary>ABABの順で読む、読む、書く、書くと、二人が0を控え、最後も1になる。排他するとAが書いた1をBが読み、合計2。書き込みだけを排他しても両方が0を読める理由を図にしよう。ここでは実行順を決めて再現している。</details></section>
+<section id="u4"><h2>④ 同じ端末で二つに分ける</h2>
+<p>モコ「Workerを2個にしたら半分の時間？」　プラ「起動と結果を受け取る時間も測ってみよう」</p>
+<p>0以上400万未満の整数をそれぞれ97で割った余りの総和を計算。逐次で1回、次に範囲を半分ずつ担当する2個のWeb Workerで1回計算する。共有カウンターは使わず、返ってきた部分和を足す。最初に両方の答えを照合しよう。</p>
+<button id="measure" disabled>この端末で測る</button><output id="times" role="status">未計測</output>
+<details><summary>検算と課題</summary>期待値は191,999,527。3回以上測り、端末とブラウザー、各時間、中央値を記録する。Workerの時間は起動、モジュール読込、受け渡しを含む。キャッシュや他の仕事で変動し、同時に別コアで動いたとは断定できない。計算は同一端末で完結し、別の計算機への分散依頼はしていない。<a href="talk-lessons/index.html#chapter-09">第9単元の転送費用</a>と<a href="talk-lessons/index.html#chapter-12">第12単元の速度向上の限界</a>を参照。</details></section>
+<section id="u5"><h2>⑤ 返事がなければ、もう一度送る？</h2>
+<p>モコ「受付完了の返事がないから、もう一度送ったよ」　プラ「届かなかったのはお願いと返事のどっち？」</p>
+<p>別の端末に1人分の受付を頼む模擬通信。開始は時刻0。処理時間0、往復は片道の2倍。各送信から5単位で期限切れ、再送は最大1回。要求IDはどちらもR1。重複排除が有効なら受信側が処理済みIDを記憶し、再加算せず応答する。</p>
+<label>片道の遅延 <select id="delay"><option>1</option><option>3</option></select></label>
+<label>障害 <select id="fault"><option value="reply">最初の応答だけ消失</option><option value="request">最初の要求だけ消失</option><option value="none">消失なし</option><option value="offline">受信側停止</option></select></label>
+<label><input type="checkbox" id="retry" checked> 期限切れで再送</label>
+<label><input type="checkbox" id="dedup"> 同じIDを重複排除</label>
+<div id="net"></div>
+<p>期限後も配送中のメッセージは消えない。再送待ちの間に最初の応答が届けば確認済みとし、最後の期限を過ぎた応答は無視する。表には送信側から見えない受信側の状態も示す。</p>
+<button id="keep">この条件の最終結果を記録</button> <button id="clear">比較記録を消す</button><ul id="records"></ul>
+<details><summary>検算と課題</summary>片道1で初回応答が消失すると、再送なしでは時刻5で成否不明でも受付済み。再送すると時刻7に確認できるが、重複排除なしでは2人になる。初回要求の消失なら再送で1人。片道3で消失なしでも最初の返事は時刻6となり、再送分が後で届く。受信側停止なら再送しても0人。通信障害と端末停止を、返事がないだけで見分けられるだろうか。</details>
+<p><a href="https://kubohiroya.github.io/turbowarp-plus-guides-events/network/">上映会の案内所</a>では実際の通信も試せる。今回の表は決めた順序でメッセージを処理するモデルで、ネットワークの実測ではない。</p></section>
+<section id="editor"><h2>Editorで二つの失敗を比べる</h2>
+<a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fsystems%2Fcounter.sb3">受付作品を開く</a>　<a href="systems/counter.sb3" download>SB3を保存</a>
+<p>「実行画面を開く」から緑の旗、次に数字キー1〜4を一つずつ押す。1は競合、2は排他、3は応答消失後の再送、4は同じIDの重複排除。各回0から開始する。1と2は別の2人、3と4は同じ1人の要求。操作履歴のどの行で差が生じたかを説明する。3と4は片道1・初回応答消失・再送ありの例に固定している。</p></section>
+<section><h2>先生へ　課題・評価・実験の限界</h2>
+<p>各時は予想10分、1手ずつ操作20分、条件変更10分、説明10分。各2点。記録と検算で1点、理由とモデルの限界を述べてもう1点。測れない端末では④をペアで共有し、本人の測定と区別する。</p>
+<ol><li>AR　Rとメモリの変化を区別する。命令は4ビット値の教材用で実CPUの命令形式や並行実行を省略。命令の拡張は状態設計講座と連携。</li>
+<li>AR・SF・OS　平均時間とページ不在を検算する。実機の多段キャッシュ、アドレス変換の高速化、書き戻しは未モデル化。モデルの改訂は本実習で担当。</li>
+<li>OS　初回応答と切替回数、更新消失の原因を説明する。優先度や実OSの切替・排他を直接操作しない。固定順の再現は本実習で担当。</li>
+<li>PD　計算結果と計測条件を示す。時間の大小だけで採点しない。ブラウザーのWorker実測は本実習、Editorの並列計算ブロックはturbowarp-parallelで担当。</li>
+<li>PD・NC　遅延、障害、再送の有無を一つずつ変え、送信回数・確認時刻・受付数で比較する。ID記録の消失や再起動は扱わず、常に一度だけ処理できる保証はない。障害の模擬は本実習、端末間通信はイベント講座の案内所と連携。</li></ol>
+<p>比較記録は再読み込みで消える。<a href="sheet.html">実験シート</a>やノートに「条件・予想・履歴・実測か模擬か・説明」を残す。</p></section>
+</main><script type="module" src="systems/lab.mjs"></script></body></html>

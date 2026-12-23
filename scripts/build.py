@@ -157,7 +157,7 @@ def write_json(file,value):
     file.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
 terms=[line.split('\t') for line in (story/'diagram-terms.tsv').read_text().splitlines()]
 assert len(terms)==len(rows)
-catalog['extras']=[dict(label='実験シート',href='sheet.html')]
+catalog['extras']=[dict(label='実験シート',href='sheet.html'),dict(label='システム実験室',href='systems.html')]
 catalog['externalGlossary']=True
 for n,(title,goal,act,q,rubric,device) in enumerate(rows,1):
     unit=f'{n:02}'

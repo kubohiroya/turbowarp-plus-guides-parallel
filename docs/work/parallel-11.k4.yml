@@ -190,8 +190,8 @@
           "waitFor": "advance",
           "figure": {
             "asset": "schedule",
-            "caption": "処理系の影響を比べる",
-            "alt": "AssemblyScript → 事前に変換 → Wasmを実行"
+            "caption": "初回と2回目で、含まれる時間が違う",
+            "alt": "AssemblyScriptは実行の前にWasmへ変換しておく。測る時間には、初回は起動と読込、送る、計算、返すが含まれる。Workerを使い続ければ2回目は起動と読込が不要だが、作り直せば毎回必要。"
           }
         }
       },
@@ -280,6 +280,35 @@
             "moko"
           ],
           "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "分け方を変えて比べよう。ここの dynamic を static に、次の wasm-dynamic を wasm-static に変えてね。",
+          "waitFor": "advance",
+          "anchor": "parallel-11-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n5",
+            "input": "MODE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "画素一致はyes。言葉や分け方を変えても、答えは同じだ。でも変数の名前は「dynamic ms」のまま。記録するときは、変えた条件も書かないと取り違えるね。",
+          "waitFor": "advance",
+          "anchor": "parallel-11-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "二つの方式が static と wasm-static で赤い枠。画素一致はyes。変数名は dynamic ms、wasm-dynamic ms のまま。",
+            "caption": "どちらも static にした後"
+          }
         }
       },
       {
@@ -400,6 +429,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-11-1.svg"
     }
   },
   "actors": {

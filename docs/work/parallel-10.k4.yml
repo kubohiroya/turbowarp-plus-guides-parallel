@@ -190,8 +190,8 @@
           "waitFor": "advance",
           "figure": {
             "asset": "schedule",
-            "caption": "部分和を集約する",
-            "alt": "終了 − 開始 → 4個の部分和 → 行数の合計"
+            "caption": "帯ごとに求めて、一つに集める",
+            "alt": "4番21行、2番20行、3番20行、1番20行の順に届いた部分の結果を足し、合計81行にする。足す順番は自由だが、番号が一度ずつ現れたかも確かめる。"
           }
         }
       },
@@ -280,6 +280,32 @@
             "moko"
           ],
           "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "コードを下へスクロールすると、「担当行数」に追加するブロックが四つあるよ。最後の end と start の番号1を、二つとも2に変えたら、合計はどうなる？",
+          "waitFor": "advance",
+          "anchor": "parallel-10-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": "code.workspace"
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "えっ、合計は81のまま！ 1番が抜けて2番を二回足したのに、どちらも20行だから気づけない。合計だけでなく、番号が一度ずつあるかも確かめないとね。",
+          "waitFor": "advance",
+          "anchor": "parallel-10-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "最後の end と start の番号が2になり、赤い枠。担当行数は21、20、20、20、行の合計は81で、正しいときと同じ。",
+            "caption": "1番の代わりに2番を足した場合"
+          }
         }
       },
       {
@@ -400,6 +426,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-10-1.svg"
     }
   },
   "actors": {

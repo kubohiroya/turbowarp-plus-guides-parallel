@@ -191,8 +191,8 @@
           "waitFor": "advance",
           "figure": {
             "asset": "schedule",
-            "caption": "所有権の移転を理解する",
-            "alt": "送信元 → 所有権を移転 → 受信先"
+            "caption": "複製するか、使う権利を渡すか",
+            "alt": "copyでは送る側と受け取る側の両方が画像データを持つ。transferでは受け取る側へ移り、送る側では使えなくなる。画像の大きさは同じ。"
           }
         }
       },
@@ -281,6 +281,35 @@
             "moko"
           ],
           "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "SIZE を320から640へ、2倍にしよう。基準、copy、dynamic の三か所とも変えてね。",
+          "waitFor": "advance",
+          "anchor": "parallel-09-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n11",
+            "input": "SIZE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "bytes は1638400。一辺が2倍なら、画素は縦も横も2倍だから、データは4倍になるんだね。前は409600だったよ。",
+          "waitFor": "advance",
+          "anchor": "parallel-09-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "三つの SIZE が640で赤い枠。bytesは1638400。",
+            "caption": "三つとも640にした後"
+          }
         }
       },
       {
@@ -401,6 +430,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-09-1.svg"
     }
   },
   "actors": {

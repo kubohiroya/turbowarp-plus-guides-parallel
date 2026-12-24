@@ -74,6 +74,20 @@
           "id": "u12-practice-1",
           "actor": "moko",
           "text": "画面の speedup はその回の比率だね。半分が一人でしかできないなら？"
+        },
+        {
+          "id": "parallel-12-guide-1-ask",
+          "actor": "pura",
+          "text": "最後の dynamic の人数を、4から8に増やそう。8倍速くなるかな？",
+          "point": {
+            "block": "n13",
+            "input": "COUNT"
+          }
+        },
+        {
+          "id": "parallel-12-guide-1-result",
+          "actor": "moko",
+          "text": "この測定例では、speedup は8にぜんぜん届かない。efficiency は speedup を8人で割った数だよ。準備や受け渡しもあるし、端末が同時に動かせる数にも限りがあるんだね。"
         }
       ]
     },

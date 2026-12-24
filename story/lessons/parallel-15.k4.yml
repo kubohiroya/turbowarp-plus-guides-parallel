@@ -112,7 +112,7 @@
       {
         "Moko.say": {
           "anchor": "u15-motivation-2",
-          "text": "私は動かしながら見たい。最大間隔を短くしたいな。",
+          "text": "ぼくは動かしながら見たい。最大間隔を短くしたいな。",
           "styles": [
             "moko"
           ],
@@ -191,8 +191,8 @@
           "waitFor": "advance",
           "figure": {
             "asset": "schedule",
-            "caption": "目的に合う方式を提案する",
-            "alt": "正しさを照合 → 応答性と時間 → 理由を発表"
+            "caption": "大切な条件から、方式を選ぶ",
+            "alt": "まず画像が基準と一致するか確かめる。教室で動かす作品は操作のしやすさを最大間隔frameで、提出用の一枚絵は完成までの時間を総時間msで比べる。同じ入力で3回測り中央値を使う。"
           }
         }
       },
@@ -281,6 +281,35 @@
             "moko"
           ],
           "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "作戦を比べるときは、変えるのは一つだけ。dynamic の行数を、ここで10から40に変えてみよう。",
+          "waitFor": "advance",
+          "anchor": "parallel-15-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n9",
+            "input": "ROWS"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "tasks は32件から8件に減って、画素一致はyes。SIZE も iterations もそのままだから、時間の差は「渡し方」のせいだと考えられるね。あと2回測って、中央の値で比べよう。",
+          "waitFor": "advance",
+          "anchor": "parallel-15-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "dynamicの行数が40で赤い枠。tasksは8、画素一致はyes。",
+            "caption": "行数だけを40に変えた後"
+          }
         }
       },
       {
@@ -401,6 +430,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-15-1.svg"
     }
   },
   "actors": {

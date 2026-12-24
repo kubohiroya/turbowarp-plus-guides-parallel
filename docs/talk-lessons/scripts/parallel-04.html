@@ -191,8 +191,8 @@
 <span class="ln" id="L191">191</span>          &quot;waitFor&quot;: &quot;advance&quot;,
 <span class="ln" id="L192">192</span>          &quot;figure&quot;: {
 <span class="ln" id="L193">193</span>            &quot;asset&quot;: &quot;schedule&quot;,
-<span class="ln" id="L194">194</span>            &quot;caption&quot;: &quot;画面と計算の役割を分ける&quot;,
-<span class="ln" id="L195">195</span>            &quot;alt&quot;: &quot;計算を依頼 → 別の場所で計算 → 結果を受領&quot;
+<span class="ln" id="L194">194</span>            &quot;caption&quot;: &quot;計算はWorker、画面はメインスレッド&quot;,
+<span class="ln" id="L195">195</span>            &quot;alt&quot;: &quot;メインスレッドがWorkerに計算を依頼し、計算中も描画を続け、終わったら結果を受け取る時間の帯。&quot;
 <span class="ln" id="L196">196</span>          }
 <span class="ln" id="L197">197</span>        }
 </div><span class="ln" id="L198">198</span>      },

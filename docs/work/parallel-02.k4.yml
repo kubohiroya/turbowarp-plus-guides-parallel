@@ -191,8 +191,8 @@
           "waitFor": "advance",
           "figure": {
             "asset": "schedule",
-            "caption": "所要時間と応答性を分ける",
-            "alt": "時計を表示 → 全画素を計算 → 次の表示"
+            "caption": "計算している間は、描き直せない",
+            "alt": "メインスレッドの時間の帯。描画のあとに長い計算が入り、終わるまで次の描画ができない。描画と描画の間が最大間隔frame。"
           }
         }
       },
@@ -281,6 +281,35 @@
             "moko"
           ],
           "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "計算の上限はここ。最初の「基準」と、この「main」の1024を、両方とも256に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "parallel-02-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n7",
+            "input": "ITER"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "main ms と frame が、ほとんど同じ長さになっている。計算している間ずっと描き直せないから、計算が長いほど、時計も長く止まるんだ。",
+          "waitFor": "advance",
+          "anchor": "parallel-02-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "基準とmainの iterations が256で赤い枠。main ms と frame がほぼ同じ値。",
+            "caption": "両方の上限を256にした後"
+          }
         }
       },
       {
@@ -401,6 +430,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-02-1.svg"
     }
   },
   "actors": {

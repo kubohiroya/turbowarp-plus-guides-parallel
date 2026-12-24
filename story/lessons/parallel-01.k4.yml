@@ -314,6 +314,32 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "Bの速さを変えてみよう。スプライトの一覧で「B」を選んで、「0.2秒待つ」を0.4に変えたら、「実習スタートを送る」をクリックしてね。",
+          "waitFor": "advance",
+          "anchor": "parallel-01-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": "sprite.list"
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "Aが着いたとき、Bはまだ途中。待ち時間が2倍だから、同じ12歩でも時間も2倍だね。Bが待っている間も、Aは止まらなかったよ。",
+          "waitFor": "advance",
+          "anchor": "parallel-01-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「0.4秒待つ」が赤い枠。上のAは右の線に着き、下のBは半分くらいの所にいる。",
+            "caption": "Bの待ち時間を2倍にした後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -441,6 +467,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-01-1.svg"
     }
   },
   "actors": {

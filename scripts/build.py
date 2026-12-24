@@ -6,6 +6,7 @@ from copy import deepcopy
 from urllib.parse import quote
 import sys, csv, json, shutil, yaml
 from practice import project
+from course_figures import FIGURES
 
 root=Path(__file__).resolve().parents[1]
 out=root/'docs'
@@ -48,20 +49,14 @@ gpu_notes="""<aside><h3>GPUが使えないときの資料</h3>
 
 def conversation(n,title,goal,question):
     if n==1:return lesson
-    unit,ask,answer,l,m,r,predict,experiment,watch,solution,retry=dialogue[n-2]
+    unit,ask,answer,_l,_m,_r,predict,experiment,watch,solution,retry=dialogue[n-2]
     assert int(unit)==n
     book=deepcopy(lesson)
     book['variables'].update(title=title,summary=goal)
     book['assets']['schedule']['file']=f'figures/{unit}.svg'
     fig=f'{unit}.svg'
-    caption=' → '.join((l,m,r))
-    svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="136" viewBox="0 0 600 136" font-family="sans-serif"><rect width="600" height="136" rx="12" fill="#eff7fc"/>'
-    svg+=f'<text x="20" y="32" font-size="17" fill="#183447">{escape(goal)}</text>'
-    for i,(label,color) in enumerate(zip([l,m,r],['#2057a0','#09695c','#183447'])):
-        x=12+i*200
-        svg+=f'<rect x="{x}" y="54" width="176" height="55" rx="8" fill="{color}"/><text x="{x+88}" y="88" text-anchor="middle" font-size="17" fill="white">{escape(label)}</text>'
-        if i<2: svg+=f'<text x="{x+180}" y="87" font-size="16" fill="#183447">→</text>'
-    (target/fig).write_text(svg+'</svg>')
+    _,caption,alt,svg=FIGURES[unit]
+    (target/fig).write_text(svg)
     exchange=[[(1,ask),(0,question),(1,predict)],[(0,answer)],[(0,experiment),(1,watch)],[(0,solution),(1,retry)]]
     for i,key in enumerate(keys):
         actions=book['scenes'][key][:5]
@@ -69,7 +64,7 @@ def conversation(n,title,goal,question):
             who=['Pura','Moko'][speaker]
             data=dict(anchor=f'u{unit}-{key}-{j}',text=text,styles=[who.lower()],waitFor='advance')
             if i==1:
-                data['figure']=dict(asset='schedule',caption=goal,alt=caption)
+                data['figure']=dict(asset='schedule',caption=caption,alt=alt)
                 head,_,tail=text.partition('。')
                 data['text']=[dict(span=dict(style='keyword',text=head+'。'))]+([tail] if tail else [])
             actions.append({who+'.say':data})

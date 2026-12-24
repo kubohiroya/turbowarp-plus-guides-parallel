@@ -190,8 +190,8 @@
           "waitFor": "advance",
           "figure": {
             "asset": "schedule",
-            "caption": "分割幅を選ぶ",
-            "alt": "未処理の帯 → 空いた担当 → 完了・再取得"
+            "caption": "空いた人が、次の帯を受け取る",
+            "alt": "8本の帯を3人のWorkerに渡す例。最初に1、2、3番を配り、終わった人から順に次の帯を受け取るので、終わる時刻がそろいやすい。帯ごとに受け渡しの時間がかかる。"
           }
         }
       },
@@ -280,6 +280,35 @@
             "moko"
           ],
           "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "一度に渡す行数を、dynamic のここで10から100に変えよう。static は比べる相手だから、そのままだよ。",
+          "waitFor": "advance",
+          "anchor": "parallel-08-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n9",
+            "input": "ROWS"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "800行を100行ずつで、tasks は8件になった。受け渡しは減るけれど、1件が重くなるから、最後の一人を待つ時間も出やすいね。",
+          "waitFor": "advance",
+          "anchor": "parallel-08-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "dynamicの行数が100で赤い枠。tasksは8、画素一致はyes。",
+            "caption": "100行ずつ渡した後"
+          }
         }
       },
       {
@@ -400,6 +429,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-08-1.svg"
     }
   },
   "actors": {

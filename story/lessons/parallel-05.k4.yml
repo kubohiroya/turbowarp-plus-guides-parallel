@@ -284,6 +284,34 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "取り消すのが遅れたら、どうなるかな？ この「取り消す」のすぐ上に「1秒待つ」を入れてみよう。",
+          "waitFor": "advance",
+          "anchor": "parallel-05-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n8"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "取消結果が cancelled ではなく done になった。取り消す前に終わっていたんだ。取消IDと再投入IDは違うから、どちらの返事かは番号で見分けられるね。",
+          "waitFor": "advance",
+          "anchor": "parallel-05-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「1秒待つ」が取り消しの上に足されて赤い枠。取消IDは2、取消結果はdone、再投入IDは3。",
+            "caption": "取り消す前に1秒待つようにした後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -401,6 +429,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-05-1.svg"
     }
   },
   "actors": {

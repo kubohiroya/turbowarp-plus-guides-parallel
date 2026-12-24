@@ -283,6 +283,35 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "重い点を早めに打ち切ってみよう。基準とここの iterations を、両方とも512から64に変えてね。",
+          "waitFor": "advance",
+          "anchor": "parallel-07-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n5",
+            "input": "ITER"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "4件のままで、画素一致もyes。上限を下げたから、重い点に使う計算が減ったはず。「並列処理の記録」で、4本の帯の長さがそろったか見てみるね。",
+          "waitFor": "advance",
+          "anchor": "parallel-07-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "基準とstaticの iterations が64で赤い枠。tasksは4、画素一致はyes。",
+            "caption": "反復の上限を64にした後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -400,6 +429,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-07-1.svg"
     }
   },
   "actors": {

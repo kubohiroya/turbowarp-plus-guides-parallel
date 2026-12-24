@@ -74,6 +74,20 @@
           "id": "u09-practice-1",
           "actor": "moko",
           "text": "転送しても絵の大きさは変わらないね。往復計は通信だけの時間かな。"
+        },
+        {
+          "id": "parallel-09-guide-1-ask",
+          "actor": "pura",
+          "text": "SIZE を320から640へ、2倍にしよう。基準、copy、dynamic の三か所とも変えてね。",
+          "point": {
+            "block": "n11",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-09-guide-1-result",
+          "actor": "moko",
+          "text": "bytes は1638400。一辺が2倍なら、画素は縦も横も2倍だから、データは4倍になるんだね。前は409600だったよ。"
         }
       ]
     },

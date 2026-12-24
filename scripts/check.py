@@ -28,6 +28,20 @@ def check_path(page):
                     11: 'WebAssembly', 13: 'WebGPU', 14: 'WebGPU'}.get(n, 'Web Worker')
         assert expected in card['values'][-1], unit
 
+# 操作を頼む台詞は実在のブロックを指し、直後の台詞が結果の図を見せる。
+guide=json.loads((root/'story/guide.json').read_text())
+for ident,steps in guide.items():
+    book=json.loads((root/f'story/lessons/{ident}.k4.yml').read_text())
+    says=[v for a in book['scenes']['practice'] for k,v in a.items() if k.endswith('.say')]
+    with ZipFile(out/f'talk-lessons/{ident}.sb3') as z:
+        blocks={k:b for t in json.loads(z.read('project.json'))['targets'] for k,b in t['blocks'].items()}
+    for i,step in enumerate(steps,1):
+        at=next(n for n,v in enumerate(says) if v['anchor']==f'{ident}-guide-{i}-ask')
+        ask,result=says[at:at+2]
+        assert (ask['text'],result['text'])==(step['ask'],step['see']),ident
+        if isinstance(ask['point'],dict):assert blocks[ask['point']['block']]['opcode']==step['point']['block'],ident
+        svg=(root/'story/lessons'/book['assets'][result['figure']['asset']]['file']).read_text()
+        assert f"<title>{step['figure']['title']}</title>" in svg,(ident,'npm run figures:guide')
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM'),args=['--no-sandbox'])
     page=b.new_page()

@@ -283,6 +283,32 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "コードを下へスクロールすると、「担当行数」に追加するブロックが四つあるよ。最後の end と start の番号1を、二つとも2に変えたら、合計はどうなる？",
+          "waitFor": "advance",
+          "anchor": "parallel-10-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": "code.workspace"
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "えっ、合計は81のまま！ 1番が抜けて2番を二回足したのに、どちらも20行だから気づけない。合計だけでなく、番号が一度ずつあるかも確かめないとね。",
+          "waitFor": "advance",
+          "anchor": "parallel-10-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "最後の end と start の番号が2になり、赤い枠。担当行数は21、20、20、20、行の合計は81で、正しいときと同じ。",
+            "caption": "1番の代わりに2番を足した場合"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -400,6 +426,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-10-1.svg"
     }
   },
   "actors": {

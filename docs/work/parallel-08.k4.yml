@@ -283,6 +283,35 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "一度に渡す行数を、dynamic のここで10から100に変えよう。static は比べる相手だから、そのままだよ。",
+          "waitFor": "advance",
+          "anchor": "parallel-08-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n9",
+            "input": "ROWS"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "800行を100行ずつで、tasks は8件になった。受け渡しは減るけれど、1件が重くなるから、最後の一人を待つ時間も出やすいね。",
+          "waitFor": "advance",
+          "anchor": "parallel-08-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "dynamicの行数が100で赤い枠。tasksは8、画素一致はyes。",
+            "caption": "100行ずつ渡した後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -400,6 +429,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-08-1.svg"
     }
   },
   "actors": {

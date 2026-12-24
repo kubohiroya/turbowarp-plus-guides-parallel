@@ -284,6 +284,35 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "大きさをここで256から128に変えよう。基準のほうも、忘れずに同じ128にしてね。",
+          "waitFor": "advance",
+          "anchor": "parallel-03-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n7",
+            "input": "SIZE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "絵は一致したけれど、yield の総時間は基準よりずっと長い。一行ごとに再開を待つからだね。早く終わるかと、画面が動くかは、別々に見よう。",
+          "waitFor": "advance",
+          "anchor": "parallel-03-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "基準とyieldの SIZE が128で赤い枠。画素一致はyes、yield ms は基準 ms より長い。",
+            "caption": "両方の大きさを128にした後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -401,6 +430,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-03-1.svg"
     }
   },
   "actors": {

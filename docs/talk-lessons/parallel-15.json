@@ -74,6 +74,20 @@
           "id": "u15-practice-1",
           "actor": "moko",
           "text": "同じ端末でよくても、別の端末では順番が変わりそう。"
+        },
+        {
+          "id": "parallel-15-guide-1-ask",
+          "actor": "pura",
+          "text": "作戦を比べるときは、変えるのは一つだけ。dynamic の行数を、ここで10から40に変えてみよう。",
+          "point": {
+            "block": "n9",
+            "input": "ROWS"
+          }
+        },
+        {
+          "id": "parallel-15-guide-1-result",
+          "actor": "moko",
+          "text": "tasks は32件から8件に減って、画素一致はyes。SIZE も iterations もそのままだから、時間の差は「渡し方」のせいだと考えられるね。あと2回測って、中央の値で比べよう。"
         }
       ]
     },

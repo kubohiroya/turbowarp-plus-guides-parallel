@@ -284,6 +284,35 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "作戦を比べるときは、変えるのは一つだけ。dynamic の行数を、ここで10から40に変えてみよう。",
+          "waitFor": "advance",
+          "anchor": "parallel-15-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n9",
+            "input": "ROWS"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "tasks は32件から8件に減って、画素一致はyes。SIZE も iterations もそのままだから、時間の差は「渡し方」のせいだと考えられるね。あと2回測って、中央の値で比べよう。",
+          "waitFor": "advance",
+          "anchor": "parallel-15-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "dynamicの行数が40で赤い枠。tasksは8、画素一致はyes。",
+            "caption": "行数だけを40に変えた後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -401,6 +430,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-15-1.svg"
     }
   },
   "actors": {

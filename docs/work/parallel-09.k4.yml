@@ -284,6 +284,35 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "SIZE を320から640へ、2倍にしよう。基準、copy、dynamic の三か所とも変えてね。",
+          "waitFor": "advance",
+          "anchor": "parallel-09-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n11",
+            "input": "SIZE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "bytes は1638400。一辺が2倍なら、画素は縦も横も2倍だから、データは4倍になるんだね。前は409600だったよ。",
+          "waitFor": "advance",
+          "anchor": "parallel-09-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "三つの SIZE が640で赤い枠。bytesは1638400。",
+            "caption": "三つとも640にした後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -401,6 +430,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-09-1.svg"
     }
   },
   "actors": {

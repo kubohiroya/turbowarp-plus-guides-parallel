@@ -284,6 +284,35 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "83行にしたら、4人でどう分ける？ 基準とここの SIZE を、両方とも83に変えて確かめよう。",
+          "waitFor": "advance",
+          "anchor": "parallel-06-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n5",
+            "input": "SIZE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "仕事は4件で、画素一致もyes。境界は0、20、41、62、83だから、20行が一人、21行が三人。割り切れなくても、抜けも重なりもないね。",
+          "waitFor": "advance",
+          "anchor": "parallel-06-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "基準とstaticの SIZE が83で赤い枠。tasksは4、画素一致はyes。",
+            "caption": "83行を4人で分けた結果"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -401,6 +430,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-06-1.svg"
     }
   },
   "actors": {

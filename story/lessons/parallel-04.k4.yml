@@ -284,6 +284,35 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "Workerに一度に渡す行数はここ。band の10を40に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "parallel-04-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n7",
+            "input": "ROWS"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "画素一致はyesのまま。渡す量を変えても、できる絵は同じ。変わるのは、頼む回数とかかる時間だね。",
+          "waitFor": "advance",
+          "anchor": "parallel-04-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "dynamicの行数が40で赤い枠。画素一致はyes。",
+            "caption": "渡す行数を40にした後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -401,6 +430,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-04-1.svg"
     }
   },
   "actors": {

@@ -74,6 +74,20 @@
           "id": "u02-practice-1",
           "actor": "moko",
           "text": "時計の数字と frame を見るね。frame は更新の最大間隔の目安だね。"
+        },
+        {
+          "id": "parallel-02-guide-1-ask",
+          "actor": "pura",
+          "text": "計算の上限はここ。最初の「基準」と、この「main」の1024を、両方とも256に変えて実行しよう。",
+          "point": {
+            "block": "n7",
+            "input": "ITER"
+          }
+        },
+        {
+          "id": "parallel-02-guide-1-result",
+          "actor": "moko",
+          "text": "main ms と frame が、ほとんど同じ長さになっている。計算している間ずっと描き直せないから、計算が長いほど、時計も長く止まるんだ。"
         }
       ]
     },

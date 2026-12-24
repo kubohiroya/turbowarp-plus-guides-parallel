@@ -74,6 +74,20 @@
           "id": "u08-practice-1",
           "actor": "moko",
           "text": "800行を10行ずつにすれば80件だね。何件が一番速いかな。"
+        },
+        {
+          "id": "parallel-08-guide-1-ask",
+          "actor": "pura",
+          "text": "一度に渡す行数を、dynamic のここで10から100に変えよう。static は比べる相手だから、そのままだよ。",
+          "point": {
+            "block": "n9",
+            "input": "ROWS"
+          }
+        },
+        {
+          "id": "parallel-08-guide-1-result",
+          "actor": "moko",
+          "text": "800行を100行ずつで、tasks は8件になった。受け渡しは減るけれど、1件が重くなるから、最後の一人を待つ時間も出やすいね。"
         }
       ]
     },

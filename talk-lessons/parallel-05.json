@@ -74,6 +74,19 @@
           "id": "u05-practice-1",
           "actor": "moko",
           "text": "取消IDと再投入IDは違うかな。取消結果が done になる場合もある？"
+        },
+        {
+          "id": "parallel-05-guide-1-ask",
+          "actor": "pura",
+          "text": "取り消すのが遅れたら、どうなるかな？ この「取り消す」のすぐ上に「1秒待つ」を入れてみよう。",
+          "point": {
+            "block": "n8"
+          }
+        },
+        {
+          "id": "parallel-05-guide-1-result",
+          "actor": "moko",
+          "text": "取消結果が cancelled ではなく done になった。取り消す前に終わっていたんだ。取消IDと再投入IDは違うから、どちらの返事かは番号で見分けられるね。"
         }
       ]
     },

@@ -37,13 +37,13 @@
     "story/lessons/parallel-15.presentation.json": "cfb778818fd6c3fd5ec4bfe099fa637a3c1c3fa7745eac4ae4325ce898e6d5f0"
   },
   "files": {
-    "docs/index.html": "5b68cf718de80590bbb512b950ddb47fdc3f9870fb0960e15361080a3613e300",
-    "docs/talk-lessons/index.html": "1069bc8869c56864b0dddc4703f9adbd919ce482e86ed21622ed9fc2fad877c5",
-    "docs/learning-path.html": "8996ef53a00a87a64fb7e29d8c1db11f903b27c30771497c892482a354578b84",
-    "docs/practice-guide.html": "9c4c5fe8d6a2c7bd9f197f0c43db841baa4c50546ff5091784b85c98f380432a",
-    "docs/glossary.html": "7b3ef2320d182d1002d892762f75395bec069ebe9053edabd3d1be48a9ba7a6c",
-    "docs/sheet.html": "d07787bb25d867ffeadd22ca7188698cdfb7c6e313efcd2b940dfaf12ef9fed8",
-    "docs/systems.html": "a6035aa008a4278f6ab7ba83e554b3923838f708f921fe8e822c7ef7f591bb8d",
+    "docs/index.html": "84fc4168962debbd7c6b2e4e360e1815713e2e880748198157fcdfbbf2263cdb",
+    "docs/talk-lessons/index.html": "b30dfbab28c284347af3b0bc18d45461d9f19869659ea9185449067b748eeb60",
+    "docs/learning-path.html": "98990e8ea5847f6700f906d092ca6c5920eb2e34ff47b73b3f5700981b4a7627",
+    "docs/practice-guide.html": "e335cab718db4e124f65d3b41912011c187d9af6cd9125dbf572c79226af15d6",
+    "docs/glossary.html": "9b314bd52f082f0239d636999f632e2b91b5a22ddef64626dd87cb144cdfff5a",
+    "docs/sheet.html": "db3065ac44c752a378f838fc3e66d9bdf9dde85e9242798bd1cf7164f07d2eef",
+    "docs/systems.html": "3f62e3296b7a5a3faa2b31e2f6a0819ebbabe6ce60cf90b2d4220868281ea683",
     "docs/talk-lessons/parallel-01.json": "35c074b45fc9fb935a95828e98b5728e46f1e9372948b005f286ff0e499e4714",
     "docs/talk-lessons/parallel-02.json": "c73e2c8579131e382526838be5c40e73cae1721da803f7b628ca900bf07feb88",
     "docs/talk-lessons/parallel-03.json": "cfad1c14357893ce2aab8cd80b2796853f8c12f870a91572d2dd3a589a31a8e8",
@@ -62,7 +62,7 @@
   },
   "template": {
     "name": "@kubohiroya/turbowarp-plus-guides-template",
-    "version": "0.5.0",
-    "integrity": "sha512-RZEA8hl9sAUYlHvb8f6Fi+T0TLF0g6s/HbhxtjrPetyIWIoZbGOOFwOVAbTF+12zNiT3MIU4nskhSxC8wn8r7A=="
+    "version": "0.5.2",
+    "integrity": "sha512-8+fCeZ1sYOpt5aLfGiszeGDeNl3Gu3ib4FzvQZCojA7VcGZ0KcrPepl9J0cLsz2vX+XnvGrW4kSPYIZobprYqg=="
   }
 }

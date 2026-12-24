@@ -1,8 +1,10 @@
 from pathlib import Path
 import os, json
+from zipfile import ZipFile
 from verify import verify
 from playwright.sync_api import sync_playwright
-out=Path(__file__).resolve().parents[1]/'docs'
+root=Path(__file__).resolve().parents[1]
+out=root/'docs'
 verify(out)
 def check_path(page):
     for part in range(1, 4):

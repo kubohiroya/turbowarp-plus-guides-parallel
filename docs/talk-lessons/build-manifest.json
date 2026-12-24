@@ -33,12 +33,12 @@
     "story/lessons/parallel-13.presentation.json": "9a2391bd14e43f5ba09c89402c7bf9b30b1d67991be8b9220f4ca88636bfb183",
     "story/lessons/parallel-14.k4.yml": "0ae45af00251b4cf1dc2f495fa6779314b7f6e78659b9e97e30eb5d9b74a7e9c",
     "story/lessons/parallel-14.presentation.json": "ad2032210441e81cbd68cb7b1d40db9b6a4b5536743b00f8cd5bffeffd14824b",
-    "story/lessons/parallel-15.k4.yml": "d3f9cea04b256727dfcfb8232f709396ef46241eab955e4539f3788212b5c533",
+    "story/lessons/parallel-15.k4.yml": "2252548c542948d7e149d796d941cf7f9ac117d4f8e4358ffdd279b38bb6dc9a",
     "story/lessons/parallel-15.presentation.json": "cfb778818fd6c3fd5ec4bfe099fa637a3c1c3fa7745eac4ae4325ce898e6d5f0"
   },
   "files": {
     "docs/index.html": "5b68cf718de80590bbb512b950ddb47fdc3f9870fb0960e15361080a3613e300",
-    "docs/talk-lessons/index.html": "6a9917b91aa0a7e60d4a4d985fd9e140666bf48526a4bb73d3ec4bbd72d2e3b4",
+    "docs/talk-lessons/index.html": "e8f9d88bed651daf524e1672fb74c0c329817c420c34169377072d25a98b9427",
     "docs/learning-path.html": "8996ef53a00a87a64fb7e29d8c1db11f903b27c30771497c892482a354578b84",
     "docs/practice-guide.html": "9c4c5fe8d6a2c7bd9f197f0c43db841baa4c50546ff5091784b85c98f380432a",
     "docs/glossary.html": "7b3ef2320d182d1002d892762f75395bec069ebe9053edabd3d1be48a9ba7a6c",
@@ -58,7 +58,7 @@
     "docs/talk-lessons/parallel-12.json": "0c759ca515b81541e9f18e0023b8da75d6cd0a0f1c837ba559d7abab7a5c5075",
     "docs/talk-lessons/parallel-13.json": "37207a8b83a98aad7819df5c85d088ebc2e24409e064b9c1140fce29945a57d1",
     "docs/talk-lessons/parallel-14.json": "66e1e66d51128d572c9e68f2db6b03f9190419daee62bfb5db2351bb4c1713bf",
-    "docs/talk-lessons/parallel-15.json": "f833bd4d5989dd8eb005146af7cdeda56598c5d911682180878f353483d5ff32"
+    "docs/talk-lessons/parallel-15.json": "6c2be59b1ed8587bf122929a2ff112b7b3ef795f7ea05cfca55ed8f11256c38b"
   },
   "template": {
     "name": "@kubohiroya/turbowarp-plus-guides-template",

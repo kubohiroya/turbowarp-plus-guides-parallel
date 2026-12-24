@@ -258,10 +258,10 @@
     },
     {
       "filename": "parallel-15-4.0.sb3",
-      "bytes": 117775,
-      "sha256": "27aed44292bcc3940f9a082c26eb8bbb24e45397ff91af4ca8d1ac04b2a7fd56",
+      "bytes": 117808,
+      "sha256": "0791b1a545bd7a42f45c6f80f2efb4723049b1aee60f5e7bdc5be8044ae57597",
       "source": "story/lessons/parallel-15.k4.yml",
-      "sourceSha256": "d3f9cea04b256727dfcfb8232f709396ef46241eab955e4539f3788212b5c533",
+      "sourceSha256": "2252548c542948d7e149d796d941cf7f9ac117d4f8e4358ffdd279b38bb6dc9a",
       "sections": 4,
       "speeches": 9,
       "targets": [

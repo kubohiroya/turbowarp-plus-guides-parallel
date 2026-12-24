@@ -27,7 +27,7 @@ def page(path,title,body,base=''):
 <link rel="stylesheet" href="{base}course.css">
 <header><a href="{base}index.html">プラとモコの並列プログラミング</a>
 <nav><a href="{base}learning-path.html">学習パス</a><a href="{base}talk-lessons/index.html">単元一覧</a><a href="{base}sheet.html">実験シート</a></nav></header>
-<main>{body}</main><footer><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">入門講座の専門講座一覧</a>　<a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">ダッシュボードの講座一覧</a></footer></html>''')
+<main>{body}</main><footer><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">ダッシュボードの講座一覧</a></footer></html>''')
 
 parts=['同時に進める','分担して集める','速さの理由を調べる']
 rows=list(csv.reader((story/'course.tsv').read_text().splitlines(),delimiter='\t'))[1:]

@@ -190,8 +190,8 @@
 <span class="ln" id="L190">190</span>          &quot;waitFor&quot;: &quot;advance&quot;,
 <span class="ln" id="L191">191</span>          &quot;figure&quot;: {
 <span class="ln" id="L192">192</span>            &quot;asset&quot;: &quot;schedule&quot;,
-<span class="ln" id="L193">193</span>            &quot;caption&quot;: &quot;処理系の影響を比べる&quot;,
-<span class="ln" id="L194">194</span>            &quot;alt&quot;: &quot;AssemblyScript → 事前に変換 → Wasmを実行&quot;
+<span class="ln" id="L193">193</span>            &quot;caption&quot;: &quot;初回と2回目で、含まれる時間が違う&quot;,
+<span class="ln" id="L194">194</span>            &quot;alt&quot;: &quot;AssemblyScriptは実行の前にWasmへ変換しておく。測る時間には、初回は起動と読込、送る、計算、返すが含まれる。Workerを使い続ければ2回目は起動と読込が不要だが、作り直せば毎回必要。&quot;
 <span class="ln" id="L195">195</span>          }
 <span class="ln" id="L196">196</span>        }
 </div><span class="ln" id="L197">197</span>      },

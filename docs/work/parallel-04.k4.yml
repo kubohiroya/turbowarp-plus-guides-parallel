@@ -191,8 +191,8 @@
           "waitFor": "advance",
           "figure": {
             "asset": "schedule",
-            "caption": "画面と計算の役割を分ける",
-            "alt": "計算を依頼 → 別の場所で計算 → 結果を受領"
+            "caption": "計算はWorker、画面はメインスレッド",
+            "alt": "メインスレッドがWorkerに計算を依頼し、計算中も描画を続け、終わったら結果を受け取る時間の帯。"
           }
         }
       },

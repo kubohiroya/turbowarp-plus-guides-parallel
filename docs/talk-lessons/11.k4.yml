@@ -190,8 +190,8 @@
           "waitFor": "advance",
           "figure": {
             "asset": "schedule",
-            "caption": "処理系の影響を比べる",
-            "alt": "AssemblyScript → 事前に変換 → Wasmを実行"
+            "caption": "初回と2回目で、含まれる時間が違う",
+            "alt": "AssemblyScriptは実行の前にWasmへ変換しておく。測る時間には、初回は起動と読込、送る、計算、返すが含まれる。Workerを使い続ければ2回目は起動と読込が不要だが、作り直せば毎回必要。"
           }
         }
       },

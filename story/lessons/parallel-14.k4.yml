@@ -191,8 +191,8 @@
           "waitFor": "advance",
           "figure": {
             "asset": "schedule",
-            "caption": "転送費用の影響を調べる",
-            "alt": "gpuUpload → gpuCompute → gpuReadback"
+            "caption": "小さい画像では、準備の割合が大きい",
+            "alt": "CPUとGPUの時間の内訳を並べた説明図。GPUには初期化、転送、完了待ちを含む計算、読戻しがある。小さい画像では準備の割合が大きく、大きい画像では計算の差が効きやすい。"
           }
         }
       },

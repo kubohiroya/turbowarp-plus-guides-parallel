@@ -5,6 +5,8 @@ import fs from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {unzipSync,strFromU8} from 'fflate';
 export const readProject=async file=>JSON.parse(strFromU8(unzipSync(await fs.readFile(file))['project.json']));
+/** 変数パネルに出す変数とリスト。 */
+export const panelVariables=async file=>{const state=unzipSync(await fs.readFile(file))['tw-plus/workspace.json'];return state?JSON.parse(strFromU8(state)).slices.variablePanel.variables:[]};
 const order=id=>Number(id.replace(/^\D+/,''));
 const literals=b=>Object.values(b.inputs).map(i=>i[1]).filter(Array.isArray).map(v=>String(v[1]));
 /** {block, field, name, has, nth, sprite}：命令、変数やリストの名前、呼び出すブロック名、書かれた値、何番目（0から）で一つに決める。 */

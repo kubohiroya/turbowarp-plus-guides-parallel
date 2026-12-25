@@ -8,7 +8,7 @@
 import fs from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {unzipSync,zipSync,strToU8} from 'fflate';
-import {readProject,select,edit} from './guide.mjs';
+import {readProject,panelVariables,select,edit} from './guide.mjs';
 import {render} from './block-svg.mjs';
 const {chromium}=await import('playwright').catch(()=>createRequire(import.meta.url)('playwright'));
 const editor=process.env.PLUS_EDITOR_URL||'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
@@ -20,6 +20,10 @@ const wide=s=>[...String(s)].reduce((n,c)=>n+(/[^\x00-\x7f]/.test(c)?1:.6),0);
 const text=(x,y,s,size,opt='')=>`<text x="${x}" y="${y}" font-family="sans-serif" font-size="${size}" fill="#24384a" ${opt}>${esc(s)}</text>`;
 const white=(x,y,s,size)=>`<text x="${x}" y="${y}" font-family="sans-serif" font-size="${size}" fill="#ffffff" text-anchor="middle">${esc(s)}</text>`;
 const round=n=>Math.round(n*10)/10;
+
+const flags='<path d="M12 34 V50 M12 35 C18 31 22 39 29 35 V45 C22 49 18 41 12 45" fill="#4cbf56" stroke="#45993d" stroke-width="2"/><path d="M42 34 h8 l5 5 v7 l-5 5 h-8 l-5 -5 v-7 z" fill="#ec5959"/>';
+// 変数だけの結果は、ステージではなく変数パネル（[x] 変数一覧）の絵にする。
+const panel='<path d="M17 34 H13 V50 H17 M27 34 H31 V50 H27 M19 39 L25 45 M25 39 L19 45" fill="none" stroke="#5a6b7d" stroke-width="2"/>'+text(40,48,'変数一覧',15,'font-weight="bold"');
 
 /** ステージ。変数は上の行、リストはその下に全項目を並べる（実際の表示では長いリストはスクロールする）。 */
 function stageSvg({sprites,monitors,label,backdrop}){
@@ -60,7 +64,7 @@ function stageSvg({sprites,monitors,label,backdrop}){
   }
   s=body+s;
  }
- return {height:height+62,svg:`<g>${text(2,16,label,17,'font-weight="bold"')}<rect x="0" y="26" width="484" height="${height+34}" rx="8" fill="#e5f0ff" stroke="#9fb0bf" stroke-width="2"/><path d="M12 34 V50 M12 35 C18 31 22 39 29 35 V45 C22 49 18 41 12 45" fill="#4cbf56" stroke="#45993d" stroke-width="2"/><path d="M42 34 h8 l5 5 v7 l-5 5 h-8 l-5 -5 v-7 z" fill="#ec5959"/><svg x="2" y="58" width="480" height="${height}" viewBox="0 0 480 ${height}"><rect width="480" height="${height}" fill="#ffffff"/>${s}</svg></g>`};
+ return {height:height+62,svg:`<g>${text(2,16,label,17,'font-weight="bold"')}<rect x="0" y="26" width="484" height="${height+34}" rx="8" fill="#e5f0ff" stroke="#9fb0bf" stroke-width="2"/>${sprites.length?flags:panel}<svg x="2" y="58" width="480" height="${height}" viewBox="0 0 480 ${height}"><rect width="480" height="${height}" fill="#ffffff"/>${s}</svg></g>`};
 }
 // GPUのない端末では GPU=cpu とすると、WGSLの計算をCPUで代わりに実行する（時間はGPUの値にならない）。
 const browser=await chromium.launch({args:['--no-sandbox',...(process.env.GPU==='cpu'?['--enable-unsafe-webgpu','--use-webgpu-adapter=swiftshader']:[])],...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{})});
@@ -72,6 +76,7 @@ try{
  for(const [unit,steps] of Object.entries(guide)){
   if(only.size&&!only.has(unit))continue;
   const {project:path}=JSON.parse(await fs.readFile('story/lessons/'+unit+'.presentation.json','utf8'));
+  const chosen=await panelVariables('docs/'+path);
   for(const [i,{figure}] of steps.entries()){
    if(!figure)continue;
    const name=unit+' '+(i+1),project=await readProject('docs/'+path);
@@ -118,7 +123,7 @@ try{
       const [stage,...rest]=vm.runtime.targets;
       return {label,backdrop:stage.getCostumes()[stage.currentCostume].asset.decodeText(),sprites:rest.filter(t=>t.visible).map(t=>{const c=t.getCostumes()[t.currentCostume];return {name:t.getName(),x:t.x,y:t.y,size:t.size,direction:t.direction,style:t.rotationStyle,center:[c.rotationCenterX/(c.bitmapResolution||1),c.rotationCenterY/(c.bitmapResolution||1)],svg:c.asset.decodeText(),say:t.getCustomState('Scratch.looks')?.text}}),
        monitors:monitors.map(m=>{const owner=rest.find(t=>t.getName()===m.sprite)??stage;const v=owner.variables[m.id]??stage.variables[m.id];const tidy=x=>/^-?\d+\.\d{3,}$/.test(String(x))?Math.round(x*100)/100:x;return {name:v.name,value:Array.isArray(v.value)?v.value.map(tidy):tidy(v.value)}})};
-     },{label:a,monitors:project.monitors.filter(m=>m.visible&&['data_variable','data_listcontents'].includes(m.opcode)).map(m=>({id:m.id,sprite:m.spriteName}))}));
+     },{label:a,monitors:chosen.map(v=>({id:v.id,sprite:v.sprite}))}));
     }else throw Error('Unknown '+op);
     if(!['snap','wait','until'].includes(op))await page.waitForTimeout(120);
    }

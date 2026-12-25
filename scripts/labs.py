@@ -25,6 +25,12 @@ def bundle(target, path):
     assert lock.read_text().strip()==sha
     return url
 
+def panel(monitors):
+    """Show the variables in Plus Editor's variable panel, which leaves the stage uncovered."""
+    chosen=[dict(sprite=m['spriteName'],id=m['id']) for m in monitors]
+    state=dict(version=1,savedAt=0,slices=dict(variablePanel=dict(variables=chosen,open=True)))
+    return 'tw-plus/workspace.json',json.dumps(state,ensure_ascii=False).encode()
+
 def lab(target,n,title,url):
     size={2:400,3:256,6:81,8:800,10:81,13:257,14:128}.get(n,320)
     iterations={2:1024,8:128}.get(n,512)
@@ -68,7 +74,7 @@ def lab(target,n,title,url):
             variables[name]=[name,'']
             monitors.append(dict(id=name,mode='default',opcode='data_variable',
                 params={'VARIABLE':name},spriteName=None,value='',width=0,height=0,
-                x=10,y=56+23*len(monitors),visible=True,sliderMin=0,sliderMax=100,isDiscrete=True))
+                x=10,y=56+23*len(monitors),visible=False,sliderMin=0,sliderMax=100,isDiscrete=True))
         b=add('data_setvariableto',fields={'VARIABLE':[name,name]})
         if field:
             value=report(b,op,ID='last',FIELD=field)
@@ -109,7 +115,7 @@ def lab(target,n,title,url):
         lists['bands']=['担当行数',[]]
         fields={'LIST':['担当行数','bands']}
         monitors.append(dict(id='bands',mode='list',opcode='data_listcontents',params={'LIST':'担当行数'},
-                             spriteName=None,value=[],width=130,height=120,x=10,y=220,visible=True))
+                             spriteName=None,value=[],width=130,height=120,x=10,y=220,visible=False))
         add('data_deletealloflist',fields=fields)
         put('行の合計',value=0)
         for i in [4,2,3,1]:
@@ -146,5 +152,5 @@ def lab(target,n,title,url):
     doc=dict(targets=[stage],monitors=monitors,extensions=[EXT],extensionURLs={EXT:url},
              meta=dict(semver='3.0.0',vm='0.2.0',agent='parallel-lessons'))
     with ZipFile(target/f'parallel-{n:02}.sb3','w') as z:
-        for name,data in [(asset+'.svg',backdrop),('project.json',json.dumps(doc,ensure_ascii=False).encode())]:
+        for name,data in [(asset+'.svg',backdrop),('project.json',json.dumps(doc,ensure_ascii=False).encode()),panel(monitors)]:
             z.writestr(ZipInfo(name),data,compress_type=ZIP_STORED)

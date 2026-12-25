@@ -29,16 +29,16 @@
     "story/lessons/parallel-11.presentation.json": "00f7beb8f6dd16cf67db1dfef3724acd93d536c1cafa3961705d41b36223beb0",
     "story/lessons/parallel-12.k4.yml": "4d84d7a2f4e626da769f205e7d117d49bbaeb1aaf3de4c740e94ba2937c1e9d6",
     "story/lessons/parallel-12.presentation.json": "98900d60db2117b2d13257ef15c0e26f2eec799ffaac8bb4ce8b6bba1fb58a41",
-    "story/lessons/parallel-13.k4.yml": "58144b012e939831da13bd168cb8d34ab4b2979a85312d04520dba07ce5338bb",
+    "story/lessons/parallel-13.k4.yml": "a8726e14901417e7c911f05c1d3cafad1b4a6d319267b139a052fd05ca551782",
     "story/lessons/parallel-13.presentation.json": "9a2391bd14e43f5ba09c89402c7bf9b30b1d67991be8b9220f4ca88636bfb183",
-    "story/lessons/parallel-14.k4.yml": "0ae45af00251b4cf1dc2f495fa6779314b7f6e78659b9e97e30eb5d9b74a7e9c",
+    "story/lessons/parallel-14.k4.yml": "4b91a0a3ae71aee68dfc873d0e2e3bd5b28d2ff8f649e28dccf4ed820e61d1f1",
     "story/lessons/parallel-14.presentation.json": "ad2032210441e81cbd68cb7b1d40db9b6a4b5536743b00f8cd5bffeffd14824b",
     "story/lessons/parallel-15.k4.yml": "55a60e5defab4daf58030ffe998fb0cf19ab022f21e1945c7369414581d5821d",
     "story/lessons/parallel-15.presentation.json": "cfb778818fd6c3fd5ec4bfe099fa637a3c1c3fa7745eac4ae4325ce898e6d5f0"
   },
   "files": {
     "docs/index.html": "84fc4168962debbd7c6b2e4e360e1815713e2e880748198157fcdfbbf2263cdb",
-    "docs/talk-lessons/index.html": "b30dfbab28c284347af3b0bc18d45461d9f19869659ea9185449067b748eeb60",
+    "docs/talk-lessons/index.html": "1890e5f8fb172329d54c0d70c36ae713f3659663dfcae7fb1af0fedc0b73f39a",
     "docs/learning-path.html": "98990e8ea5847f6700f906d092ca6c5920eb2e34ff47b73b3f5700981b4a7627",
     "docs/practice-guide.html": "e335cab718db4e124f65d3b41912011c187d9af6cd9125dbf572c79226af15d6",
     "docs/glossary.html": "9b314bd52f082f0239d636999f632e2b91b5a22ddef64626dd87cb144cdfff5a",
@@ -56,8 +56,8 @@
     "docs/talk-lessons/parallel-10.json": "2fe1fc3c14d378d363102cc65d5c387740ca589c59dd7d737d83dcd87decc735",
     "docs/talk-lessons/parallel-11.json": "e4c7e79a8a0167b6adaf2294ce3399980c50f1094c9eaacde6994b6baeb8a875",
     "docs/talk-lessons/parallel-12.json": "b2fc019784038fad215a7490a956f1d6110bbf4534aed11a74cf13d5d9d39940",
-    "docs/talk-lessons/parallel-13.json": "37207a8b83a98aad7819df5c85d088ebc2e24409e064b9c1140fce29945a57d1",
-    "docs/talk-lessons/parallel-14.json": "66e1e66d51128d572c9e68f2db6b03f9190419daee62bfb5db2351bb4c1713bf",
+    "docs/talk-lessons/parallel-13.json": "a1b5a9a027506fa5880795da07f2701fecb1c47efd987ed6837f23952701b278",
+    "docs/talk-lessons/parallel-14.json": "4c0884f465afcaed197fe3a4c2ce664ac4c40aa711d906d62fc979fef81fbf9d",
     "docs/talk-lessons/parallel-15.json": "745691008b6a6b56f918b67e7dc8efc06dea97d27933476d39fa3ad68ce3589a"
   },
   "template": {

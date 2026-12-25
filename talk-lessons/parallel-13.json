@@ -74,6 +74,34 @@
           "id": "u13-practice-1",
           "actor": "moko",
           "text": "描画の外にはみ出す担当は、どうなるの？"
+        },
+        {
+          "id": "parallel-13-guide-1-ask",
+          "actor": "pura",
+          "text": "まず257のまま動かそう。GPUに頼むのはこのブロック。「実習スタートを送る」をクリックして、mismatch と firstMismatch を見てね。",
+          "point": {
+            "block": "n5",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-13-guide-1-result",
+          "actor": "moko",
+          "text": "この例では、firstMismatch は 166,22。横166、縦22は、257×257の内側だね。はみ出した担当が書いたからではないみたい。"
+        },
+        {
+          "id": "parallel-13-guide-2-ask",
+          "actor": "pura",
+          "text": "次は、基準の main と gpu の両方の SIZE を256にしよう。片方だけ変えると、大きさの違う絵を比べることになるよ。",
+          "point": {
+            "block": "n1",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-13-guide-2-result",
+          "actor": "moko",
+          "text": "256は8で割り切れて、はみ出しはなし。それでも mismatch は0にならなかったよ。小数の細かさの違いで、境界の色が変わることがあるんだね。"
         }
       ]
     },

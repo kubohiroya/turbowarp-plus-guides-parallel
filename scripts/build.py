@@ -98,7 +98,7 @@ for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
                 body+='''<p>作品と拡張の提供元を確認し、信頼できる場合だけ TurboWarp-Parallel のサンドボックス外実行を許可します。ステージのコードを開き、緑の旗で開始。最初の main が比較基準です。変更する場合は上下の同じ入力欄に注意しましょう。</p>
 <details><summary>入力欄と表示の読み方</summary>
 <p>Mandelbrot 直後の数が SIZE（一辺）、iterations は反復上限、rows は開始行と終了行（−1 は最後まで）、workers は人数、band は動的割当の行数です。上から順に同じ画像を計算します。</p>
-<p>done は完了、failed は失敗。空欄は未計測。基準と同じ入力で画素一致が yes かを確認し、最大間隔 frame、総時間 ms を記録します。再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>'''
+<p>計測した数は、ステージではなく変数パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数」で開きます。done は完了、failed は失敗。空欄は未計測。基準と同じ入力で画素一致が yes かを確認し、最大間隔 frame、総時間 ms を記録します。再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>'''
             if n in (6,7,8):
                 body+='<p>実行画面が別窓に開いたら、エディターのウィンドウに戻りましょう。右下の「並列処理の記録」で「最新」を押し、最後の担当番号と行を記録します。「前へ」「次へ」で、最後の仕事が終わる前後を比べてみよう。</p>'
             body+='</article>'
@@ -167,7 +167,7 @@ for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
             for key,value in action.items():
                 if key.endswith('.say') and isinstance(value['text'],str):
                     value['text']=value['text'].replace('練習作品を開いて、緑の旗を押そう','「実習スタート」を送ろう').replace('緑の旗を押そう','「実習スタート」を送ろう').replace('緑の旗で','スタートで')
-    book['scenes']['practice'].insert(5,{'Pura.say':dict(anchor='try-'+unit,point={'block':'puraSend'},text='右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。',styles=['pura'],waitFor='advance')})
+    book['scenes']['practice'].insert(5,{'Pura.say':dict(anchor='try-'+unit,point={'block':'puraSend'},text='右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。'+('結果の数は、右上の「変数」に切り替えて見よう。' if n>1 else ''),styles=['pura'],waitFor='advance')})
     write_json(story/source,book)
     write_json(story/presentation,dict(version=1,id=ident,title=title,goal=goal,
         requires=requires,focus=focus,sequence=dialogue[n-2][3:6] if n>1 else ['Aの一歩','Bの一歩','同時に見える'],term=terms[n-1][0],definition=terms[n-1][1],part=parts[(n-1)//5],practice=act.replace('緑の旗','実習スタート'),question=q,rubric=rubric,device=device,

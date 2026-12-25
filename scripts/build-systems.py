@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
+from labs import panel
 
 root=Path(__file__).resolve().parents[1]/'docs/systems'
 blocks={}
@@ -84,9 +85,10 @@ svg="""<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">
 <rect width="480" height="360" fill="#153d49"/>
 <g fill="white" font-size="16" font-family="sans-serif">
 <text x="12" y="29">上映会の受付　数字キーで実験</text>
-<text x="14" y="265">別の2人を受付　1 競合 ／ 2 排他</text>
-<text x="14" y="298">同じ1人を受付　3 再送 ／ 4 重複排除</text>
-<text x="14" y="332">各回の初期値は0。矢印の右は操作後の受付数。</text>
+<text x="14" y="120">別の2人を受付　1 競合 ／ 2 排他</text>
+<text x="14" y="165">同じ1人を受付　3 再送 ／ 4 重複排除</text>
+<text x="14" y="225">各回の初期値は0。矢印の右は操作後の受付数。</text>
+<text x="14" y="265">数と記録は、メニューバーの「パネル」→「変数」で見る。</text>
 </g></svg>""".encode()
 asset = hashlib.md5(svg,usedforsecurity=False).hexdigest()
 stage = dict(isStage=True,name='Stage',variables=variables,lists=lists,broadcasts={},blocks=blocks,
@@ -95,13 +97,15 @@ stage = dict(isStage=True,name='Stage',variables=variables,lists=lists,broadcast
              costumes=[dict(name='受付',dataFormat='svg',assetId=asset,md5ext=asset+'.svg',
                             bitmapResolution=1,rotationCenterX=240,rotationCenterY=180)])
 monitors = [dict(id=k,mode='default',opcode='data_variable',params={'VARIABLE':k},
-                 spriteName=None,value=variables[k][1],width=0,height=0,x=12,y=43+i*31,visible=True,
+                 spriteName=None,value=variables[k][1],width=0,height=0,x=12,y=43+i*31,visible=False,
                  sliderMin=0,sliderMax=100,isDiscrete=True) for i,k in enumerate(variables)]
 for i,(key,(title,values)) in enumerate((k,lists[k]) for k in ['events']):
     monitors.append(dict(id=key,mode='list',opcode='data_listcontents',params={'LIST':title},
-                         spriteName=None,value=values,width=242,height=188,x=223,y=48,visible=True))
+                         spriteName=None,value=values,width=242,height=188,x=223,y=48,visible=False))
 project = dict(targets=[stage],monitors=monitors,extensions=[],
                meta=dict(semver='3.0.0',vm='0.2.0',agent='TurboWarp Plus Guides'))
 with ZipFile(root/'counter.sb3','w') as z:
     z.writestr(ZipInfo('project.json'),json.dumps(project,ensure_ascii=False).encode())
     z.writestr(ZipInfo(asset+'.svg'),svg)
+    name,data=panel(monitors)
+    z.writestr(ZipInfo(name),data)

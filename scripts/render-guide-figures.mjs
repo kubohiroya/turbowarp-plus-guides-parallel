@@ -62,10 +62,12 @@ function stageSvg({sprites,monitors,label,backdrop}){
  }
  return {height:height+62,svg:`<g>${text(2,16,label,17,'font-weight="bold"')}<rect x="0" y="26" width="484" height="${height+34}" rx="8" fill="#e5f0ff" stroke="#9fb0bf" stroke-width="2"/><path d="M12 34 V50 M12 35 C18 31 22 39 29 35 V45 C22 49 18 41 12 45" fill="#4cbf56" stroke="#45993d" stroke-width="2"/><path d="M42 34 h8 l5 5 v7 l-5 5 h-8 l-5 -5 v-7 z" fill="#ec5959"/><svg x="2" y="58" width="480" height="${height}" viewBox="0 0 480 ${height}"><rect width="480" height="${height}" fill="#ffffff"/>${s}</svg></g>`};
 }
-const browser=await chromium.launch(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{});
+// GPUのない端末では GPU=cpu とすると、WGSLの計算をCPUで代わりに実行する（時間はGPUの値にならない）。
+const browser=await chromium.launch({args:['--no-sandbox',...(process.env.GPU==='cpu'?['--enable-unsafe-webgpu','--use-webgpu-adapter=swiftshader']:[])],...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{})});
 try{
  const page=await browser.newPage({viewport:{width:1700,height:1100},locale:'ja'});
  let bytes;
+ if(process.env.FIGURE_ROUTES)await (await import(process.env.FIGURE_ROUTES)).routes(page.context());
  await page.route('https://guide-figure.invalid/**',route=>route.fulfill({body:Buffer.from(bytes),headers:{'access-control-allow-origin':'*'}}));
  for(const [unit,steps] of Object.entries(guide)){
   if(only.size&&!only.has(unit))continue;

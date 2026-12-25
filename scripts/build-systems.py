@@ -88,7 +88,7 @@ svg="""<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">
 <text x="14" y="120">別の2人を受付　1 競合 ／ 2 排他</text>
 <text x="14" y="165">同じ1人を受付　3 再送 ／ 4 重複排除</text>
 <text x="14" y="225">各回の初期値は0。矢印の右は操作後の受付数。</text>
-<text x="14" y="265">数と記録は、メニューバーの「パネル」→「変数」で見る。</text>
+<text x="14" y="265">数と記録は、メニューの「パネル」→「変数一覧」で見る。</text>
 </g></svg>""".encode()
 asset = hashlib.md5(svg,usedforsecurity=False).hexdigest()
 stage = dict(isStage=True,name='Stage',variables=variables,lists=lists,broadcasts={},blocks=blocks,

@@ -284,6 +284,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "まず128のまま動かそう。GPUに頼むのはこのブロック。クリックしたら、gpu で始まる四つの時間を見比べてね。",
+          "waitFor": "advance",
+          "anchor": "parallel-14-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n5",
+            "input": "SIZE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "この例では、いちばん長いのは最初の準備の gpuInit。計算の gpuCompute より長いよ。小さい絵だと、準備の割合が大きいんだね。",
+          "waitFor": "advance",
+          "anchor": "parallel-14-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "gpuのブロックが赤い枠。四つの時間のうち、gpuInitがいちばん長く、gpuComputeより長い。",
+            "caption": "128のまま実行した後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "次は、main と gpu の両方の SIZE を512にしよう。画素の数は16倍。四つの時間は、どれも16倍になるかな？",
+          "waitFor": "advance",
+          "anchor": "parallel-14-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n1",
+            "input": "SIZE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "伸びたのは、おもに計算の gpuCompute。準備の gpuInit はあまり変わらないね。図の時間はCPUで代わりに計算した例だから、自分の端末の値を記録しよう。",
+          "waitFor": "advance",
+          "anchor": "parallel-14-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "mainとgpuのSIZEが512で、どちらも赤い枠。gpuComputeがいちばん長くなり、gpuInitは128のときとあまり変わらない。",
+            "caption": "両方の SIZE を512にした後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -401,6 +459,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-14-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/parallel-14-2.svg"
     }
   },
   "actors": {

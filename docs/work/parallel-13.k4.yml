@@ -284,6 +284,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "まず257のまま動かそう。GPUに頼むのはこのブロック。「実習スタートを送る」をクリックして、mismatch と firstMismatch を見てね。",
+          "waitFor": "advance",
+          "anchor": "parallel-13-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n5",
+            "input": "SIZE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "この例では、firstMismatch は 166,22。横166、縦22は、257×257の内側だね。はみ出した担当が書いたからではないみたい。",
+          "waitFor": "advance",
+          "anchor": "parallel-13-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "gpuのブロックが赤い枠。状態はdone、画素一致はno、mismatchは218、firstMismatchは166,22。",
+            "caption": "257のまま実行した後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "次は、基準の main と gpu の両方の SIZE を256にしよう。片方だけ変えると、大きさの違う絵を比べることになるよ。",
+          "waitFor": "advance",
+          "anchor": "parallel-13-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n1",
+            "input": "SIZE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "256は8で割り切れて、はみ出しはなし。それでも mismatch は0にならなかったよ。小数の細かさの違いで、境界の色が変わることがあるんだね。",
+          "waitFor": "advance",
+          "anchor": "parallel-13-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "mainとgpuのSIZEが256で、どちらも赤い枠。状態はdone、画素一致はno、mismatchは179、firstMismatchは162,34。",
+            "caption": "両方の SIZE を256にした後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -401,6 +459,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-13-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/parallel-13-2.svg"
     }
   },
   "actors": {

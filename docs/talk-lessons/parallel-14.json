@@ -74,6 +74,34 @@
           "id": "u14-practice-1",
           "actor": "moko",
           "text": "gpuCompute には完了を待つ時間も入るね。"
+        },
+        {
+          "id": "parallel-14-guide-1-ask",
+          "actor": "pura",
+          "text": "まず128のまま動かそう。GPUに頼むのはこのブロック。クリックしたら、gpu で始まる四つの時間を見比べてね。",
+          "point": {
+            "block": "n5",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-14-guide-1-result",
+          "actor": "moko",
+          "text": "この例では、いちばん長いのは最初の準備の gpuInit。計算の gpuCompute より長いよ。小さい絵だと、準備の割合が大きいんだね。"
+        },
+        {
+          "id": "parallel-14-guide-2-ask",
+          "actor": "pura",
+          "text": "次は、main と gpu の両方の SIZE を512にしよう。画素の数は16倍。四つの時間は、どれも16倍になるかな？",
+          "point": {
+            "block": "n1",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-14-guide-2-result",
+          "actor": "moko",
+          "text": "伸びたのは、おもに計算の gpuCompute。準備の gpuInit はあまり変わらないね。図の時間はCPUで代わりに計算した例だから、自分の端末の値を記録しよう。"
         }
       ]
     },

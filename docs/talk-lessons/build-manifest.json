@@ -62,7 +62,7 @@
   },
   "template": {
     "name": "@kubohiroya/turbowarp-plus-guides-template",
-    "version": "0.5.2",
-    "integrity": "sha512-8+fCeZ1sYOpt5aLfGiszeGDeNl3Gu3ib4FzvQZCojA7VcGZ0KcrPepl9J0cLsz2vX+XnvGrW4kSPYIZobprYqg=="
+    "version": "0.6.0",
+    "integrity": "sha512-YE2GnATb6AOEZrN/JbKE4re/wpoyeBtkOZkvmVBTT0fvUBGGTxQUCLJFGb95a6HgpvZUhlo9+dUCZ0IGw8LZsw=="
   }
 }

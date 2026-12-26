@@ -15,5 +15,8 @@
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.124",
     "@kubohiroya/turbowarp-plus-guides-template": "0.6.0"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
   }
 }

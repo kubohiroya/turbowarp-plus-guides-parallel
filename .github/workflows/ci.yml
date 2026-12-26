@@ -19,5 +19,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm test
+      - run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Check headings after following expanded chapter links
+        run: node tests/browser/chapter-scroll.mjs
       - run: python scripts/build-systems.py && node tests/systems.mjs && python tests/systems.py
       - run: git diff --exit-code -- docs story && test -z "$(git status --porcelain -- docs story)"

@@ -6,6 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "check:chapter-scroll": "pura-guides check:chapter-scroll --require-multiple",
     "build": "python -B scripts/build.py && npm run build:course",
     "build:course": "node scripts/guide.mjs && pura-guides prepare && pura-guides build && node scripts/finish.mjs",
     "figures:guide": "node scripts/render-guide-figures.mjs",
@@ -14,7 +15,7 @@
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.124",
-    "@kubohiroya/turbowarp-plus-guides-template": "0.6.0"
+    "@kubohiroya/turbowarp-plus-guides-template": "0.8.0"
   },
   "devDependencies": {
     "playwright": "1.64.1"

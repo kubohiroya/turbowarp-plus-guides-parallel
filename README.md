@@ -20,16 +20,18 @@
 
 ## 共通テンプレート
 
-[プラとモコの講座テンプレート](https://www.npmjs.com/package/@kubohiroya/turbowarp-plus-guides-template/v/0.5.0) を利用します。生成器、キャラクター、図解目次、会話付きSB3の組み立てと雛形のテストはテンプレート側で管理します。この講座は単元の内容、並列拡張、実験用作品、用語索引、実験シートと統合検査を管理します。
+[プラとモコの講座テンプレート](https://www.npmjs.com/package/@kubohiroya/turbowarp-plus-guides-template) を利用します。生成器、キャラクター、図解目次、会話付きSB3の組み立てと雛形のテストはテンプレート側で管理します。この講座は単元の内容、並列拡張、実験用作品、用語索引、実験シートと統合検査を管理します。
 
 依存先は package.json の npm バージョン指定と package-lock.json のハッシュで固定します。隣にテンプレートを置く必要はありません。更新時はレビュー済みの公開バージョンを指定してから、次の手順で再生成・検査します。
 
 ```sh
-npm install --save-exact @kubohiroya/turbowarp-plus-guides-template@0.5.0
+npm ci --ignore-scripts
 npm run build
 npm test
 git diff --stat -- docs story
 ```
+
+`npm test` は共通の `npm run check:variable-panel` を実行します。実習単体と会話付き作品を照合し、変数・リストの表示対象がある14単元に「変数」ボタンの案内があることも確認します。
 
 単元ごとの条件は [story/course.tsv](story/course.tsv) で編集します。共通テンプレートの学習パスに [scripts/learning-path.mjs](scripts/learning-path.mjs) が実験条件と手順へのリンクを加え、生成後の検査で全15単元を照合します。第15単元も固定割当と動的割当を使うため Web Worker が必要です。
 

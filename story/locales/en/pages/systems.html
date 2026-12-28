@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many people are at the reception? | Systems lab with Pura and Moko</title><link rel="stylesheet" href="systems/style.css"></head>
+<body><main>
+<header><small>Parallel programming, extra practice | 50 minutes × 5</small>
+<h1>How many people are at the reception?</h1>
+<p>Moko: "When a person comes, you just add 1 to the count, right?"<br>Pura: "Let's follow what happens inside that one step. What if two counters work at the same time?"</p>
+<nav><a href="#u1">① Instructions</a><a href="#u2">② Memory</a><a href="#u3">③ OS</a><a href="#u4">④ Parallel</a><a href="#u5">⑤ Messages</a><a href="#editor">Block project</a><a href="../systems.html" hreflang="ja" lang="ja">日本語</a></nav></header>
+<p>① to ③ and ⑤ are <strong>simulations</strong>. Their time units are made up. Only ④ measures milliseconds on this device. Each table is a small model of its own. When you change a setting, only that table goes back to the start. You can scroll the tables sideways.</p>
+<section id="u1"><h2>① How many instructions does it take to add 1?</h2>
+<p>Moko: "From 14 people it goes to 15. What comes after 15?" Pura: "This reception machine has 4 bits. It can only remember 0 to 15."</p>
+<p>PC is the number of the instruction, and R is the register used for calculating. The machine takes the instruction at PC, reads its meaning and runs it. In the table, PC is the value before running, and R and memory are the values after. R is 0 at the start.</p>
+<label>First value of memory 0 <select id="initial"><option>14</option><option>15</option></select></label>
+<div id="cpu"></div>
+<details><summary>Check, and a task</summary>LOAD copies memory 0 to R. ADD adds 1 to R and keeps the remainder of dividing by 16. Memory 0 changes only with STORE, and HALT stops. If the first value is 15, R goes 15 → 0 → 0 → 0. At a real reception, detect the limit and tell people about it. In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/digital/">the practice with a 4-bit adder and instructions (Japanese)</a>, you can study carrying, too.</details></section>
+<section id="u2"><h2>② The same address: why is it slow?</h2>
+<p>Moko: "We just read address 0, so it should be fast." Pura: "Look at where the data of address 2 is put."</p>
+<h3>Cache: keep copies you can use right away</h3>
+<p>We read 0, 1, 0, 2, 0, 1 in this order. It's empty at first. Each slot holds one word, and the remainder of the address divided by the number of slots decides the place. A hit takes 1. A miss takes 6: 1 to check and 5 to load. Predict the 5th read.</p>
+<label>Slots <select id="slots"><option>2</option><option>4</option></select></label>
+<div id="cache"></div>
+<details><summary>Check, and a task</summary>With 2 slots, 0 and 2 fight for the same place, and there are 4 misses. The average is (4×6 + 2×1) ÷ 6 = about 4.33. With 4 slots there are 3 misses, and the average is 3.50. Explain both the cost of more slots and the benefit of using an address again soon after reading it.</details>
+<h3>Virtual memory: map the addresses</h3>
+<p>We read the virtual addresses 0, 1, 4, 0, 2, 4, 0. A page has 2 words. Divide the address by 2: the quotient is the page number and the remainder is the position. The frames in the table are physical frames 0, 1, … from the left. Physical address = frame number × 2 + position. If the page we need isn't there, it goes to an empty frame. If all are full, it replaces the page that hasn't been used for the longest time (LRU).</p>
+<label>Physical frames <select id="frames"><option>2</option><option>3</option></select></label>
+<div id="paging"></div>
+<details><summary>Check, and a task</summary>With 2 frames there are 5 page faults. At the 5th read, page 0 stays because it was just used, and page 2 goes out. The last virtual address 0 is physical address 2. With 3 frames there are 3 faults and nothing is replaced. A cache miss and a page fault are different events, so we don't add them up here.</details></section>
+<section id="u3"><h2>③ Which one runs first?</h2>
+<p>Pura: "Can B start early even with only one CPU?" Moko: "But then they change places more often."</p>
+<p>A process is a running program and its state. Here A and B are ready at time 0, and they need the CPU for 3 and 2 units. "First come, first served" runs A until it ends. "Round robin" sends a process to the back of the line after every unit. The times shown are the ends of the units. Switching costs nothing here.</p>
+<label>Policy <select id="quantum"><option value="3">First come, first served</option><option value="1">Round robin</option></select></label>
+<div id="scheduler"></div>
+<details><summary>Check, and a task</summary>First come, first served gives AAABB, taking turns gives ABABA. The wait until B first runs goes from 3 down to 1. If each switch took 0.5 units, the totals would be 5.5 and 7. Which would you choose for an action that needs a quick response, and which for one big calculation?</details>
+<h3>Synchronization: count 2 different people correctly</h3>
+<p>From here on, two processes share the same reception count. The variables of different processes usually aren't shared automatically. Each one takes 2 steps: "note the shared value" and "add 1 to the note and write it". If they take turns, is the result really 2?</p>
+<label><input type="checkbox" id="lock"> Let only one in, from the start of reading to the end of writing</label>
+<div id="sync"></div>
+<details><summary>Check, and a task</summary>In the order ABAB, they read, read, write and write. Both note 0, so the end is 1. With mutual exclusion, B reads the 1 that A wrote, and the total is 2. Draw a picture of why both can still read 0 if you protect only the writing. Here we fix the order to show it again every time.</details></section>
+<section id="u4"><h2>④ Split it into two on the same device</h2>
+<p>Moko: "With 2 Workers it takes half the time?" Pura: "Let's also measure the time to start them and receive the results."</p>
+<p>We add up the remainders of all whole numbers from 0 to below 4,000,000 divided by 97. First once in order, then once with 2 Web Workers that take half of the range each. We use no shared counter and add the partial sums that come back. First, check that the two answers match.</p>
+<button id="measure" disabled>Measure on this device</button><output id="times" role="status">Not measured</output>
+<details><summary>Check, and a task</summary>The expected value is 191,999,527. Measure at least 3 times, and record the device, the browser, each time and the median. The time of the Workers includes starting, loading the module and passing the data. It varies with the cache and other work, and it doesn't prove that they ran on different cores at the same moment. Everything is calculated on this device. Nothing is sent to another computer. See <a href="talk-lessons/index.html#chapter-09">the cost of moving data in unit 9</a> and <a href="talk-lessons/index.html#chapter-12">the limit of the speedup in unit 12</a>.</details></section>
+<section id="u5"><h2>⑤ No reply: send it again?</h2>
+<p>Moko: "There was no reply that the reception was done, so I sent it again." Pura: "Which one didn't arrive, the request or the reply?"</p>
+<p>This simulates asking another device to receive one person. It starts at time 0. Processing takes 0, and there and back takes twice the one-way time. Each request times out after 5 units, and it's sent again at most once. The request ID is R1 both times. If "ignore repeats" is on, the receiver remembers the IDs it has handled, and replies without adding again.</p>
+<label>One-way delay <select id="delay"><option>1</option><option>3</option></select></label>
+<label>Trouble <select id="fault"><option value="reply">Only the first reply is lost</option><option value="request">Only the first request is lost</option><option value="none">Nothing is lost</option><option value="offline">The receiver is down</option></select></label>
+<label><input type="checkbox" id="retry" checked> Send again after the timeout</label>
+<label><input type="checkbox" id="dedup"> Ignore repeats of the same ID</label>
+<div id="net"></div>
+<p>Messages on their way don't disappear after the timeout. If the first reply arrives while we wait for the second one, the reception is confirmed. Replies after the last timeout are ignored. The table also shows the state of the receiver, which the sender can't see.</p>
+<button id="keep">Keep the result for these conditions</button> <button id="clear">Clear the kept results</button><ul id="records"></ul>
+<details><summary>Check, and a task</summary>With a delay of 1 and the first reply lost, if we don't send again, at time 5 we don't know whether it worked, though the person was received. If we send again, it's confirmed at time 7, but without ignoring repeats there are 2 people. If the first request is lost, sending again gives 1 person. With a delay of 3 and nothing lost, the first reply comes only at time 6, and the repeated request arrives later. If the receiver is down, there are 0 people even if we send again. Can you tell trouble on the way from a stopped device just because there's no reply?</details>
+<p>In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-events/network/">the information desk for the show (Japanese)</a>, you can try real communication. The table here is a model that handles messages in a fixed order, not a measurement of a network.</p></section>
+<section id="editor"><h2>Compare two failures in the Editor</h2>
+<a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fsystems%2Fcounter.sb3">Open the reception project</a> <a href="systems/counter.sb3" download>Save the SB3</a>
+<p>Open the run screen, press the green flag, and then press the number keys 1 to 4 one at a time. 1 is a race, 2 is mutual exclusion, 3 sends again after the reply is lost, and 4 ignores repeats of the same ID. Each starts from 0. 1 and 2 are requests for 2 different people, 3 and 4 for the same person. Explain which line of the history makes the difference. 3 and 4 always use the example with a delay of 1, the first reply lost and sending again.</p></section>
+<section><h2>For teachers: tasks, assessment and the limits of the experiments</h2>
+<p>Each lesson: 10 minutes to predict, 20 to go step by step, 10 to change conditions, 10 to explain. 2 points each: 1 for the record and the check, and 1 more for the reasons and the limits of the model. If a device can't measure ④, share it in pairs, and keep it apart from one's own measurements.</p>
+<ol><li>AR: Tell the changes of R and of memory apart. The instructions are for teaching with 4-bit values, and leave out the instruction formats and overlapping execution of real CPUs. More instructions are covered together with the course on state.</li>
+<li>AR, SF, OS: Check the average time and the page faults. The several levels of caches in real machines, faster address translation and writing back aren't in the model. This practice covers changing the model.</li>
+<li>OS: Explain the first response, the number of switches, and why an update got lost. Priorities and the switching and locking of a real OS aren't handled directly. This practice covers showing a fixed order again.</li>
+<li>PD: Show the result and the conditions of the measurement. Don't grade only by which time is shorter. Measuring Workers in the browser belongs to this practice, and the parallel blocks in the Editor to turbowarp-parallel.</li>
+<li>PD, NC: Change the delay, the trouble and sending again one at a time, and compare the number of requests, the time of confirmation and the count. Losing the remembered IDs or restarting isn't covered, so it's no guarantee of handling everything exactly once. This practice simulates trouble, and the information desk in the course on events covers real communication between devices.</li></ol>
+<p>The kept results disappear when you reload the page. On the <a href="sheet.html">lab sheet</a> or in your notebook, write down the conditions, the prediction, the history, whether it was measured or simulated, and your explanation.</p></section>
+</main><script type="module" src="systems/lab.mjs"></script></body></html>

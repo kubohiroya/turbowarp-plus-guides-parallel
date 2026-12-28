@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "parallel-11",
+  "title": "The same calculation, a different speed",
+  "goal": "Compare the effect of the language that runs it",
+  "requires": "In 08, you compared with a fixed number of Workers and a fixed strip size.",
+  "focus": "dynamic and wasm-dynamic, wasmInit, wasmCopy",
+  "sequence": [
+    "AssemblyScript",
+    "Convert it in advance",
+    "Run the Wasm"
+  ],
+  "term": "WebAssembly",
+  "definition": "A format for running programs in the browser, converted from languages such as AssemblyScript.",
+  "part": "Finding out why it is fast",
+  "practice": "With the same number of Workers, switch between JS and Wasm.",
+  "question": "Why do the first and the second run differ?",
+  "rubric": "Record the setup time separately.",
+  "device": "Wasm",
+  "project": "talk-lessons/parallel-11.sb3",
+  "page": "talk-lessons/11.html",
+  "summary": "Compare the effect of the language that runs it",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u11-motivation-0",
+          "actor": "moko",
+          "text": "If you write the same calculation in another language, are the answer and the speed the same?"
+        },
+        {
+          "id": "u11-motivation-1",
+          "actor": "pura",
+          "text": "Why do the first and the second run differ?"
+        },
+        {
+          "id": "u11-motivation-2",
+          "actor": "moko",
+          "text": "Does it take time to get ready only the first time?"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u11-feature-0",
+          "actor": "pura",
+          "text": "The Wasm we use here is AssemblyScript converted to WebAssembly in advance."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-11",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u11-practice-0",
+          "actor": "pura",
+          "text": "Compare dynamic and wasm-dynamic with 4 workers and strips of 10. Write the first value and the 3 later ones separately."
+        },
+        {
+          "id": "u11-practice-1",
+          "actor": "moko",
+          "text": "If it makes new Workers every time, it also has to get ready again every time."
+        },
+        {
+          "id": "parallel-11-guide-1-ask",
+          "actor": "pura",
+          "text": "Let's compare with another way of splitting. Change dynamic here to static, and the next wasm-dynamic to wasm-static.",
+          "point": {
+            "block": "n5",
+            "input": "MODE"
+          }
+        },
+        {
+          "id": "parallel-11-guide-1-result",
+          "actor": "moko",
+          "text": "same pixels is yes. The answer is the same in another language and with another way of splitting. But the variable is still called \"dynamic ms\". If we don't write down what we changed, we'll mix them up."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u11-more-0",
+          "actor": "pura",
+          "text": "We measure the whole time, with setup and passing messages. Repeating doesn't always make the setup disappear. Check same pixels, too."
+        },
+        {
+          "id": "u11-more-1",
+          "actor": "moko",
+          "text": "Change dynamic to static and wasm-dynamic to wasm-static, and compare again. For the main thread alone, you can try main and wasm-main."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-11-0.svg",
+      "title": "The same calculation, a different speed",
+      "description": "Compare the effect of the language that runs it",
+      "captions": [
+        "AssemblyScript",
+        "Convert it in advance",
+        "Run the Wasm"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-11-1.svg",
+      "title": "WebAssembly",
+      "description": "A format for running programs in the browser, converted from languages such as AssemblyScript.",
+      "captions": [
+        "WebAssembly",
+        "A format for running programs in the browser, converted from languages such as AssemblyScript.",
+        "Compare the effect of the language that runs it"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-11-2.svg",
+      "title": "The same calculation, a different speed: what to do",
+      "description": "With the same number of Workers, switch between JS and Wasm.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "With the same number of Workers, switch between JS and Wasm."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-11-3.svg",
+      "title": "Why do the first and the second run differ?",
+      "description": "Record the setup time separately.",
+      "captions": [
+        "Why do the first and the second run differ?",
+        "A format for running programs in the browser, converted from languages such as AssemblyScript.",
+        "Record the setup time separately."
+      ]
+    }
+  ]
+}

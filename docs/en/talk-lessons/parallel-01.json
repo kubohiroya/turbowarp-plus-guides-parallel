@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "id": "parallel-01",
+  "title": "Are two of us twice as fast?",
+  "goal": "Tell concurrent from parallel",
+  "requires": "You can use the green flag, loops and messages.",
+  "focus": "\"broadcast Start practice\", \"repeat\", \"wait seconds\"",
+  "sequence": [
+    "A step of A",
+    "A step of B",
+    "It looks simultaneous"
+  ],
+  "term": "concurrent and parallel",
+  "definition": "Doing several jobs in turns counts as concurrent. Running several jobs at the same moment is parallel.",
+  "part": "Going on at the same time",
+  "practice": "Start practice, repeat and wait. Make the wait twice as long for B only.",
+  "question": "Can you tell the number of CPUs from the movement?",
+  "rubric": "Give an example where taking turns gives the same movement.",
+  "device": "Standard",
+  "project": "talk-lessons/parallel-01.sb3",
+  "page": "talk-lessons/01.html",
+  "summary": "Use two scripts to check what you can tell from things that seem to move at the same time.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "motivation-0",
+          "actor": "moko",
+          "text": "When it starts, we both go forward one step at a time. Are the CPUs doing the work of two people as well?"
+        },
+        {
+          "id": "motivation-1",
+          "actor": "pura",
+          "text": "If they seem to move at the same time, are the calculations going on at the same moment? Write down your prediction and the reason."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "Even when A and B take turns to go forward, the two jobs are concurrent."
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "In the lower picture, A and B calculate in separate places at the same moment."
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "This is an example of parallel processing. The times in the picture are only for explaining. Measure to find the real speed."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-01",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "moko",
+          "text": "Click \"broadcast Start practice\". In what order do blue A and green B move?"
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "For B only, change \"wait 0.2 seconds\" to \"wait 0.4 seconds\" and click \"broadcast Start practice\" again. Which one arrives first?"
+        },
+        {
+          "id": "practice-2",
+          "actor": "moko",
+          "text": "A kept going while B was waiting. It might look the same even if the two of us took turns."
+        },
+        {
+          "id": "parallel-01-guide-1-ask",
+          "actor": "pura",
+          "text": "Let's change B's speed. Choose \"B\" in the sprite list, change \"wait 0.2 seconds\" to 0.4, and click \"broadcast Start practice\".",
+          "point": "sprite.list"
+        },
+        {
+          "id": "parallel-01-guide-1-result",
+          "actor": "moko",
+          "text": "When A arrived, B was still on the way. The wait is twice as long, so the same 12 steps take twice the time. A didn't stop while B was waiting."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "more-0",
+          "actor": "pura",
+          "text": "Looking only at the screen, can you say \"it used 2 CPUs\"? Think about the reason, too."
+        },
+        {
+          "id": "more-1",
+          "actor": "moko",
+          "text": "You can make this movement by taking turns, so we can't tell how many were used."
+        },
+        {
+          "id": "more-2",
+          "actor": "pura",
+          "text": "Set B's wait back to 0.2 seconds. Next, we'll try whether the screen keeps moving during a long calculation."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-01-0.svg",
+      "title": "Are two of us twice as fast?",
+      "description": "Tell concurrent from parallel",
+      "captions": [
+        "A step of A",
+        "A step of B",
+        "It looks simultaneous"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-01-1.svg",
+      "title": "concurrent and parallel",
+      "description": "Doing several jobs in turns counts as concurrent. Running several jobs at the same moment is parallel.",
+      "captions": [
+        "concurrent and parallel",
+        "Doing several jobs in turns counts as concurrent. Running several jobs at the same moment is parallel.",
+        "Tell concurrent from parallel"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-01-2.svg",
+      "title": "Are two of us twice as fast?: what to do",
+      "description": "Start practice, repeat and wait. Make the wait twice as long for B only.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Start practice, repeat and wait. Make the wait twice as long for B only."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-01-3.svg",
+      "title": "Can you tell the number of CPUs from the movement?",
+      "description": "Give an example where taking turns gives the same movement.",
+      "captions": [
+        "Can you tell the number of CPUs from the movement?",
+        "Doing several jobs in turns counts as concurrent. Running several jobs at the same moment is parallel.",
+        "Give an example where taking turns gives the same movement."
+      ]
+    }
+  ]
+}

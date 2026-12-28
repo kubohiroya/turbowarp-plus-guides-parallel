@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "parallel-15",
+  "title": "Let's plan the fastest way",
+  "goal": "Suggest a way that fits the goal",
+  "requires": "You can compare results for the same input, and tell responsiveness from the total time.",
+  "focus": "main, static, dynamic, frame, match",
+  "sequence": [
+    "Check that it's right",
+    "Responsiveness and time",
+    "Present your reasons"
+  ],
+  "term": "reproducibility",
+  "definition": "Others can check it under the same conditions, and you can explain why results differ.",
+  "part": "Finding out why it is fast",
+  "practice": "Change one variable, run it again, and present the results and the conditions.",
+  "question": "Would you choose the same on another device?",
+  "rubric": "Judge by correctness, responsiveness, time and differences between devices.",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-15.sb3",
+  "page": "talk-lessons/15.html",
+  "summary": "Suggest a way that fits the goal",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u15-motivation-0",
+          "actor": "moko",
+          "text": "A project to run in the classroom, and a single picture to hand in. Is the same plan good for both?"
+        },
+        {
+          "id": "u15-motivation-1",
+          "actor": "pura",
+          "text": "Would you choose the same on another device?"
+        },
+        {
+          "id": "u15-motivation-2",
+          "actor": "moko",
+          "text": "I want to watch while it moves. I'd make the longest gap short."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u15-feature-0",
+          "actor": "pura",
+          "text": "First, decide which condition matters most. How easy it is to use and how long it takes may lead to different choices."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-15",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u15-practice-0",
+          "actor": "pura",
+          "text": "Compare the baseline, static and dynamic. You can read frame for the last one. Change the way, and measure 3 times for each condition."
+        },
+        {
+          "id": "u15-practice-1",
+          "actor": "moko",
+          "text": "Even if it's good on this device, the order may change on another one."
+        },
+        {
+          "id": "parallel-15-guide-1-ask",
+          "actor": "pura",
+          "text": "When you compare plans, change only one thing. Change the rows in dynamic here from 10 to 40.",
+          "point": {
+            "block": "n9",
+            "input": "ROWS"
+          }
+        },
+        {
+          "id": "parallel-15-guide-1-result",
+          "actor": "moko",
+          "text": "tasks went down from 32 to 8, and same pixels is yes. SIZE and iterations are the same, so the difference in time must come from how we hand out the work. Measure 2 more times and compare the medians."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u15-more-0",
+          "actor": "pura",
+          "text": "For example, choose the way whose picture matches and whose median longest gap is short. Add the size, the number of runs, the difference in total time, and that you haven't checked other devices."
+        },
+        {
+          "id": "u15-more-1",
+          "actor": "moko",
+          "text": "Try whether you reach the same conclusion with another input size. If you have no Workers, compare main and yield."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-15-0.svg",
+      "title": "Let's plan the fastest way",
+      "description": "Suggest a way that fits the goal",
+      "captions": [
+        "Check that it's right",
+        "Responsiveness and time",
+        "Present your reasons"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-15-1.svg",
+      "title": "reproducibility",
+      "description": "Others can check it under the same conditions, and you can explain why results differ.",
+      "captions": [
+        "reproducibility",
+        "Others can check it under the same conditions, and you can explain why results differ.",
+        "Suggest a way that fits the goal"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-15-2.svg",
+      "title": "Let's plan the fastest way: what to do",
+      "description": "Change one variable, run it again, and present the results and the conditions.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Change one variable, run it again, and present the results and the conditions."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-15-3.svg",
+      "title": "Would you choose the same on another device?",
+      "description": "Judge by correctness, responsiveness, time and differences between devices.",
+      "captions": [
+        "Would you choose the same on another device?",
+        "Others can check it under the same conditions, and you can explain why results differ.",
+        "Judge by correctness, responsiveness, time and differences between devices."
+      ]
+    }
+  ]
+}

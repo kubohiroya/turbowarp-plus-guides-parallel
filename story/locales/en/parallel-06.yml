@@ -1,0 +1,87 @@
+strings:
+- ja: "4人で絵を描こう"
+  en: "Let's draw with 4 people"
+- ja: "範囲を漏れなく分ける"
+  en: "Split the range with nothing left out"
+- ja: "05で、依頼番号を使って結果を見分けた。"
+  en: "In 05, you told results apart with the request numbers."
+- ja: "Mandelbrot の static、観察パネル"
+  en: "Mandelbrot with static, the record panel"
+- ja: "分割"
+  en: "splitting"
+- ja: "計算の範囲を、重なりも抜けもない小さな担当範囲に分けること。"
+  en: "Cutting the range of a calculation into small parts with no overlaps and no gaps."
+- ja: "81行を4分割して投入・回収し、逐次画像と照合する。"
+  en: "Split 81 rows into 4, submit and collect them, and compare with the picture made in one go."
+- ja: "最後の1行は誰の担当？"
+  en: "Who is in charge of the very last row?"
+- ja: "終了行を含めず端数を割り当てる。"
+  en: "Leave out the end row, and give the leftover rows to someone."
+- ja: "0 ～ 19"
+  en: "0 to 19"
+- ja: "20 ～ 59"
+  en: "20 to 59"
+- ja: "60 ～ 80"
+  en: "60 to 80"
+- ja: "実験 06　4人で絵を描こう"
+  en: "Experiment 06: Let's draw with 4 people"
+lines:
+  u06-motivation-0:
+    ja: "81行は4で割り切れないね。最後の行は余るの？"
+    en: "81 rows can't be divided evenly by 4. Is the last row left over?"
+  u06-motivation-1:
+    ja: "最後の1行は誰の担当？"
+    en: "Who is in charge of the very last row?"
+  u06-motivation-2:
+    ja: "中央は20行ずつの二人に任せよう。"
+    en: "Let's give the middle to two people, 20 rows each."
+  u06-feature-0:
+    ja: "行番号は0から。上端を含み、下端を含まない範囲で区切ると、端が重ならないよ。"
+    en: [{"span": {"text": "Row numbers start from 0.", "style": "keyword"}}, " If each range includes its start and leaves out its end, the edges don't overlap."]
+    figure:
+      alt: {ja: "0番から9番の10行を3人で分ける例。Aは0から3の前、Bは3から6の前、Cは6から10の前。始まりを含み終わりを含まないので、重複も抜けもない。", en: "An example of 3 people sharing 10 rows, 0 to 9. A has 0 up to before 3, B has 3 up to before 6, C has 6 up to before 10. The start is in and the end is out, so there are no overlaps and no gaps."}
+      caption: {ja: "始まりは含み、終わりは含まない", en: "The start is in, the end is out"}
+  try-06:
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
+    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+  u06-practice-0:
+    ja: "紙に4人の範囲を書き、static の担当領域と比べよう。最初と最後の行、画素一致を確かめて。"
+    en: "Write the ranges of 4 people on paper and compare them with the areas of static. Check the first row, the last row and same pixels."
+  u06-practice-1:
+    ja: "3人は20行ずつ、残りは21行なら全部で81行だ。"
+    en: "If 3 people have 20 rows each and the other one has 21, that's 81 in all."
+  parallel-06-guide-1-ask:
+    ja: "83行にしたら、4人でどう分ける？ 基準とここの SIZE を、両方とも83に変えて確かめよう。"
+    en: "With 83 rows, how do 4 people share them? Change SIZE to 83 in both the baseline and here, and check."
+  parallel-06-guide-1-result:
+    ja: "仕事は4件で、画素一致もyes。境界は0、20、41、62、83だから、20行が一人、21行が三人。割り切れなくても、抜けも重なりもないね。"
+    en: "There are 4 jobs, and same pixels is yes. The edges are 0, 20, 41, 62 and 83, so one person has 20 rows and three have 21. Even when it doesn't divide evenly, there are no gaps and no overlaps."
+    figure:
+      alt: {ja: "基準とstaticの SIZE が83で赤い枠。tasksは4、画素一致はyes。", en: "SIZE is 83 with red frames in the baseline and static. tasks is 4, and same pixels is yes."}
+      caption: {ja: "83行を4人で分けた結果", en: "83 rows shared by 4 people"}
+  u06-more-0:
+    ja: "境界を0、20、40、60、81と置く。最後は60から80まで。20行ずつ4回だけだと80番の行が抜けるね。"
+    en: "Put the edges at 0, 20, 40, 60 and 81. The last part is 60 to 80. With just 4 times 20 rows, row 80 would be missing."
+  u06-more-1:
+    ja: "両方の SIZE を83にして、各境界を83×番号÷4の切り捨てで予想しよう。"
+    en: "Set SIZE to 83 in both, and predict each edge as 83 × number ÷ 4, rounded down."
+figures:
+  figures/06.svg:
+    - ja: "3行"
+      en: "3 rows"
+    - ja: "4行"
+      en: "4 rows"
+    - ja: "A：0から3の前"
+      en: "A: 0 to before 3"
+    - ja: "B：3から6の前"
+      en: "B: 3 to before 6"
+    - ja: "C：6から10の前"
+      en: "C: 6 to before 10"
+    - ja: "●は含む　○は含まない"
+      en: "● in, ○ out"
+    - ja: "例：10行（0〜9番）を3人で分ける"
+      en: "Example: 3 people share 10 rows (0 to 9)"
+    - ja: "境界は 0、3、6、10。次の人は前の終わりから始める"
+      en: "Edges: 0, 3, 6, 10. The next starts where the last one ends"
+    - ja: "始まりは含み、終わりは含まない"
+      en: "The start is in, the end is out"

@@ -1,0 +1,280 @@
+# Let's plan the fastest way
+# Generated from the Japanese source story/lessons/parallel-15.k4.yml and story/locales/en/parallel-15.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Let's plan the fastest way
+  summary: Suggest a way that fits the goal
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u15-motivation-0
+        text: A project to run in the classroom, and a single picture to hand in. Is the same plan good for both?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u15-motivation-1
+        text: Would you choose the same on another device?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u15-motivation-2
+        text: I want to watch while it moves. I'd make the longest gap short.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u15-feature-0
+        text:
+          - span:
+              text: First, decide which condition matters most.
+              style: keyword
+          - " How easy it is to use and how long it takes may lead to different choices."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: Choose the way from what matters most
+          alt: First check that the picture matches the baseline. For a project to run in the classroom, compare how easy it is to use with the longest gap, frame. For a single picture to hand in, compare the total time, ms. Measure 3 times with the same input and use the median.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-15
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u15-practice-0
+        text: Compare the baseline, static and dynamic. You can read frame for the last one. Change the way, and measure 3 times for each condition.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u15-practice-1
+        text: Even if it's good on this device, the order may change on another one.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: When you compare plans, change only one thing. Change the rows in dynamic here from 10 to 40.
+        waitFor: advance
+        anchor: parallel-15-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n9
+          input: ROWS
+    - Moko.say:
+        text: tasks went down from 32 to 8, and same pixels is yes. SIZE and iterations are the same, so the difference in time must come from how we hand out the work. Measure 2 more times and compare the medians.
+        waitFor: advance
+        anchor: parallel-15-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: The number of rows in dynamic is 40 with a red frame. tasks is 8, and same pixels is yes.
+          caption: After changing only the rows to 40
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u15-more-0
+        text: For example, choose the way whose picture matches and whose median longest gap is short. Add the size, the number of runs, the difference in total time, and that you haven't checked other devices.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u15-more-1
+        text: Try whether you reach the same conclusion with another input size. If you have no Workers, compare main and yield.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/15.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-15-1.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

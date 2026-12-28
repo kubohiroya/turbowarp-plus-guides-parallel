@@ -1,0 +1,280 @@
+# Pura calculates, Moko stops!
+# Generated from the Japanese source story/lessons/parallel-02.k4.yml and story/locales/en/parallel-02.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Pura calculates, Moko stops!
+  summary: Tell the total time from responsiveness
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u02-motivation-0
+        text: The clock should go on by itself, but the display jumped.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u02-motivation-1
+        text: Why did the clock hand jump?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u02-motivation-2
+        text: Even if the hand stops, time must be going on.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u02-feature-0
+        text:
+          - span:
+              text: Updating the screen and calculating both use the same main thread.
+              style: keyword
+          - " Can it draw again during a long calculation?"
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: While it calculates, it can't draw again
+          alt: A time bar of the main thread. After drawing comes a long calculation, and the next drawing has to wait until it ends. The time from one drawing to the next is the longest gap, frame.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-02
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u02-practice-0
+        text: Let's make a picture of the Mandelbrot set with main. The limit of the calculation that decides a color is iterations.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u02-practice-1
+        text: I'll watch the clock's number and frame. frame shows roughly the longest gap between updates.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: Here is the limit of the calculation. Change 1024 to 256 in both the first "baseline" and this "main", and run it.
+        waitFor: advance
+        anchor: parallel-02-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n7
+          input: ITER
+    - Moko.say:
+        text: main ms and frame are almost the same length. It can't draw at all while it calculates, so the longer the calculation, the longer the clock stops.
+        waitFor: advance
+        anchor: parallel-02-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: iterations is 256 with red frames in the baseline and main. main ms and frame have almost the same value.
+          caption: After setting both limits to 256
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u02-more-0
+        text: If it can't draw during the calculation, the clock can seem to jump several seconds at the next picture. The total time ms and the longest gap frame are different things.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u02-more-1
+        text: Change iterations from 1024 to 256 in both and try.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/02.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-02-1.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

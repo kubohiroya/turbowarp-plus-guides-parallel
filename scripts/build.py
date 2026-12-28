@@ -26,7 +26,7 @@ def page(path,title,body,base=''):
 <title>{title}｜プラとモコの並列プログラミング</title>
 <link rel="stylesheet" href="{base}course.css">
 <header><a href="{base}index.html">プラとモコの並列プログラミング</a>
-<nav><a href="{base}learning-path.html">学習パス</a><a href="{base}talk-lessons/index.html">単元一覧</a><a href="{base}sheet.html">実験シート</a></nav></header>
+<nav><a href="{base}learning-path.html">学習パス</a><a href="{base}talk-lessons/index.html">単元一覧</a><a href="{base}sheet.html">実験シート</a><a data-language href="{base}en/{path.relative_to(out).as_posix()}" hreflang="en" lang="en">English version</a></nav></header>
 <main>{body}</main><footer><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">ダッシュボードの講座一覧</a></footer></html>''')
 
 parts=['同時に進める','分担して集める','速さの理由を調べる']

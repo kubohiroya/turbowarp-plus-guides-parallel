@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "id": "parallel-10",
+  "title": "Let's put everyone's answers together",
+  "goal": "Combine partial sums",
+  "requires": "In 06, you read the start and the end of a strip, and you can add numbers to a list.",
+  "focus": "end and start of each task, the list \"row counts\"",
+  "sequence": [
+    "end − start",
+    "4 partial sums",
+    "Total rows"
+  ],
+  "term": "combining",
+  "definition": "Making one result, such as a total, from results that were worked out separately.",
+  "part": "Sharing work and gathering it",
+  "practice": "Record the partial sums in a list, and add them in order of number and in a mixed order.",
+  "question": "What if the same job arrives twice?",
+  "rubric": "Check the sum, and check the IDs for repeats and gaps.",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-10.sb3",
+  "page": "talk-lessons/10.html",
+  "summary": "Combine partial sums",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u10-motivation-0",
+          "actor": "moko",
+          "text": "If number 4 arrives first, can we still get the total?"
+        },
+        {
+          "id": "u10-motivation-1",
+          "actor": "pura",
+          "text": "What if the same job arrives twice?"
+        },
+        {
+          "id": "u10-motivation-2",
+          "actor": "moko",
+          "text": "Number 4 has 21 rows. It looks like we can add them in any order."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u10-feature-0",
+          "actor": "pura",
+          "text": "Taking the number of rows from each strip is an example of Map, and adding them into one value is an example of Reduce."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-10",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u10-practice-0",
+          "actor": "pura",
+          "text": "In the order 4, 2, 3, 1, the blocks subtract start from end and add the last item of the list. Follow them. This is just one possible order of arrival."
+        },
+        {
+          "id": "u10-practice-1",
+          "actor": "moko",
+          "text": "If the total is 81, does that mean no repeats and no gaps?"
+        },
+        {
+          "id": "parallel-10-guide-1-ask",
+          "actor": "pura",
+          "text": "Scroll down in the code. Four blocks add to \"row counts\". Change number 1 to 2 in both the last end and the last start. What happens to the total?",
+          "point": "code.workspace"
+        },
+        {
+          "id": "parallel-10-guide-1-result",
+          "actor": "moko",
+          "text": "What? The total is still 81! Number 1 is missing and number 2 was added twice, but both have 20 rows, so you can't notice. Besides the total, we have to check that each number is there once."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u10-more-0",
+          "actor": "pura",
+          "text": "21 + 20 + 20 + 20 is 81. But replacing number 1 with number 2 also gives 81. Always check that each number appears once, too."
+        },
+        {
+          "id": "u10-more-1",
+          "actor": "moko",
+          "text": "Change the last two task 1 to task 2, and find the gap and the repeat."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-10-0.svg",
+      "title": "Let's put everyone's answers together",
+      "description": "Combine partial sums",
+      "captions": [
+        "end − start",
+        "4 partial sums",
+        "Total rows"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-10-1.svg",
+      "title": "combining",
+      "description": "Making one result, such as a total, from results that were worked out separately.",
+      "captions": [
+        "combining",
+        "Making one result, such as a total, from results that were worked out separately.",
+        "Combine partial sums"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-10-2.svg",
+      "title": "Let's put everyone's answers together: what to do",
+      "description": "Record the partial sums in a list, and add them in order of number and in a mixed order.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Record the partial sums in a list, and add them in order of number and in a mixed order."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-10-3.svg",
+      "title": "What if the same job arrives twice?",
+      "description": "Check the sum, and check the IDs for repeats and gaps.",
+      "captions": [
+        "What if the same job arrives twice?",
+        "Making one result, such as a total, from results that were worked out separately.",
+        "Check the sum, and check the IDs for repeats and gaps."
+      ]
+    }
+  ]
+}

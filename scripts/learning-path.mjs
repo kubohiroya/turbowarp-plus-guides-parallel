@@ -14,9 +14,12 @@ const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').r
 export function addExperimentPlan() {
     const path = 'docs/learning-path.html';
     const course = JSON.parse(readFileSync('story/course.json', 'utf8'));
-    const units = new Map(course.lessons.map(lesson => [
-        lesson.id, JSON.parse(readFileSync('story/' + lesson.presentation, 'utf8'))
-    ]));
+    experimentPlan(path, course.lessons.map(lesson => JSON.parse(readFileSync('story/' + lesson.presentation, 'utf8'))));
+}
+
+// The translated page has the same cards; `label` translates the headings and device notes.
+export function experimentPlan(path, lessons, label = text => text) {
+    const units = new Map(lessons.map(lesson => [lesson.id, lesson]));
     const html = readFileSync(path, 'utf8').replace(/<article>.*?<\/article>/gs, card => {
         const number = card.match(/href="talk-lessons\/index.html#chapter-(\d+)"/)?.[1];
         const lesson = units.get('parallel-' + number);
@@ -24,15 +27,15 @@ export function addExperimentPlan() {
         units.delete(lesson.id);
         const fields = [
             ['前提知識', lesson.requires], ['目標', lesson.goal], ['注目するブロックと設定', lesson.focus],
-            ['操作', lesson.practice], ['問い', lesson.question], ['端末条件', devices[lesson.device]]
+            ['操作', lesson.practice], ['問い', lesson.question], ['端末条件', label(devices[lesson.device])]
         ];
         const plan = fields.map(([key, value]) => {
             if (!value?.trim()) throw Error(lesson.id + ' missing ' + key);
-            return '<dt>' + key + '</dt><dd>' + escape(value) + '</dd>';
+            return '<dt>' + label(key) + '</dt><dd>' + escape(value) + '</dd>';
         }).join('');
         const practice = '<p>' + escape(lesson.practice) + '</p>';
         if (!card.includes(practice)) throw Error('Missing practice for ' + lesson.id);
-        const link = '<a href="' + escape(lesson.page) + '">実験手順・解答例</a>';
+        const link = '<a href="' + escape(lesson.page) + '">' + label('実験手順・解答例') + '</a>';
         return card.replace('<p>' + escape(lesson.goal) + '</p>', '').replace(practice, () => '<dl>' + plan + '</dl>' + link);
     });
     if (units.size) throw Error('Missing learning path chapters ' + [...units.keys()].join(', '));

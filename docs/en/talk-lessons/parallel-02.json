@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "parallel-02",
+  "title": "Pura calculates, Moko stops!",
+  "goal": "Tell the total time from responsiveness",
+  "requires": "In 01, you saw two movements go forward in turns.",
+  "focus": "Mandelbrot with main, the timer, frame",
+  "sequence": [
+    "Show the clock",
+    "Calculate every pixel",
+    "The next picture"
+  ],
+  "term": "responsiveness",
+  "definition": "How short the wait is before the program reacts to input or updates the display.",
+  "part": "Going on at the same time",
+  "practice": "Start the clock and one big calculation at the same time, and read the longest gap between updates.",
+  "question": "Why did the clock hand jump?",
+  "rubric": "Explain the time of the calculation and the updates of the screen separately.",
+  "device": "Main thread",
+  "project": "talk-lessons/parallel-02.sb3",
+  "page": "talk-lessons/02.html",
+  "summary": "Tell the total time from responsiveness",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u02-motivation-0",
+          "actor": "moko",
+          "text": "The clock should go on by itself, but the display jumped."
+        },
+        {
+          "id": "u02-motivation-1",
+          "actor": "pura",
+          "text": "Why did the clock hand jump?"
+        },
+        {
+          "id": "u02-motivation-2",
+          "actor": "moko",
+          "text": "Even if the hand stops, time must be going on."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u02-feature-0",
+          "actor": "pura",
+          "text": "Updating the screen and calculating both use the same main thread. Can it draw again during a long calculation?"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-02",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u02-practice-0",
+          "actor": "pura",
+          "text": "Let's make a picture of the Mandelbrot set with main. The limit of the calculation that decides a color is iterations."
+        },
+        {
+          "id": "u02-practice-1",
+          "actor": "moko",
+          "text": "I'll watch the clock's number and frame. frame shows roughly the longest gap between updates."
+        },
+        {
+          "id": "parallel-02-guide-1-ask",
+          "actor": "pura",
+          "text": "Here is the limit of the calculation. Change 1024 to 256 in both the first \"baseline\" and this \"main\", and run it.",
+          "point": {
+            "block": "n7",
+            "input": "ITER"
+          }
+        },
+        {
+          "id": "parallel-02-guide-1-result",
+          "actor": "moko",
+          "text": "main ms and frame are almost the same length. It can't draw at all while it calculates, so the longer the calculation, the longer the clock stops."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u02-more-0",
+          "actor": "pura",
+          "text": "If it can't draw during the calculation, the clock can seem to jump several seconds at the next picture. The total time ms and the longest gap frame are different things."
+        },
+        {
+          "id": "u02-more-1",
+          "actor": "moko",
+          "text": "Change iterations from 1024 to 256 in both and try."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-02-0.svg",
+      "title": "Pura calculates, Moko stops!",
+      "description": "Tell the total time from responsiveness",
+      "captions": [
+        "Show the clock",
+        "Calculate every pixel",
+        "The next picture"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-02-1.svg",
+      "title": "responsiveness",
+      "description": "How short the wait is before the program reacts to input or updates the display.",
+      "captions": [
+        "responsiveness",
+        "How short the wait is before the program reacts to input or updates the display.",
+        "Tell the total time from responsiveness"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-02-2.svg",
+      "title": "Pura calculates, Moko stops!: what to do",
+      "description": "Start the clock and one big calculation at the same time, and read the longest gap between updates.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Start the clock and one big calculation at the same time, and read the longest gap between updates."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-02-3.svg",
+      "title": "Why did the clock hand jump?",
+      "description": "Explain the time of the calculation and the updates of the screen separately.",
+      "captions": [
+        "Why did the clock hand jump?",
+        "How short the wait is before the program reacts to input or updates the display.",
+        "Explain the time of the calculation and the updates of the screen separately."
+      ]
+    }
+  ]
+}

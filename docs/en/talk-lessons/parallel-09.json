@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "parallel-09",
+  "title": "Handing over a load takes time, too",
+  "goal": "Understand passing on ownership",
+  "requires": "In 08, you studied how the size of the pieces and the number of handovers are related.",
+  "focus": "send with copy and transfer, roundtrip, bytes",
+  "sequence": [
+    "The sender",
+    "Pass on ownership",
+    "The receiver"
+  ],
+  "term": "transfer of ownership",
+  "definition": "Passing data to the receiver without copying it. In return, the sender can no longer use that buffer.",
+  "part": "Sharing work and gathering it",
+  "practice": "Compare the round-trip times of copy and transfer, and follow the sender in the picture.",
+  "question": "Can you use the array again after you send it?",
+  "rubric": "Explain that a transfer cuts off the original buffer.",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-09.sb3",
+  "page": "talk-lessons/09.html",
+  "summary": "Understand passing on ownership",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u09-motivation-0",
+          "actor": "moko",
+          "text": "When the calculation ends, does the picture reach the screen right away?"
+        },
+        {
+          "id": "u09-motivation-1",
+          "actor": "pura",
+          "text": "Can you use the array again after you send it?"
+        },
+        {
+          "id": "u09-motivation-2",
+          "actor": "moko",
+          "text": "The picture is the same, but what's left in your hands after sending is different."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u09-feature-0",
+          "actor": "pura",
+          "text": "copy makes a duplicate for the receiver. With transfer, you hand over the buffer, and the sender can no longer use that memory."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-09",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u09-practice-0",
+          "actor": "pura",
+          "text": "Check send in the two dynamic blocks, and compare ms and the round trips. bytes is the amount of image data."
+        },
+        {
+          "id": "u09-practice-1",
+          "actor": "moko",
+          "text": "The size of the picture doesn't change with a transfer. Are the round trips only the time for passing messages?"
+        },
+        {
+          "id": "parallel-09-guide-1-ask",
+          "actor": "pura",
+          "text": "Double SIZE from 320 to 640. Change all three places: the baseline, copy and dynamic.",
+          "point": {
+            "block": "n11",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-09-guide-1-result",
+          "actor": "moko",
+          "text": "bytes is 1638400. When a side is twice as long, there are twice as many pixels both down and across, so the data is 4 times as big. Before, it was 409600."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u09-more-0",
+          "actor": "pura",
+          "text": "The round trips also include the calculation, and times that ran side by side overlap. With size 320, the output is 320×320×4 bytes. It's the same size after a transfer."
+        },
+        {
+          "id": "u09-more-1",
+          "actor": "moko",
+          "text": "Set SIZE to 640 in all three and study the difference between the two ways."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-09-0.svg",
+      "title": "Handing over a load takes time, too",
+      "description": "Understand passing on ownership",
+      "captions": [
+        "The sender",
+        "Pass on ownership",
+        "The receiver"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-09-1.svg",
+      "title": "transfer of ownership",
+      "description": "Passing data to the receiver without copying it. In return, the sender can no longer use that buffer.",
+      "captions": [
+        "transfer of ownership",
+        "Passing data to the receiver without copying it. In return, the sender can no longer use that buffer.",
+        "Understand passing on ownership"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-09-2.svg",
+      "title": "Handing over a load takes time, too: what to do",
+      "description": "Compare the round-trip times of copy and transfer, and follow the sender in the picture.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Compare the round-trip times of copy and transfer, and follow the sender in the picture."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-09-3.svg",
+      "title": "Can you use the array again after you send it?",
+      "description": "Explain that a transfer cuts off the original buffer.",
+      "captions": [
+        "Can you use the array again after you send it?",
+        "Passing data to the receiver without copying it. In return, the sender can no longer use that buffer.",
+        "Explain that a transfer cuts off the original buffer."
+      ]
+    }
+  ]
+}

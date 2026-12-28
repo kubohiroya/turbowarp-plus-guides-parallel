@@ -1,0 +1,302 @@
+# Can the GPU lose?
+# Generated from the Japanese source story/lessons/parallel-14.k4.yml and story/locales/en/parallel-14.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Can the GPU lose?
+  summary: Find out how the cost of moving data matters
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u14-motivation-0
+        text: If the GPU's calculation is short, it reaches the screen sooner, right?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u14-motivation-1
+        text: Would you use the GPU for small pictures, too?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u14-motivation-2
+        text: With a small picture, getting ready might take longer.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u14-feature-0
+        text:
+          - span:
+              text: You have to prepare the data, submit it and wait until it's done, and read back the result.
+              style: keyword
+          - " These times are measured from the browser's side."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: With a small picture, getting ready is a big share
+          alt: A drawing of what the CPU and GPU times are made of. The GPU has setup, upload, compute with the wait until done, and readback. With a small picture, getting ready is a big share. With a big one, the difference in the calculation counts more.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-14
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u14-practice-0
+        text: Try SIZE 128 and 512 in both, and write down baseline ms, gpu ms, the number of different pixels and the 3 times.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u14-practice-1
+        text: gpuCompute also includes the time waiting until it's done.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: Let's run it with 128 first. This block asks the GPU. After you click, compare the four times that start with gpu.
+        waitFor: advance
+        anchor: parallel-14-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n5
+          input: SIZE
+    - Moko.say:
+        text: In this example, the longest is gpuInit, the setup at the beginning. It's longer than gpuCompute, the calculation. With a small picture, getting ready is a big share.
+        waitFor: advance
+        anchor: parallel-14-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: The gpu block has a red frame. Of the four times, gpuInit is the longest, longer than gpuCompute.
+          caption: After running it with 128
+    - Pura.say:
+        text: Next, set SIZE to 512 in both main and gpu. That's 16 times as many pixels. Will all four times be 16 times as long?
+        waitFor: advance
+        anchor: parallel-14-guide-2-ask
+        styles:
+          - pura
+        point:
+          block: n1
+          input: SIZE
+    - Moko.say:
+        text: Mostly gpuCompute, the calculation, got longer. gpuInit, the setup, hardly changed. The times in the picture are an example with the CPU standing in for the GPU, so write down the values of your own device.
+        waitFor: advance
+        anchor: parallel-14-guide-2-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult2
+          alt: SIZE is 512 in main and gpu, both with red frames. gpuCompute is now the longest, and gpuInit is about the same as with 128.
+          caption: After setting both sizes to 512
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u14-more-0
+        text: Besides the 3 times, there's also the setup. Don't take them as pure calculation time. Compare the total time and the number of different pixels at the same resolution.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u14-more-1
+        text: At one of the sizes, double only iterations. Is the order still the same?
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/14.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-14-1.svg
+  guideResult2:
+    kind: image
+    file: figures/guide/parallel-14-2.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

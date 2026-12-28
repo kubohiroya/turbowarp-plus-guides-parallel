@@ -1,0 +1,77 @@
+[
+  {
+    "id": "parallel-01",
+    "fixture": "../talk-lessons/parallel-01.sb3",
+    "check": "Give an example where taking turns gives the same movement."
+  },
+  {
+    "id": "parallel-02",
+    "fixture": "../talk-lessons/parallel-02.sb3",
+    "check": "Explain the time of the calculation and the updates of the screen separately."
+  },
+  {
+    "id": "parallel-03",
+    "fixture": "../talk-lessons/parallel-03.sb3",
+    "check": "Compare both the total time and the gap between updates."
+  },
+  {
+    "id": "parallel-04",
+    "fixture": "../talk-lessons/parallel-04.sb3",
+    "check": "Mention that the time includes getting ready and passing messages."
+  },
+  {
+    "id": "parallel-05",
+    "fixture": "../talk-lessons/parallel-05.sb3",
+    "check": "Match the ID of the result with the ID of the request."
+  },
+  {
+    "id": "parallel-06",
+    "fixture": "../talk-lessons/parallel-06.sb3",
+    "check": "Leave out the end row, and give the leftover rows to someone."
+  },
+  {
+    "id": "parallel-07",
+    "fixture": "../talk-lessons/parallel-07.sb3",
+    "check": "Point out the difference between the number of rows and the number of iterations."
+  },
+  {
+    "id": "parallel-08",
+    "fixture": "../talk-lessons/parallel-08.sb3",
+    "check": "Use both the waiting time and the number of handovers."
+  },
+  {
+    "id": "parallel-09",
+    "fixture": "../talk-lessons/parallel-09.sb3",
+    "check": "Explain that a transfer cuts off the original buffer."
+  },
+  {
+    "id": "parallel-10",
+    "fixture": "../talk-lessons/parallel-10.sb3",
+    "check": "Check the sum, and check the IDs for repeats and gaps."
+  },
+  {
+    "id": "parallel-11",
+    "fixture": "../talk-lessons/parallel-11.sb3",
+    "check": "Record the setup time separately."
+  },
+  {
+    "id": "parallel-12",
+    "fixture": "../talk-lessons/parallel-12.sb3",
+    "check": "Explain the ideal limit of 2 times with Amdahl's law."
+  },
+  {
+    "id": "parallel-13",
+    "fixture": "../talk-lessons/parallel-13.sb3",
+    "check": "Write the condition that keeps it from touching anything outside the picture."
+  },
+  {
+    "id": "parallel-14",
+    "fixture": "../talk-lessons/parallel-14.sb3",
+    "check": "Include the different pixels and the readback in your explanation."
+  },
+  {
+    "id": "parallel-15",
+    "fixture": "../talk-lessons/parallel-15.sb3",
+    "check": "Judge by correctness, responsiveness, time and differences between devices."
+  }
+]

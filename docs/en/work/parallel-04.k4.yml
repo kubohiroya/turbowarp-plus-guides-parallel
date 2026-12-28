@@ -1,0 +1,280 @@
+# Let's ask someone else to calculate
+# Generated from the Japanese source story/lessons/parallel-04.k4.yml and story/locales/en/parallel-04.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Let's ask someone else to calculate
+  summary: Split the jobs of the screen and the calculation
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u04-motivation-0
+        text: If you ask for the calculation, what can the one in charge of the screen do?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u04-motivation-1
+        text: Does it feel different with the same picture?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u04-motivation-2
+        text: Even if we ask only one, does the clock stop less?
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u04-feature-0
+        text:
+          - span:
+              text: A Worker calculates in another place.
+              style: keyword
+          - " The main thread can keep updating the screen after it asks."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: The Worker calculates, the main thread draws
+          alt: "Time bars: the main thread asks a Worker to calculate, keeps drawing during the calculation, and receives the result at the end."
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-04
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u04-practice-0
+        text: Check that workers is 1 in dynamic. Is it the same picture as the baseline?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u04-practice-1
+        text: I'll compare same pixels and the longest gap, and write down the total time, too.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: Here is the number of rows given to the Worker at a time. Change the 10 in band to 40 and run it.
+        waitFor: advance
+        anchor: parallel-04-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n7
+          input: ROWS
+    - Moko.say:
+        text: same pixels is still yes. Even with a different amount at a time, the picture is the same. What changes is how many times we ask, and the time it takes.
+        waitFor: advance
+        anchor: parallel-04-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: The number of rows in dynamic is 40 with a red frame. same pixels is yes.
+          caption: After setting the rows at a time to 40
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u04-more-0
+        text: Even one Worker separates the screen from the calculation. Starting it and passing data take extra time, so it's not sure to end sooner.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u04-more-1
+        text: Change band from 10 to 40 and see how the number of exchanges matters.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/04.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-04-1.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

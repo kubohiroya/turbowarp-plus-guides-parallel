@@ -1,0 +1,77 @@
+strings:
+- ja: "終わった人から次の仕事へ"
+  en: "Whoever finishes takes the next job"
+- ja: "分割幅を選ぶ"
+  en: "Choose the size of the pieces"
+- ja: "07で、担当ごとに計算時間が違う理由を考えた。"
+  en: "In 07, you thought about why the calculation time differs from worker to worker."
+- ja: "Mandelbrot の dynamic、band、tasks"
+  en: "Mandelbrot with dynamic, band, tasks"
+- ja: "動的割当"
+  en: "dynamic assignment"
+- ja: "担当が空くたびに待ち行列から次の仕事を渡す方法。"
+  en: "Giving the next job from a waiting line each time a worker is free."
+- ja: "動的割当で800行を1・5・10・50・100行ずつ渡す。"
+  en: "With dynamic assignment, hand out 800 rows in pieces of 1, 5, 10, 50 and 100 rows."
+- ja: "小さいほどよい？"
+  en: "Are smaller pieces always better?"
+- ja: "待ち時間と受け渡し回数の両方を使う。"
+  en: "Use both the waiting time and the number of handovers."
+- ja: "未処理の帯"
+  en: "Strips not done yet"
+- ja: "空いた担当"
+  en: "A free worker"
+- ja: "完了・再取得"
+  en: "Done, take the next"
+- ja: "実験 08　終わった人から次の仕事へ"
+  en: "Experiment 08: Whoever finishes takes the next job"
+lines:
+  u08-motivation-0:
+    ja: "早く終わった人が、ほかの人の分も受け取れたら？"
+    en: "What if those who finish early could take over some of the others' work?"
+  u08-motivation-1:
+    ja: "小さいほどよい？"
+    en: "Are smaller pieces always better?"
+  u08-motivation-2:
+    ja: "1行ずつなら、最後まで全員が働けそう。"
+    en: "With 1 row at a time, everyone could work until the end."
+  u08-feature-0:
+    ja: "動的割当では、仕事をキューに入れて、空いたWorkerに次の帯を渡すんだ。"
+    en: [{"span": {"text": "In dynamic assignment, the jobs go into a queue, and a free Worker gets the next strip.", "style": "keyword"}}]
+    figure:
+      alt: {ja: "8本の帯を3人のWorkerに渡す例。最初に1、2、3番を配り、終わった人から順に次の帯を受け取るので、終わる時刻がそろいやすい。帯ごとに受け渡しの時間がかかる。", en: "An example of giving 8 strips to 3 Workers. First they get strips 1, 2 and 3, and whoever finishes takes the next one, so they tend to end at about the same time. Each strip needs some time for the handover."}
+      caption: {ja: "空いた人が、次の帯を受け取る", en: "A free worker takes the next strip"}
+  try-08:
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
+    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+  u08-practice-0:
+    ja: "static はそのまま。dynamic の band を1、5、10、50、100と変え、各回の tasks と時間を記録しよう。"
+    en: "Leave static as it is. Change dynamic's band to 1, 5, 10, 50 and 100, and write down tasks and the time each time."
+  u08-practice-1:
+    ja: "800行を10行ずつにすれば80件だね。何件が一番速いかな。"
+    en: "800 rows in pieces of 10 make 80 jobs. How many jobs would be the fastest?"
+  parallel-08-guide-1-ask:
+    ja: "一度に渡す行数を、dynamic のここで10から100に変えよう。static は比べる相手だから、そのままだよ。"
+    en: "Change the rows at a time here in dynamic from 10 to 100. static is what we compare with, so leave it as it is."
+  parallel-08-guide-1-result:
+    ja: "800行を100行ずつで、tasks は8件になった。受け渡しは減るけれど、1件が重くなるから、最後の一人を待つ時間も出やすいね。"
+    en: "800 rows in pieces of 100 make 8 tasks. There are fewer handovers, but each job is heavier, so we may wait longer for the last worker."
+    figure:
+      alt: {ja: "dynamicの行数が100で赤い枠。tasksは8、画素一致はyes。", en: "The number of rows in dynamic is 100 with a red frame. tasks is 8, and same pixels is yes."}
+      caption: {ja: "100行ずつ渡した後", en: "After giving 100 rows at a time"}
+  u08-more-0:
+    ja: "1行ずつだと800件、100行ずつだと8件。細かくすると偏りは減らしやすいけれど、受け渡しが増えるよ。"
+    en: "With 1 row at a time it's 800 jobs, with 100 rows it's 8. Small pieces make the load more even, but they mean more handovers."
+  u08-more-1:
+    ja: "最も短かった幅とその隣を再試行し、順番が変わらないか確かめよう。"
+    en: "Try the fastest size and its neighbors again, and check whether the order stays the same."
+figures:
+  figures/08.svg:
+    - ja: "帯の間の白い部分は受け渡しの時間。細かく分けるほど増える"
+      en: "White gaps are handovers. Smaller pieces mean more of them"
+    - ja: "待っている帯"
+      en: "waiting"
+    - ja: "空いた人が、次の帯を受け取る"
+      en: "A free worker takes the next strip"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"

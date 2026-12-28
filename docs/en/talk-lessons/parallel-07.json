@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "parallel-07",
+  "title": "But we split it equally!",
+  "goal": "Read an uneven load",
+  "requires": "In 06, you split the whole into strips that don't overlap.",
+  "focus": "The record panel, tasks, wait",
+  "sequence": [
+    "An outer strip",
+    "A middle strip",
+    "An outer strip"
+  ],
+  "term": "static assignment",
+  "definition": "Deciding who does which range before the calculation starts. The same number of rows can still mean a different amount of work.",
+  "part": "Sharing work and gathering it",
+  "practice": "Assign fixed strips, and look at the colors of the workers and their waiting times.",
+  "question": "Who worked until the end?",
+  "rubric": "Point out the difference between the number of rows and the number of iterations.",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-07.sb3",
+  "page": "talk-lessons/07.html",
+  "summary": "Read an uneven load",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u07-motivation-0",
+          "actor": "moko",
+          "text": "It's the same 80 rows each. Why do they end at different times?"
+        },
+        {
+          "id": "u07-motivation-1",
+          "actor": "pura",
+          "text": "Who worked until the end?"
+        },
+        {
+          "id": "u07-motivation-2",
+          "actor": "moko",
+          "text": "The black part in the middle seems to have many points that go all the way to the limit."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u07-feature-0",
+          "actor": "pura",
+          "text": "In the Mandelbrot set, the number of iterations that decides a color differs from point to point."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-07",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u07-practice-0",
+          "actor": "pura",
+          "text": "Split it into 4 with static. In the chart, find how long each strip took and who finished last."
+        },
+        {
+          "id": "u07-practice-1",
+          "actor": "moko",
+          "text": "wait is the total time spent waiting in the queue. I want to see each worker's idle time in the chart, too."
+        },
+        {
+          "id": "parallel-07-guide-1-ask",
+          "actor": "pura",
+          "text": "Let's stop the heavy points earlier. Change iterations from 512 to 64 in both the baseline and here.",
+          "point": {
+            "block": "n5",
+            "input": "ITER"
+          }
+        },
+        {
+          "id": "parallel-07-guide-1-result",
+          "actor": "moko",
+          "text": "There are still 4 jobs, and same pixels is yes. The limit is lower, so the heavy points should need less calculation. I'll look in the parallel record to see if the 4 strips have the same length now."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u07-more-0",
+          "actor": "pura",
+          "text": "Even with the same number of rows, each pixel needs a different amount of work. The start times differ too, so don't judge by the end time alone. Compare the calculation bars as well."
+        },
+        {
+          "id": "u07-more-1",
+          "actor": "moko",
+          "text": "Set iterations to 64 in both and see whether the unevenness stays."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-07-0.svg",
+      "title": "But we split it equally!",
+      "description": "Read an uneven load",
+      "captions": [
+        "An outer strip",
+        "A middle strip",
+        "An outer strip"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-07-1.svg",
+      "title": "static assignment",
+      "description": "Deciding who does which range before the calculation starts. The same number of rows can still mean a different amount of work.",
+      "captions": [
+        "static assignment",
+        "Deciding who does which range before the calculation starts. The same number of rows can still mean a different amount of work.",
+        "Read an uneven load"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-07-2.svg",
+      "title": "But we split it equally!: what to do",
+      "description": "Assign fixed strips, and look at the colors of the workers and their waiting times.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Assign fixed strips, and look at the colors of the workers and their waiting times."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-07-3.svg",
+      "title": "Who worked until the end?",
+      "description": "Point out the difference between the number of rows and the number of iterations.",
+      "captions": [
+        "Who worked until the end?",
+        "Deciding who does which range before the calculation starts. The same number of rows can still mean a different amount of work.",
+        "Point out the difference between the number of rows and the number of iterations."
+      ]
+    }
+  ]
+}

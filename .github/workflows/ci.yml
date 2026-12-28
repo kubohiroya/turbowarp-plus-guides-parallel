@@ -19,9 +19,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm test
+      - run: npm run check:locales
       # Reuse the job's system libraries but install the browser revision for this Playwright version.
       - run: npx --no-install playwright install --only-shell chromium
       - name: Check headings after following expanded chapter links
         run: npm run check:chapter-scroll
-      - run: python scripts/build-systems.py && node tests/systems.mjs && python tests/systems.py
+      - run: python scripts/build-systems.py && node tests/systems.mjs && python tests/systems.py && LOCALE=en python tests/systems.py
       - run: git diff --exit-code -- docs story && test -z "$(git status --porcelain -- docs story)"

@@ -1,0 +1,279 @@
+# But we split it equally!
+# Generated from the Japanese source story/lessons/parallel-07.k4.yml and story/locales/en/parallel-07.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: But we split it equally!
+  summary: Read an uneven load
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u07-motivation-0
+        text: It's the same 80 rows each. Why do they end at different times?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u07-motivation-1
+        text: Who worked until the end?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u07-motivation-2
+        text: The black part in the middle seems to have many points that go all the way to the limit.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u07-feature-0
+        text:
+          - span:
+              text: In the Mandelbrot set, the number of iterations that decides a color differs from point to point.
+              style: keyword
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: The same number of rows, a different amount of work
+          alt: A picture of the Mandelbrot set cut into 4 equal strips. The 2 middle strips, with a lot of black, need far more iterations in total than the 2 outer ones.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-07
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u07-practice-0
+        text: Split it into 4 with static. In the chart, find how long each strip took and who finished last.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u07-practice-1
+        text: wait is the total time spent waiting in the queue. I want to see each worker's idle time in the chart, too.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: Let's stop the heavy points earlier. Change iterations from 512 to 64 in both the baseline and here.
+        waitFor: advance
+        anchor: parallel-07-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n5
+          input: ITER
+    - Moko.say:
+        text: There are still 4 jobs, and same pixels is yes. The limit is lower, so the heavy points should need less calculation. I'll look in the parallel record to see if the 4 strips have the same length now.
+        waitFor: advance
+        anchor: parallel-07-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: iterations is 64 with red frames in the baseline and static. tasks is 4, and same pixels is yes.
+          caption: After setting the iteration limit to 64
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u07-more-0
+        text: Even with the same number of rows, each pixel needs a different amount of work. The start times differ too, so don't judge by the end time alone. Compare the calculation bars as well.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u07-more-1
+        text: Set iterations to 64 in both and see whether the unevenness stays.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/07.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-07-1.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

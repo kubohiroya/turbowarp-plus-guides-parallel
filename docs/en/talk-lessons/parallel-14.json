@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "id": "parallel-14",
+  "title": "Can the GPU lose?",
+  "goal": "Find out how the cost of moving data matters",
+  "requires": "In 13, you studied the calculation at the edge of the picture and the pixels that differ.",
+  "focus": "gpuInit, gpuUpload, gpuCompute, gpuReadback",
+  "sequence": [
+    "gpuUpload",
+    "gpuCompute",
+    "gpuReadback"
+  ],
+  "term": "readback",
+  "definition": "Making the results of the GPU's calculation readable by the CPU.",
+  "part": "Finding out why it is fast",
+  "practice": "Change the resolution on the CPU and the GPU, and compare the times with the readback included.",
+  "question": "Would you use the GPU for small pictures, too?",
+  "rubric": "Include the different pixels and the readback in your explanation.",
+  "device": "GPU",
+  "project": "talk-lessons/parallel-14.sb3",
+  "page": "talk-lessons/14.html",
+  "summary": "Find out how the cost of moving data matters",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u14-motivation-0",
+          "actor": "moko",
+          "text": "If the GPU's calculation is short, it reaches the screen sooner, right?"
+        },
+        {
+          "id": "u14-motivation-1",
+          "actor": "pura",
+          "text": "Would you use the GPU for small pictures, too?"
+        },
+        {
+          "id": "u14-motivation-2",
+          "actor": "moko",
+          "text": "With a small picture, getting ready might take longer."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u14-feature-0",
+          "actor": "pura",
+          "text": "You have to prepare the data, submit it and wait until it's done, and read back the result. These times are measured from the browser's side."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-14",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u14-practice-0",
+          "actor": "pura",
+          "text": "Try SIZE 128 and 512 in both, and write down baseline ms, gpu ms, the number of different pixels and the 3 times."
+        },
+        {
+          "id": "u14-practice-1",
+          "actor": "moko",
+          "text": "gpuCompute also includes the time waiting until it's done."
+        },
+        {
+          "id": "parallel-14-guide-1-ask",
+          "actor": "pura",
+          "text": "Let's run it with 128 first. This block asks the GPU. After you click, compare the four times that start with gpu.",
+          "point": {
+            "block": "n5",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-14-guide-1-result",
+          "actor": "moko",
+          "text": "In this example, the longest is gpuInit, the setup at the beginning. It's longer than gpuCompute, the calculation. With a small picture, getting ready is a big share."
+        },
+        {
+          "id": "parallel-14-guide-2-ask",
+          "actor": "pura",
+          "text": "Next, set SIZE to 512 in both main and gpu. That's 16 times as many pixels. Will all four times be 16 times as long?",
+          "point": {
+            "block": "n1",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-14-guide-2-result",
+          "actor": "moko",
+          "text": "Mostly gpuCompute, the calculation, got longer. gpuInit, the setup, hardly changed. The times in the picture are an example with the CPU standing in for the GPU, so write down the values of your own device."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u14-more-0",
+          "actor": "pura",
+          "text": "Besides the 3 times, there's also the setup. Don't take them as pure calculation time. Compare the total time and the number of different pixels at the same resolution."
+        },
+        {
+          "id": "u14-more-1",
+          "actor": "moko",
+          "text": "At one of the sizes, double only iterations. Is the order still the same?"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-14-0.svg",
+      "title": "Can the GPU lose?",
+      "description": "Find out how the cost of moving data matters",
+      "captions": [
+        "gpuUpload",
+        "gpuCompute",
+        "gpuReadback"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-14-1.svg",
+      "title": "readback",
+      "description": "Making the results of the GPU's calculation readable by the CPU.",
+      "captions": [
+        "readback",
+        "Making the results of the GPU's calculation readable by the CPU.",
+        "Find out how the cost of moving data matters"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-14-2.svg",
+      "title": "Can the GPU lose?: what to do",
+      "description": "Change the resolution on the CPU and the GPU, and compare the times with the readback included.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Change the resolution on the CPU and the GPU, and compare the times with the readback included."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-14-3.svg",
+      "title": "Would you use the GPU for small pictures, too?",
+      "description": "Include the different pixels and the readback in your explanation.",
+      "captions": [
+        "Would you use the GPU for small pictures, too?",
+        "Making the results of the GPU's calculation readable by the CPU.",
+        "Include the different pixels and the readback in your explanation."
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # プラとモコの並列プログラミング講座
 
+[英語版](https://kubohiroya.github.io/turbowarp-plus-guides-parallel/en/)
+
 [Epic #255](https://github.com/kubohiroya/turbowarp-plus-packages/issues/255) の全15単元。[図解目次](docs/talk-lessons/index.html) から会話付き作品を開きます。右上の「ステージ」に切り替え、左上の「実習スタートを送る」ブロックをクリックします。実験手順のページからは、緑の旗で実行する従来の実習単独版も開けます。
 
 | 編 | 内容 | 課題 |
@@ -34,6 +36,19 @@ git diff --stat -- docs story
 `npm test` は共通の `npm run check:variable-panel` を実行します。実習単体と会話付き作品を照合し、変数・リストの表示対象がある14単元に「変数」ボタンの案内があることも確認します。
 
 単元ごとの条件は [story/course.tsv](story/course.tsv) で編集します。共通テンプレートの学習パスに [scripts/learning-path.mjs](scripts/learning-path.mjs) が実験条件と手順へのリンクを加え、生成後の検査で全15単元を照合します。第15単元も固定割当と動的割当を使うため Web Worker が必要です。
+
+## 英語版
+
+[英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-parallel/en/)
+
+英語版は、日本語の正本に `story/locales/en/` の訳を当てて作ります。`docs/en/` を直接編集しません。
+
+- `<単元ID>.yml`: 会話、実習の作品、目標、課題、図解の中の文の訳。`common.yml` は全単元で共通の訳、`course.yml` は講座名と追加ページの名前。
+- `practice/pages.yml`: 手順ページ（`docs/en/talk-lessons/NN.html`）と学習パスだけにある文。手順ページは日本語の完成したページの文を差し替えて作るので、手順や表は一致します。`practice/glossary.yml`: 用語索引。`practice/systems.yml`: システム実験室の動く表と受付作品。`practice/figures.yml`: 操作結果の図の見出し。
+- `pages/sheet.html`・`pages/systems.html`: 手書きの実験シートとシステム実験室。
+- `figures/guide/`: 英語の操作結果の図。`npm run figures:guide -- 単元ID --locale=en` が英語のエディターから作ります。コミットします。
+
+どの訳にも原文 `ja` と訳文 `en` を書きます。日本語の原文を変えたのに訳を直していないと、ビルドが止まります。並列拡張の「並列処理の記録」のボタンは日本語だけなので、英語のページでも日本語のボタン名を示します。`npm run check:locales` は、日本語版とのブロック構造の一致、残った日本語、リンクを検査します。手順ページ、用語索引、実験シート、システム実験室は `scripts/locales.mjs` が仕上げ、`tests/locales.mjs` が検査します。
 
 ## 第1回の授業例（12分）
 

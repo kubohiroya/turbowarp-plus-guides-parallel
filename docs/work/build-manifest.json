@@ -4,23 +4,23 @@
   "app": {
     "formatVersion": 1,
     "repository": "kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.124",
-    "tag": "v4.0.124",
-    "commit": "2448902574daa601cb199a384a94fc3738674f4b",
-    "publishedAt": "2026-12-22T13:35:30Z",
-    "sourceIdentity": "sha256:89ef86e71faba3c82342427c5c193ec53f12ccbf86f2df92eb11b4d3f5fcd86a",
+    "version": "4.0.136",
+    "tag": "v4.0.136",
+    "commit": "1a34bb2d2e7c2804389ac7351b24966d937bb668",
+    "publishedAt": "2026-12-27T15:12:57Z",
+    "sourceIdentity": "sha256:99d2ead64c507d6326a1b44a07bba93e814863e238154e8076532de07969b5df",
     "artifact": {
-      "filename": "kamishibai-4.0.124.sb3",
-      "sha256": "b10bc849b7f7c385a184e1eebc3ce777e1de787803cd106f836cb05bb681f4f6",
-      "size": 1815194,
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.124/kamishibai-4.0.124.sb3"
+      "filename": "kamishibai-4.0.136.sb3",
+      "sha256": "3eddf152b12519666bfb397d64b93551f81e5bdb7a8ca470cc959eb11f2408e0",
+      "size": 1825756,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.136/kamishibai-4.0.136.sb3"
     }
   },
   "artifacts": [
     {
       "filename": "parallel-01-4.0.sb3",
-      "bytes": 89708,
-      "sha256": "4eed8b4f995cf813e04275291f94b0cb5954e094ea623b8ee2c18e0ec6f61337",
+      "bytes": 89705,
+      "sha256": "1a73a6128a5c1852aa3fff0de1b11a2dff6ce171bd08dc6e4fc0f7c5e1e40c85",
       "source": "story/lessons/parallel-01.k4.yml",
       "sourceSha256": "51f202118891ac4a21fcab5ea57eee8c53e05495984dea28a0df98a82f19b71d",
       "sections": 4,
@@ -37,8 +37,8 @@
     },
     {
       "filename": "parallel-02-4.0.sb3",
-      "bytes": 121620,
-      "sha256": "afd81722ba67d5898c1bce856c0ac3781ebdc4e3fca3f8a868a3123072c9ff98",
+      "bytes": 121618,
+      "sha256": "ccd83f82d5293a33d9e14151901418eb404c78c7903c2df6d0ae91ac634cbd4d",
       "source": "story/lessons/parallel-02.k4.yml",
       "sourceSha256": "40b8773ed0c34eed19d852429e5418b8d38a4f9f88e55cdc9736d550610f14ca",
       "sections": 4,
@@ -54,8 +54,8 @@
     },
     {
       "filename": "parallel-03-4.0.sb3",
-      "bytes": 122416,
-      "sha256": "9ae4e52397d46a8700d4091cacb89b5b019e752d540d333c6acfcd261130f1cf",
+      "bytes": 122414,
+      "sha256": "67054abc1e9486a5a160111b05c2036f6e8c41ad8f6e6c57ed022c45586b97ea",
       "source": "story/lessons/parallel-03.k4.yml",
       "sourceSha256": "caa29b74eb137da2de7d65a6eb43347d080c786c120f1ebe5930b08fb83f036c",
       "sections": 4,
@@ -71,8 +71,8 @@
     },
     {
       "filename": "parallel-04-4.0.sb3",
-      "bytes": 121634,
-      "sha256": "0999e362bbca33d2910cfbd718e24e4534d05a505e036c748dadcc8c5ba2dc50",
+      "bytes": 121632,
+      "sha256": "000b94ba5421ca73c1c601c3744d43ffdd778723a939cb1b359e09b1cac3e873",
       "source": "story/lessons/parallel-04.k4.yml",
       "sourceSha256": "c1fe86ccaea9aadfc2922fd044f33ca83279ecfff4c6b1713d9402eff35bb972",
       "sections": 4,
@@ -88,8 +88,8 @@
     },
     {
       "filename": "parallel-05-4.0.sb3",
-      "bytes": 122911,
-      "sha256": "0d4e897d1af998570fe0701b178d56814003face2fcf01f1c1b73b4dbe862305",
+      "bytes": 122910,
+      "sha256": "c1c838a6d5ebed999bbdc5196f2544742c1acf73e342bab6279f63d1fd2c066b",
       "source": "story/lessons/parallel-05.k4.yml",
       "sourceSha256": "535ceea18b451f9fb0d81b62481417594da82514446b6c9dce430add1524e73f",
       "sections": 4,
@@ -105,8 +105,8 @@
     },
     {
       "filename": "parallel-06-4.0.sb3",
-      "bytes": 122436,
-      "sha256": "0c4381d6143eab377a07c85c015724f78bf4588f153a012c32546838d538ad35",
+      "bytes": 122434,
+      "sha256": "5e15e7f5234e48dcd6734210f4cab0534472cc809b2181f8d7b65029277cdf69",
       "source": "story/lessons/parallel-06.k4.yml",
       "sourceSha256": "bcf7c230ebed0d886e1b7bc65b6c38d66620b933966f16ea905ea09ee2cc45bf",
       "sections": 4,
@@ -122,8 +122,8 @@
     },
     {
       "filename": "parallel-07-4.0.sb3",
-      "bytes": 123012,
-      "sha256": "77404f7a56e8c3a35b6d1525bdcfa64804795d374d5cd4df1ae88233275464d4",
+      "bytes": 123011,
+      "sha256": "39193b74b848063f2d2171b8a81eaf7e74c9d4385ec878fd62fd464e429c6c69",
       "source": "story/lessons/parallel-07.k4.yml",
       "sourceSha256": "0fc81cbfaf986fb7642a24c77edee7f1475bd04ad56db5ab9c577b554943d0ed",
       "sections": 4,
@@ -139,8 +139,8 @@
     },
     {
       "filename": "parallel-08-4.0.sb3",
-      "bytes": 123080,
-      "sha256": "d3c29359179796c2661a8f7916f5611527a5019cda894ce1b0e958b23b57ad4b",
+      "bytes": 123079,
+      "sha256": "a012638a92d6ad756a4a0a7c033a29998597f5135d534ee475fcf2789d92c3a2",
       "source": "story/lessons/parallel-08.k4.yml",
       "sourceSha256": "0f95aca2ebad30bc88f2d3b124540528ed7ac3c944e20f34742bc4c504247111",
       "sections": 4,
@@ -156,8 +156,8 @@
     },
     {
       "filename": "parallel-09-4.0.sb3",
-      "bytes": 123616,
-      "sha256": "73a5d0c1402575b7f89bc21a22fc9ac4783d8092b5bbd6d9076dbab1942935be",
+      "bytes": 123615,
+      "sha256": "2adabd823e1836a32c78b81a5481d9eac27d6dd7601b869cb8d34c413aa3cc71",
       "source": "story/lessons/parallel-09.k4.yml",
       "sourceSha256": "832472c1d9db053bdbf26d1fd99dbddf1bfe4ea8634e5bd3834dd360b2a9ed98",
       "sections": 4,
@@ -173,8 +173,8 @@
     },
     {
       "filename": "parallel-10-4.0.sb3",
-      "bytes": 123591,
-      "sha256": "d9f7a23f93621961f9223b16fd57c8b6d378869a38892f7f309a12b9268ac8ca",
+      "bytes": 123589,
+      "sha256": "f94d4f334fdfec6e369108962d0e895eb4205102c0a944a6999f1a087c287ff8",
       "source": "story/lessons/parallel-10.k4.yml",
       "sourceSha256": "8d6d882fcabc00aa594988c12b7d0046ca0111023b86b45e6a8c3e1c8da1870b",
       "sections": 4,
@@ -191,7 +191,7 @@
     {
       "filename": "parallel-11-4.0.sb3",
       "bytes": 123162,
-      "sha256": "d09b8f6b0cdf9a4c757cc0f5776109e3cfc669440844c18d0e46647328f7f4e7",
+      "sha256": "75c32efc7cab380578b55c6430af216c2451f6fc5ccfe3bfef173c40d07cd85b",
       "source": "story/lessons/parallel-11.k4.yml",
       "sourceSha256": "0033e28eaa1a60c80a9f1eb82ec82dbedafc4e21abec14c507b56086db12101e",
       "sections": 4,
@@ -207,8 +207,8 @@
     },
     {
       "filename": "parallel-12-4.0.sb3",
-      "bytes": 121883,
-      "sha256": "165b882495c57584a86d4b2ba83ef390895a6922bb881e2f1db5476b64f0594f",
+      "bytes": 121881,
+      "sha256": "e7bc0319fac95986fe1ed7cfbaa5a81e30bd7832d5b06bfe416cbd1fb0b4a190",
       "source": "story/lessons/parallel-12.k4.yml",
       "sourceSha256": "d16587726d8416ec016f822d5dda5f7f8310ca16a0c81538b72c8d0919bdfdc2",
       "sections": 4,
@@ -224,8 +224,8 @@
     },
     {
       "filename": "parallel-13-4.0.sb3",
-      "bytes": 125973,
-      "sha256": "00174383b9ba76741dcb89e1d035fc8a3fb40e64f696bca803292a5ae3308d00",
+      "bytes": 125974,
+      "sha256": "8f519b9320bd33d93d58b2eb4246cf77280ec14de29e269a62d35cd941359717",
       "source": "story/lessons/parallel-13.k4.yml",
       "sourceSha256": "abe17e408b25219a342c3a7e6fb8bbf42392b63e0dd9efe278efb7557f442f81",
       "sections": 4,
@@ -241,8 +241,8 @@
     },
     {
       "filename": "parallel-14-4.0.sb3",
-      "bytes": 125870,
-      "sha256": "590eb3afa77186800b912b71b8eb338d82ab5109b9b720b5ed0949283ad4a806",
+      "bytes": 125868,
+      "sha256": "67a26a81bae67d324d336c14becd72f3b843c6d47226ea07adfaf2f35f32e64b",
       "source": "story/lessons/parallel-14.k4.yml",
       "sourceSha256": "b642760bd9ba094001ce01394aac6189999e5959be060cddefedb01a04e9a28d",
       "sections": 4,
@@ -258,8 +258,8 @@
     },
     {
       "filename": "parallel-15-4.0.sb3",
-      "bytes": 122861,
-      "sha256": "84e809fca7c0730193ff5412d3bf33180057476aa91dc25e3ed134fbdc8eec06",
+      "bytes": 122859,
+      "sha256": "7e0a7f53756f25473d0e2fa7c3323e73eff1c6e16cce504bdcbb9a9107c48012",
       "source": "story/lessons/parallel-15.k4.yml",
       "sourceSha256": "58fb0af2a46e7951a52e89c5e77f238eac0444efc71155fc017470465c9b3fab",
       "sections": 4,
@@ -277,10 +277,10 @@
   "formatVersion": 1,
   "title": "プラとモコの並列プログラミング講座",
   "runtime": {
-    "version": "4.0.124",
-    "baseSha256": "b10bc849b7f7c385a184e1eebc3ce777e1de787803cd106f836cb05bb681f4f6",
-    "runtimeSha256": "9fbb0695c5d720e959317eaf4503e23dc340f892d2afb3e986679f59c334c3f3",
-    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.124/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "version": "4.0.136",
+    "baseSha256": "3eddf152b12519666bfb397d64b93551f81e5bdb7a8ca470cc959eb11f2408e0",
+    "runtimeSha256": "9eed1bbdeda5504243829b08aa932336416d3eb2fc852860861db048aa551017",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.136/dist/builder/generated/dsl4-playback-runtime-extension.js",
     "requiredCapability": "direct-story-start-v1"
   }
 }

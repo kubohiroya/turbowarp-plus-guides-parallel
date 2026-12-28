@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "parallel-04",
+  "title": "Let's ask someone else to calculate",
+  "goal": "Split the jobs of the screen and the calculation",
+  "requires": "In 03, you compared one big calculation with a calculation row by row.",
+  "focus": "Mandelbrot with dynamic, workers set to 1",
+  "sequence": [
+    "Ask for the calculation",
+    "It runs somewhere else",
+    "Receive the result"
+  ],
+  "term": "Worker",
+  "definition": "A way to calculate in a thread other than the one for the screen, and send the result back as a message.",
+  "part": "Going on at the same time",
+  "practice": "Change only the place where it runs, from main to 1 Worker.",
+  "question": "Does it feel different with the same picture?",
+  "rubric": "Mention that the time includes getting ready and passing messages.",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-04.sb3",
+  "page": "talk-lessons/04.html",
+  "summary": "Split the jobs of the screen and the calculation",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u04-motivation-0",
+          "actor": "moko",
+          "text": "If you ask for the calculation, what can the one in charge of the screen do?"
+        },
+        {
+          "id": "u04-motivation-1",
+          "actor": "pura",
+          "text": "Does it feel different with the same picture?"
+        },
+        {
+          "id": "u04-motivation-2",
+          "actor": "moko",
+          "text": "Even if we ask only one, does the clock stop less?"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u04-feature-0",
+          "actor": "pura",
+          "text": "A Worker calculates in another place. The main thread can keep updating the screen after it asks."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-04",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u04-practice-0",
+          "actor": "pura",
+          "text": "Check that workers is 1 in dynamic. Is it the same picture as the baseline?"
+        },
+        {
+          "id": "u04-practice-1",
+          "actor": "moko",
+          "text": "I'll compare same pixels and the longest gap, and write down the total time, too."
+        },
+        {
+          "id": "parallel-04-guide-1-ask",
+          "actor": "pura",
+          "text": "Here is the number of rows given to the Worker at a time. Change the 10 in band to 40 and run it.",
+          "point": {
+            "block": "n7",
+            "input": "ROWS"
+          }
+        },
+        {
+          "id": "parallel-04-guide-1-result",
+          "actor": "moko",
+          "text": "same pixels is still yes. Even with a different amount at a time, the picture is the same. What changes is how many times we ask, and the time it takes."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u04-more-0",
+          "actor": "pura",
+          "text": "Even one Worker separates the screen from the calculation. Starting it and passing data take extra time, so it's not sure to end sooner."
+        },
+        {
+          "id": "u04-more-1",
+          "actor": "moko",
+          "text": "Change band from 10 to 40 and see how the number of exchanges matters."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-04-0.svg",
+      "title": "Let's ask someone else to calculate",
+      "description": "Split the jobs of the screen and the calculation",
+      "captions": [
+        "Ask for the calculation",
+        "It runs somewhere else",
+        "Receive the result"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-04-1.svg",
+      "title": "Worker",
+      "description": "A way to calculate in a thread other than the one for the screen, and send the result back as a message.",
+      "captions": [
+        "Worker",
+        "A way to calculate in a thread other than the one for the screen, and send the result back as a message.",
+        "Split the jobs of the screen and the calculation"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-04-2.svg",
+      "title": "Let's ask someone else to calculate: what to do",
+      "description": "Change only the place where it runs, from main to 1 Worker.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Change only the place where it runs, from main to 1 Worker."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-04-3.svg",
+      "title": "Does it feel different with the same picture?",
+      "description": "Mention that the time includes getting ready and passing messages.",
+      "captions": [
+        "Does it feel different with the same picture?",
+        "A way to calculate in a thread other than the one for the screen, and send the result back as a message.",
+        "Mention that the time includes getting ready and passing messages."
+      ]
+    }
+  ]
+}

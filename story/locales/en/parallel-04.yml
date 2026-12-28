@@ -1,0 +1,83 @@
+strings:
+- ja: "計算を別の人にお願いしよう"
+  en: "Let's ask someone else to calculate"
+- ja: "画面と計算の役割を分ける"
+  en: "Split the jobs of the screen and the calculation"
+- ja: "03で、一括計算と行ごとの計算を比べた。"
+  en: "In 03, you compared one big calculation with a calculation row by row."
+- ja: "Mandelbrot の dynamic、workers を 1 に設定"
+  en: "Mandelbrot with dynamic, workers set to 1"
+- ja: "画面を担当する処理とは別のスレッドで計算し、メッセージで結果を返す仕組み。"
+  en: "A way to calculate in a thread other than the one for the screen, and send the result back as a message."
+- ja: "実行場所だけを主からWorker 1個に切り替える。"
+  en: "Change only the place where it runs, from main to 1 Worker."
+- ja: "同じ画像で操作感は変わる？"
+  en: "Does it feel different with the same picture?"
+- ja: "準備・通信も含む時間に言及する。"
+  en: "Mention that the time includes getting ready and passing messages."
+- ja: "計算を依頼"
+  en: "Ask for the calculation"
+- ja: "別の場所で計算"
+  en: "It runs somewhere else"
+- ja: "結果を受領"
+  en: "Receive the result"
+- ja: "実験 04　計算を別の人にお願いしよう"
+  en: "Experiment 04: Let's ask someone else to calculate"
+lines:
+  u04-motivation-0:
+    ja: "計算を頼めば、画面の係は何ができるかな。"
+    en: "If you ask for the calculation, what can the one in charge of the screen do?"
+  u04-motivation-1:
+    ja: "同じ画像で操作感は変わる？"
+    en: "Does it feel different with the same picture?"
+  u04-motivation-2:
+    ja: "ひとりに頼むだけでも、時計は止まりにくくなる？"
+    en: "Even if we ask only one, does the clock stop less?"
+  u04-feature-0:
+    ja: "Workerは別の場所で計算を進める。メインスレッドは依頼を出した後も画面の更新を続けられるよ。"
+    en: [{"span": {"text": "A Worker calculates in another place.", "style": "keyword"}}, " The main thread can keep updating the screen after it asks."]
+    figure:
+      alt: {ja: "メインスレッドがWorkerに計算を依頼し、計算中も描画を続け、終わったら結果を受け取る時間の帯。", en: "Time bars: the main thread asks a Worker to calculate, keeps drawing during the calculation, and receives the result at the end."}
+      caption: {ja: "計算はWorker、画面はメインスレッド", en: "The Worker calculates, the main thread draws"}
+  try-04:
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
+    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+  u04-practice-0:
+    ja: "dynamic の workers が1になっていることを確かめよう。基準と同じ絵になるかな。"
+    en: "Check that workers is 1 in dynamic. Is it the same picture as the baseline?"
+  u04-practice-1:
+    ja: "画素一致と最大間隔を比べて、総時間もメモするね。"
+    en: "I'll compare same pixels and the longest gap, and write down the total time, too."
+  parallel-04-guide-1-ask:
+    ja: "Workerに一度に渡す行数はここ。band の10を40に変えて実行しよう。"
+    en: "Here is the number of rows given to the Worker at a time. Change the 10 in band to 40 and run it."
+  parallel-04-guide-1-result:
+    ja: "画素一致はyesのまま。渡す量を変えても、できる絵は同じ。変わるのは、頼む回数とかかる時間だね。"
+    en: "same pixels is still yes. Even with a different amount at a time, the picture is the same. What changes is how many times we ask, and the time it takes."
+    figure:
+      alt: {ja: "dynamicの行数が40で赤い枠。画素一致はyes。", en: "The number of rows in dynamic is 40 with a red frame. same pixels is yes."}
+      caption: {ja: "渡す行数を40にした後", en: "After setting the rows at a time to 40"}
+  u04-more-0:
+    ja: "Workerを一つ使うだけでも画面と計算を分けられる。起動や受け渡しが増えるので、早く終わる保証はないよ。"
+    en: "Even one Worker separates the screen from the calculation. Starting it and passing data take extra time, so it's not sure to end sooner."
+  u04-more-1:
+    ja: "band を10から40に変え、やりとりの回数の影響を調べよう。"
+    en: "Change band from 10 to 40 and see how the number of exchanges matters."
+figures:
+  figures/04.svg:
+    - ja: "メイン"
+      en: "Main"
+    - ja: "依頼"
+      en: "ask"
+    - ja: "描画"
+      en: "draw"
+    - ja: "結果"
+      en: "result"
+    - ja: "計算"
+      en: "Calculate"
+    - ja: "計算はWorker、画面はメインスレッド"
+      en: "The Worker calculates, the main thread draws"
+    - ja: "計算中も描画を続けられる"
+      en: "It can keep drawing during the calculation"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"

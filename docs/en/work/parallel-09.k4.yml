@@ -1,0 +1,280 @@
+# Handing over a load takes time, too
+# Generated from the Japanese source story/lessons/parallel-09.k4.yml and story/locales/en/parallel-09.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Handing over a load takes time, too
+  summary: Understand passing on ownership
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u09-motivation-0
+        text: When the calculation ends, does the picture reach the screen right away?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u09-motivation-1
+        text: Can you use the array again after you send it?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u09-motivation-2
+        text: The picture is the same, but what's left in your hands after sending is different.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u09-feature-0
+        text:
+          - span:
+              text: copy makes a duplicate for the receiver.
+              style: keyword
+          - " With transfer, you hand over the buffer, and the sender can no longer use that memory."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: Make a copy, or hand over the right to use it?
+          alt: With copy, both the sender and the receiver have the image data. With transfer, it moves to the receiver and the sender can no longer use it. The size of the picture is the same.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-09
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u09-practice-0
+        text: Check send in the two dynamic blocks, and compare ms and the round trips. bytes is the amount of image data.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u09-practice-1
+        text: The size of the picture doesn't change with a transfer. Are the round trips only the time for passing messages?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: "Double SIZE from 320 to 640. Change all three places: the baseline, copy and dynamic."
+        waitFor: advance
+        anchor: parallel-09-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n11
+          input: SIZE
+    - Moko.say:
+        text: bytes is 1638400. When a side is twice as long, there are twice as many pixels both down and across, so the data is 4 times as big. Before, it was 409600.
+        waitFor: advance
+        anchor: parallel-09-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: SIZE is 640 with red frames in three places. bytes is 1638400.
+          caption: After setting all three to 640
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u09-more-0
+        text: The round trips also include the calculation, and times that ran side by side overlap. With size 320, the output is 320×320×4 bytes. It's the same size after a transfer.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u09-more-1
+        text: Set SIZE to 640 in all three and study the difference between the two ways.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/09.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-09-1.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

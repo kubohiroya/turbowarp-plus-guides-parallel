@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "parallel-08",
+  "title": "Whoever finishes takes the next job",
+  "goal": "Choose the size of the pieces",
+  "requires": "In 07, you thought about why the calculation time differs from worker to worker.",
+  "focus": "Mandelbrot with dynamic, band, tasks",
+  "sequence": [
+    "Strips not done yet",
+    "A free worker",
+    "Done, take the next"
+  ],
+  "term": "dynamic assignment",
+  "definition": "Giving the next job from a waiting line each time a worker is free.",
+  "part": "Sharing work and gathering it",
+  "practice": "With dynamic assignment, hand out 800 rows in pieces of 1, 5, 10, 50 and 100 rows.",
+  "question": "Are smaller pieces always better?",
+  "rubric": "Use both the waiting time and the number of handovers.",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-08.sb3",
+  "page": "talk-lessons/08.html",
+  "summary": "Choose the size of the pieces",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u08-motivation-0",
+          "actor": "moko",
+          "text": "What if those who finish early could take over some of the others' work?"
+        },
+        {
+          "id": "u08-motivation-1",
+          "actor": "pura",
+          "text": "Are smaller pieces always better?"
+        },
+        {
+          "id": "u08-motivation-2",
+          "actor": "moko",
+          "text": "With 1 row at a time, everyone could work until the end."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u08-feature-0",
+          "actor": "pura",
+          "text": "In dynamic assignment, the jobs go into a queue, and a free Worker gets the next strip."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-08",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u08-practice-0",
+          "actor": "pura",
+          "text": "Leave static as it is. Change dynamic's band to 1, 5, 10, 50 and 100, and write down tasks and the time each time."
+        },
+        {
+          "id": "u08-practice-1",
+          "actor": "moko",
+          "text": "800 rows in pieces of 10 make 80 jobs. How many jobs would be the fastest?"
+        },
+        {
+          "id": "parallel-08-guide-1-ask",
+          "actor": "pura",
+          "text": "Change the rows at a time here in dynamic from 10 to 100. static is what we compare with, so leave it as it is.",
+          "point": {
+            "block": "n9",
+            "input": "ROWS"
+          }
+        },
+        {
+          "id": "parallel-08-guide-1-result",
+          "actor": "moko",
+          "text": "800 rows in pieces of 100 make 8 tasks. There are fewer handovers, but each job is heavier, so we may wait longer for the last worker."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u08-more-0",
+          "actor": "pura",
+          "text": "With 1 row at a time it's 800 jobs, with 100 rows it's 8. Small pieces make the load more even, but they mean more handovers."
+        },
+        {
+          "id": "u08-more-1",
+          "actor": "moko",
+          "text": "Try the fastest size and its neighbors again, and check whether the order stays the same."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-08-0.svg",
+      "title": "Whoever finishes takes the next job",
+      "description": "Choose the size of the pieces",
+      "captions": [
+        "Strips not done yet",
+        "A free worker",
+        "Done, take the next"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-08-1.svg",
+      "title": "dynamic assignment",
+      "description": "Giving the next job from a waiting line each time a worker is free.",
+      "captions": [
+        "dynamic assignment",
+        "Giving the next job from a waiting line each time a worker is free.",
+        "Choose the size of the pieces"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-08-2.svg",
+      "title": "Whoever finishes takes the next job: what to do",
+      "description": "With dynamic assignment, hand out 800 rows in pieces of 1, 5, 10, 50 and 100 rows.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "With dynamic assignment, hand out 800 rows in pieces of 1, 5, 10, 50 and 100 rows."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-08-3.svg",
+      "title": "Are smaller pieces always better?",
+      "description": "Use both the waiting time and the number of handovers.",
+      "captions": [
+        "Are smaller pieces always better?",
+        "Giving the next job from a waiting line each time a worker is free.",
+        "Use both the waiting time and the number of handovers."
+      ]
+    }
+  ]
+}

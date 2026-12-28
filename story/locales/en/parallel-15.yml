@@ -1,0 +1,93 @@
+strings:
+- ja: "最速の作戦を考えよう"
+  en: "Let's plan the fastest way"
+- ja: "目的に合う方式を提案する"
+  en: "Suggest a way that fits the goal"
+- ja: "同じ入力で結果を照合し、応答性と総時間を区別できる。"
+  en: "You can compare results for the same input, and tell responsiveness from the total time."
+- ja: "main、static、dynamic、frame、match"
+  en: "main, static, dynamic, frame, match"
+- ja: "再現性"
+  en: "reproducibility"
+- ja: "ほかの人も同じ条件で確かめ、結果の違いを説明できること。"
+  en: "Others can check it under the same conditions, and you can explain why results differ."
+- ja: "一つの変数を変えて再実行し、結果と条件を発表する。"
+  en: "Change one variable, run it again, and present the results and the conditions."
+- ja: "別の端末でも同じ選択をする？"
+  en: "Would you choose the same on another device?"
+- ja: "正しさ・応答性・時間・端末差で判断する。"
+  en: "Judge by correctness, responsiveness, time and differences between devices."
+- ja: "正しさを照合"
+  en: "Check that it's right"
+- ja: "応答性と時間"
+  en: "Responsiveness and time"
+- ja: "理由を発表"
+  en: "Present your reasons"
+- ja: "実験 15　最速の作戦を考えよう"
+  en: "Experiment 15: Let's plan the fastest way"
+lines:
+  u15-motivation-0:
+    ja: "教室で動かす作品と、提出用の一枚絵。同じ作戦でいい？"
+    en: "A project to run in the classroom, and a single picture to hand in. Is the same plan good for both?"
+  u15-motivation-1:
+    ja: "別の端末でも同じ選択をする？"
+    en: "Would you choose the same on another device?"
+  u15-motivation-2:
+    ja: "ぼくは動かしながら見たい。最大間隔を短くしたいな。"
+    en: "I want to watch while it moves. I'd make the longest gap short."
+  u15-feature-0:
+    ja: "先に大切な条件を決めよう。操作のしやすさと完成までの時間で、選ぶ方法が変わるかもしれないよ。"
+    en: [{"span": {"text": "First, decide which condition matters most.", "style": "keyword"}}, " How easy it is to use and how long it takes may lead to different choices."]
+    figure:
+      alt: {ja: "まず画像が基準と一致するか確かめる。教室で動かす作品は操作のしやすさを最大間隔frameで、提出用の一枚絵は完成までの時間を総時間msで比べる。同じ入力で3回測り中央値を使う。", en: "First check that the picture matches the baseline. For a project to run in the classroom, compare how easy it is to use with the longest gap, frame. For a single picture to hand in, compare the total time, ms. Measure 3 times with the same input and use the median."}
+      caption: {ja: "大切な条件から、方式を選ぶ", en: "Choose the way from what matters most"}
+  try-15:
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
+    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+  u15-practice-0:
+    ja: "基準、static、dynamic を比較しよう。最後の方式で frame が読めるよ。方式を変えて、条件ごとに3回測ろう。"
+    en: "Compare the baseline, static and dynamic. You can read frame for the last one. Change the way, and measure 3 times for each condition."
+  u15-practice-1:
+    ja: "同じ端末でよくても、別の端末では順番が変わりそう。"
+    en: "Even if it's good on this device, the order may change on another one."
+  parallel-15-guide-1-ask:
+    ja: "作戦を比べるときは、変えるのは一つだけ。dynamic の行数を、ここで10から40に変えてみよう。"
+    en: "When you compare plans, change only one thing. Change the rows in dynamic here from 10 to 40."
+  parallel-15-guide-1-result:
+    ja: "tasks は32件から8件に減って、画素一致はyes。SIZE も iterations もそのままだから、時間の差は「渡し方」のせいだと考えられるね。あと2回測って、中央の値で比べよう。"
+    en: "tasks went down from 32 to 8, and same pixels is yes. SIZE and iterations are the same, so the difference in time must come from how we hand out the work. Measure 2 more times and compare the medians."
+    figure:
+      alt: {ja: "dynamicの行数が40で赤い枠。tasksは8、画素一致はyes。", en: "The number of rows in dynamic is 40 with a red frame. tasks is 8, and same pixels is yes."}
+      caption: {ja: "行数だけを40に変えた後", en: "After changing only the rows to 40"}
+  u15-more-0:
+    ja: "例えば画像が一致し、最大間隔の中央値が短い方式を選ぶ。サイズ、試行数、総時間の差、別の端末では未検証だという点も添えよう。"
+    en: "For example, choose the way whose picture matches and whose median longest gap is short. Add the size, the number of runs, the difference in total time, and that you haven't checked other devices."
+  u15-more-1:
+    ja: "別の入力サイズでも同じ結論になるか試そう。Workerがなければ main と yield を比べよう。"
+    en: "Try whether you reach the same conclusion with another input size. If you have no Workers, compare main and yield."
+figures:
+  figures/15.svg:
+    - ja: "frame（最大間隔）で比べる"
+      en: "Compare frame (longest gap)"
+    - ja: "ms（総時間）で比べる"
+      en: "Compare ms (total time)"
+    - ja: "一致"
+      en: "same"
+    - ja: "同じ入力で3回測り、中央値を使う"
+      en: "Measure 3 times with the same input, use the median"
+    - ja: "大切な条件から、方式を選ぶ"
+      en: "Choose the way from what matters most"
+    - ja: "完成までの時間が大切"
+      en: "time to finish matters"
+    - ja: "提出用の一枚絵"
+      en: "A picture to hand in:"
+    - ja: "操作のしやすさが大切"
+      en: "being easy to use matters"
+    - ja: "教室で動かす作品"
+      en: "A project for the classroom:"
+    - ja: "画像は基準と一致？"
+      en: "Same as the baseline?"
+    - ja: "端末・サイズ・試していない条件も書き添える"
+      en: "Add the device, the size and what you haven't tried"
+    - ja: "違えば直す"
+      en: "If not, fix it"

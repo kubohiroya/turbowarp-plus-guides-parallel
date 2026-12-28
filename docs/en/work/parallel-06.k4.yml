@@ -1,0 +1,280 @@
+# Let's draw with 4 people
+# Generated from the Japanese source story/lessons/parallel-06.k4.yml and story/locales/en/parallel-06.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Let's draw with 4 people
+  summary: Split the range with nothing left out
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u06-motivation-0
+        text: 81 rows can't be divided evenly by 4. Is the last row left over?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u06-motivation-1
+        text: Who is in charge of the very last row?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u06-motivation-2
+        text: Let's give the middle to two people, 20 rows each.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u06-feature-0
+        text:
+          - span:
+              text: Row numbers start from 0.
+              style: keyword
+          - " If each range includes its start and leaves out its end, the edges don't overlap."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: The start is in, the end is out
+          alt: An example of 3 people sharing 10 rows, 0 to 9. A has 0 up to before 3, B has 3 up to before 6, C has 6 up to before 10. The start is in and the end is out, so there are no overlaps and no gaps.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-06
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u06-practice-0
+        text: Write the ranges of 4 people on paper and compare them with the areas of static. Check the first row, the last row and same pixels.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u06-practice-1
+        text: If 3 people have 20 rows each and the other one has 21, that's 81 in all.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: With 83 rows, how do 4 people share them? Change SIZE to 83 in both the baseline and here, and check.
+        waitFor: advance
+        anchor: parallel-06-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n5
+          input: SIZE
+    - Moko.say:
+        text: There are 4 jobs, and same pixels is yes. The edges are 0, 20, 41, 62 and 83, so one person has 20 rows and three have 21. Even when it doesn't divide evenly, there are no gaps and no overlaps.
+        waitFor: advance
+        anchor: parallel-06-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: SIZE is 83 with red frames in the baseline and static. tasks is 4, and same pixels is yes.
+          caption: 83 rows shared by 4 people
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u06-more-0
+        text: Put the edges at 0, 20, 40, 60 and 81. The last part is 60 to 80. With just 4 times 20 rows, row 80 would be missing.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u06-more-1
+        text: Set SIZE to 83 in both, and predict each edge as 83 × number ÷ 4, rounded down.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/06.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-06-1.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

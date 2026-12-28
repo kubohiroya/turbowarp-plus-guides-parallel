@@ -1,0 +1,279 @@
+# Wait for the reply, or go on?
+# Generated from the Japanese source story/lessons/parallel-05.k4.yml and story/locales/en/parallel-05.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Wait for the reply, or go on?
+  summary: Tell apart asynchronous results
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u05-motivation-0
+        text: If we ask again, we might use the first reply by mistake.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u05-motivation-1
+        text: How do you spot an old reply?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u05-motivation-2
+        text: If A and B have numbers, we can tell them apart.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u05-feature-0
+        text:
+          - span:
+              text: Asynchronous requests don't always end in the order you sent them.
+              style: keyword
+          - " When you call a function with Comlink, a Promise stands for the result you'll receive later."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: Tell the replies apart by number
+          alt: Cancel request A, number 1, and send request B, number 2. The reply of number 1 can be canceled or done, so use only the reply of number 2.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-05
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u05-practice-0
+        text: Right after the first dynamic, it saves the ID and cancels. The next dynamic waits. Follow the order.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u05-practice-1
+        text: Are the canceled ID and the resubmitted ID different? Can the cancel result be done, too?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: What if the cancel comes late? Put "wait 1 seconds" just above this cancel block.
+        waitFor: advance
+        anchor: parallel-05-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n8
+    - Moko.say:
+        text: The cancel result became done instead of cancelled. It had already ended before the cancel. The canceled ID and the resubmitted ID differ, so the number tells you which reply it is.
+        waitFor: advance
+        anchor: parallel-05-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: '"wait 1 seconds" was added above the cancel block, with a red frame. canceled ID is 2, cancel result is done, resubmitted ID is 3.'
+          caption: After adding a wait of 1 second before the cancel
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u05-more-0
+        text: It can also be done before the cancel. Match the results by the number of each request. last is the number of the request this script sent last.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u05-more-1
+        text: Put "wait 1 seconds" before cancel and see how the result changes.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/05.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-05-1.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

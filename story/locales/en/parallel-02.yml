@@ -1,0 +1,87 @@
+strings:
+- ja: "プラが計算するとモコが止まる！"
+  en: "Pura calculates, Moko stops!"
+- ja: "所要時間と応答性を分ける"
+  en: "Tell the total time from responsiveness"
+- ja: "01で、二つの動きが交互に進む様子を観察した。"
+  en: "In 01, you saw two movements go forward in turns."
+- ja: "Mandelbrot の main、タイマー、frame"
+  en: "Mandelbrot with main, the timer, frame"
+- ja: "応答性"
+  en: "responsiveness"
+- ja: "入力を受けたり、表示を更新したりするまでの待ちの短さ。"
+  en: "How short the wait is before the program reacts to input or updates the display."
+- ja: "時計と一括計算を同時に開始し、最大更新間隔を読む。"
+  en: "Start the clock and one big calculation at the same time, and read the longest gap between updates."
+- ja: "時計の針が飛んだ理由は？"
+  en: "Why did the clock hand jump?"
+- ja: "計算時間と画面の更新を分けて説明する。"
+  en: "Explain the time of the calculation and the updates of the screen separately."
+- ja: "時計を表示"
+  en: "Show the clock"
+- ja: "全画素を計算"
+  en: "Calculate every pixel"
+- ja: "次の表示"
+  en: "The next picture"
+- ja: "実験 02　プラが計算するとモコが止まる！"
+  en: "Experiment 02: Pura calculates, Moko stops!"
+lines:
+  u02-motivation-0:
+    ja: "時計は勝手に進むはずなのに、表示が飛んだよ。"
+    en: "The clock should go on by itself, but the display jumped."
+  u02-motivation-1:
+    ja: "時計の針が飛んだ理由は？"
+    en: "Why did the clock hand jump?"
+  u02-motivation-2:
+    ja: "針が止まっても、時間は進んでいるはず。"
+    en: "Even if the hand stops, time must be going on."
+  u02-feature-0:
+    ja: "画面の更新も計算も同じメインスレッドを使うよ。長い計算の間に描き直せるかな。"
+    en: [{"span": {"text": "Updating the screen and calculating both use the same main thread.", "style": "keyword"}}, " Can it draw again during a long calculation?"]
+    figure:
+      alt: {ja: "メインスレッドの時間の帯。描画のあとに長い計算が入り、終わるまで次の描画ができない。描画と描画の間が最大間隔frame。", en: "A time bar of the main thread. After drawing comes a long calculation, and the next drawing has to wait until it ends. The time from one drawing to the next is the longest gap, frame."}
+      caption: {ja: "計算している間は、描き直せない", en: "While it calculates, it can't draw again"}
+  try-02:
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
+    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+  u02-practice-0:
+    ja: "mainでマンデルブロ集合の画像を作ろう。色を決める計算の上限が iterations だよ。"
+    en: "Let's make a picture of the Mandelbrot set with main. The limit of the calculation that decides a color is iterations."
+  u02-practice-1:
+    ja: "時計の数字と frame を見るね。frame は更新の最大間隔の目安だね。"
+    en: "I'll watch the clock's number and frame. frame shows roughly the longest gap between updates."
+  parallel-02-guide-1-ask:
+    ja: "計算の上限はここ。最初の「基準」と、この「main」の1024を、両方とも256に変えて実行しよう。"
+    en: "Here is the limit of the calculation. Change 1024 to 256 in both the first \"baseline\" and this \"main\", and run it."
+  parallel-02-guide-1-result:
+    ja: "main ms と frame が、ほとんど同じ長さになっている。計算している間ずっと描き直せないから、計算が長いほど、時計も長く止まるんだ。"
+    en: "main ms and frame are almost the same length. It can't draw at all while it calculates, so the longer the calculation, the longer the clock stops."
+    figure:
+      alt: {ja: "基準とmainの iterations が256で赤い枠。main ms と frame がほぼ同じ値。", en: "iterations is 256 with red frames in the baseline and main. main ms and frame have almost the same value."}
+      caption: {ja: "両方の上限を256にした後", en: "After setting both limits to 256"}
+  u02-more-0:
+    ja: "計算の間に描き直せないと、次の表示までに何秒も進んで見える場合がある。総時間 ms と最大間隔 frame は別の量だよ。"
+    en: "If it can't draw during the calculation, the clock can seem to jump several seconds at the next picture. The total time ms and the longest gap frame are different things."
+  u02-more-1:
+    ja: "両方の iterations を1024から256に変えて試そう。"
+    en: "Change iterations from 1024 to 256 in both and try."
+figures:
+  figures/02.svg:
+    - ja: "スレッド"
+      en: "thread"
+    - ja: "メイン"
+      en: "Main"
+    - ja: "全画素を計算"
+      en: "Calculate every pixel"
+    - ja: "描画"
+      en: "draw"
+    - ja: "時計 1.0"
+      en: "clock 1.0"
+    - ja: "時計 1.8"
+      en: "clock 1.8"
+    - ja: "最大間隔 frame：描画と描画の間"
+      en: "longest gap, frame: from drawing to drawing"
+    - ja: "計算している間は、描き直せない"
+      en: "While it calculates, it can't draw again"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"

@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "id": "parallel-13",
+  "title": "Let's ask the GPU to calculate",
+  "goal": "Match pixels with units of work",
+  "requires": "In 06, you decided the range of each worker from the position of the pixels.",
+  "focus": "Mandelbrot with gpu, mismatch, firstMismatch",
+  "sequence": [
+    "257 columns",
+    "33 groups × 8",
+    "Enough for 264 columns"
+  ],
+  "term": "workgroup",
+  "definition": "A set of units of work that the GPU handles together. In this experiment, it covers 8 by 8 pixels.",
+  "part": "Finding out why it is fast",
+  "practice": "Change the width from 257 to 256 and calculate on the GPU.",
+  "question": "What do you do with the extra work at the edge?",
+  "rubric": "Write the condition that keeps it from touching anything outside the picture.",
+  "device": "GPU",
+  "project": "talk-lessons/parallel-13.sb3",
+  "page": "talk-lessons/13.html",
+  "summary": "Match pixels with units of work",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u13-motivation-0",
+          "actor": "moko",
+          "text": "257 pixels can't be split evenly into groups of 8."
+        },
+        {
+          "id": "u13-motivation-1",
+          "actor": "pura",
+          "text": "What do you do with the extra work at the edge?"
+        },
+        {
+          "id": "u13-motivation-2",
+          "actor": "moko",
+          "text": "The last group uses only 1 column."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u13-feature-0",
+          "actor": "pura",
+          "text": "On the GPU, one unit of work in WGSL is in charge of one pixel. Here it starts them in groups of 8×8."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-13",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u13-practice-0",
+          "actor": "pura",
+          "text": "With a width and height of 257, predict the number of groups, run gpu, and check mismatch."
+        },
+        {
+          "id": "u13-practice-1",
+          "actor": "moko",
+          "text": "What happens to the units outside the picture?"
+        },
+        {
+          "id": "parallel-13-guide-1-ask",
+          "actor": "pura",
+          "text": "Let's run it with 257 first. This block asks the GPU. Click \"broadcast Start practice\" and look at mismatch and firstMismatch.",
+          "point": {
+            "block": "n5",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-13-guide-1-result",
+          "actor": "moko",
+          "text": "In this example, firstMismatch is 166,22. 166 across and 22 down is inside 257×257. So it isn't because a unit outside wrote something."
+        },
+        {
+          "id": "parallel-13-guide-2-ask",
+          "actor": "pura",
+          "text": "Next, set SIZE to 256 in both the baseline main and gpu. If you change only one, you'll compare pictures of different sizes.",
+          "point": {
+            "block": "n1",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-13-guide-2-result",
+          "actor": "moko",
+          "text": "256 can be divided by 8, so nothing sticks out. Still, mismatch didn't become 0. Colors at the edge of the set can change with the precision of the decimals."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u13-more-0",
+          "actor": "pura",
+          "text": "There are 33 groups in each direction. If x or y is 257 or more, the unit returns before it writes. Colors at the edge of the set also differ because of decimal precision, so the number of different pixels alone doesn't prove that something went out of range."
+        },
+        {
+          "id": "u13-more-1",
+          "actor": "moko",
+          "text": "Change SIZE to 256 in both, and check that 32 groups in each direction are enough."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-13-0.svg",
+      "title": "Let's ask the GPU to calculate",
+      "description": "Match pixels with units of work",
+      "captions": [
+        "257 columns",
+        "33 groups × 8",
+        "Enough for 264 columns"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-13-1.svg",
+      "title": "workgroup",
+      "description": "A set of units of work that the GPU handles together. In this experiment, it covers 8 by 8 pixels.",
+      "captions": [
+        "workgroup",
+        "A set of units of work that the GPU handles together. In this experiment, it covers 8 by 8 pixels.",
+        "Match pixels with units of work"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-13-2.svg",
+      "title": "Let's ask the GPU to calculate: what to do",
+      "description": "Change the width from 257 to 256 and calculate on the GPU.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Change the width from 257 to 256 and calculate on the GPU."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-13-3.svg",
+      "title": "What do you do with the extra work at the edge?",
+      "description": "Write the condition that keeps it from touching anything outside the picture.",
+      "captions": [
+        "What do you do with the extra work at the edge?",
+        "A set of units of work that the GPU handles together. In this experiment, it covers 8 by 8 pixels.",
+        "Write the condition that keeps it from touching anything outside the picture."
+      ]
+    }
+  ]
+}

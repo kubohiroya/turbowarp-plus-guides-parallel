@@ -1,0 +1,572 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parallel Programming with Pura and Moko</title><link rel="stylesheet" href="../guide.css"><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="Pages above this one" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">All courses (Japanese)</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">Course top</a></div><header><h1>Parallel Programming with Pura and Moko</h1><nav class="term-index"><a href="../glossary.html">Glossary (35 terms)</a></nav><p>Compare ways to share work and to calculate, in your browser</p><nav><a href="../learning-path.html">Learning path</a> · <a href="../practice-guide.html">Practice guide, short course and checklist</a> · <a href="../sheet.html">Lab sheet</a> · <a href="../systems.html">Systems lab</a> · <a href="../../talk-lessons/index.html" hreflang="ja" lang="ja">日本語</a></nav></header><p>"Open unit" opens the conversation and the practice code in Plus Editor. Check who provides the extensions, and run them only if you trust them. Click the stage to go on with the conversation. Click a figure to enlarge it, and press Esc to close it. For the practice, switch to "Stage" at the upper right and click "broadcast Start practice" at the top left of the code. "Show chat" takes you back to the conversation, and the green flag starts it again. To see only the result in a large view, open the practice-only project from the description of the unit.</p><nav><a href="#p1">Going on at the same time</a> · <a href="#p2">Sharing work and gathering it</a> · <a href="#p3">Finding out why it is fast</a></nav><link rel="stylesheet" href="diagram-index.css">
+    <section id="diagram-index" aria-labelledby="di-title">
+        <h2 id="di-title">Moving picture index</h2>
+        <div class="di-tools" hidden>
+            <div role="group" aria-label="What the pictures show" class="di-tabs"><button type="button" data-category="0" aria-pressed="true">How it works</button><button type="button" data-category="1" aria-pressed="false">Terms</button><button type="button" data-category="2" aria-pressed="false">Using Plus Editor</button><button type="button" data-category="3" aria-pressed="false">FAQ</button></div><div class="di-filter">
+        <label>Part <select><option value="">All parts</option><option>Going on at the same time</option><option>Sharing work and gathering it</option><option>Finding out why it is fast</option></select></label>
+        <input type="search" aria-label="Search units" placeholder="Search by unit or keyword">
+        <span role="status"></span></div>
+        </div>
+        <ul class="di-grid"><li class="di-card" data-topic="Going on at the same time">
+            <div class="di-sub"><span>01</span>Going on at the same time</div>
+            <h3>Are two of us twice as fast?</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Tell concurrent from parallel</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-01-4.0.sb3" data-di-project="../work/parallel-01-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 01: Are two of us twice as fast?">Open unit 01<span class="di-name" hidden>: Are two of us twice as fast?</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-01" aria-label="Read about unit 01">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Going on at the same time">
+            <div class="di-sub"><span>02</span>Going on at the same time</div>
+            <h3>Pura calculates, Moko stops!</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Tell the total time from responsiveness</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-02-4.0.sb3" data-di-project="../work/parallel-02-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 02: Pura calculates, Moko stops!">Open unit 02<span class="di-name" hidden>: Pura calculates, Moko stops!</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-02" aria-label="Read about unit 02">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Going on at the same time">
+            <div class="di-sub"><span>03</span>Going on at the same time</div>
+            <h3>Is it enough to calculate bit by bit?</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Find out what giving back control does</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-03-4.0.sb3" data-di-project="../work/parallel-03-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 03: Is it enough to calculate bit by bit?">Open unit 03<span class="di-name" hidden>: Is it enough to calculate bit by bit?</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-03" aria-label="Read about unit 03">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Going on at the same time">
+            <div class="di-sub"><span>04</span>Going on at the same time</div>
+            <h3>Let's ask someone else to calculate</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Split the jobs of the screen and the calculation</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-04-4.0.sb3" data-di-project="../work/parallel-04-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 04: Let's ask someone else to calculate">Open unit 04<span class="di-name" hidden>: Let's ask someone else to calculate</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-04" aria-label="Read about unit 04">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Going on at the same time">
+            <div class="di-sub"><span>05</span>Going on at the same time</div>
+            <h3>Wait for the reply, or go on?</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Tell apart asynchronous results</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-05-4.0.sb3" data-di-project="../work/parallel-05-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 05: Wait for the reply, or go on?">Open unit 05<span class="di-name" hidden>: Wait for the reply, or go on?</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-05" aria-label="Read about unit 05">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Sharing work and gathering it">
+            <div class="di-sub"><span>06</span>Sharing work and gathering it</div>
+            <h3>Let's draw with 4 people</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Split the range with nothing left out</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-06-4.0.sb3" data-di-project="../work/parallel-06-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 06: Let's draw with 4 people">Open unit 06<span class="di-name" hidden>: Let's draw with 4 people</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-06" aria-label="Read about unit 06">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Sharing work and gathering it">
+            <div class="di-sub"><span>07</span>Sharing work and gathering it</div>
+            <h3>But we split it equally!</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Read an uneven load</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-07-4.0.sb3" data-di-project="../work/parallel-07-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 07: But we split it equally!">Open unit 07<span class="di-name" hidden>: But we split it equally!</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-07" aria-label="Read about unit 07">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Sharing work and gathering it">
+            <div class="di-sub"><span>08</span>Sharing work and gathering it</div>
+            <h3>Whoever finishes takes the next job</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Choose the size of the pieces</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-08-4.0.sb3" data-di-project="../work/parallel-08-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 08: Whoever finishes takes the next job">Open unit 08<span class="di-name" hidden>: Whoever finishes takes the next job</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-08" aria-label="Read about unit 08">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Sharing work and gathering it">
+            <div class="di-sub"><span>09</span>Sharing work and gathering it</div>
+            <h3>Handing over a load takes time, too</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Understand passing on ownership</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-09-4.0.sb3" data-di-project="../work/parallel-09-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 09: Handing over a load takes time, too">Open unit 09<span class="di-name" hidden>: Handing over a load takes time, too</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-09" aria-label="Read about unit 09">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Sharing work and gathering it">
+            <div class="di-sub"><span>10</span>Sharing work and gathering it</div>
+            <h3>Let's put everyone's answers together</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Combine partial sums</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-10-4.0.sb3" data-di-project="../work/parallel-10-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 10: Let's put everyone's answers together">Open unit 10<span class="di-name" hidden>: Let's put everyone's answers together</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-10" aria-label="Read about unit 10">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Finding out why it is fast">
+            <div class="di-sub"><span>11</span>Finding out why it is fast</div>
+            <h3>The same calculation, a different speed</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Compare the effect of the language that runs it</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-11-4.0.sb3" data-di-project="../work/parallel-11-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 11: The same calculation, a different speed">Open unit 11<span class="di-name" hidden>: The same calculation, a different speed</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-11" aria-label="Read about unit 11">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Finding out why it is fast">
+            <div class="di-sub"><span>12</span>Finding out why it is fast</div>
+            <h3>How fast can more CPUs make it?</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Work out speedup and efficiency</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-12-4.0.sb3" data-di-project="../work/parallel-12-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 12: How fast can more CPUs make it?">Open unit 12<span class="di-name" hidden>: How fast can more CPUs make it?</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-12" aria-label="Read about unit 12">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Finding out why it is fast">
+            <div class="di-sub"><span>13</span>Finding out why it is fast</div>
+            <h3>Let's ask the GPU to calculate</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Match pixels with units of work</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-13-4.0.sb3" data-di-project="../work/parallel-13-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 13: Let's ask the GPU to calculate">Open unit 13<span class="di-name" hidden>: Let's ask the GPU to calculate</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-13" aria-label="Read about unit 13">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Finding out why it is fast">
+            <div class="di-sub"><span>14</span>Finding out why it is fast</div>
+            <h3>Can the GPU lose?</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Find out how the cost of moving data matters</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-14-4.0.sb3" data-di-project="../work/parallel-14-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 14: Can the GPU lose?">Open unit 14<span class="di-name" hidden>: Can the GPU lose?</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-14" aria-label="Read about unit 14">Read about it</a>
+            </div>
+        </li>
+<li class="di-card" data-topic="Finding out why it is fast">
+            <div class="di-sub"><span>15</span>Finding out why it is fast</div>
+            <h3>Let's plan the fastest way</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">Suggest a way that fits the goal</p>
+            <ol hidden></ol>
+            <div class="di-links">
+                <a class="di-unit" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-15-4.0.sb3" data-di-project="../work/parallel-15-4.0.sb3" target="_blank" rel="noopener" aria-label="Open unit 15: Let's plan the fastest way">Open unit 15<span class="di-name" hidden>: Let's plan the fastest way</span> <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="#chapter-15" aria-label="Read about unit 15">Read about it</a>
+            </div>
+        </li></ul>
+        <script type="application/json">[[{"category":"How it works","src":"assets/parallel-01-0.svg","title":"Are two of us twice as fast?","description":"Tell concurrent from parallel","captions":["A step of A","A step of B","It looks simultaneous"]},{"category":"Terms","src":"assets/parallel-01-1.svg","title":"concurrent and parallel","description":"Doing several jobs in turns counts as concurrent. Running several jobs at the same moment is parallel.","captions":["concurrent and parallel","Doing several jobs in turns counts as concurrent. Running several jobs at the same moment is parallel.","Tell concurrent from parallel"]},{"category":"Using Plus Editor","src":"assets/parallel-01-2.svg","title":"Are two of us twice as fast?: what to do","description":"Start practice, repeat and wait. Make the wait twice as long for B only.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Start practice, repeat and wait. Make the wait twice as long for B only."]},{"category":"FAQ","src":"assets/parallel-01-3.svg","title":"Can you tell the number of CPUs from the movement?","description":"Give an example where taking turns gives the same movement.","captions":["Can you tell the number of CPUs from the movement?","Doing several jobs in turns counts as concurrent. Running several jobs at the same moment is parallel.","Give an example where taking turns gives the same movement."]}],[{"category":"How it works","src":"assets/parallel-02-0.svg","title":"Pura calculates, Moko stops!","description":"Tell the total time from responsiveness","captions":["Show the clock","Calculate every pixel","The next picture"]},{"category":"Terms","src":"assets/parallel-02-1.svg","title":"responsiveness","description":"How short the wait is before the program reacts to input or updates the display.","captions":["responsiveness","How short the wait is before the program reacts to input or updates the display.","Tell the total time from responsiveness"]},{"category":"Using Plus Editor","src":"assets/parallel-02-2.svg","title":"Pura calculates, Moko stops!: what to do","description":"Start the clock and one big calculation at the same time, and read the longest gap between updates.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Start the clock and one big calculation at the same time, and read the longest gap between updates."]},{"category":"FAQ","src":"assets/parallel-02-3.svg","title":"Why did the clock hand jump?","description":"Explain the time of the calculation and the updates of the screen separately.","captions":["Why did the clock hand jump?","How short the wait is before the program reacts to input or updates the display.","Explain the time of the calculation and the updates of the screen separately."]}],[{"category":"How it works","src":"assets/parallel-03-0.svg","title":"Is it enough to calculate bit by bit?","description":"Find out what giving back control does","captions":["Calculate 1 row","giving back control","The next row"]},{"category":"Terms","src":"assets/parallel-03-1.svg","title":"giving back control","description":"Cutting a calculation into small pieces and letting the screen do its work before the next piece.","captions":["giving back control","Cutting a calculation into small pieces and letting the screen do its work before the next piece.","Find out what giving back control does"]},{"category":"Using Plus Editor","src":"assets/parallel-03-2.svg","title":"Is it enough to calculate bit by bit?: what to do","description":"Run the same area in one go, and then row by row.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Run the same area in one go, and then row by row."]},{"category":"FAQ","src":"assets/parallel-03-3.svg","title":"If the clock moves at short gaps, is it faster?","description":"Compare both the total time and the gap between updates.","captions":["If the clock moves at short gaps, is it faster?","Cutting a calculation into small pieces and letting the screen do its work before the next piece.","Compare both the total time and the gap between updates."]}],[{"category":"How it works","src":"assets/parallel-04-0.svg","title":"Let's ask someone else to calculate","description":"Split the jobs of the screen and the calculation","captions":["Ask for the calculation","It runs somewhere else","Receive the result"]},{"category":"Terms","src":"assets/parallel-04-1.svg","title":"Worker","description":"A way to calculate in a thread other than the one for the screen, and send the result back as a message.","captions":["Worker","A way to calculate in a thread other than the one for the screen, and send the result back as a message.","Split the jobs of the screen and the calculation"]},{"category":"Using Plus Editor","src":"assets/parallel-04-2.svg","title":"Let's ask someone else to calculate: what to do","description":"Change only the place where it runs, from main to 1 Worker.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Change only the place where it runs, from main to 1 Worker."]},{"category":"FAQ","src":"assets/parallel-04-3.svg","title":"Does it feel different with the same picture?","description":"Mention that the time includes getting ready and passing messages.","captions":["Does it feel different with the same picture?","A way to calculate in a thread other than the one for the screen, and send the result back as a message.","Mention that the time includes getting ready and passing messages."]}],[{"category":"How it works","src":"assets/parallel-05-0.svg","title":"Wait for the reply, or go on?","description":"Tell apart asynchronous results","captions":["Request A","Cancel, request B","Wait for B to finish"]},{"category":"Terms","src":"assets/parallel-05-1.svg","title":"Promise","description":"An object that will later receive either the value of success or the reason of failure.","captions":["Promise","An object that will later receive either the value of success or the reason of failure.","Tell apart asynchronous results"]},{"category":"Using Plus Editor","src":"assets/parallel-05-2.svg","title":"Wait for the reply, or go on?: what to do","description":"Submit, wait until done, cancel and submit again, and check the IDs.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Submit, wait until done, cancel and submit again, and check the IDs."]},{"category":"FAQ","src":"assets/parallel-05-3.svg","title":"How do you spot an old reply?","description":"Match the ID of the result with the ID of the request.","captions":["How do you spot an old reply?","An object that will later receive either the value of success or the reason of failure.","Match the ID of the result with the ID of the request."]}],[{"category":"How it works","src":"assets/parallel-06-0.svg","title":"Let's draw with 4 people","description":"Split the range with nothing left out","captions":["0 to 19","20 to 59","60 to 80"]},{"category":"Terms","src":"assets/parallel-06-1.svg","title":"splitting","description":"Cutting the range of a calculation into small parts with no overlaps and no gaps.","captions":["splitting","Cutting the range of a calculation into small parts with no overlaps and no gaps.","Split the range with nothing left out"]},{"category":"Using Plus Editor","src":"assets/parallel-06-2.svg","title":"Let's draw with 4 people: what to do","description":"Split 81 rows into 4, submit and collect them, and compare with the picture made in one go.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Split 81 rows into 4, submit and collect them, and compare with the picture made in one go."]},{"category":"FAQ","src":"assets/parallel-06-3.svg","title":"Who is in charge of the very last row?","description":"Leave out the end row, and give the leftover rows to someone.","captions":["Who is in charge of the very last row?","Cutting the range of a calculation into small parts with no overlaps and no gaps.","Leave out the end row, and give the leftover rows to someone."]}],[{"category":"How it works","src":"assets/parallel-07-0.svg","title":"But we split it equally!","description":"Read an uneven load","captions":["An outer strip","A middle strip","An outer strip"]},{"category":"Terms","src":"assets/parallel-07-1.svg","title":"static assignment","description":"Deciding who does which range before the calculation starts. The same number of rows can still mean a different amount of work.","captions":["static assignment","Deciding who does which range before the calculation starts. The same number of rows can still mean a different amount of work.","Read an uneven load"]},{"category":"Using Plus Editor","src":"assets/parallel-07-2.svg","title":"But we split it equally!: what to do","description":"Assign fixed strips, and look at the colors of the workers and their waiting times.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Assign fixed strips, and look at the colors of the workers and their waiting times."]},{"category":"FAQ","src":"assets/parallel-07-3.svg","title":"Who worked until the end?","description":"Point out the difference between the number of rows and the number of iterations.","captions":["Who worked until the end?","Deciding who does which range before the calculation starts. The same number of rows can still mean a different amount of work.","Point out the difference between the number of rows and the number of iterations."]}],[{"category":"How it works","src":"assets/parallel-08-0.svg","title":"Whoever finishes takes the next job","description":"Choose the size of the pieces","captions":["Strips not done yet","A free worker","Done, take the next"]},{"category":"Terms","src":"assets/parallel-08-1.svg","title":"dynamic assignment","description":"Giving the next job from a waiting line each time a worker is free.","captions":["dynamic assignment","Giving the next job from a waiting line each time a worker is free.","Choose the size of the pieces"]},{"category":"Using Plus Editor","src":"assets/parallel-08-2.svg","title":"Whoever finishes takes the next job: what to do","description":"With dynamic assignment, hand out 800 rows in pieces of 1, 5, 10, 50 and 100 rows.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","With dynamic assignment, hand out 800 rows in pieces of 1, 5, 10, 50 and 100 rows."]},{"category":"FAQ","src":"assets/parallel-08-3.svg","title":"Are smaller pieces always better?","description":"Use both the waiting time and the number of handovers.","captions":["Are smaller pieces always better?","Giving the next job from a waiting line each time a worker is free.","Use both the waiting time and the number of handovers."]}],[{"category":"How it works","src":"assets/parallel-09-0.svg","title":"Handing over a load takes time, too","description":"Understand passing on ownership","captions":["The sender","Pass on ownership","The receiver"]},{"category":"Terms","src":"assets/parallel-09-1.svg","title":"transfer of ownership","description":"Passing data to the receiver without copying it. In return, the sender can no longer use that buffer.","captions":["transfer of ownership","Passing data to the receiver without copying it. In return, the sender can no longer use that buffer.","Understand passing on ownership"]},{"category":"Using Plus Editor","src":"assets/parallel-09-2.svg","title":"Handing over a load takes time, too: what to do","description":"Compare the round-trip times of copy and transfer, and follow the sender in the picture.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Compare the round-trip times of copy and transfer, and follow the sender in the picture."]},{"category":"FAQ","src":"assets/parallel-09-3.svg","title":"Can you use the array again after you send it?","description":"Explain that a transfer cuts off the original buffer.","captions":["Can you use the array again after you send it?","Passing data to the receiver without copying it. In return, the sender can no longer use that buffer.","Explain that a transfer cuts off the original buffer."]}],[{"category":"How it works","src":"assets/parallel-10-0.svg","title":"Let's put everyone's answers together","description":"Combine partial sums","captions":["end − start","4 partial sums","Total rows"]},{"category":"Terms","src":"assets/parallel-10-1.svg","title":"combining","description":"Making one result, such as a total, from results that were worked out separately.","captions":["combining","Making one result, such as a total, from results that were worked out separately.","Combine partial sums"]},{"category":"Using Plus Editor","src":"assets/parallel-10-2.svg","title":"Let's put everyone's answers together: what to do","description":"Record the partial sums in a list, and add them in order of number and in a mixed order.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Record the partial sums in a list, and add them in order of number and in a mixed order."]},{"category":"FAQ","src":"assets/parallel-10-3.svg","title":"What if the same job arrives twice?","description":"Check the sum, and check the IDs for repeats and gaps.","captions":["What if the same job arrives twice?","Making one result, such as a total, from results that were worked out separately.","Check the sum, and check the IDs for repeats and gaps."]}],[{"category":"How it works","src":"assets/parallel-11-0.svg","title":"The same calculation, a different speed","description":"Compare the effect of the language that runs it","captions":["AssemblyScript","Convert it in advance","Run the Wasm"]},{"category":"Terms","src":"assets/parallel-11-1.svg","title":"WebAssembly","description":"A format for running programs in the browser, converted from languages such as AssemblyScript.","captions":["WebAssembly","A format for running programs in the browser, converted from languages such as AssemblyScript.","Compare the effect of the language that runs it"]},{"category":"Using Plus Editor","src":"assets/parallel-11-2.svg","title":"The same calculation, a different speed: what to do","description":"With the same number of Workers, switch between JS and Wasm.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","With the same number of Workers, switch between JS and Wasm."]},{"category":"FAQ","src":"assets/parallel-11-3.svg","title":"Why do the first and the second run differ?","description":"Record the setup time separately.","captions":["Why do the first and the second run differ?","A format for running programs in the browser, converted from languages such as AssemblyScript.","Record the setup time separately."]}],[{"category":"How it works","src":"assets/parallel-12-0.svg","title":"How fast can more CPUs make it?","description":"Work out speedup and efficiency","captions":["The time for 1 worker","÷ the time for p workers","Speedup"]},{"category":"Terms","src":"assets/parallel-12-1.svg","title":"parallel efficiency","description":"The speedup under the same conditions, divided by the number of Workers. Handing out work and waiting affect it, too.","captions":["parallel efficiency","The speedup under the same conditions, divided by the number of Workers. Handing out work and waiting affect it, too.","Work out speedup and efficiency"]},{"category":"Using Plus Editor","src":"assets/parallel-12-2.svg","title":"How fast can more CPUs make it?: what to do","description":"Take medians with 1, 2 and 4 Workers, and calculate T₁/Tₚ.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Take medians with 1, 2 and 4 Workers, and calculate T₁/Tₚ."]},{"category":"FAQ","src":"assets/parallel-12-3.svg","title":"What if half of it can't be done in parallel?","description":"Explain the ideal limit of 2 times with Amdahl's law.","captions":["What if half of it can't be done in parallel?","The speedup under the same conditions, divided by the number of Workers. Handing out work and waiting affect it, too.","Explain the ideal limit of 2 times with Amdahl's law."]}],[{"category":"How it works","src":"assets/parallel-13-0.svg","title":"Let's ask the GPU to calculate","description":"Match pixels with units of work","captions":["257 columns","33 groups × 8","Enough for 264 columns"]},{"category":"Terms","src":"assets/parallel-13-1.svg","title":"workgroup","description":"A set of units of work that the GPU handles together. In this experiment, it covers 8 by 8 pixels.","captions":["workgroup","A set of units of work that the GPU handles together. In this experiment, it covers 8 by 8 pixels.","Match pixels with units of work"]},{"category":"Using Plus Editor","src":"assets/parallel-13-2.svg","title":"Let's ask the GPU to calculate: what to do","description":"Change the width from 257 to 256 and calculate on the GPU.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Change the width from 257 to 256 and calculate on the GPU."]},{"category":"FAQ","src":"assets/parallel-13-3.svg","title":"What do you do with the extra work at the edge?","description":"Write the condition that keeps it from touching anything outside the picture.","captions":["What do you do with the extra work at the edge?","A set of units of work that the GPU handles together. In this experiment, it covers 8 by 8 pixels.","Write the condition that keeps it from touching anything outside the picture."]}],[{"category":"How it works","src":"assets/parallel-14-0.svg","title":"Can the GPU lose?","description":"Find out how the cost of moving data matters","captions":["gpuUpload","gpuCompute","gpuReadback"]},{"category":"Terms","src":"assets/parallel-14-1.svg","title":"readback","description":"Making the results of the GPU's calculation readable by the CPU.","captions":["readback","Making the results of the GPU's calculation readable by the CPU.","Find out how the cost of moving data matters"]},{"category":"Using Plus Editor","src":"assets/parallel-14-2.svg","title":"Can the GPU lose?: what to do","description":"Change the resolution on the CPU and the GPU, and compare the times with the readback included.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Change the resolution on the CPU and the GPU, and compare the times with the readback included."]},{"category":"FAQ","src":"assets/parallel-14-3.svg","title":"Would you use the GPU for small pictures, too?","description":"Include the different pixels and the readback in your explanation.","captions":["Would you use the GPU for small pictures, too?","Making the results of the GPU's calculation readable by the CPU.","Include the different pixels and the readback in your explanation."]}],[{"category":"How it works","src":"assets/parallel-15-0.svg","title":"Let's plan the fastest way","description":"Suggest a way that fits the goal","captions":["Check that it's right","Responsiveness and time","Present your reasons"]},{"category":"Terms","src":"assets/parallel-15-1.svg","title":"reproducibility","description":"Others can check it under the same conditions, and you can explain why results differ.","captions":["reproducibility","Others can check it under the same conditions, and you can explain why results differ.","Suggest a way that fits the goal"]},{"category":"Using Plus Editor","src":"assets/parallel-15-2.svg","title":"Let's plan the fastest way: what to do","description":"Change one variable, run it again, and present the results and the conditions.","captions":["Open the conversation and click the stage","Click \"broadcast Start practice\"","Change one variable, run it again, and present the results and the conditions."]},{"category":"FAQ","src":"assets/parallel-15-3.svg","title":"Would you choose the same on another device?","description":"Judge by correctness, responsiveness, time and differences between devices.","captions":["Would you choose the same on another device?","Others can check it under the same conditions, and you can explain why results differ.","Judge by correctness, responsiveness, time and differences between devices."]}]]</script>
+    </section>
+    <script defer src="diagram-index.js"></script><section id="p1"><h2>Going on at the same time</h2><article id="chapter-01"><h2>01 Are two of us twice as fast?</h2>
+        <a data-project="../work/parallel-01-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-01-4.0.sb3" target="_blank" rel="noopener">Open and start: Are two of us twice as fast? ↗</a>
+        <dl><dt>Before you start</dt><dd>You can use the green flag, loops and messages.</dd><dt>Practice</dt><dd>Start practice, repeat and wait. Make the wait twice as long for B only.</dd><dt>You are done when</dt><dd>Give an example where taking turns gives the same movement.</dd><dt>Question</dt><dd>Can you tell the number of CPUs from the movement?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> When it starts, we both go forward one step at a time. Are the CPUs doing the work of two people as well?</li><li><strong>Pura</strong> If they seem to move at the same time, are the calculations going on at the same moment? Write down your prediction and the reason.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> Even when A and B take turns to go forward, the two jobs are concurrent.</li><li><strong>Moko</strong> In the lower picture, A and B calculate in separate places at the same moment.</li><li><strong>Pura</strong> This is an example of parallel processing. The times in the picture are only for explaining. Measure to find the real speed.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left.</li><li><strong>Moko</strong> Click &quot;broadcast Start practice&quot;. In what order do blue A and green B move?</li><li><strong>Pura</strong> For B only, change &quot;wait 0.2 seconds&quot; to &quot;wait 0.4 seconds&quot; and click &quot;broadcast Start practice&quot; again. Which one arrives first?</li><li><strong>Moko</strong> A kept going while B was waiting. It might look the same even if the two of us took turns.</li><li><strong>Pura</strong> Let's change B's speed. Choose &quot;B&quot; in the sprite list, change &quot;wait 0.2 seconds&quot; to 0.4, and click &quot;broadcast Start practice&quot;.</li><li><strong>Moko</strong> When A arrived, B was still on the way. The wait is twice as long, so the same 12 steps take twice the time. A didn't stop while B was waiting.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> Looking only at the screen, can you say &quot;it used 2 CPUs&quot;? Think about the reason, too.</li><li><strong>Moko</strong> You can make this movement by taking turns, so we can't tell how many were used.</li><li><strong>Pura</strong> Set B's wait back to 0.2 seconds. Next, we'll try whether the screen keeps moving during a long calculation.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-01-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-01.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-01.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/01.html">Steps and sample answers</a><a href="#chapter-02">Next unit →</a></nav></article><article id="chapter-02"><h2>02 Pura calculates, Moko stops!</h2>
+        <a data-project="../work/parallel-02-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-02-4.0.sb3" target="_blank" rel="noopener">Open and start: Pura calculates, Moko stops! ↗</a>
+        <dl><dt>Before you start</dt><dd>In 01, you saw two movements go forward in turns.</dd><dt>Practice</dt><dd>Start the clock and one big calculation at the same time, and read the longest gap between updates.</dd><dt>You are done when</dt><dd>Explain the time of the calculation and the updates of the screen separately.</dd><dt>Question</dt><dd>Why did the clock hand jump?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> The clock should go on by itself, but the display jumped.</li><li><strong>Pura</strong> Why did the clock hand jump?</li><li><strong>Moko</strong> Even if the hand stops, time must be going on.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> Updating the screen and calculating both use the same main thread. Can it draw again during a long calculation?</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Let's make a picture of the Mandelbrot set with main. The limit of the calculation that decides a color is iterations.</li><li><strong>Moko</strong> I'll watch the clock's number and frame. frame shows roughly the longest gap between updates.</li><li><strong>Pura</strong> Here is the limit of the calculation. Change 1024 to 256 in both the first &quot;baseline&quot; and this &quot;main&quot;, and run it.</li><li><strong>Moko</strong> main ms and frame are almost the same length. It can't draw at all while it calculates, so the longer the calculation, the longer the clock stops.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> If it can't draw during the calculation, the clock can seem to jump several seconds at the next picture. The total time ms and the longest gap frame are different things.</li><li><strong>Moko</strong> Change iterations from 1024 to 256 in both and try.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-02-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-02.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-02.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-01">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/02.html">Steps and sample answers</a><a href="#chapter-03">Next unit →</a></nav></article><article id="chapter-03"><h2>03 Is it enough to calculate bit by bit?</h2>
+        <a data-project="../work/parallel-03-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-03-4.0.sb3" target="_blank" rel="noopener">Open and start: Is it enough to calculate bit by bit? ↗</a>
+        <dl><dt>Before you start</dt><dd>In 02, you read the time of the calculation and the gap between clock updates separately.</dd><dt>Practice</dt><dd>Run the same area in one go, and then row by row.</dd><dt>You are done when</dt><dd>Compare both the total time and the gap between updates.</dd><dt>Question</dt><dd>If the clock moves at short gaps, is it faster?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> If it goes back to the screen after every row, does the whole calculation end sooner, too?</li><li><strong>Pura</strong> If the clock moves at short gaps, is it faster?</li><li><strong>Moko</strong> If it gives back often, the clock might move smoothly.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> yield gives control back to the browser after every row. Each time, it also has to wait before it can go on.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Write down the time and the longest gap of the baseline main and of yield, at the same size.</li><li><strong>Moko</strong> Even if the time gets longer, frame may get smaller.</li><li><strong>Pura</strong> Change the size here from 256 to 128. Don't forget to set the baseline to the same 128.</li><li><strong>Moko</strong> The pictures match, but yield's total time is much longer than the baseline. It waits to go on after every row. Look at &quot;does it end soon&quot; and &quot;does the screen move&quot; separately.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> Giving back control gives more chances to update the screen. But the waits before going on also grow, so the total time can get longer.</li><li><strong>Moko</strong> Set SIZE to 128 in both, and compare it with another record on the lab sheet.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-03-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-03.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-03.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-02">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/03.html">Steps and sample answers</a><a href="#chapter-04">Next unit →</a></nav></article><article id="chapter-04"><h2>04 Let's ask someone else to calculate</h2>
+        <a data-project="../work/parallel-04-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-04-4.0.sb3" target="_blank" rel="noopener">Open and start: Let's ask someone else to calculate ↗</a>
+        <dl><dt>Before you start</dt><dd>In 03, you compared one big calculation with a calculation row by row.</dd><dt>Practice</dt><dd>Change only the place where it runs, from main to 1 Worker.</dd><dt>You are done when</dt><dd>Mention that the time includes getting ready and passing messages.</dd><dt>Question</dt><dd>Does it feel different with the same picture?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> If you ask for the calculation, what can the one in charge of the screen do?</li><li><strong>Pura</strong> Does it feel different with the same picture?</li><li><strong>Moko</strong> Even if we ask only one, does the clock stop less?</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> A Worker calculates in another place. The main thread can keep updating the screen after it asks.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Check that workers is 1 in dynamic. Is it the same picture as the baseline?</li><li><strong>Moko</strong> I'll compare same pixels and the longest gap, and write down the total time, too.</li><li><strong>Pura</strong> Here is the number of rows given to the Worker at a time. Change the 10 in band to 40 and run it.</li><li><strong>Moko</strong> same pixels is still yes. Even with a different amount at a time, the picture is the same. What changes is how many times we ask, and the time it takes.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> Even one Worker separates the screen from the calculation. Starting it and passing data take extra time, so it's not sure to end sooner.</li><li><strong>Moko</strong> Change band from 10 to 40 and see how the number of exchanges matters.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-04-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-04.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-04.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-03">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/04.html">Steps and sample answers</a><a href="#chapter-05">Next unit →</a></nav></article><article id="chapter-05"><h2>05 Wait for the reply, or go on?</h2>
+        <a data-project="../work/parallel-05-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-05-4.0.sb3" target="_blank" rel="noopener">Open and start: Wait for the reply, or go on? ↗</a>
+        <dl><dt>Before you start</dt><dd>In 04, you asked for a calculation in a place other than the screen.</dd><dt>Practice</dt><dd>Submit, wait until done, cancel and submit again, and check the IDs.</dd><dt>You are done when</dt><dd>Match the ID of the result with the ID of the request.</dd><dt>Question</dt><dd>How do you spot an old reply?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> If we ask again, we might use the first reply by mistake.</li><li><strong>Pura</strong> How do you spot an old reply?</li><li><strong>Moko</strong> If A and B have numbers, we can tell them apart.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> Asynchronous requests don't always end in the order you sent them. When you call a function with Comlink, a Promise stands for the result you'll receive later.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Right after the first dynamic, it saves the ID and cancels. The next dynamic waits. Follow the order.</li><li><strong>Moko</strong> Are the canceled ID and the resubmitted ID different? Can the cancel result be done, too?</li><li><strong>Pura</strong> What if the cancel comes late? Put &quot;wait 1 seconds&quot; just above this cancel block.</li><li><strong>Moko</strong> The cancel result became done instead of cancelled. It had already ended before the cancel. The canceled ID and the resubmitted ID differ, so the number tells you which reply it is.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> It can also be done before the cancel. Match the results by the number of each request. last is the number of the request this script sent last.</li><li><strong>Moko</strong> Put &quot;wait 1 seconds&quot; before cancel and see how the result changes.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-05-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-05.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-05.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-04">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/05.html">Steps and sample answers</a><a href="#chapter-06">Next unit →</a></nav></article></section><section id="p2"><h2>Sharing work and gathering it</h2><article id="chapter-06"><h2>06 Let's draw with 4 people</h2>
+        <a data-project="../work/parallel-06-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-06-4.0.sb3" target="_blank" rel="noopener">Open and start: Let's draw with 4 people ↗</a>
+        <dl><dt>Before you start</dt><dd>In 05, you told results apart with the request numbers.</dd><dt>Practice</dt><dd>Split 81 rows into 4, submit and collect them, and compare with the picture made in one go.</dd><dt>You are done when</dt><dd>Leave out the end row, and give the leftover rows to someone.</dd><dt>Question</dt><dd>Who is in charge of the very last row?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> 81 rows can't be divided evenly by 4. Is the last row left over?</li><li><strong>Pura</strong> Who is in charge of the very last row?</li><li><strong>Moko</strong> Let's give the middle to two people, 20 rows each.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> Row numbers start from 0. If each range includes its start and leaves out its end, the edges don't overlap.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Write the ranges of 4 people on paper and compare them with the areas of static. Check the first row, the last row and same pixels.</li><li><strong>Moko</strong> If 3 people have 20 rows each and the other one has 21, that's 81 in all.</li><li><strong>Pura</strong> With 83 rows, how do 4 people share them? Change SIZE to 83 in both the baseline and here, and check.</li><li><strong>Moko</strong> There are 4 jobs, and same pixels is yes. The edges are 0, 20, 41, 62 and 83, so one person has 20 rows and three have 21. Even when it doesn't divide evenly, there are no gaps and no overlaps.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> Put the edges at 0, 20, 40, 60 and 81. The last part is 60 to 80. With just 4 times 20 rows, row 80 would be missing.</li><li><strong>Moko</strong> Set SIZE to 83 in both, and predict each edge as 83 × number ÷ 4, rounded down.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-06-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-06.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-06.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-05">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/06.html">Steps and sample answers</a><a href="#chapter-07">Next unit →</a></nav></article><article id="chapter-07"><h2>07 But we split it equally!</h2>
+        <a data-project="../work/parallel-07-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-07-4.0.sb3" target="_blank" rel="noopener">Open and start: But we split it equally! ↗</a>
+        <dl><dt>Before you start</dt><dd>In 06, you split the whole into strips that don't overlap.</dd><dt>Practice</dt><dd>Assign fixed strips, and look at the colors of the workers and their waiting times.</dd><dt>You are done when</dt><dd>Point out the difference between the number of rows and the number of iterations.</dd><dt>Question</dt><dd>Who worked until the end?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> It's the same 80 rows each. Why do they end at different times?</li><li><strong>Pura</strong> Who worked until the end?</li><li><strong>Moko</strong> The black part in the middle seems to have many points that go all the way to the limit.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> In the Mandelbrot set, the number of iterations that decides a color differs from point to point.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Split it into 4 with static. In the chart, find how long each strip took and who finished last.</li><li><strong>Moko</strong> wait is the total time spent waiting in the queue. I want to see each worker's idle time in the chart, too.</li><li><strong>Pura</strong> Let's stop the heavy points earlier. Change iterations from 512 to 64 in both the baseline and here.</li><li><strong>Moko</strong> There are still 4 jobs, and same pixels is yes. The limit is lower, so the heavy points should need less calculation. I'll look in the parallel record to see if the 4 strips have the same length now.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> Even with the same number of rows, each pixel needs a different amount of work. The start times differ too, so don't judge by the end time alone. Compare the calculation bars as well.</li><li><strong>Moko</strong> Set iterations to 64 in both and see whether the unevenness stays.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-07-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-07.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-07.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-06">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/07.html">Steps and sample answers</a><a href="#chapter-08">Next unit →</a></nav></article><article id="chapter-08"><h2>08 Whoever finishes takes the next job</h2>
+        <a data-project="../work/parallel-08-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-08-4.0.sb3" target="_blank" rel="noopener">Open and start: Whoever finishes takes the next job ↗</a>
+        <dl><dt>Before you start</dt><dd>In 07, you thought about why the calculation time differs from worker to worker.</dd><dt>Practice</dt><dd>With dynamic assignment, hand out 800 rows in pieces of 1, 5, 10, 50 and 100 rows.</dd><dt>You are done when</dt><dd>Use both the waiting time and the number of handovers.</dd><dt>Question</dt><dd>Are smaller pieces always better?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> What if those who finish early could take over some of the others' work?</li><li><strong>Pura</strong> Are smaller pieces always better?</li><li><strong>Moko</strong> With 1 row at a time, everyone could work until the end.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> In dynamic assignment, the jobs go into a queue, and a free Worker gets the next strip.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Leave static as it is. Change dynamic's band to 1, 5, 10, 50 and 100, and write down tasks and the time each time.</li><li><strong>Moko</strong> 800 rows in pieces of 10 make 80 jobs. How many jobs would be the fastest?</li><li><strong>Pura</strong> Change the rows at a time here in dynamic from 10 to 100. static is what we compare with, so leave it as it is.</li><li><strong>Moko</strong> 800 rows in pieces of 100 make 8 tasks. There are fewer handovers, but each job is heavier, so we may wait longer for the last worker.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> With 1 row at a time it's 800 jobs, with 100 rows it's 8. Small pieces make the load more even, but they mean more handovers.</li><li><strong>Moko</strong> Try the fastest size and its neighbors again, and check whether the order stays the same.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-08-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-08.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-08.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-07">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/08.html">Steps and sample answers</a><a href="#chapter-09">Next unit →</a></nav></article><article id="chapter-09"><h2>09 Handing over a load takes time, too</h2>
+        <a data-project="../work/parallel-09-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-09-4.0.sb3" target="_blank" rel="noopener">Open and start: Handing over a load takes time, too ↗</a>
+        <dl><dt>Before you start</dt><dd>In 08, you studied how the size of the pieces and the number of handovers are related.</dd><dt>Practice</dt><dd>Compare the round-trip times of copy and transfer, and follow the sender in the picture.</dd><dt>You are done when</dt><dd>Explain that a transfer cuts off the original buffer.</dd><dt>Question</dt><dd>Can you use the array again after you send it?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> When the calculation ends, does the picture reach the screen right away?</li><li><strong>Pura</strong> Can you use the array again after you send it?</li><li><strong>Moko</strong> The picture is the same, but what's left in your hands after sending is different.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> copy makes a duplicate for the receiver. With transfer, you hand over the buffer, and the sender can no longer use that memory.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Check send in the two dynamic blocks, and compare ms and the round trips. bytes is the amount of image data.</li><li><strong>Moko</strong> The size of the picture doesn't change with a transfer. Are the round trips only the time for passing messages?</li><li><strong>Pura</strong> Double SIZE from 320 to 640. Change all three places: the baseline, copy and dynamic.</li><li><strong>Moko</strong> bytes is 1638400. When a side is twice as long, there are twice as many pixels both down and across, so the data is 4 times as big. Before, it was 409600.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> The round trips also include the calculation, and times that ran side by side overlap. With size 320, the output is 320×320×4 bytes. It's the same size after a transfer.</li><li><strong>Moko</strong> Set SIZE to 640 in all three and study the difference between the two ways.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-09-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-09.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-09.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-08">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/09.html">Steps and sample answers</a><a href="#chapter-10">Next unit →</a></nav></article><article id="chapter-10"><h2>10 Let's put everyone's answers together</h2>
+        <a data-project="../work/parallel-10-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-10-4.0.sb3" target="_blank" rel="noopener">Open and start: Let's put everyone's answers together ↗</a>
+        <dl><dt>Before you start</dt><dd>In 06, you read the start and the end of a strip, and you can add numbers to a list.</dd><dt>Practice</dt><dd>Record the partial sums in a list, and add them in order of number and in a mixed order.</dd><dt>You are done when</dt><dd>Check the sum, and check the IDs for repeats and gaps.</dd><dt>Question</dt><dd>What if the same job arrives twice?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> If number 4 arrives first, can we still get the total?</li><li><strong>Pura</strong> What if the same job arrives twice?</li><li><strong>Moko</strong> Number 4 has 21 rows. It looks like we can add them in any order.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> Taking the number of rows from each strip is an example of Map, and adding them into one value is an example of Reduce.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> In the order 4, 2, 3, 1, the blocks subtract start from end and add the last item of the list. Follow them. This is just one possible order of arrival.</li><li><strong>Moko</strong> If the total is 81, does that mean no repeats and no gaps?</li><li><strong>Pura</strong> Scroll down in the code. Four blocks add to &quot;row counts&quot;. Change number 1 to 2 in both the last end and the last start. What happens to the total?</li><li><strong>Moko</strong> What? The total is still 81! Number 1 is missing and number 2 was added twice, but both have 20 rows, so you can't notice. Besides the total, we have to check that each number is there once.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> 21 + 20 + 20 + 20 is 81. But replacing number 1 with number 2 also gives 81. Always check that each number appears once, too.</li><li><strong>Moko</strong> Change the last two task 1 to task 2, and find the gap and the repeat.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-10-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-10.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-10.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-09">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/10.html">Steps and sample answers</a><a href="#chapter-11">Next unit →</a></nav></article></section><section id="p3"><h2>Finding out why it is fast</h2><article id="chapter-11"><h2>11 The same calculation, a different speed</h2>
+        <a data-project="../work/parallel-11-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-11-4.0.sb3" target="_blank" rel="noopener">Open and start: The same calculation, a different speed ↗</a>
+        <dl><dt>Before you start</dt><dd>In 08, you compared with a fixed number of Workers and a fixed strip size.</dd><dt>Practice</dt><dd>With the same number of Workers, switch between JS and Wasm.</dd><dt>You are done when</dt><dd>Record the setup time separately.</dd><dt>Question</dt><dd>Why do the first and the second run differ?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> If you write the same calculation in another language, are the answer and the speed the same?</li><li><strong>Pura</strong> Why do the first and the second run differ?</li><li><strong>Moko</strong> Does it take time to get ready only the first time?</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> The Wasm we use here is AssemblyScript converted to WebAssembly in advance.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Compare dynamic and wasm-dynamic with 4 workers and strips of 10. Write the first value and the 3 later ones separately.</li><li><strong>Moko</strong> If it makes new Workers every time, it also has to get ready again every time.</li><li><strong>Pura</strong> Let's compare with another way of splitting. Change dynamic here to static, and the next wasm-dynamic to wasm-static.</li><li><strong>Moko</strong> same pixels is yes. The answer is the same in another language and with another way of splitting. But the variable is still called &quot;dynamic ms&quot;. If we don't write down what we changed, we'll mix them up.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> We measure the whole time, with setup and passing messages. Repeating doesn't always make the setup disappear. Check same pixels, too.</li><li><strong>Moko</strong> Change dynamic to static and wasm-dynamic to wasm-static, and compare again. For the main thread alone, you can try main and wasm-main.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-11-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-11.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-11.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-10">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/11.html">Steps and sample answers</a><a href="#chapter-12">Next unit →</a></nav></article><article id="chapter-12"><h2>12 How fast can more CPUs make it?</h2>
+        <a data-project="../work/parallel-12-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-12-4.0.sb3" target="_blank" rel="noopener">Open and start: How fast can more CPUs make it? ↗</a>
+        <dl><dt>Before you start</dt><dd>In 08, you split the same job, and you can find the median of measured values.</dd><dt>Practice</dt><dd>Take medians with 1, 2 and 4 Workers, and calculate T₁/Tₚ.</dd><dt>You are done when</dt><dd>Explain the ideal limit of 2 times with Amdahl's law.</dd><dt>Question</dt><dd>What if half of it can't be done in parallel?</dd></dl>
+        <section class="activities" data-records="{&quot;course&quot;:&quot;parallel&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;revision&quot;:&quot;af14db0dfab4abea80fba7b2f288a0b028c009b2c4b7118820c24aafb9c26dc9&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;speed-1&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;hints&quot;:2},{&quot;id&quot;:&quot;speed-2&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;hints&quot;:2},{&quot;id&quot;:&quot;speed-4&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;hints&quot;:2},{&quot;id&quot;:&quot;speed-8&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;hints&quot;:2},{&quot;id&quot;:&quot;speed-limit&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;hints&quot;:2},{&quot;id&quot;:&quot;compare-time&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;task&quot;,&quot;hints&quot;:0}]}"><h3>Try it yourself</h3><details id="activity-speed-1" data-version="1"><summary>Standard · 1 min: One person needs 100 seconds, and 40 of them can't be shared. With no extra waiting, how many seconds does 1 person need?</summary><form data-question="{&quot;id&quot;:&quot;speed-1&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;Standard&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;seconds&quot;,&quot;answer&quot;:100,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;One person needs 100 seconds, and 40 of them can't be shared. With no extra waiting, how many seconds does 1 person need?&quot;,&quot;hints&quot;:[&quot;How many seconds can be shared?&quot;,&quot;The 40 seconds that can't be shared are needed with any number of people.&quot;],&quot;retry&quot;:&quot;Don't divide everything by the number of people. Divide only the 60 seconds that can be shared.&quot;,&quot;explanation&quot;:&quot;40 + 60 ÷ 1 = 100 seconds.&quot;}"><fieldset><legend>Enter a number</legend></fieldset><noscript><ol></ol><details><summary>Explanation</summary>40 + 60 ÷ 1 = 100 seconds.</details></noscript></form></details><details id="activity-speed-2" data-version="1"><summary>Standard · 1 min: One person needs 100 seconds, and 40 of them can't be shared. With no extra waiting, how many seconds do 2 people need?</summary><form data-question="{&quot;id&quot;:&quot;speed-2&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;Standard&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;seconds&quot;,&quot;answer&quot;:70,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;One person needs 100 seconds, and 40 of them can't be shared. With no extra waiting, how many seconds do 2 people need?&quot;,&quot;hints&quot;:[&quot;How many seconds can be shared?&quot;,&quot;The 40 seconds that can't be shared are needed with any number of people.&quot;],&quot;retry&quot;:&quot;Don't divide everything by the number of people. Divide only the 60 seconds that can be shared.&quot;,&quot;explanation&quot;:&quot;40 + 60 ÷ 2 = 70 seconds.&quot;}"><fieldset><legend>Enter a number</legend></fieldset><noscript><ol></ol><details><summary>Explanation</summary>40 + 60 ÷ 2 = 70 seconds.</details></noscript></form></details><details id="activity-speed-4" data-version="1"><summary>Standard · 1 min: One person needs 100 seconds, and 40 of them can't be shared. With no extra waiting, how many seconds do 4 people need?</summary><form data-question="{&quot;id&quot;:&quot;speed-4&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;Standard&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;seconds&quot;,&quot;answer&quot;:55,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;One person needs 100 seconds, and 40 of them can't be shared. With no extra waiting, how many seconds do 4 people need?&quot;,&quot;hints&quot;:[&quot;How many seconds can be shared?&quot;,&quot;The 40 seconds that can't be shared are needed with any number of people.&quot;],&quot;retry&quot;:&quot;Don't divide everything by the number of people. Divide only the 60 seconds that can be shared.&quot;,&quot;explanation&quot;:&quot;40 + 60 ÷ 4 = 55 seconds.&quot;}"><fieldset><legend>Enter a number</legend></fieldset><noscript><ol></ol><details><summary>Explanation</summary>40 + 60 ÷ 4 = 55 seconds.</details></noscript></form></details><details id="activity-speed-8" data-version="1"><summary>Standard · 1 min: One person needs 100 seconds, and 40 of them can't be shared. With no extra waiting, how many seconds do 8 people need?</summary><form data-question="{&quot;id&quot;:&quot;speed-8&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;Standard&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;seconds&quot;,&quot;answer&quot;:47.5,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;One person needs 100 seconds, and 40 of them can't be shared. With no extra waiting, how many seconds do 8 people need?&quot;,&quot;hints&quot;:[&quot;How many seconds can be shared?&quot;,&quot;The 40 seconds that can't be shared are needed with any number of people.&quot;],&quot;retry&quot;:&quot;Don't divide everything by the number of people. Divide only the 60 seconds that can be shared.&quot;,&quot;explanation&quot;:&quot;40 + 60 ÷ 8 = 47.5 seconds.&quot;}"><fieldset><legend>Enter a number</legend></fieldset><noscript><ol></ol><details><summary>Explanation</summary>40 + 60 ÷ 8 = 47.5 seconds.</details></noscript></form></details><details id="activity-speed-limit" data-version="1"><summary>Standard · 1 min: One person needs 100 seconds, and 40 of them can't be shared. With no extra waiting, what is the limit of the speedup, in times?</summary><form data-question="{&quot;id&quot;:&quot;speed-limit&quot;,&quot;lesson&quot;:&quot;parallel-12&quot;,&quot;anchor&quot;:&quot;u12-practice-0&quot;,&quot;version&quot;:1,&quot;type&quot;:&quot;number&quot;,&quot;difficulty&quot;:&quot;Standard&quot;,&quot;minutes&quot;:1,&quot;unit&quot;:&quot;times&quot;,&quot;answer&quot;:2.5,&quot;tolerance&quot;:0,&quot;prompt&quot;:&quot;One person needs 100 seconds, and 40 of them can't be shared. With no extra waiting, what is the limit of the speedup, in times?&quot;,&quot;hints&quot;:[&quot;How many seconds can be shared?&quot;,&quot;The 40 seconds that can't be shared are needed with any number of people.&quot;],&quot;retry&quot;:&quot;Divide the time at the beginning by the time that always remains.&quot;,&quot;explanation&quot;:&quot;Even if the time of the shared part gets close to 0, 40 seconds remain, so it's 100 ÷ 40 = 2.5 times.&quot;}"><fieldset><legend>Enter a number</legend></fieldset><noscript><ol></ol><details><summary>Explanation</summary>Even if the time of the shared part gets close to 0, 40 seconds remain, so it's 100 ÷ 40 = 2.5 times.</details></noscript></form></details><details id="activity-compare-time" data-version="1"><summary>Advanced · 8 min: How many Workers do you choose on your own device?</summary><p>What to write down: With the same input, try 1, 2 and 4 Workers 3 times each. Record whether the results match, the median time of each condition, and the speedup (the median of 1 Worker ÷ the median of each condition). If you can't run it, write that you borrowed your group's record.</p><p>What to check: The 40 seconds belong to the example. In real measurements, the part done in order and the handover times can be different. Did you think about uneven work and extra costs, and explain your choice with measured values?</p></details></section><script type="module">
+function judge(q, value) {
+    if (q.type === 'task') return {status:'review', message:q.rubric};
+    const invalid = {status:'invalid', message:"Please check the form of your answer."};
+    let ok, feedback;
+    if (q.type === 'number') {
+        if (typeof value !== 'string' || !/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value.trim()) ||
+            !Number.isFinite(Number(value))) return invalid;
+        const x = Number(value);
+        const roundoff = Math.min(q.tolerance, Number.EPSILON * Math.max(Math.abs(x), Math.abs(q.answer)));
+        ok = Math.abs(x-q.answer) <= q.tolerance + roundoff;
+    } else {
+        if (!Array.isArray(value) || !value.length || new Set(value).size !== value.length ||
+            value.some(id => !q.options.some(o => o.id === id))) return invalid;
+        if (q.type === 'order') {
+            if (value.length !== q.options.length) return invalid;
+            ok = q.before.every(([a,b]) => value.indexOf(a) < value.indexOf(b));
+        } else {
+            if (q.type === 'single' && value.length !== 1) return invalid;
+            ok = value.length === q.answer.length && value.every(id => q.answer.includes(id));
+            feedback = value.filter(id => !q.answer.includes(id)).map(id => q.options.find(o=>o.id===id).feedback).join(' ');
+        }
+    }
+    return {status:ok?'correct':'retry', message:ok?q.explanation:(feedback || q.retry)};
+}
+function attempt(q) {
+    let turn = 1, result = null, hints = 0;
+    return {
+        submit(value, token) {
+            if (token !== turn || result) return null;
+            const r = judge(q,value);
+            if (r.status !== 'invalid') result = r;
+            return {...r, turn, hints};
+        },
+        hint() { return q.hints?.[hints] ? q.hints[hints++] : null; },
+        reset() { result = null; return ++turn; }
+    };
+}
+function mount(form,q,record,previousHints) {
+    const state=attempt(q);
+    let turn=1;
+    const field=form.querySelector('fieldset');
+    function add(tag,label,parent=form) {
+        const node=document.createElement(tag);
+        node.textContent=label;
+        parent.append(node);
+        return node;
+    }
+    const entries=[];
+    if(q.type==='number') {
+        const label=add('label',"Answer ("+q.unit+") ",field);
+        const input=add('input','',label);
+        input.inputMode='decimal';
+        entries.push(input);
+    } else {
+        for(const option of q.options) {
+            const label=add('label','',field);
+            label.style.display='block';
+            const input=add(q.type==='order'?'select':'input','',label);
+            if(q.type==='order') {
+                add('option',"Order",input).value='';
+                q.options.forEach((_,i)=>add('option',String(i+1),input));
+            } else {
+                input.type=q.type==='single'?'radio':'checkbox';
+                input.name='answer';
+                input.value=option.id;
+            }
+            entries.push(input);
+            label.append(' '+option.label);
+        }
+    }
+    const submit=add('button',"Check the answer");
+    const hint=add('button',"Hint");
+    const reset=add('button',"Try again");
+    hint.type=reset.type='button';
+    hint.hidden=!q.hints;
+    const tips=add('div','');
+    const output=add('p','');
+    output.setAttribute('role','status');
+    function reveal() {
+        const tip=state.hint();
+        if(tip) add('p',tip,tips);
+        hint.disabled=tips.children.length===q.hints.length;
+    }
+    for(let i=0;i<previousHints;i++) reveal();
+    hint.onclick=()=>{
+        reveal();
+        record('hint',tips.children.length);
+    };
+    reset.onclick=()=>{
+        turn=state.reset();
+        form.reset();
+        field.disabled=submit.disabled=false;
+        output.textContent="Think about it once more. ";
+        entries[0].focus();
+    };
+    form.onsubmit=event=>{
+        event.preventDefault();
+        let value;
+        if(q.type==='number') value=entries[0].value.normalize('NFKC');
+        else if(q.type==='order') {
+            const ranks=entries.map(x=>Number(x.value));
+            value=ranks.includes(0)||new Set(ranks).size!==ranks.length?[]:
+                ranks.map((_,i)=>q.options[ranks.indexOf(i+1)].id);
+        } else value=entries.filter(x=>x.checked).map(x=>x.value);
+        const result=state.submit(value,turn);
+        if(!result) return;
+        output.textContent=({correct:"Correct. ",retry:"Think about it once more. ",invalid:''})[result.status]+result.message;
+        if(result.status!=='invalid') {
+            field.disabled=submit.disabled=true;
+            record(result.status,result.hints);
+        }
+    };
+}
+function mergeRecords(scope, current, incoming) {
+    const failure = () => { throw Error("Check the format of the record, the version of the question, and duplicates."); };
+    const exact = (obj, keys) => obj && typeof obj==='object' && !Array.isArray(obj) &&
+        Object.keys(obj).length===keys.length && keys.every(k=>Object.hasOwn(obj,k));
+    const rows = new Map();
+    for (const packet of [current,incoming]) {
+        if (!exact(packet,['schema','course','lesson','revision','events']) ||
+            packet.schema!==1 || packet.course!==scope.course || packet.lesson!==scope.lesson ||
+            packet.revision!==scope.revision || !Array.isArray(packet.events)) failure();
+        const seen = new Set();
+        for (const row of packet.events) {
+            const keys=['id','activity','version','at','kind','hints'];
+            if (!exact(row,keys)) failure();
+            const q=scope.items.find(x=>x.id===row.activity);
+            const allowed=q?.type==='task'?['view','practice']:['view','hint','correct','retry'];
+            if (!q || row.version!==q.version || !allowed.includes(row.kind) ||
+                typeof row.id!=='string' || !/^[0-9a-f]{32}$/.test(row.id) || seen.has(row.id) ||
+                !Number.isSafeInteger(row.at) || row.at<0 || row.at>8640000000000000 ||
+                !Number.isInteger(row.hints) || row.hints<0 || row.hints>q.hints ||
+                (row.kind==='hint' && row.hints===0)) failure();
+            const prev=rows.get(row.id);
+            if (prev && keys.some(k=>prev[k]!==row[k])) failure();
+            seen.add(row.id);
+            rows.set(row.id,row);
+        }
+    }
+    return {...current,events:[...rows.values()]};
+}
+function recordStore() {
+    return new Promise((resolve,reject)=>{
+        const request=indexedDB.open('pura-moko-exercises',1);
+        request.onupgradeneeded=()=>request.result.createObjectStore('records');
+        request.onerror=request.onblocked=()=>reject(Error("Can't save on this device."));
+        request.onsuccess=()=>{
+            const db=request.result;
+            db.onversionchange=()=>db.close();
+            resolve((key,update)=>new Promise((done,fail)=>{
+                const tx=db.transaction('records',update?'readwrite':'readonly');
+                const store=tx.objectStore('records');
+                const get=store.get(key);
+                let value;
+                get.onsuccess=()=>{
+                    try {
+                        value=get.result;
+                        if(update) {
+                            value=update(value);
+                            if(value===undefined) store.delete(key);
+                            else store.put(value,key);
+                        }
+                    } catch(e) { tx.abort(); fail(e); }
+                };
+                tx.oncomplete=()=>done(value);
+                tx.onabort=()=>fail(tx.error||Error("Saving was stopped."));
+            }));
+        };
+    });
+}
+function recordPanel(section) {
+    const scope=JSON.parse(section.dataset.records);
+    const {course,lesson,revision}=scope;
+    const empty=()=>({schema:1,course,lesson,revision,events:[]});
+    let data=empty(), slot='', store, pending=Promise.resolve();
+    const controls=document.createElement('details');
+    section.querySelector('h3').after(controls);
+    const add=(tag,label)=>{
+        const el=document.createElement(tag);
+        el.textContent=label;
+        controls.append(el);
+        return el;
+    };
+    const summary=add('summary',"Learning record for this unit");
+    add('p',"Unless you choose a slot, the record is gone when you close the page. On a shared device, go back to temporary use when you finish. Other users can open the slots too.");
+    const select=add('select','');
+    select.setAttribute('aria-label',"Where to save this unit");
+    select.add(new Option("temporary use",''));
+    for(const n of ['A','B','C','D']) select.add(new Option("Save on this device: "+n,n));
+    const erase=add('button',"Clear this slot");
+    const save=add('button',"Export this unit");
+    const load=add('button',"Import a record");
+    for(const node of [select,erase,save,load]) {
+        node.style.margin='0.25rem';
+        node.style.maxWidth='100%';
+        if(node!==select) node.type='button';
+    }
+    const file=add('input','');
+    file.type='file';
+    file.accept='.json';
+    file.hidden=true;
+    const message=add('p','');
+    message.setAttribute('role','status');
+    add('small',"Only this unit is exported, without your answers or name. A record can be edited, so it doesn't prove a grade.");
+    const key=()=>[course,lesson,revision,slot];
+    const cards=[...section.querySelectorAll('details[data-version]')];
+    const originals=cards.map(c=>c.cloneNode(true));
+    const info=[];
+    function show() {
+        let solved=0;
+        for(const [i,q] of scope.items.entries()) {
+            const events=data.events.filter(e=>e.activity===q.id);
+            const results=events.filter(e=>['retry','correct'].includes(e.kind));
+            const ok=results.some(e=>e.kind==='correct');
+            if(ok) solved++;
+            const hints=events.reduce((max,e)=>Math.max(max,e.hints),0);
+            info[i].textContent=!events.length?"Not started":q.type==='task'?
+                (events.some(e=>e.kind==='practice')?"Practiced (your own report)":"Viewed"):
+                (ok?"Answered correctly":results.length?"Try again":"Viewed")+" · answers: "+results.length+" · hints: "+hints+"";
+        }
+        const total=scope.items.filter(q=>q.type!=='task').length;
+        const score=total?"correct "+solved+' / '+total+" · ":'';
+        summary.textContent="Learning record for this unit: "+score+(slot?"slot "+slot:"temporary use");
+    }
+    function log(q,kind,hints=0) {
+        const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+        const event={id,activity:q.id,version:q.version,at:Date.now(),kind,hints};
+        data.events.push(event);
+        show();
+        if(!slot) return;
+        const place=key();
+        pending=pending.then(async()=>{
+            if(!slot) return;
+            try { await store(place,old=>mergeRecords(scope,old||empty(),{...empty(),events:[event]})); }
+            catch { fallback(); }
+        });
+    }
+    function fallback() {
+        slot=select.value='';
+        message.textContent="This is temporary use, because this device can't save. Export the record if you need it.";
+        show();
+    }
+    function mountCards() {
+        for(const [i,q] of scope.items.entries()) {
+            const card=originals[i].cloneNode(true);
+            cards[i].replaceWith(card);
+            cards[i]=card;
+            const status=document.createElement('small');
+            card.querySelector('summary').after(status);
+            info[i]=status;
+            card.ontoggle=()=>{if(card.open && card.isConnected) log(q,'view');};
+            const form=card.querySelector('form');
+            if(form) {
+                const count=data.events.reduce((n,e)=>e.activity===q.id?Math.max(n,e.hints):n,0);
+                mount(form,JSON.parse(form.dataset.question),(kind,n)=>log(q,kind,n),count);
+            } else {
+                const mark=document.createElement('button');
+                mark.type='button';
+                mark.textContent="Record that I practiced";
+                mark.onclick=()=>log(q,'practice');
+                card.append(mark);
+            }
+        }
+        show();
+    }
+    // Disable the question controls while switching slots or confirming an import.
+    const lock=action=>async()=>{
+        section.inert=true;
+        try { await pending; await action(); }
+        catch(e) { message.textContent="That didn't work. The record hasn't changed."; }
+        finally { section.inert=false; }
+    };
+    select.onchange=lock(async()=>{
+        const next=select.value;
+        if(!slot && data.events.length && !confirm("Discard the temporary record and open the slot? To keep it, cancel and export it first.")) {
+            select.value=slot;
+            return;
+        }
+        try {
+            if(next) store ||= await recordStore();
+            const saved=next?await store([course,lesson,revision,next]):null;
+            data=mergeRecords(scope,empty(),saved||empty());
+            slot=next;
+            message.textContent=slot?"Opened the record for this unit.":"Back to temporary use.";
+            mountCards();
+        } catch { fallback(); }
+    });
+    erase.onclick=lock(async()=>{
+        if(!confirm("Delete the selected record for this unit?")) return;
+        if(slot) await store(key(),()=>undefined);
+        data=empty();
+        mountCards();
+        message.textContent="Deleted.";
+    });
+    save.onclick=()=>{
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+        a.download='practice-'+lesson+'.json';
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    };
+    load.onclick=()=>file.click();
+    file.onchange=lock(async()=>{
+        const input=file.files[0];
+        file.value='';
+        if(!input) return;
+        if(input.size>2000000) throw Error('size');
+        const packet=JSON.parse(await input.text());
+        const merged=mergeRecords(scope,data,packet);
+        const diff=merged.events.length-data.events.length;
+        if(!diff) { message.textContent="There are no new records."; return; }
+        if(!confirm(lesson+": of "+packet.events.length+" records, "+diff+" are new. Add them?")) return;
+        data=slot?await store(key(),old=>mergeRecords(scope,old||empty(),packet)):merged;
+        mountCards();
+        message.textContent="The record was imported.";
+    });
+    mountCards();
+}
+for(const section of document.querySelectorAll('.activities[data-records]')) recordPanel(section);
+</script><details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> Are 8 people 8 times as fast, and 16 people 16 times?</li><li><strong>Pura</strong> What if half of it can't be done in parallel?</li><li><strong>Moko</strong> Some of the work can't be shared by everyone.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> The time for 1 worker divided by the time for p workers is the speedup. Divide that by p, and you get the efficiency.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> one, two and dynamic are the same dynamic run with 1, 2 and 4 workers. Compare the medians of 3 runs.</li><li><strong>Moko</strong> speedup on the screen is the ratio for that run only. What if half of it can only be done by one worker?</li><li><strong>Pura</strong> Raise the number of workers in the last dynamic from 4 to 8. Will it be 8 times as fast?</li><li><strong>Moko</strong> In this example, speedup is nowhere near 8. efficiency is speedup divided by 8 workers. Getting ready and handing over take time, and a device can only run so many at once.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> By Amdahl's law, if half must be done in order, the ideal speedup is 1 ÷ (0.5 + 0.5 ÷ p). With 4 workers it's 1.6 times, and however many you add, the limit is 2 times.</li><li><strong>Moko</strong> Set the last workers to 8. Think about why passing messages and your device make it different from the ideal.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-12-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-12.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-12.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-11">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/12.html">Steps and sample answers</a><a href="#chapter-13">Next unit →</a></nav></article><article id="chapter-13"><h2>13 Let's ask the GPU to calculate</h2>
+        <a data-project="../work/parallel-13-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-13-4.0.sb3" target="_blank" rel="noopener">Open and start: Let's ask the GPU to calculate ↗</a>
+        <dl><dt>Before you start</dt><dd>In 06, you decided the range of each worker from the position of the pixels.</dd><dt>Practice</dt><dd>Change the width from 257 to 256 and calculate on the GPU.</dd><dt>You are done when</dt><dd>Write the condition that keeps it from touching anything outside the picture.</dd><dt>Question</dt><dd>What do you do with the extra work at the edge?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> 257 pixels can't be split evenly into groups of 8.</li><li><strong>Pura</strong> What do you do with the extra work at the edge?</li><li><strong>Moko</strong> The last group uses only 1 column.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> On the GPU, one unit of work in WGSL is in charge of one pixel. Here it starts them in groups of 8×8.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> With a width and height of 257, predict the number of groups, run gpu, and check mismatch.</li><li><strong>Moko</strong> What happens to the units outside the picture?</li><li><strong>Pura</strong> Let's run it with 257 first. This block asks the GPU. Click &quot;broadcast Start practice&quot; and look at mismatch and firstMismatch.</li><li><strong>Moko</strong> In this example, firstMismatch is 166,22. 166 across and 22 down is inside 257×257. So it isn't because a unit outside wrote something.</li><li><strong>Pura</strong> Next, set SIZE to 256 in both the baseline main and gpu. If you change only one, you'll compare pictures of different sizes.</li><li><strong>Moko</strong> 256 can be divided by 8, so nothing sticks out. Still, mismatch didn't become 0. Colors at the edge of the set can change with the precision of the decimals.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> There are 33 groups in each direction. If x or y is 257 or more, the unit returns before it writes. Colors at the edge of the set also differ because of decimal precision, so the number of different pixels alone doesn't prove that something went out of range.</li><li><strong>Moko</strong> Change SIZE to 256 in both, and check that 32 groups in each direction are enough.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-13-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-13.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-13.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-12">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/13.html">Steps and sample answers</a><a href="#chapter-14">Next unit →</a></nav></article><article id="chapter-14"><h2>14 Can the GPU lose?</h2>
+        <a data-project="../work/parallel-14-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-14-4.0.sb3" target="_blank" rel="noopener">Open and start: Can the GPU lose? ↗</a>
+        <dl><dt>Before you start</dt><dd>In 13, you studied the calculation at the edge of the picture and the pixels that differ.</dd><dt>Practice</dt><dd>Change the resolution on the CPU and the GPU, and compare the times with the readback included.</dd><dt>You are done when</dt><dd>Include the different pixels and the readback in your explanation.</dd><dt>Question</dt><dd>Would you use the GPU for small pictures, too?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> If the GPU's calculation is short, it reaches the screen sooner, right?</li><li><strong>Pura</strong> Would you use the GPU for small pictures, too?</li><li><strong>Moko</strong> With a small picture, getting ready might take longer.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> You have to prepare the data, submit it and wait until it's done, and read back the result. These times are measured from the browser's side.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Try SIZE 128 and 512 in both, and write down baseline ms, gpu ms, the number of different pixels and the 3 times.</li><li><strong>Moko</strong> gpuCompute also includes the time waiting until it's done.</li><li><strong>Pura</strong> Let's run it with 128 first. This block asks the GPU. After you click, compare the four times that start with gpu.</li><li><strong>Moko</strong> In this example, the longest is gpuInit, the setup at the beginning. It's longer than gpuCompute, the calculation. With a small picture, getting ready is a big share.</li><li><strong>Pura</strong> Next, set SIZE to 512 in both main and gpu. That's 16 times as many pixels. Will all four times be 16 times as long?</li><li><strong>Moko</strong> Mostly gpuCompute, the calculation, got longer. gpuInit, the setup, hardly changed. The times in the picture are an example with the CPU standing in for the GPU, so write down the values of your own device.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> Besides the 3 times, there's also the setup. Don't take them as pure calculation time. Compare the total time and the number of different pixels at the same resolution.</li><li><strong>Moko</strong> At one of the sizes, double only iterations. Is the order still the same?</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-14-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-14.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-14.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-13">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/14.html">Steps and sample answers</a><a href="#chapter-15">Next unit →</a></nav></article><article id="chapter-15"><h2>15 Let's plan the fastest way</h2>
+        <a data-project="../work/parallel-15-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-15-4.0.sb3" target="_blank" rel="noopener">Open and start: Let's plan the fastest way ↗</a>
+        <dl><dt>Before you start</dt><dd>You can compare results for the same input, and tell responsiveness from the total time.</dd><dt>Practice</dt><dd>Change one variable, run it again, and present the results and the conditions.</dd><dt>You are done when</dt><dd>Judge by correctness, responsiveness, time and differences between devices.</dd><dt>Question</dt><dd>Would you choose the same on another device?</dd></dl>
+        <details><summary>Read the conversation</summary><h3>Motivation</h3><ol><li><strong>Moko</strong> A project to run in the classroom, and a single picture to hand in. Is the same plan good for both?</li><li><strong>Pura</strong> Would you choose the same on another device?</li><li><strong>Moko</strong> I want to watch while it moves. I'd make the longest gap short.</li></ol><h3>How it works</h3><ol><li><strong>Pura</strong> First, decide which condition matters most. How easy it is to use and how long it takes may lead to different choices.</li></ol><h3>Practice</h3><ol><li><strong>Pura</strong> Switch to &quot;Stage&quot; at the upper right and click the &quot;broadcast Start practice&quot; block at the upper left. Then switch to &quot;Variables&quot; at the upper right to see the numbers.</li><li><strong>Pura</strong> Compare the baseline, static and dynamic. You can read frame for the last one. Change the way, and measure 3 times for each condition.</li><li><strong>Moko</strong> Even if it's good on this device, the order may change on another one.</li><li><strong>Pura</strong> When you compare plans, change only one thing. Change the rows in dynamic here from 10 to 40.</li><li><strong>Moko</strong> tasks went down from 32 to 8, and same pixels is yes. SIZE and iterations are the same, so the difference in time must come from how we hand out the work. Measure 2 more times and compare the medians.</li></ol><h3>More</h3><ol><li><strong>Pura</strong> For example, choose the way whose picture matches and whose median longest gap is short. Add the size, the number of runs, the difference in total time, and that you haven't checked other devices.</li><li><strong>Moko</strong> Try whether you reach the same conclusion with another input size. If you have no Workers, compare main and yield.</li></ol></details>
+        <details><summary>Other ways to use this unit</summary><a download href="../work/parallel-15-4.0.sb3">Project with the conversation</a> · <a href="../work/parallel-15.k4.yml">Script</a> · <a download href="../talk-lessons/parallel-15.sb3">Practice only (green flag)</a></details>
+        <nav class="unit-flow"><a href="#chapter-14">← Previous unit</a><a href="#diagram-index">Back to the picture index</a><a href="../talk-lessons/15.html">Steps and sample answers</a><a href="../index.html">Course top</a></nav></article></section></main></html>

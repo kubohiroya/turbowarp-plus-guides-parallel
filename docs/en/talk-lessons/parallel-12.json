@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "parallel-12",
+  "title": "How fast can more CPUs make it?",
+  "goal": "Work out speedup and efficiency",
+  "requires": "In 08, you split the same job, and you can find the median of measured values.",
+  "focus": "workers, speedup, efficiency",
+  "sequence": [
+    "The time for 1 worker",
+    "÷ the time for p workers",
+    "Speedup"
+  ],
+  "term": "parallel efficiency",
+  "definition": "The speedup under the same conditions, divided by the number of Workers. Handing out work and waiting affect it, too.",
+  "part": "Finding out why it is fast",
+  "practice": "Take medians with 1, 2 and 4 Workers, and calculate T₁/Tₚ.",
+  "question": "What if half of it can't be done in parallel?",
+  "rubric": "Explain the ideal limit of 2 times with Amdahl's law.",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-12.sb3",
+  "page": "talk-lessons/12.html",
+  "summary": "Work out speedup and efficiency",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u12-motivation-0",
+          "actor": "moko",
+          "text": "Are 8 people 8 times as fast, and 16 people 16 times?"
+        },
+        {
+          "id": "u12-motivation-1",
+          "actor": "pura",
+          "text": "What if half of it can't be done in parallel?"
+        },
+        {
+          "id": "u12-motivation-2",
+          "actor": "moko",
+          "text": "Some of the work can't be shared by everyone."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u12-feature-0",
+          "actor": "pura",
+          "text": "The time for 1 worker divided by the time for p workers is the speedup. Divide that by p, and you get the efficiency."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-12",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u12-practice-0",
+          "actor": "pura",
+          "text": "one, two and dynamic are the same dynamic run with 1, 2 and 4 workers. Compare the medians of 3 runs."
+        },
+        {
+          "id": "u12-practice-1",
+          "actor": "moko",
+          "text": "speedup on the screen is the ratio for that run only. What if half of it can only be done by one worker?"
+        },
+        {
+          "id": "parallel-12-guide-1-ask",
+          "actor": "pura",
+          "text": "Raise the number of workers in the last dynamic from 4 to 8. Will it be 8 times as fast?",
+          "point": {
+            "block": "n13",
+            "input": "COUNT"
+          }
+        },
+        {
+          "id": "parallel-12-guide-1-result",
+          "actor": "moko",
+          "text": "In this example, speedup is nowhere near 8. efficiency is speedup divided by 8 workers. Getting ready and handing over take time, and a device can only run so many at once."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u12-more-0",
+          "actor": "pura",
+          "text": "By Amdahl's law, if half must be done in order, the ideal speedup is 1 ÷ (0.5 + 0.5 ÷ p). With 4 workers it's 1.6 times, and however many you add, the limit is 2 times."
+        },
+        {
+          "id": "u12-more-1",
+          "actor": "moko",
+          "text": "Set the last workers to 8. Think about why passing messages and your device make it different from the ideal."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-12-0.svg",
+      "title": "How fast can more CPUs make it?",
+      "description": "Work out speedup and efficiency",
+      "captions": [
+        "The time for 1 worker",
+        "÷ the time for p workers",
+        "Speedup"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-12-1.svg",
+      "title": "parallel efficiency",
+      "description": "The speedup under the same conditions, divided by the number of Workers. Handing out work and waiting affect it, too.",
+      "captions": [
+        "parallel efficiency",
+        "The speedup under the same conditions, divided by the number of Workers. Handing out work and waiting affect it, too.",
+        "Work out speedup and efficiency"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-12-2.svg",
+      "title": "How fast can more CPUs make it?: what to do",
+      "description": "Take medians with 1, 2 and 4 Workers, and calculate T₁/Tₚ.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Take medians with 1, 2 and 4 Workers, and calculate T₁/Tₚ."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-12-3.svg",
+      "title": "What if half of it can't be done in parallel?",
+      "description": "Explain the ideal limit of 2 times with Amdahl's law.",
+      "captions": [
+        "What if half of it can't be done in parallel?",
+        "The speedup under the same conditions, divided by the number of Workers. Handing out work and waiting affect it, too.",
+        "Explain the ideal limit of 2 times with Amdahl's law."
+      ]
+    }
+  ]
+}

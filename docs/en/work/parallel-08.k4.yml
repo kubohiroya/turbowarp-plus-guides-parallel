@@ -1,0 +1,279 @@
+# Whoever finishes takes the next job
+# Generated from the Japanese source story/lessons/parallel-08.k4.yml and story/locales/en/parallel-08.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Whoever finishes takes the next job
+  summary: Choose the size of the pieces
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u08-motivation-0
+        text: What if those who finish early could take over some of the others' work?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u08-motivation-1
+        text: Are smaller pieces always better?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u08-motivation-2
+        text: With 1 row at a time, everyone could work until the end.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u08-feature-0
+        text:
+          - span:
+              text: In dynamic assignment, the jobs go into a queue, and a free Worker gets the next strip.
+              style: keyword
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: A free worker takes the next strip
+          alt: An example of giving 8 strips to 3 Workers. First they get strips 1, 2 and 3, and whoever finishes takes the next one, so they tend to end at about the same time. Each strip needs some time for the handover.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-08
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u08-practice-0
+        text: Leave static as it is. Change dynamic's band to 1, 5, 10, 50 and 100, and write down tasks and the time each time.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u08-practice-1
+        text: 800 rows in pieces of 10 make 80 jobs. How many jobs would be the fastest?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: Change the rows at a time here in dynamic from 10 to 100. static is what we compare with, so leave it as it is.
+        waitFor: advance
+        anchor: parallel-08-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n9
+          input: ROWS
+    - Moko.say:
+        text: 800 rows in pieces of 100 make 8 tasks. There are fewer handovers, but each job is heavier, so we may wait longer for the last worker.
+        waitFor: advance
+        anchor: parallel-08-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: The number of rows in dynamic is 100 with a red frame. tasks is 8, and same pixels is yes.
+          caption: After giving 100 rows at a time
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u08-more-0
+        text: With 1 row at a time it's 800 jobs, with 100 rows it's 8. Small pieces make the load more even, but they mean more handovers.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u08-more-1
+        text: Try the fastest size and its neighbors again, and check whether the order stays the same.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/08.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-08-1.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

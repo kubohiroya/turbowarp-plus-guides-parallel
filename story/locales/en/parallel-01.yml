@@ -1,0 +1,90 @@
+strings:
+- ja: "ふたりでやれば2倍速い？"
+  en: "Are two of us twice as fast?"
+- ja: "同時に動いて見えることから何がわかるか、二つのスクリプトで確かめます。"
+  en: "Use two scripts to check what you can tell from things that seem to move at the same time."
+- ja: "並行と並列を区別する"
+  en: "Tell concurrent from parallel"
+- ja: "緑の旗、繰り返し、メッセージの使い方がわかる。"
+  en: "You can use the green flag, loops and messages."
+- ja: "「実習スタートを送る」「繰り返す」「秒待つ」"
+  en: "\"broadcast Start practice\", \"repeat\", \"wait seconds\""
+- ja: "並行と並列"
+  en: "concurrent and parallel"
+- ja: "複数の仕事を交互に進めることも並行に含む。複数の仕事を同時に実行すると並列になる。"
+  en: "Doing several jobs in turns counts as concurrent. Running several jobs at the same moment is parallel."
+- ja: "実習スタート・繰り返す・待つ。Bだけ待ち時間を倍にする。"
+  en: "Start practice, repeat and wait. Make the wait twice as long for B only."
+- ja: "動きからCPUの個数はわかる？"
+  en: "Can you tell the number of CPUs from the movement?"
+- ja: "交代でも同じ動きになる例を示す。"
+  en: "Give an example where taking turns gives the same movement."
+- ja: "Aの一歩"
+  en: "A step of A"
+- ja: "Bの一歩"
+  en: "A step of B"
+- ja: "同時に見える"
+  en: "It looks simultaneous"
+lines:
+  motivation-0:
+    ja: "スタートで、ふたりとも一歩ずつ進むんだね。CPUもふたり分働いているのかな？"
+    en: "When it starts, we both go forward one step at a time. Are the CPUs doing the work of two people as well?"
+  motivation-1:
+    ja: "同時に動いて見えたら、計算も同じ瞬間に進んでいるのかな。予想とその理由を書こう。"
+    en: "If they seem to move at the same time, are the calculations going on at the same moment? Write down your prediction and the reason."
+  feature-0:
+    ja: "AとBが交代しながら進むときも、ふたつの仕事は並行して進むよ。"
+    en: ["Even when A and B take turns to go forward, the two jobs are ", {"span": {"text": "concurrent", "style": "keyword"}}, "."]
+    figure:
+      alt: {ja: "上段ではAとBが交代し、下段では同時に計算する。", en: "In the upper row, A and B take turns. In the lower row, they calculate at the same time."}
+      caption: {ja: "計算の順序を比べよう", en: "Compare the order of the calculations"}
+  feature-1:
+    ja: "下の図は、AとBが同じ瞬間に別々の場所で計算しているね。"
+    en: "In the lower picture, A and B calculate in separate places at the same moment."
+  feature-2:
+    ja: "これが並列処理の例だよ。図の時間は説明用。実際の速さは測って確かめよう。"
+    en: ["This is an example of ", {"span": {"text": "parallel processing", "style": "keyword"}}, ". The times in the picture are only for explaining. Measure to find the real speed."]
+  try-01:
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
+    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left."
+  practice-0:
+    ja: "「実習スタート」を送ろう。青いAと緑のBはどんな順番で動く？"
+    en: "Click \"broadcast Start practice\". In what order do blue A and green B move?"
+  practice-1:
+    ja: "Bだけ「0.2秒待つ」を「0.4秒待つ」にして、もう一度「実習スタート」を送ろう。どちらが先に着くかな。"
+    en: "For B only, change \"wait 0.2 seconds\" to \"wait 0.4 seconds\" and click \"broadcast Start practice\" again. Which one arrives first?"
+  practice-2:
+    ja: "待っている間もAは進んだよ。ふたりが交代しても、同じ見え方になるかも。"
+    en: "A kept going while B was waiting. It might look the same even if the two of us took turns."
+  parallel-01-guide-1-ask:
+    ja: "Bの速さを変えてみよう。スプライトの一覧で「B」を選んで、「0.2秒待つ」を0.4に変えたら、「実習スタートを送る」をクリックしてね。"
+    en: "Let's change B's speed. Choose \"B\" in the sprite list, change \"wait 0.2 seconds\" to 0.4, and click \"broadcast Start practice\"."
+  parallel-01-guide-1-result:
+    ja: "Aが着いたとき、Bはまだ途中。待ち時間が2倍だから、同じ12歩でも時間も2倍だね。Bが待っている間も、Aは止まらなかったよ。"
+    en: "When A arrived, B was still on the way. The wait is twice as long, so the same 12 steps take twice the time. A didn't stop while B was waiting."
+    figure:
+      alt: {ja: "「0.4秒待つ」が赤い枠。上のAは右の線に着き、下のBは半分くらいの所にいる。", en: "\"wait 0.4 seconds\" has a red frame. A at the top has reached the line on the right, and B at the bottom is about halfway."}
+      caption: {ja: "Bの待ち時間を2倍にした後", en: "After making B's wait twice as long"}
+  more-0:
+    ja: "画面だけを見て「CPUを2個使った」と言えるかな。理由も考えてね。"
+    en: "Looking only at the screen, can you say \"it used 2 CPUs\"? Think about the reason, too."
+  more-1:
+    ja: "交代でもこの動きは作れるから、いくつ使ったかは決められないね。"
+    en: "You can make this movement by taking turns, so we can't tell how many were used."
+  more-2:
+    ja: "Bの待ち時間を0.2秒に戻そう。次は、計算を続けている間も画面が動くか試すよ。"
+    en: "Set B's wait back to 0.2 seconds. Next, we'll try whether the screen keeps moving during a long calculation."
+figures:
+  figures/schedule.svg:
+    - ja: "1つの実行場所で交代する例"
+      en: "Taking turns in 1 place"
+    - ja: "2つの実行場所で同時に計算する例"
+      en: "Calculating at the same time in 2 places"
+    - ja: "A1　　 A2"
+      en: "A1      A2"
+    - ja: "B1　　 B2"
+      en: "B1      B2"
+    - ja: "時間 →"
+      en: "time →"
+    - ja: "説明用の図（実測ではありません）"
+      en: "For explaining, not a measurement"

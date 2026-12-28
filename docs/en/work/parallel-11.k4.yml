@@ -1,0 +1,279 @@
+# The same calculation, a different speed
+# Generated from the Japanese source story/lessons/parallel-11.k4.yml and story/locales/en/parallel-11.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: The same calculation, a different speed
+  summary: Compare the effect of the language that runs it
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u11-motivation-0
+        text: If you write the same calculation in another language, are the answer and the speed the same?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u11-motivation-1
+        text: Why do the first and the second run differ?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u11-motivation-2
+        text: Does it take time to get ready only the first time?
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u11-feature-0
+        text:
+          - span:
+              text: The Wasm we use here is AssemblyScript converted to WebAssembly in advance.
+              style: keyword
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: The first and the second run include different times
+          alt: AssemblyScript is converted to Wasm before running. The measured time of the first run includes start and load, send, calculate and return. If you keep using the Worker, the second run needs no start and load, but if you make a new one, it needs them every time.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-11
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u11-practice-0
+        text: Compare dynamic and wasm-dynamic with 4 workers and strips of 10. Write the first value and the 3 later ones separately.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u11-practice-1
+        text: If it makes new Workers every time, it also has to get ready again every time.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: Let's compare with another way of splitting. Change dynamic here to static, and the next wasm-dynamic to wasm-static.
+        waitFor: advance
+        anchor: parallel-11-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n5
+          input: MODE
+    - Moko.say:
+        text: same pixels is yes. The answer is the same in another language and with another way of splitting. But the variable is still called "dynamic ms". If we don't write down what we changed, we'll mix them up.
+        waitFor: advance
+        anchor: parallel-11-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: The two modes are static and wasm-static with red frames. same pixels is yes. The variables are still called dynamic ms and wasm-dynamic ms.
+          caption: After setting both to static
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u11-more-0
+        text: We measure the whole time, with setup and passing messages. Repeating doesn't always make the setup disappear. Check same pixels, too.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u11-more-1
+        text: Change dynamic to static and wasm-dynamic to wasm-static, and compare again. For the main thread alone, you can try main and wasm-main.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/11.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-11-1.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

@@ -1,0 +1,96 @@
+strings:
+- ja: "GPUに計算をお願いしよう"
+  en: "Let's ask the GPU to calculate"
+- ja: "画素と実行単位を対応させる"
+  en: "Match pixels with units of work"
+- ja: "06で、画素の位置から担当範囲を決めた。"
+  en: "In 06, you decided the range of each worker from the position of the pixels."
+- ja: "Mandelbrot の gpu、mismatch、firstMismatch"
+  en: "Mandelbrot with gpu, mismatch, firstMismatch"
+- ja: "ワークグループ"
+  en: "workgroup"
+- ja: "GPUがまとめて扱う実行単位の集まり。この実験では縦横8画素ずつを担当する。"
+  en: "A set of units of work that the GPU handles together. In this experiment, it covers 8 by 8 pixels."
+- ja: "幅を257から256に変えてGPUで計算する。"
+  en: "Change the width from 257 to 256 and calculate on the GPU."
+- ja: "端の余分な仕事はどうする？"
+  en: "What do you do with the extra work at the edge?"
+- ja: "画像外を参照しない条件を書く。"
+  en: "Write the condition that keeps it from touching anything outside the picture."
+- ja: "257列"
+  en: "257 columns"
+- ja: "33組 × 8"
+  en: "33 groups × 8"
+- ja: "264列ぶん"
+  en: "Enough for 264 columns"
+- ja: "実験 13　GPUに計算をお願いしよう"
+  en: "Experiment 13: Let's ask the GPU to calculate"
+lines:
+  u13-motivation-0:
+    ja: "257個の画素は8個ずつにきっちり分けられないよ。"
+    en: "257 pixels can't be split evenly into groups of 8."
+  u13-motivation-1:
+    ja: "端の余分な仕事はどうする？"
+    en: "What do you do with the extra work at the edge?"
+  u13-motivation-2:
+    ja: "最後の組では1列しか使わないんだね。"
+    en: "The last group uses only 1 column."
+  u13-feature-0:
+    ja: "GPUの計算ではWGSLの一つの実行単位が画素一つを担当する。ここでは8×8個ずつまとめて起動するよ。"
+    en: [{"span": {"text": "On the GPU, one unit of work in WGSL is in charge of one pixel.", "style": "keyword"}}, " Here it starts them in groups of 8×8."]
+    figure:
+      alt: {ja: "幅20の画像を8列ずつ処理すると3組、24列分が起動する。右端の4列は画像の外なので、書き込まずに終わる。", en: "With a picture 20 wide and 8 columns at a time, 3 groups start, enough for 24 columns. The 4 columns on the right are outside the picture, so they end without writing."}
+      caption: {ja: "8列ずつ起動し、はみ出した分は書かない", en: "Start 8 columns at a time, and don't write outside"}
+  try-13:
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
+    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+  u13-practice-0:
+    ja: "幅と高さが257のとき、グループ数を予想して gpu を実行し、mismatch を確認しよう。"
+    en: "With a width and height of 257, predict the number of groups, run gpu, and check mismatch."
+  u13-practice-1:
+    ja: "描画の外にはみ出す担当は、どうなるの？"
+    en: "What happens to the units outside the picture?"
+  parallel-13-guide-1-ask:
+    ja: "まず257のまま動かそう。GPUに頼むのはこのブロック。「実習スタートを送る」をクリックして、mismatch と firstMismatch を見てね。"
+    en: "Let's run it with 257 first. This block asks the GPU. Click \"broadcast Start practice\" and look at mismatch and firstMismatch."
+  parallel-13-guide-1-result:
+    ja: "この例では、firstMismatch は 166,22。横166、縦22は、257×257の内側だね。はみ出した担当が書いたからではないみたい。"
+    en: "In this example, firstMismatch is 166,22. 166 across and 22 down is inside 257×257. So it isn't because a unit outside wrote something."
+    figure:
+      alt: {ja: "gpuのブロックが赤い枠。状態はdone、画素一致はno、mismatchは218、firstMismatchは166,22。", en: "The gpu block has a red frame. status is done, same pixels is no, mismatch is 218, and firstMismatch is 166,22."}
+      caption: {ja: "257のまま実行した後", en: "After running it with 257"}
+  parallel-13-guide-2-ask:
+    ja: "次は、基準の main と gpu の両方の SIZE を256にしよう。片方だけ変えると、大きさの違う絵を比べることになるよ。"
+    en: "Next, set SIZE to 256 in both the baseline main and gpu. If you change only one, you'll compare pictures of different sizes."
+  parallel-13-guide-2-result:
+    ja: "256は8で割り切れて、はみ出しはなし。それでも mismatch は0にならなかったよ。小数の細かさの違いで、境界の色が変わることがあるんだね。"
+    en: "256 can be divided by 8, so nothing sticks out. Still, mismatch didn't become 0. Colors at the edge of the set can change with the precision of the decimals."
+    figure:
+      alt: {ja: "mainとgpuのSIZEが256で、どちらも赤い枠。状態はdone、画素一致はno、mismatchは179、firstMismatchは162,34。", en: "SIZE is 256 in main and gpu, both with red frames. status is done, same pixels is no, mismatch is 179, and firstMismatch is 162,34."}
+      caption: {ja: "両方の SIZE を256にした後", en: "After setting both sizes to 256"}
+  u13-more-0:
+    ja: "各軸に33組。xかyが257以上なら書き込み前に戻る。境界の色の差は小数の精度によっても生じるので、差分画素数だけで範囲外とは決められないよ。"
+    en: "There are 33 groups in each direction. If x or y is 257 or more, the unit returns before it writes. Colors at the edge of the set also differ because of decimal precision, so the number of different pixels alone doesn't prove that something went out of range."
+  u13-more-1:
+    ja: "両方の SIZE を256に変更し、各軸が32組で足りることを確かめよう。"
+    en: "Change SIZE to 256 in both, and check that 32 groups in each direction are enough."
+figures:
+  figures/13.svg:
+    - ja: "1組目"
+      en: "group 1"
+    - ja: "2組目"
+      en: "group 2"
+    - ja: "3組目"
+      en: "group 3"
+    - ja: "4列"
+      en: "4"
+    - ja: "20 ÷ 8 = 2.5 → 切り上げて 3組、24列分"
+      en: "20 ÷ 8 = 2.5 → round up: 3 groups, 24 columns"
+    - ja: "8列ずつ起動し、はみ出した分は書かない"
+      en: "Start 8 columns at a time, don't write outside"
+    - ja: "例：幅20の画像は、8列ずつ3組で起動"
+      en: "Example: a picture 20 wide starts 3 groups of 8 columns"
+    - ja: "列の番号が20以上なら、書かずに終わる（縦も同じ）"
+      en: "If the column is 20 or more, end without writing (rows too)"
+    - ja: "画像 20列"
+      en: "picture: 20 columns"

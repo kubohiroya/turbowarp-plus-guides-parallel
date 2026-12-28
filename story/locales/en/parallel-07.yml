@@ -1,0 +1,83 @@
+strings:
+- ja: "同じ大きさに分けたのに！"
+  en: "But we split it equally!"
+- ja: "負荷の偏りを読む"
+  en: "Read an uneven load"
+- ja: "06で、全体を重ならない帯に分けた。"
+  en: "In 06, you split the whole into strips that don't overlap."
+- ja: "観察パネル、tasks、wait"
+  en: "The record panel, tasks, wait"
+- ja: "静的割当"
+  en: "static assignment"
+- ja: "計算の開始前に担当範囲を決めておく方法。同じ行数でも計算量は違う。"
+  en: "Deciding who does which range before the calculation starts. The same number of rows can still mean a different amount of work."
+- ja: "帯を固定割当し、担当色と待機時間を見る。"
+  en: "Assign fixed strips, and look at the colors of the workers and their waiting times."
+- ja: "最後まで働いたのは誰？"
+  en: "Who worked until the end?"
+- ja: "行数と反復回数の違いを指摘する。"
+  en: "Point out the difference between the number of rows and the number of iterations."
+- ja: "外側の帯"
+  en: "An outer strip"
+- ja: "中央の帯"
+  en: "A middle strip"
+- ja: "実験 07　同じ大きさに分けたのに！"
+  en: "Experiment 07: But we split it equally!"
+lines:
+  u07-motivation-0:
+    ja: "同じ80行なのに、どうして終わる時刻が違うの？"
+    en: "It's the same 80 rows each. Why do they end at different times?"
+  u07-motivation-1:
+    ja: "最後まで働いたのは誰？"
+    en: "Who worked until the end?"
+  u07-motivation-2:
+    ja: "中央の黒い部分には、反復上限まで計算する点が多そう。"
+    en: "The black part in the middle seems to have many points that go all the way to the limit."
+  u07-feature-0:
+    ja: "マンデルブロ集合では、点によって色を決めるまでの反復回数が変わるよ。"
+    en: [{"span": {"text": "In the Mandelbrot set, the number of iterations that decides a color differs from point to point.", "style": "keyword"}}]
+    figure:
+      alt: {ja: "マンデルブロ集合の画像を横4本の帯に等分した図。黒い部分が多い中央の2本は、反復回数の合計が外側の2本よりずっと多い。", en: "A picture of the Mandelbrot set cut into 4 equal strips. The 2 middle strips, with a lot of black, need far more iterations in total than the 2 outer ones."}
+      caption: {ja: "同じ行数でも、計算の量が違う", en: "The same number of rows, a different amount of work"}
+  try-07:
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
+    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+  u07-practice-0:
+    ja: "static で4分割し、各帯の計算の長さと最後に完了した担当を図で探そう。"
+    en: "Split it into 4 with static. In the chart, find how long each strip took and who finished last."
+  u07-practice-1:
+    ja: "wait はキューでの待ち時間の合計だね。担当ごとの空き時間も図で見たい。"
+    en: "wait is the total time spent waiting in the queue. I want to see each worker's idle time in the chart, too."
+  parallel-07-guide-1-ask:
+    ja: "重い点を早めに打ち切ってみよう。基準とここの iterations を、両方とも512から64に変えてね。"
+    en: "Let's stop the heavy points earlier. Change iterations from 512 to 64 in both the baseline and here."
+  parallel-07-guide-1-result:
+    ja: "4件のままで、画素一致もyes。上限を下げたから、重い点に使う計算が減ったはず。「並列処理の記録」で、4本の帯の長さがそろったか見てみるね。"
+    en: "There are still 4 jobs, and same pixels is yes. The limit is lower, so the heavy points should need less calculation. I'll look in the parallel record to see if the 4 strips have the same length now."
+    figure:
+      alt: {ja: "基準とstaticの iterations が64で赤い枠。tasksは4、画素一致はyes。", en: "iterations is 64 with red frames in the baseline and static. tasks is 4, and same pixels is yes."}
+      caption: {ja: "反復の上限を64にした後", en: "After setting the iteration limit to 64"}
+  u07-more-0:
+    ja: "同じ行数でも各画素の計算量が違う。さらに起動時刻にも差があるから、最終時刻だけで判断せず計算区間も比べよう。"
+    en: "Even with the same number of rows, each pixel needs a different amount of work. The start times differ too, so don't judge by the end time alone. Compare the calculation bars as well."
+  u07-more-1:
+    ja: "両方の iterations を64にして偏りが残るか調べよう。"
+    en: "Set iterations to 64 in both and see whether the unevenness stays."
+figures:
+  figures/07.svg:
+    - ja: "中央の担当が終わるまで、全体は終わらない"
+      en: "The whole isn't done until the middle workers are done"
+    - ja: "同じ行数でも、計算の量が違う"
+      en: "Same number of rows, different amount of work"
+    - ja: "担当1"
+      en: "No. 1"
+    - ja: "担当2"
+      en: "No. 2"
+    - ja: "担当3"
+      en: "No. 3"
+    - ja: "担当4"
+      en: "No. 4"
+    - ja: "計算の量（反復回数の合計）"
+      en: "work (total iterations)"
+    - ja: "黒：上限まで計算する点"
+      en: "black: goes to the limit"

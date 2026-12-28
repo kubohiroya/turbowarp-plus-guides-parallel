@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "parallel-06",
+  "title": "Let's draw with 4 people",
+  "goal": "Split the range with nothing left out",
+  "requires": "In 05, you told results apart with the request numbers.",
+  "focus": "Mandelbrot with static, the record panel",
+  "sequence": [
+    "0 to 19",
+    "20 to 59",
+    "60 to 80"
+  ],
+  "term": "splitting",
+  "definition": "Cutting the range of a calculation into small parts with no overlaps and no gaps.",
+  "part": "Sharing work and gathering it",
+  "practice": "Split 81 rows into 4, submit and collect them, and compare with the picture made in one go.",
+  "question": "Who is in charge of the very last row?",
+  "rubric": "Leave out the end row, and give the leftover rows to someone.",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-06.sb3",
+  "page": "talk-lessons/06.html",
+  "summary": "Split the range with nothing left out",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u06-motivation-0",
+          "actor": "moko",
+          "text": "81 rows can't be divided evenly by 4. Is the last row left over?"
+        },
+        {
+          "id": "u06-motivation-1",
+          "actor": "pura",
+          "text": "Who is in charge of the very last row?"
+        },
+        {
+          "id": "u06-motivation-2",
+          "actor": "moko",
+          "text": "Let's give the middle to two people, 20 rows each."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u06-feature-0",
+          "actor": "pura",
+          "text": "Row numbers start from 0. If each range includes its start and leaves out its end, the edges don't overlap."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-06",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u06-practice-0",
+          "actor": "pura",
+          "text": "Write the ranges of 4 people on paper and compare them with the areas of static. Check the first row, the last row and same pixels."
+        },
+        {
+          "id": "u06-practice-1",
+          "actor": "moko",
+          "text": "If 3 people have 20 rows each and the other one has 21, that's 81 in all."
+        },
+        {
+          "id": "parallel-06-guide-1-ask",
+          "actor": "pura",
+          "text": "With 83 rows, how do 4 people share them? Change SIZE to 83 in both the baseline and here, and check.",
+          "point": {
+            "block": "n5",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-06-guide-1-result",
+          "actor": "moko",
+          "text": "There are 4 jobs, and same pixels is yes. The edges are 0, 20, 41, 62 and 83, so one person has 20 rows and three have 21. Even when it doesn't divide evenly, there are no gaps and no overlaps."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u06-more-0",
+          "actor": "pura",
+          "text": "Put the edges at 0, 20, 40, 60 and 81. The last part is 60 to 80. With just 4 times 20 rows, row 80 would be missing."
+        },
+        {
+          "id": "u06-more-1",
+          "actor": "moko",
+          "text": "Set SIZE to 83 in both, and predict each edge as 83 × number ÷ 4, rounded down."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-06-0.svg",
+      "title": "Let's draw with 4 people",
+      "description": "Split the range with nothing left out",
+      "captions": [
+        "0 to 19",
+        "20 to 59",
+        "60 to 80"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-06-1.svg",
+      "title": "splitting",
+      "description": "Cutting the range of a calculation into small parts with no overlaps and no gaps.",
+      "captions": [
+        "splitting",
+        "Cutting the range of a calculation into small parts with no overlaps and no gaps.",
+        "Split the range with nothing left out"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-06-2.svg",
+      "title": "Let's draw with 4 people: what to do",
+      "description": "Split 81 rows into 4, submit and collect them, and compare with the picture made in one go.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Split 81 rows into 4, submit and collect them, and compare with the picture made in one go."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-06-3.svg",
+      "title": "Who is in charge of the very last row?",
+      "description": "Leave out the end row, and give the leftover rows to someone.",
+      "captions": [
+        "Who is in charge of the very last row?",
+        "Cutting the range of a calculation into small parts with no overlaps and no gaps.",
+        "Leave out the end row, and give the leftover rows to someone."
+      ]
+    }
+  ]
+}

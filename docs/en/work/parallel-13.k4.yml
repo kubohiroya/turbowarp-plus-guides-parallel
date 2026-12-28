@@ -1,0 +1,302 @@
+# Let's ask the GPU to calculate
+# Generated from the Japanese source story/lessons/parallel-13.k4.yml and story/locales/en/parallel-13.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Let's ask the GPU to calculate
+  summary: Match pixels with units of work
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u13-motivation-0
+        text: 257 pixels can't be split evenly into groups of 8.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u13-motivation-1
+        text: What do you do with the extra work at the edge?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u13-motivation-2
+        text: The last group uses only 1 column.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u13-feature-0
+        text:
+          - span:
+              text: On the GPU, one unit of work in WGSL is in charge of one pixel.
+              style: keyword
+          - " Here it starts them in groups of 8×8."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: Start 8 columns at a time, and don't write outside
+          alt: With a picture 20 wide and 8 columns at a time, 3 groups start, enough for 24 columns. The 4 columns on the right are outside the picture, so they end without writing.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-13
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u13-practice-0
+        text: With a width and height of 257, predict the number of groups, run gpu, and check mismatch.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u13-practice-1
+        text: What happens to the units outside the picture?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: Let's run it with 257 first. This block asks the GPU. Click "broadcast Start practice" and look at mismatch and firstMismatch.
+        waitFor: advance
+        anchor: parallel-13-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n5
+          input: SIZE
+    - Moko.say:
+        text: In this example, firstMismatch is 166,22. 166 across and 22 down is inside 257×257. So it isn't because a unit outside wrote something.
+        waitFor: advance
+        anchor: parallel-13-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: The gpu block has a red frame. status is done, same pixels is no, mismatch is 218, and firstMismatch is 166,22.
+          caption: After running it with 257
+    - Pura.say:
+        text: Next, set SIZE to 256 in both the baseline main and gpu. If you change only one, you'll compare pictures of different sizes.
+        waitFor: advance
+        anchor: parallel-13-guide-2-ask
+        styles:
+          - pura
+        point:
+          block: n1
+          input: SIZE
+    - Moko.say:
+        text: 256 can be divided by 8, so nothing sticks out. Still, mismatch didn't become 0. Colors at the edge of the set can change with the precision of the decimals.
+        waitFor: advance
+        anchor: parallel-13-guide-2-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult2
+          alt: SIZE is 256 in main and gpu, both with red frames. status is done, same pixels is no, mismatch is 179, and firstMismatch is 162,34.
+          caption: After setting both sizes to 256
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u13-more-0
+        text: There are 33 groups in each direction. If x or y is 257 or more, the unit returns before it writes. Colors at the edge of the set also differ because of decimal precision, so the number of different pixels alone doesn't prove that something went out of range.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u13-more-1
+        text: Change SIZE to 256 in both, and check that 32 groups in each direction are enough.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/13.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-13-1.svg
+  guideResult2:
+    kind: image
+    file: figures/guide/parallel-13-2.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

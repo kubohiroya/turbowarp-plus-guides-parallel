@@ -1,0 +1,8 @@
+# 講座の題名と概要、手書きのページの名前。英語のページは pages/ に置きます。
+title: {ja: "プラとモコの並列プログラミング講座", en: "Parallel Programming with Pura and Moko"}
+summary: {ja: "ブラウザで仕事の分け方と計算方式を比較する", en: "Compare ways to share work and to calculate, in your browser"}
+strings:
+- ja: "実験シート"
+  en: "Lab sheet"
+- ja: "システム実験室"
+  en: "Systems lab"

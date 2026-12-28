@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "id": "parallel-05",
+  "title": "Wait for the reply, or go on?",
+  "goal": "Tell apart asynchronous results",
+  "requires": "In 04, you asked for a calculation in a place other than the screen.",
+  "focus": "Request numbers, cancel, wait until done",
+  "sequence": [
+    "Request A",
+    "Cancel, request B",
+    "Wait for B to finish"
+  ],
+  "term": "Promise",
+  "definition": "An object that will later receive either the value of success or the reason of failure.",
+  "part": "Going on at the same time",
+  "practice": "Submit, wait until done, cancel and submit again, and check the IDs.",
+  "question": "How do you spot an old reply?",
+  "rubric": "Match the ID of the result with the ID of the request.",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-05.sb3",
+  "page": "talk-lessons/05.html",
+  "summary": "Tell apart asynchronous results",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u05-motivation-0",
+          "actor": "moko",
+          "text": "If we ask again, we might use the first reply by mistake."
+        },
+        {
+          "id": "u05-motivation-1",
+          "actor": "pura",
+          "text": "How do you spot an old reply?"
+        },
+        {
+          "id": "u05-motivation-2",
+          "actor": "moko",
+          "text": "If A and B have numbers, we can tell them apart."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u05-feature-0",
+          "actor": "pura",
+          "text": "Asynchronous requests don't always end in the order you sent them. When you call a function with Comlink, a Promise stands for the result you'll receive later."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-05",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u05-practice-0",
+          "actor": "pura",
+          "text": "Right after the first dynamic, it saves the ID and cancels. The next dynamic waits. Follow the order."
+        },
+        {
+          "id": "u05-practice-1",
+          "actor": "moko",
+          "text": "Are the canceled ID and the resubmitted ID different? Can the cancel result be done, too?"
+        },
+        {
+          "id": "parallel-05-guide-1-ask",
+          "actor": "pura",
+          "text": "What if the cancel comes late? Put \"wait 1 seconds\" just above this cancel block.",
+          "point": {
+            "block": "n8"
+          }
+        },
+        {
+          "id": "parallel-05-guide-1-result",
+          "actor": "moko",
+          "text": "The cancel result became done instead of cancelled. It had already ended before the cancel. The canceled ID and the resubmitted ID differ, so the number tells you which reply it is."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u05-more-0",
+          "actor": "pura",
+          "text": "It can also be done before the cancel. Match the results by the number of each request. last is the number of the request this script sent last."
+        },
+        {
+          "id": "u05-more-1",
+          "actor": "moko",
+          "text": "Put \"wait 1 seconds\" before cancel and see how the result changes."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-05-0.svg",
+      "title": "Wait for the reply, or go on?",
+      "description": "Tell apart asynchronous results",
+      "captions": [
+        "Request A",
+        "Cancel, request B",
+        "Wait for B to finish"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-05-1.svg",
+      "title": "Promise",
+      "description": "An object that will later receive either the value of success or the reason of failure.",
+      "captions": [
+        "Promise",
+        "An object that will later receive either the value of success or the reason of failure.",
+        "Tell apart asynchronous results"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-05-2.svg",
+      "title": "Wait for the reply, or go on?: what to do",
+      "description": "Submit, wait until done, cancel and submit again, and check the IDs.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Submit, wait until done, cancel and submit again, and check the IDs."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-05-3.svg",
+      "title": "How do you spot an old reply?",
+      "description": "Match the ID of the result with the ID of the request.",
+      "captions": [
+        "How do you spot an old reply?",
+        "An object that will later receive either the value of success or the reason of failure.",
+        "Match the ID of the result with the ID of the request."
+      ]
+    }
+  ]
+}

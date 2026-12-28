@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "parallel-03",
+  "title": "Is it enough to calculate bit by bit?",
+  "goal": "Find out what giving back control does",
+  "requires": "In 02, you read the time of the calculation and the gap between clock updates separately.",
+  "focus": "Mandelbrot with main and yield, frame",
+  "sequence": [
+    "Calculate 1 row",
+    "giving back control",
+    "The next row"
+  ],
+  "term": "giving back control",
+  "definition": "Cutting a calculation into small pieces and letting the screen do its work before the next piece.",
+  "part": "Going on at the same time",
+  "practice": "Run the same area in one go, and then row by row.",
+  "question": "If the clock moves at short gaps, is it faster?",
+  "rubric": "Compare both the total time and the gap between updates.",
+  "device": "Main thread",
+  "project": "talk-lessons/parallel-03.sb3",
+  "page": "talk-lessons/03.html",
+  "summary": "Find out what giving back control does",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u03-motivation-0",
+          "actor": "moko",
+          "text": "If it goes back to the screen after every row, does the whole calculation end sooner, too?"
+        },
+        {
+          "id": "u03-motivation-1",
+          "actor": "pura",
+          "text": "If the clock moves at short gaps, is it faster?"
+        },
+        {
+          "id": "u03-motivation-2",
+          "actor": "moko",
+          "text": "If it gives back often, the clock might move smoothly."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u03-feature-0",
+          "actor": "pura",
+          "text": "yield gives control back to the browser after every row. Each time, it also has to wait before it can go on."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-03",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u03-practice-0",
+          "actor": "pura",
+          "text": "Write down the time and the longest gap of the baseline main and of yield, at the same size."
+        },
+        {
+          "id": "u03-practice-1",
+          "actor": "moko",
+          "text": "Even if the time gets longer, frame may get smaller."
+        },
+        {
+          "id": "parallel-03-guide-1-ask",
+          "actor": "pura",
+          "text": "Change the size here from 256 to 128. Don't forget to set the baseline to the same 128.",
+          "point": {
+            "block": "n7",
+            "input": "SIZE"
+          }
+        },
+        {
+          "id": "parallel-03-guide-1-result",
+          "actor": "moko",
+          "text": "The pictures match, but yield's total time is much longer than the baseline. It waits to go on after every row. Look at \"does it end soon\" and \"does the screen move\" separately."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u03-more-0",
+          "actor": "pura",
+          "text": "Giving back control gives more chances to update the screen. But the waits before going on also grow, so the total time can get longer."
+        },
+        {
+          "id": "u03-more-1",
+          "actor": "moko",
+          "text": "Set SIZE to 128 in both, and compare it with another record on the lab sheet."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-03-0.svg",
+      "title": "Is it enough to calculate bit by bit?",
+      "description": "Find out what giving back control does",
+      "captions": [
+        "Calculate 1 row",
+        "giving back control",
+        "The next row"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-03-1.svg",
+      "title": "giving back control",
+      "description": "Cutting a calculation into small pieces and letting the screen do its work before the next piece.",
+      "captions": [
+        "giving back control",
+        "Cutting a calculation into small pieces and letting the screen do its work before the next piece.",
+        "Find out what giving back control does"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-03-2.svg",
+      "title": "Is it enough to calculate bit by bit?: what to do",
+      "description": "Run the same area in one go, and then row by row.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "Run the same area in one go, and then row by row."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-03-3.svg",
+      "title": "If the clock moves at short gaps, is it faster?",
+      "description": "Compare both the total time and the gap between updates.",
+      "captions": [
+        "If the clock moves at short gaps, is it faster?",
+        "Cutting a calculation into small pieces and letting the screen do its work before the next piece.",
+        "Compare both the total time and the gap between updates."
+      ]
+    }
+  ]
+}

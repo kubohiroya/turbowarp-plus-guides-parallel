@@ -4,16 +4,18 @@ on:
     branches: [main]
     paths: ['docs/**', '.github/workflows/pages.yml']
   workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   prepare:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: read
     outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
       source: ${{ steps.mode.outputs.source }}
     runs-on: ubuntu-latest
     steps:
@@ -26,8 +28,12 @@ jobs:
         run: |
           set -euo pipefail
           source="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')"
-          echo "source=$source" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-pages-artifact@v5
+          case "$source" in
+            legacy|workflow) echo "source=$source" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Unknown Pages source"; exit 1 ;;
+          esac
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        id: upload
         with:
           name: github-pages-${{ github.run_attempt }}
           path: _site
@@ -43,14 +49,11 @@ jobs:
             exit 1
           fi
   deploy:
-    if: needs.prepare.outputs.source == 'workflow'
     needs: prepare
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/deploy-pages@v5
-        id: deployment
-        with:
-          artifact_name: github-pages-${{ github.run_attempt }}
+    if: github.ref == 'refs/heads/main' && needs.prepare.outputs.source == 'workflow'
+    permissions:
+      pages: write
+      id-token: write
+    uses: kubohiroya/turbowarp-plus-guides-template/.github/workflows/pages-deploy.yml@2aff183e03012c068f50f647764d8f50053919fe
+    with:
+      artifact_id: ${{ needs.prepare.outputs.artifact_id }}

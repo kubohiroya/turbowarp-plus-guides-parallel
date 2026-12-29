@@ -16,7 +16,7 @@
     "check:glossary": "node scripts/sync-glossary.mjs && node scripts/load-specialist.mjs --check"
   },
   "dependencies": {
-    "@kubohiroya/turbowarp-kamishibai-app": "4.0.138",
+    "@kubohiroya/turbowarp-kamishibai-app": "4.0.139",
     "@kubohiroya/turbowarp-plus-guides-template": "0.13.3"
   },
   "devDependencies": {

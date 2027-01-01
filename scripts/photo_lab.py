@@ -9,7 +9,7 @@ VALUES,PARALLEL='kubohiroyanamedvalues','kubohiroyaparallel'
 # Exact published versions: the Editor opens a project without a question when these are official releases.
 # Named Functions 0.30.0 or later needs Compute 0.6.1 and Parallel 0.5.1, or later.
 URLS={id:f'https://cdn.jsdelivr.net/npm/@kubohiroya/{file}' for id,file in {
-    ARRAYS:'turbowarp-arrays@0.1.0/dist/turbowarp-arrays.js',
+    ARRAYS:'turbowarp-arrays@0.1.1/dist/turbowarp-arrays.js',
     COMPUTE:'turbowarp-compute@0.6.1/dist/compute.js',
     FUNCTIONS:'turbowarp-named-functions@0.31.0/dist/turbowarp-named-functions.js',
     VALUES:'turbowarp-named-values@0.11.1/dist/turbowarp-named-values.js',

@@ -100,8 +100,10 @@ try{
    await page.goto(url.href,{waitUntil:'domcontentloaded'});
    const sprite=t((project.targets.find(t=>!t.isStage)??project.targets[0]).name);
    // 教材に組み込んだ拡張だけを、確認画面で有効にする。
-   if(project.extensions.length)await page.getByText(locale?'Enable all and run':'すべて有効にして実行').click({timeout:60000}).catch(()=>{});
-   await page.waitForFunction(n=>window.vm?.editingTarget&&vm.runtime.targets.some(t=>t.getName()===n)&&document.querySelector('.injectionDiv > svg.blocklySvg .blocklyBlockCanvas > .blocklyDraggable'),sprite,{timeout:180000});
+   // 正式に公開した版と同じ拡張なら確認画面は出ないので、作品が先に開けば待たない。
+   const opened=page.waitForFunction(n=>window.vm?.editingTarget&&vm.runtime.targets.some(t=>t.getName()===n)&&document.querySelector('.injectionDiv > svg.blocklySvg .blocklyBlockCanvas > .blocklyDraggable'),sprite,{timeout:180000});
+   if(project.extensions.length)await Promise.race([opened,page.getByText(locale?'Enable all and run':'すべて有効にして実行').click({timeout:60000}).catch(()=>{})]);
+   await opened;
    await page.waitForTimeout(1500);
    const blocks=[];let drawn=0;
    for(const part of parts){
@@ -114,6 +116,9 @@ try{
      return marks.filter(m=>{for(let b=m.id;b;b=all[b]?.parent){if(b===cut)return false;if(b===part.id)return true}return false});
     },{part,marks:marks.filter(m=>m.sprite===part.sprite)});
     drawn+=inside.length;
+    // 画面の外のブロックは描かれないので、先に見える所へ動かす。
+    await page.evaluate(id=>globalThis.Blockly?.getMainWorkspace?.()?.centerOnBlock?.(id),part.id);
+    await page.waitForTimeout(300);
     blocks.push({...await page.evaluate(render,{parts:[part.script?{script:part.id}:{block:part.id,count:part.count}],highlight:inside.map(m=>m.id)}),sprite:part.sprite});
    }
    if(parts.length&&drawn<marks.length)throw Error(`${name}: ${drawn} of ${marks.length} highlights`);
@@ -146,7 +151,8 @@ try{
     body+=`<g transform="translate(4,${round(y)}) scale(${round(k*100)/100})">${b.svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(/<rect width="\d+" height="\d+" fill="#f9f9f9"\/>/,'')}</g>`;
     y+=b.height*k+4;w=Math.max(w,b.width*k+8);
    }
-   for(const s of shots){const r=stageSvg(s);body+=`<g transform="translate(12,${round(y+4)})">${r.svg}</g>`;y+=r.height+12;w=Math.max(w,512)}
+   // panel: スプライトのある作品でも、変数一覧だけを見せる。
+   for(const s of shots){if(figure.panel)s.sprites=[];const r=stageSvg(s);body+=`<g transform="translate(12,${round(y+4)})">${r.svg}</g>`;y+=r.height+12;w=Math.max(w,512)}
    w=Math.ceil(w);y=Math.ceil(y);
    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${y}" viewBox="0 0 ${w} ${y}" role="img" aria-label="${esc(t(figure.alt))}"><title>${esc(t(figure.title))}</title><rect width="${w}" height="${y}" fill="#f9f9f9"/>${body}</svg>\n`;
    if(/url\(|<style|<script|data:|<image/.test(svg))throw Error(name+': unsupported SVG content');

@@ -21,14 +21,19 @@ export function select(project,want){
  if(!found)throw Error('Guide block not found: '+JSON.stringify(want));
  return {sprite,id:found[0],block:found[1]};
 }
-/** 図のための「変更後」の作品を作る。set＝値を変える、remove＝外す、add＝すぐ下に、同じリストへの追加（item）か「秒待つ」（wait）を足す。 */
+/** 図のための「変更後」の作品を作る。set＝値を変える、remove＝外す、open＝入れたブロックを外して中の keep だけを残す、add＝すぐ下に、同じリストへの追加（item）か「秒待つ」（wait）を足す。 */
 export function edit(project,edits=[]){
  // 先にすべて選んでから変えるので、順番に左右されない。
- for(const [e,{sprite,id,block}] of edits.map(e=>[e,select(project,e.set??e.remove??e.add)])){
+ for(const [e,{sprite,id,block}] of edits.map(e=>[e,select(project,e.set??e.remove??e.open??e.add)])){
   if(e.set){
    const value=block.inputs[e.set.input][1];
    if(!Array.isArray(value))throw Error('Not a value: '+JSON.stringify(e));
    if(value[0]===12||value[0]===13)block.inputs[e.set.input]=[1,[10,String(e.to)]];else value[1]=String(e.to);
+  }else if(e.open){
+   const inner=block.inputs[e.keep],up=sprite.blocks[block.parent];
+   for(const [k,i] of Object.entries(up.inputs))if(i[1]===id)up.inputs[k]=inner;
+   if(typeof inner[1]==='string')sprite.blocks[inner[1]].parent=block.parent;
+   delete sprite.blocks[id];
   }else if(e.remove){
    const {parent,next}=block,up=sprite.blocks[parent];
    if(up.next===id)up.next=next;

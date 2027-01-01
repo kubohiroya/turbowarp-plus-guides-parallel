@@ -30,7 +30,7 @@ test('en: the lab sheet has the same fields and reference values',async()=>{
  const a=await text('docs/sheet.html'),b=await text('docs/en/sheet.html'),cells=html=>[...html.matchAll(/<td>([\d.]+)<\/td>/g)].map(m=>m[1]);
  assert.ok(cells(a).length>20);assert.deepEqual(cells(b),cells(a));
  assert.equal(b.split('<textarea').length,a.split('<textarea').length);
- const csv=(await text('docs/en/sheet.csv')).trimEnd().split('\r\n');assert.equal(csv.length,16);assert.ok(!hasJapanese(csv.join('')));
+ const csv=(await text('docs/en/sheet.csv')).trimEnd().split('\r\n');assert.equal(csv.length,units.length+1);assert.ok(!hasJapanese(csv.join('')));
 });
 test('en: the systems lab calculates the same values, and the page has the same parts',async()=>{
  const numbers=x=>JSON.parse(JSON.stringify(x),(k,v)=>typeof v==='string'?v.replace(/[^\d.\sAB]/g,'').trim():v);

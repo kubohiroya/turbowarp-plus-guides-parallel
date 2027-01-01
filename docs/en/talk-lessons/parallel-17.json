@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "id": "parallel-17",
+  "title": "30,000 dots all at once",
+  "goal": "Make a function for one number, and use it on all numbers of a photo",
+  "requires": "In 16, you learned that one dot is 4 numbers. You can pass values to a function and return a result.",
+  "focus": "in the function change: the number compared with the remainder, the factor and the number to add; new opacity",
+  "sequence": [
+    "Numbers of the photo",
+    "The same function",
+    "new photo"
+  ],
+  "term": "calculation for each item",
+  "definition": "Doing the same calculation on each number in a line, separately.",
+  "part": "Calculating a whole photo",
+  "practice": "With Start practice, use a function that changes one number on the 120,000 numbers of a photo. Fix the condition that keeps the opacity, and then make the photo brighter.",
+  "question": "How is this different from calculating 120,000 times with \"repeat\"?",
+  "rubric": "Explain that every number can be calculated without waiting for the answers of the others.",
+  "device": "Wasm",
+  "project": "talk-lessons/parallel-17.sb3",
+  "page": "talk-lessons/17.html",
+  "summary": "Make a function for one number, and use it on all numbers of a photo",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u17-motivation-0",
+          "actor": "moko",
+          "text": "Paint 30,000 dots again, one by one? It'll be dark before we're done."
+        },
+        {
+          "id": "u17-motivation-1",
+          "actor": "pura",
+          "text": "How is this different from calculating 120,000 times with \"repeat\"?"
+        },
+        {
+          "id": "u17-motivation-2",
+          "actor": "moko",
+          "text": "If each number can be calculated separately, we could share the work."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u17-feature-0",
+          "actor": "pura",
+          "text": "Write only the calculation for one number in a function. Then use it on all 120,000 numbers, and let Workers share the work."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-17",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u17-practice-0",
+          "actor": "pura",
+          "text": "Broadcast \"Start practice\". A photo with opposite colors should appear. What do you see?"
+        },
+        {
+          "id": "u17-practice-1",
+          "actor": "moko",
+          "text": "I can't see the photo! The new opacity is 0. We turned the opacity around, too, so it became transparent."
+        },
+        {
+          "id": "parallel-17-guide-1-ask",
+          "actor": "pura",
+          "text": "The function change is meant to keep the opacity, one number in every 4. Change the number compared with the remainder here from 4 to 3.",
+          "point": {
+            "block": "n12",
+            "input": "OPERAND2"
+          }
+        },
+        {
+          "id": "parallel-17-guide-1-result",
+          "actor": "moko",
+          "text": "There it is! The blue sky became brown. If you count from 0, the remainders after dividing by 4 are 0, 1, 2 and 3. The opacity is the 4th, so its remainder is 3."
+        },
+        {
+          "id": "parallel-17-guide-2-ask",
+          "actor": "pura",
+          "text": "Now let's make the photo brighter. Change the factor from −1 to 1, and the number to add from 255 to 60. Leave the 3 for the remainder as it is.",
+          "point": {
+            "block": "n19",
+            "input": "NUM2"
+          }
+        },
+        {
+          "id": "parallel-17-guide-2-result",
+          "actor": "moko",
+          "text": "The red of the sky went from 143 to 203. Numbers above 255 stop at 255 when they're turned into colors."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u17-more-0",
+          "actor": "pura",
+          "text": "Every number can be calculated without the answers of the others. So however you split them, and in whatever order, you get the same photo. \"repeat\" goes on one by one, in order."
+        },
+        {
+          "id": "u17-more-1",
+          "actor": "moko",
+          "text": "What happens to the photo if the factor is 0.5 and the number to add is 0?"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-17-0.svg",
+      "title": "30,000 dots all at once",
+      "description": "Make a function for one number, and use it on all numbers of a photo",
+      "captions": [
+        "Numbers of the photo",
+        "The same function",
+        "new photo"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-17-1.svg",
+      "title": "calculation for each item",
+      "description": "Doing the same calculation on each number in a line, separately.",
+      "captions": [
+        "calculation for each item",
+        "Doing the same calculation on each number in a line, separately.",
+        "Make a function for one number, and use it on all numbers of a photo"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-17-2.svg",
+      "title": "30,000 dots all at once: what to do",
+      "description": "With Start practice, use a function that changes one number on the 120,000 numbers of a photo. Fix the condition that keeps the opacity, and then make the photo brighter.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "With Start practice, use a function that changes one number on the 120,000 numbers of a photo. Fix the condition that keeps the opacity, and then make the photo brighter."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-17-3.svg",
+      "title": "How is this different from calculating 120,000 times with \"repeat\"?",
+      "description": "Explain that every number can be calculated without waiting for the answers of the others.",
+      "captions": [
+        "How is this different from calculating 120,000 times with \"repeat\"?",
+        "Doing the same calculation on each number in a line, separately.",
+        "Explain that every number can be calculated without waiting for the answers of the others."
+      ]
+    }
+  ]
+}

@@ -3,17 +3,18 @@ from pathlib import Path
 from zipfile import ZipFile
 import base64, hashlib, json
 from labs import EXT, PREFIX
+from photo_lab import URLS
 
 def verify(out):
     folder=out/'talk-lessons'
     lock=(folder/'extension.sha256').read_text().strip()
-    assert len(list(folder.glob('parallel-*.sb3')))==15
+    assert len(list(folder.glob('parallel-*.sb3')))==18
     work=out/'work'
     manifest=json.loads((work/'dsl-build-manifest.json').read_text())
     artifacts={item['filename']:item for item in manifest['artifacts']}
-    assert len(artifacts)==len(manifest['artifacts'])==15
+    assert len(artifacts)==len(manifest['artifacts'])==18
     assert set(artifacts)=={p.name for p in work.glob('*.sb3')}
-    for n in range(1,16):
+    for n in range(1,19):
         unit=f'{n:02}'
         # Exercise the template's output contract without importing its private tests.
         filename=f'parallel-{unit}-4.0.sb3'
@@ -62,11 +63,17 @@ def verify(out):
                 for key,block in scripts.items():
                     if block['topLevel']:visit(key)
                 assert reached==set(scripts)
-        assert project.get('extensionURLs',{}).get(EXT)==data.get('extensionURLs',{}).get(EXT)
+        for ext in (EXT,*URLS):
+            assert project.get('extensionURLs',{}).get(ext)==data.get('extensionURLs',{}).get(ext)
         if n==1:
             assert len(data['targets'])==3 and not data['extensions']
             for sprite in data['targets'][1:]:
                 assert sprite['blocks']['wait']['opcode']=='control_wait'
+            continue
+        if n>15:
+            used={b['opcode'].split('_')[0] for t in data['targets'] for b in t['blocks'].values()}&set(URLS)
+            assert set(data['extensions'])==used and len(data['extensions'])=={16:1,17:3,18:5}[n]
+            assert data['extensionURLs']=={id:URLS[id] for id in data['extensions']}
             continue
         assert data['extensions']==[EXT]
         url=data['extensionURLs'][EXT]

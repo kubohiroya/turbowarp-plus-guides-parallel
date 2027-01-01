@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape
 from labs import bundle, lab
+from photo_lab import photo_labs
 from supplements import notes
 from copy import deepcopy
 from urllib.parse import quote
@@ -29,13 +30,13 @@ def page(path,title,body,base=''):
 <nav><a href="{base}learning-path.html">学習パス</a><a href="{base}talk-lessons/index.html">単元一覧</a><a href="{base}sheet.html">実験シート</a><a data-language href="{base}en/{path.relative_to(out).as_posix()}" hreflang="en" lang="en">English version</a></nav></header>
 <main>{body}</main><footer><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">ダッシュボードの講座一覧</a></footer></html>''')
 
-parts=['同時に進める','分担して集める','速さの理由を調べる']
+parts=['同時に進める','分担して集める','速さの理由を調べる','写真をまとめて計算する']
 rows=list(csv.reader((story/'course.tsv').read_text().splitlines(),delimiter='\t'))[1:]
-assert len(rows)==15 and all(len(r)==8 and all(r) for r in rows)
+assert len(rows)==18 and all(len(r)==8 and all(r) for r in rows)
 
 url=bundle(target,Path(sys.argv[1]) if len(sys.argv)>1 else None)
 dialogue=list(csv.reader((story/'dialogue.tsv').read_text().splitlines(),delimiter='\t'))[1:]
-assert len(dialogue)==14
+assert len(dialogue)==17
 seen=set()
 gpu_notes="""<aside><h3>GPUが使えないときの資料</h3>
 <p>Linux・Chromium 141・SwiftShaderでの保存記録。CPUでWebGPUを再現したもので、実機GPUの速さは表しません。拡張の正方形の練習作品とは別に、240×180、128反復、描画なしで測定。</p>
@@ -46,6 +47,23 @@ gpu_notes="""<aside><h3>GPUが使えないときの資料</h3>
 <p>8列ずつなら何組必要？　2回目で最も長い工程は？　記録欄に「資料」と書いて説明しよう。</p>
 <details><summary>照合</summary>横30組、縦23組。最も長い工程は初期化です。実機でどちらが速いかはここから決まりません。</details>
 <a href="https://github.com/kubohiroya/turbowarp-parallel/blob/main/docs/webgpu.ja.md">出典と測定方法</a></aside>"""
+
+PHOTO_NOTES={16:"""<p>作品と拡張の提供元を確認し、信頼できる場合だけ TurboWarp-Arrays のサンドボックス外実行を許可します。ステージのコードを開き、緑の旗で開始。写真を数に変えてから、その数を使って画面いっぱいに表示します。</p>
+<details><summary>入力欄と表示の読み方</summary>
+<p>「幅」は写真の横の点の数です。高さは、縦横の比が変わらないように自動で決まります。調べるx は左から、調べるy は上から数えた点の場所で、どちらも0から始まります。</p>
+<p>数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。長さは、写真の中の数をすべて数えた個数です。番号は（調べるy × 列数 ＋ 調べるx）× 4 で、その点の赤が並ぶ場所を表します。「番号の数」が「赤」と同じか確かめましょう。</p>
+<p>写真の外を調べると、色は空欄になります。再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>""",
+17:"""<p>作品と拡張の提供元を確認し、信頼できる場合だけ TurboWarp-Arrays、TurboWarp-Compute、TurboWarp-Named-Functions のサンドボックス外実行を許可します。ステージのコードを開き、緑の旗で開始。計算が終わると、関数 show が呼ばれて写真を画面いっぱいに表示します。</p>
+<details><summary>入力欄と表示の読み方</summary>
+<p>関数 change は、写真の数を1つずつ受け取ります。「数」は色の強さ、「番号」は0から数えた場所です。番号を4で割った余りは、赤が0、緑が1、青が2、不透明度が3です。計算の式は 数 × 掛ける数 ＋ 足す数。掛ける数が−1、足す数が255なら、255から引いた数になります。</p>
+<p>数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。「元の赤」と「計算後の赤」は、左から10、上から10の空の点です。実行先は計算した仕組み（wasm など）、計算 ms はかかった時間で、端末や回によって変わります。</p>
+<p>計算後の不透明度が0なら、写真は透明で見えません。再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>""",
+18:"""<p>作品と拡張の提供元を確認し、信頼できる場合だけ TurboWarp-Arrays、TurboWarp-Compute、TurboWarp-Named-Functions、TurboWarp-Named-Values、TurboWarp-Parallel のサンドボックス外実行を許可します。スプライト「時計」のコードを開き、緑の旗で開始。明るくする計算が終わると関数 blur が呼ばれ、写真を次の処理に渡してぼかします。</p>
+<details><summary>入力欄と表示の読み方</summary>
+<p>処理「parallel/average」は、どの点も、まわり9つの点の平均の色に変えます。times はそれを繰り返す回数で、大きいほどぼけます。処理は、スコープの名前 pixels に入れた配列データを受け取ります。</p>
+<p>pixels に「配列データを渡しきる」を入れると、写さずに渡します。変数「計算後の写真」をそのまま入れると、写して渡します。</p>
+<p>数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。2つの赤は、左から30、上から110の、家の壁の点です。MOVED で始まる理由は、その配列データを渡しきったことを表します。処理 ms と針が動いた回数は、端末や回によって変わります。</p>
+<p>再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>"""}
 
 def conversation(n,title,goal,question):
     if n==1:return lesson
@@ -76,7 +94,8 @@ for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
     unit=f'{n:02}'
     book=conversation(n,title,goal,q)
     assert book['kamishibai']=='4.0'
-    if n>1:lab(target,n,title,url)
+    if n in photo_labs:photo_labs[n](target,n,title)
+    elif n>1:lab(target,n,title,url)
     # JSON is a lossless YAML 1.2 serialization. Paths use figures adjacent to this source.
     book['assets']['schedule']['file']=Path(book['assets']['schedule']['file']).name
     (target/f'{unit}.k4.yml').write_text(json.dumps(book,ensure_ascii=False,indent=2)+'\n')
@@ -94,6 +113,8 @@ for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
             body+=f'''<article><p>{act}</p><a class="action" target="_blank" rel="noopener" href="{editor}">実習だけを開く ↗</a>　<a download href="{filename}">練習作品を保存</a>'''
             if n==1:
                 body+='<p>Aは上、Bは下のコース。緑の旗でスタート位置に戻ります。</p>'
+            elif n in PHOTO_NOTES:
+                body+=PHOTO_NOTES[n]
             else:
                 body+='''<p>作品と拡張の提供元を確認し、信頼できる場合だけ TurboWarp-Parallel のサンドボックス外実行を許可します。ステージのコードを開き、緑の旗で開始。最初の main が比較基準です。変更する場合は上下の同じ入力欄に注意しましょう。</p>
 <details><summary>入力欄と表示の読み方</summary>
@@ -124,7 +145,7 @@ for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
     body+='<p><a href="../sheet.html" target="_blank" rel="noopener">実験シートに記録 ↗</a></p><nav>'
     if n>1:body+=f'<a href="{n-1:02}.html">← 前の単元</a>'
     body+=f'<a href="index.html">一覧</a><a download href="{unit}.k4.yml">台本</a>'
-    if n<15:body+=f'<a href="{n+1:02}.html">次の単元 →</a>'
+    if n<len(rows):body+=f'<a href="{n+1:02}.html">次の単元 →</a>'
     page(target/f'{unit}.html',title,body+'</nav>','../')
 
 ref=json.loads((story/'reference.json').read_text())
@@ -134,7 +155,7 @@ fields=['単元・実測／資料／未実施','予想と理由','端末・ブ�
 with (out/'sheet.csv').open('w',encoding='utf-8-sig',newline='') as f:
     writer=csv.writer(f)
     writer.writerow(fields)
-    writer.writerows([[i]+['']*8 for i in range(1,16)])
+    writer.writerows([[i]+['']*8 for i in range(1,len(rows)+1)])
 form=''.join(f'<label>{s}<textarea rows="2"></textarea></label>' for s in fields)
 page(out/'sheet.html','実験シート',f'''<h1>実験シート</h1><p>条件ごとに1枚。測っていない欄には「未計測」。01ではAとBの到着順を記録しよう。入力は自動保存されません。移動前に印刷してね。</p>
 <a download href="sheet.csv">表計算用CSV</a>　<button onclick="window.print()">印刷・PDF保存</button>
@@ -142,7 +163,7 @@ page(out/'sheet.html','実験シート',f'''<h1>実験シート</h1><p>条件ご
 <section class="reference"><h2>03の参考記録</h2><p>{ref["browser"]} で別途測った例。教材拡張での実測値とは区別しよう。120×80画素、上限256回、JSで反復数の合計は全回567994。描画なし。指定した行数ごとにタイマーで処理を再開したよ。</p>
 <table><tr><th>回</th><th>行数</th><th>総時間 ms</th><th>最長間隔 ms</th></tr>{table}</table>
 <p>最長間隔は計算開始から最初の再開、または連続する再開の間の最大値。画面の更新間隔は未計測。初回を除き、中央の値で比べよう。最後の1回だけで判断するとどうなる？</p></section>''')
-print('15 units, 60 scenes,',len(seen),'lines, 8 recorded trials')
+print(len(rows),'units,',4*len(rows),'scenes,',len(seen),'lines, 8 recorded trials')
 
 # Keep the specialist course inventory consumed by the introductory guide reproducible.
 catalog=dict(version=1,id='parallel',title='プラとモコの並列プログラミング講座',

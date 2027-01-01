@@ -167,6 +167,39 @@
       "project": "../work/parallel-15-4.0.sb3",
       "script": "../work/parallel-15.k4.yml",
       "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-15-4.0.sb3"
+    },
+    {
+      "id": "parallel-16",
+      "number": 16,
+      "title": "写真は数でできている",
+      "topic": "写真をまとめて計算する",
+      "summary": "画像を、行と列と色の数の並びとして読む",
+      "file": "parallel-16.json",
+      "project": "../work/parallel-16-4.0.sb3",
+      "script": "../work/parallel-16.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-16-4.0.sb3"
+    },
+    {
+      "id": "parallel-17",
+      "number": 17,
+      "title": "3万個の点をいっぺんに",
+      "topic": "写真をまとめて計算する",
+      "summary": "1つの数の計算を関数にし、写真の全部の数に使う",
+      "file": "parallel-17.json",
+      "project": "../work/parallel-17-4.0.sb3",
+      "script": "../work/parallel-17.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-17-4.0.sb3"
+    },
+    {
+      "id": "parallel-18",
+      "number": 18,
+      "title": "計算のバトンをつなごう",
+      "topic": "写真をまとめて計算する",
+      "summary": "計算の結果を、次の計算に渡してつなぐ",
+      "file": "parallel-18.json",
+      "project": "../work/parallel-18-4.0.sb3",
+      "script": "../work/parallel-18.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-18-4.0.sb3"
     }
   ]
 }

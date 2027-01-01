@@ -105,3 +105,9 @@ terms:
   readback:
     name: {ja: "読戻し", en: "readback"}
     definition: {ja: "GPUで計算した結果を、ブラウザ側のプログラムで使えるように取り出すこと。", en: "Getting the results of the GPU's calculation out, so that the program in the browser can use them."}
+  pixel-color:
+    name: {ja: "1つの点の色", en: "color of one dot"}
+    definition: {ja: "写真を作る小さな点（画素）の色。赤・緑・青・不透明度の4つの数で表し、どれも0から255まで。", en: "The color of a small dot (pixel) of a photo. It is given by 4 numbers, red, green, blue and opacity, each from 0 to 255."}
+  array-data:
+    name: {ja: "配列データ", en: "array"}
+    definition: {ja: "たくさんの数を順番に並べて、ひとまとめにしたもの。写真のように数の多いデータを、計算やWorkerに渡すときに使います。", en: "Many numbers in order, put together as one. It is used to pass data with many numbers, such as a photo, to calculations and Workers."}

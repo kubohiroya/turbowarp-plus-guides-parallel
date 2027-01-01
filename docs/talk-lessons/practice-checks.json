@@ -73,5 +73,20 @@
     "id": "parallel-15",
     "fixture": "../talk-lessons/parallel-15.sb3",
     "check": "正しさ・応答性・時間・端末差で判断する。"
+  },
+  {
+    "id": "parallel-16",
+    "fixture": "../talk-lessons/parallel-16.sb3",
+    "check": "高さも半分になり、200×150×4の120,000個が、100×75×4の30,000個になると説明する。"
+  },
+  {
+    "id": "parallel-17",
+    "fixture": "../talk-lessons/parallel-17.sb3",
+    "check": "どの数も、ほかの数の答えを待たずに計算できると説明する。"
+  },
+  {
+    "id": "parallel-18",
+    "fixture": "../talk-lessons/parallel-18.sb3",
+    "check": "渡しきる代わりに写せば、元の写真も手元に残ると説明する。"
   }
 ]

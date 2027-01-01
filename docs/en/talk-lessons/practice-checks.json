@@ -73,5 +73,20 @@
     "id": "parallel-15",
     "fixture": "../talk-lessons/parallel-15.sb3",
     "check": "Judge by correctness, responsiveness, time and differences between devices."
+  },
+  {
+    "id": "parallel-16",
+    "fixture": "../talk-lessons/parallel-16.sb3",
+    "check": "Explain that the height becomes half, too, so 200×150×4 = 120,000 numbers become 100×75×4 = 30,000."
+  },
+  {
+    "id": "parallel-17",
+    "fixture": "../talk-lessons/parallel-17.sb3",
+    "check": "Explain that every number can be calculated without waiting for the answers of the others."
+  },
+  {
+    "id": "parallel-18",
+    "fixture": "../talk-lessons/parallel-18.sb3",
+    "check": "Explain that if you copy the photo instead of handing it over, you keep the original, too."
   }
 ]

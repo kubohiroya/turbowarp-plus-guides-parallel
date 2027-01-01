@@ -11,7 +11,7 @@
     "build:course": "node scripts/guide.mjs && pura-guides prepare && pura-guides build && node scripts/finish.mjs && node scripts/locales.mjs",
     "check:locales": "pura-guides check:locales",
     "figures:guide": "node scripts/render-guide-figures.mjs",
-    "check:variable-panel": "pura-guides check:variable-panel --hint 上の「変数」 --expect-visible 14",
+    "check:variable-panel": "pura-guides check:variable-panel --hint 上の「変数」 --expect-visible 17",
     "test": "npm run check:variable-panel && npm run check:glossary && python -B scripts/check.py && node --test tests/locales.mjs",
     "check:glossary": "node scripts/sync-glossary.mjs && node scripts/load-specialist.mjs --check"
   },

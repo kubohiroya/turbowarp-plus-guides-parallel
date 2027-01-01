@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "id": "parallel-18",
+  "title": "Pass the baton of calculation",
+  "goal": "Pass the result of one calculation on to the next",
+  "requires": "In 17, you used a function on all numbers of a photo. In 09, you studied the difference between copy and transfer.",
+  "focus": "\"hand over array\", times, red of passed photo, hand moves",
+  "sequence": [
+    "Make it brighter",
+    "Pass the array",
+    "Blur it"
+  ],
+  "term": "connecting calculations",
+  "definition": "Passing the result of one calculation as the input of the next.",
+  "part": "Calculating a whole photo",
+  "practice": "With Start practice, make the photo brighter, and pass the result to a Worker that blurs it. Compare handing it over with copying it, and then blur more times.",
+  "question": "How can you use the photo again after you hand it over?",
+  "rubric": "Explain that if you copy the photo instead of handing it over, you keep the original, too.",
+  "device": "Worker",
+  "project": "talk-lessons/parallel-18.sb3",
+  "page": "talk-lessons/18.html",
+  "summary": "Pass the result of one calculation on to the next",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u18-motivation-0",
+          "actor": "moko",
+          "text": "After making the photo brighter, I want to blur it. Will the clock stop meanwhile?"
+        },
+        {
+          "id": "u18-motivation-1",
+          "actor": "pura",
+          "text": "How can you use the photo again after you hand it over?"
+        },
+        {
+          "id": "u18-motivation-2",
+          "actor": "moko",
+          "text": "If a Worker does the blurring, too, I think the hand of the clock keeps moving."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u18-feature-0",
+          "actor": "pura",
+          "text": "Pass the array of the brighter photo to the next Worker. We connect the calculations, like the baton in a relay."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-18",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u18-practice-0",
+          "actor": "pura",
+          "text": "Broadcast \"Start practice\". The brighter photo appears, blurred. Can you read the red of the passed photo, too?"
+        },
+        {
+          "id": "u18-practice-1",
+          "actor": "moko",
+          "text": "The blurred photo appeared! But \"red of passed photo\" is empty. The reason is MOVED. We don't have the baton any more."
+        },
+        {
+          "id": "parallel-18-guide-1-ask",
+          "actor": "pura",
+          "text": "We'd like to use the brighter photo after passing it, too. Take out only \"new photo\" here, and put it in place of the \"hand over\" block.",
+          "point": {
+            "block": "n36"
+          }
+        },
+        {
+          "id": "parallel-18-guide-1-result",
+          "actor": "moko",
+          "text": "Now \"red of passed photo\" is 255! If you put it in as it is, a copy of the array is passed. The blurred one is 251."
+        },
+        {
+          "id": "parallel-18-guide-2-ask",
+          "actor": "pura",
+          "text": "Now let's make it a long calculation. Change the 3 in times to 1000, and watch the hand of the clock.",
+          "point": {
+            "block": "n37",
+            "input": "DATA"
+          }
+        },
+        {
+          "id": "parallel-18-guide-2-result",
+          "actor": "moko",
+          "text": "It's so blurred that I can't tell what the photo was! But the hand kept moving during the blurring."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u18-more-0",
+          "actor": "pura",
+          "text": "If you hand over an array, it moves without a copy, but you can't use it any more. If you need it later, pass a copy. Either way a Worker does the blurring, so the hand keeps moving."
+        },
+        {
+          "id": "u18-more-1",
+          "actor": "moko",
+          "text": "Keep passing a copy, and set times to 1. How blurred will it be?"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-18-0.svg",
+      "title": "Pass the baton of calculation",
+      "description": "Pass the result of one calculation on to the next",
+      "captions": [
+        "Make it brighter",
+        "Pass the array",
+        "Blur it"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-18-1.svg",
+      "title": "connecting calculations",
+      "description": "Passing the result of one calculation as the input of the next.",
+      "captions": [
+        "connecting calculations",
+        "Passing the result of one calculation as the input of the next.",
+        "Pass the result of one calculation on to the next"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-18-2.svg",
+      "title": "Pass the baton of calculation: what to do",
+      "description": "With Start practice, make the photo brighter, and pass the result to a Worker that blurs it. Compare handing it over with copying it, and then blur more times.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "With Start practice, make the photo brighter, and pass the result to a Worker that blurs it. Compare handing it over with copying it, and then blur more times."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-18-3.svg",
+      "title": "How can you use the photo again after you hand it over?",
+      "description": "Explain that if you copy the photo instead of handing it over, you keep the original, too.",
+      "captions": [
+        "How can you use the photo again after you hand it over?",
+        "Passing the result of one calculation as the input of the next.",
+        "Explain that if you copy the photo instead of handing it over, you keep the original, too."
+      ]
+    }
+  ]
+}

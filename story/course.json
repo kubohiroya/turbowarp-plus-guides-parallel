@@ -94,6 +94,24 @@
       "topic": "最速の作戦を考えよう",
       "source": "lessons/parallel-15.k4.yml",
       "presentation": "lessons/parallel-15.presentation.json"
+    },
+    {
+      "id": "parallel-16",
+      "topic": "写真は数でできている",
+      "source": "lessons/parallel-16.k4.yml",
+      "presentation": "lessons/parallel-16.presentation.json"
+    },
+    {
+      "id": "parallel-17",
+      "topic": "3万個の点をいっぺんに",
+      "source": "lessons/parallel-17.k4.yml",
+      "presentation": "lessons/parallel-17.presentation.json"
+    },
+    {
+      "id": "parallel-18",
+      "topic": "計算のバトンをつなごう",
+      "source": "lessons/parallel-18.k4.yml",
+      "presentation": "lessons/parallel-18.presentation.json"
     }
   ],
   "extras": [

@@ -1,0 +1,302 @@
+# 30,000 dots all at once
+# Generated from the Japanese source story/lessons/parallel-17.k4.yml and story/locales/en/parallel-17.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: 30,000 dots all at once
+  summary: Make a function for one number, and use it on all numbers of a photo
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u17-motivation-0
+        text: Paint 30,000 dots again, one by one? It'll be dark before we're done.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u17-motivation-1
+        text: How is this different from calculating 120,000 times with "repeat"?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u17-motivation-2
+        text: If each number can be calculated separately, we could share the work.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u17-feature-0
+        text:
+          - span:
+              text: Write only the calculation for one number in a function.
+              style: keyword
+          - " Then use it on all 120,000 numbers, and let Workers share the work."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: Use the same function on all numbers
+          alt: 2 Workers share the numbers of the photo, and calculate each one with the same function. Red, green and blue become 255 minus the number. The opacity, whose index leaves 3 when divided by 4, stays 255.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-17
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u17-practice-0
+        text: Broadcast "Start practice". A photo with opposite colors should appear. What do you see?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u17-practice-1
+        text: I can't see the photo! The new opacity is 0. We turned the opacity around, too, so it became transparent.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: The function change is meant to keep the opacity, one number in every 4. Change the number compared with the remainder here from 4 to 3.
+        waitFor: advance
+        anchor: parallel-17-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n12
+          input: OPERAND2
+    - Moko.say:
+        text: There it is! The blue sky became brown. If you count from 0, the remainders after dividing by 4 are 0, 1, 2 and 3. The opacity is the 4th, so its remainder is 3.
+        waitFor: advance
+        anchor: parallel-17-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: The number compared with the remainder is 3 with a red frame. old red is 143, new red is 112, and new opacity is 255.
+          caption: After keeping the opacity
+    - Pura.say:
+        text: Now let's make the photo brighter. Change the factor from −1 to 1, and the number to add from 255 to 60. Leave the 3 for the remainder as it is.
+        waitFor: advance
+        anchor: parallel-17-guide-2-ask
+        styles:
+          - pura
+        point:
+          block: n19
+          input: NUM2
+    - Moko.say:
+        text: The red of the sky went from 143 to 203. Numbers above 255 stop at 255 when they're turned into colors.
+        waitFor: advance
+        anchor: parallel-17-guide-2-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult2
+          alt: The factor is 1 and the number to add is 60 with a red frame. old red is 143, new red is 203, and new opacity is 255.
+          caption: After making it brighter
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u17-more-0
+        text: Every number can be calculated without the answers of the others. So however you split them, and in whatever order, you get the same photo. "repeat" goes on one by one, in order.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u17-more-1
+        text: What happens to the photo if the factor is 0.5 and the number to add is 0?
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/17.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-17-1.svg
+  guideResult2:
+    kind: image
+    file: figures/guide/parallel-17-2.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

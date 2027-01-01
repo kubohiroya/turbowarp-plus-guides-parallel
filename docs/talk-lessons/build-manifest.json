@@ -1,9 +1,9 @@
 {
   "version": 1,
   "course": "parallel",
-  "lessons": 15,
+  "lessons": 18,
   "sources": {
-    "story/course.json": "eada1bc12187ffab8a9f1db74fc737b181f2c8eba110bf036257d5711fb96d04",
+    "story/course.json": "66cf0073d05926e719237e8b9cf6ccb74dbc22523901adc5b80d8da91b9802cd",
     "story/activities.json": "c2de83dbd177f103b21a21c9c2aef02c66a8c0471cb1b4f5cedb85be4fa1655c",
     "story/lessons/parallel-01.k4.yml": "51f202118891ac4a21fcab5ea57eee8c53e05495984dea28a0df98a82f19b71d",
     "story/lessons/parallel-01.presentation.json": "26ce45c2ab5f14f417268d93de0140480915f8dbe4695e8f6064c13e4960a6d7",
@@ -34,14 +34,20 @@
     "story/lessons/parallel-14.k4.yml": "b642760bd9ba094001ce01394aac6189999e5959be060cddefedb01a04e9a28d",
     "story/lessons/parallel-14.presentation.json": "ad2032210441e81cbd68cb7b1d40db9b6a4b5536743b00f8cd5bffeffd14824b",
     "story/lessons/parallel-15.k4.yml": "58fb0af2a46e7951a52e89c5e77f238eac0444efc71155fc017470465c9b3fab",
-    "story/lessons/parallel-15.presentation.json": "cfb778818fd6c3fd5ec4bfe099fa637a3c1c3fa7745eac4ae4325ce898e6d5f0"
+    "story/lessons/parallel-15.presentation.json": "cfb778818fd6c3fd5ec4bfe099fa637a3c1c3fa7745eac4ae4325ce898e6d5f0",
+    "story/lessons/parallel-16.k4.yml": "d16f4ce0bd978a2c00b570221dba2c68c5840a8551a96ab285665c022d66971f",
+    "story/lessons/parallel-16.presentation.json": "ce167f4afaff0eacbcbb7f9ede303372f3bd2334a62233ef95aa7a10ab01bccf",
+    "story/lessons/parallel-17.k4.yml": "7ccd67e683ed056122e1ca1eeba63ca323371ba9e46191224978592825e46c48",
+    "story/lessons/parallel-17.presentation.json": "85b28f22fb457ac67f2c4e0c7930443235f313aef259bbfed7ab8b4acbb3d53e",
+    "story/lessons/parallel-18.k4.yml": "35bfdbf01e5207792a83f1dfe2bdde8ffef8d0e3d49faf9f55c97a7b4c59a8af",
+    "story/lessons/parallel-18.presentation.json": "7199513ecac77d78c511352df08c04ccc00f4ab8249fad562269814562249866"
   },
   "files": {
-    "docs/index.html": "a7baa9870ab9a8c742603a2327ed03ea22bd9ec666f8986ce7c6c8799405888d",
-    "docs/talk-lessons/index.html": "5a19b09b3fcee542cc2997f9e6955f0cc432a480cb49ada428d106aa0367741c",
-    "docs/learning-path.html": "08f9dc9066b4b8f803c0f9a6dda58aa53e32704d14aebb8eeabca118e31e3c02",
-    "docs/practice-guide.html": "103a295a2015e652f56aa40f22130dbd887811122b2ccb328f85e4f2a57529a1",
-    "docs/glossary.html": "05af324890e8810fe23ab985e2773ace7100c2375b9079980350158b408e1243",
+    "docs/index.html": "1f8b849e6af1618a565441e37a9b12fb64271daf5833678194c7dc106a3475db",
+    "docs/talk-lessons/index.html": "c1b523f217929bb82eb3c1ff4a08d6d35feeb0c2c0934afbc60b618bd70bb811",
+    "docs/learning-path.html": "a1c2a82691a906f71273c72c71ebc667e1570d0e29bffd181a3cb6b6f72bf6d3",
+    "docs/practice-guide.html": "3eaf3fcc4cdf3a584a5b0cb8459d07a081bf4e2859fe29762bcfb13dba50efc7",
+    "docs/glossary.html": "cc4edc0c04b2d0ae68f69e053ed8afb270fd6ed2cd2ecf44166bfdbb3c38bca7",
     "docs/sheet.html": "fbc094fda60d81e8ca05a8055dca65dcfeadae37eed5a4ebc1a6265cf7795d44",
     "docs/systems.html": "340ce575772c21d296e055bc86026b6fdb7bcbbb29a9e6bb6c0eb98ded69b54c",
     "docs/talk-lessons/parallel-01.json": "35c074b45fc9fb935a95828e98b5728e46f1e9372948b005f286ff0e499e4714",
@@ -58,7 +64,10 @@
     "docs/talk-lessons/parallel-12.json": "255227b7149da0a31d7eec181f7d5894cb15c72dbc186d0847be8c4595da59b8",
     "docs/talk-lessons/parallel-13.json": "fa0621c75955f70f67e3b6f7a8f92c21bdb77a4dd440dee1ea98c5d92a1cad88",
     "docs/talk-lessons/parallel-14.json": "df0e2dfde2c646d61a26f26a728a575d76e46c2f0d376f6ee49debb03ca22dac",
-    "docs/talk-lessons/parallel-15.json": "066b2720d05fec00e3dd2814806a7aa659c12fd93686c45236ba11f7be13e9e4"
+    "docs/talk-lessons/parallel-15.json": "066b2720d05fec00e3dd2814806a7aa659c12fd93686c45236ba11f7be13e9e4",
+    "docs/talk-lessons/parallel-16.json": "61e19b03c61fc8f0168a17ac7d7cb323191ba6cfad96a9ef294f64a1d534348e",
+    "docs/talk-lessons/parallel-17.json": "7aaf448d6f2b8b2550bb92b19ac711f0237fa64f5f46af3629f88b73e838d696",
+    "docs/talk-lessons/parallel-18.json": "7e66859423cfcb7adae0ec7f8b9f58f204518e30d69d4dda3356161c4a5a0c90"
   },
   "template": {
     "name": "@kubohiroya/turbowarp-plus-guides-template",

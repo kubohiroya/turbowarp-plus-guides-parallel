@@ -1,0 +1,302 @@
+# A photo is made of numbers
+# Generated from the Japanese source story/lessons/parallel-16.k4.yml and story/locales/en/parallel-16.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: A photo is made of numbers
+  summary: Read a picture as rows, columns and numbers for colors
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u16-motivation-0
+        text: Can you calculate with a photo, too? I don't see any numbers in it.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        anchor: u16-motivation-1
+        text: If you make the width half, what fraction of the numbers is left?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u16-motivation-2
+        text: If the width is half, I guess the numbers are half, too.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u16-feature-0
+        text:
+          - span:
+              text: A photo is a lot of small dots.
+              style: keyword
+          - " The color of one dot is given by 4 numbers: red, green, blue and opacity."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: One dot of a photo is 4 numbers
+          alt: "If you enlarge a photo, you see small dots side by side. One dot of the sky becomes 4 numbers: red 143, green 211, blue 255 and opacity 255. The 4 numbers of the next dot follow, and make one long line."
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-16
+        point:
+          block: puraSend
+        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u16-practice-0
+        text: Broadcast "Start practice". Check whether Columns × Rows × 4 is the same as Length.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u16-practice-1
+        text: The dot you checked is the sky. It's red 143, green 211 and blue 255, so blue is the largest.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: Let's check another place. Change "x to check" here to 50, and "y to check" just below to 56. That's the snow on the mountain.
+        waitFor: advance
+        anchor: parallel-16-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n1
+          input: VALUE
+    - Moko.say:
+        text: Red, green and blue are all 255! In white, all three colors are at their largest. The index is 45000. That's the place in the long line of numbers, counted from 0.
+        waitFor: advance
+        anchor: parallel-16-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: x to check is 50 and y to check is 56 with a red frame. Red, green and blue are all 255, the index is 45000, and the number at index is 255.
+          caption: After checking a dot of the snow
+    - Pura.say:
+        text: Next, change the width of the photo here from 200 to 100. Will Length be half?
+        waitFor: advance
+        anchor: parallel-16-guide-2-ask
+        styles:
+          - pura
+        point:
+          block: n4
+          input: WIDTH
+    - Moko.say:
+        text: Length is 30000. Not half, but a quarter! The height became half, too. x 50 and y 56 are the same as before, but now it's the green of the grass.
+        waitFor: advance
+        anchor: parallel-16-guide-2-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult2
+          alt: The width is 100 with a red frame. Rows is 75, Columns is 100, and Length is 30000. The color at x 50 and y 56 is red 95, green 174 and blue 87.
+          caption: After setting the width to 100
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u16-more-0
+        text: If the width is half, the height is half, too. There are a quarter of the dots, and the length goes down from 120,000 to 30,000.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u16-more-1
+        text: What will the photo look like with a width of 20? Predict the length first, too.
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/16.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-16-1.svg
+  guideResult2:
+    kind: image
+    file: figures/guide/parallel-16-2.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

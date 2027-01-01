@@ -264,6 +264,57 @@
         "Heading"
       ],
       "operationWaits": 0
+    },
+    {
+      "filename": "parallel-16-4.0.sb3",
+      "bytes": 92101,
+      "sha256": "b239f71698490a318554d8757979309100cd9d2ce099489901e2a96de864c971",
+      "source": "docs/en/work/parallel-16.k4.yml",
+      "sourceSha256": "3c33269fd03234972f281ca3ce9544fd2591ae305058835819d3924a7c3b5a24",
+      "sections": 4,
+      "speeches": 13,
+      "targets": [
+        "Stage",
+        "Practice",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-17-4.0.sb3",
+      "bytes": 94274,
+      "sha256": "c72a07a4d594047be69d84eb8220ebb60e3f521bcb7370e88dc45f9837e680c3",
+      "source": "docs/en/work/parallel-17.k4.yml",
+      "sourceSha256": "d99502a489a618d97c1799a7fbce79c80c0577dae66fa6e418eebf22e3573161",
+      "sections": 4,
+      "speeches": 13,
+      "targets": [
+        "Stage",
+        "Practice",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "parallel-18-4.0.sb3",
+      "bytes": 95041,
+      "sha256": "fdf614556672f2e79310aaf8bc60a90f24e3aca24eee476de37cfee768dfe54e",
+      "source": "docs/en/work/parallel-18.k4.yml",
+      "sourceSha256": "45f060ee9f371e808bb7918b9bb1bdfe1e7f5835b18ad9d425f54bb09d17a417",
+      "sections": 4,
+      "speeches": 13,
+      "targets": [
+        "Stage",
+        "Clock",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
     }
   ]
 }

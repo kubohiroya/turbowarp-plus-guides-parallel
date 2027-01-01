@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "id": "parallel-16",
+  "title": "A photo is made of numbers",
+  "goal": "Read a picture as rows, columns and numbers for colors",
+  "requires": "You can start with the green flag and read the values of variables.",
+  "focus": "the width in \"costume as picture with width 200\", x to check and y to check, Length",
+  "sequence": [
+    "Dots of the photo",
+    "4 numbers",
+    "In one line"
+  ],
+  "term": "the color of a pixel",
+  "definition": "The color of one dot, given by 4 numbers: red, green, blue and opacity.",
+  "part": "Calculating a whole photo",
+  "practice": "With Start practice, turn the photo into an array, and read the rows, the columns, the length and the color of one dot. Make the width half and compare.",
+  "question": "If you make the width half, what fraction of the numbers is left?",
+  "rubric": "Explain that the height becomes half, too, so 200×150×4 = 120,000 numbers become 100×75×4 = 30,000.",
+  "device": "Main thread",
+  "project": "talk-lessons/parallel-16.sb3",
+  "page": "talk-lessons/16.html",
+  "summary": "Read a picture as rows, columns and numbers for colors",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u16-motivation-0",
+          "actor": "moko",
+          "text": "Can you calculate with a photo, too? I don't see any numbers in it."
+        },
+        {
+          "id": "u16-motivation-1",
+          "actor": "pura",
+          "text": "If you make the width half, what fraction of the numbers is left?"
+        },
+        {
+          "id": "u16-motivation-2",
+          "actor": "moko",
+          "text": "If the width is half, I guess the numbers are half, too."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u16-feature-0",
+          "actor": "pura",
+          "text": "A photo is a lot of small dots. The color of one dot is given by 4 numbers: red, green, blue and opacity."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-16",
+          "actor": "pura",
+          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u16-practice-0",
+          "actor": "pura",
+          "text": "Broadcast \"Start practice\". Check whether Columns × Rows × 4 is the same as Length."
+        },
+        {
+          "id": "u16-practice-1",
+          "actor": "moko",
+          "text": "The dot you checked is the sky. It's red 143, green 211 and blue 255, so blue is the largest."
+        },
+        {
+          "id": "parallel-16-guide-1-ask",
+          "actor": "pura",
+          "text": "Let's check another place. Change \"x to check\" here to 50, and \"y to check\" just below to 56. That's the snow on the mountain.",
+          "point": {
+            "block": "n1",
+            "input": "VALUE"
+          }
+        },
+        {
+          "id": "parallel-16-guide-1-result",
+          "actor": "moko",
+          "text": "Red, green and blue are all 255! In white, all three colors are at their largest. The index is 45000. That's the place in the long line of numbers, counted from 0."
+        },
+        {
+          "id": "parallel-16-guide-2-ask",
+          "actor": "pura",
+          "text": "Next, change the width of the photo here from 200 to 100. Will Length be half?",
+          "point": {
+            "block": "n4",
+            "input": "WIDTH"
+          }
+        },
+        {
+          "id": "parallel-16-guide-2-result",
+          "actor": "moko",
+          "text": "Length is 30000. Not half, but a quarter! The height became half, too. x 50 and y 56 are the same as before, but now it's the green of the grass."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u16-more-0",
+          "actor": "pura",
+          "text": "If the width is half, the height is half, too. There are a quarter of the dots, and the length goes down from 120,000 to 30,000."
+        },
+        {
+          "id": "u16-more-1",
+          "actor": "moko",
+          "text": "What will the photo look like with a width of 20? Predict the length first, too."
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-16-0.svg",
+      "title": "A photo is made of numbers",
+      "description": "Read a picture as rows, columns and numbers for colors",
+      "captions": [
+        "Dots of the photo",
+        "4 numbers",
+        "In one line"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-16-1.svg",
+      "title": "the color of a pixel",
+      "description": "The color of one dot, given by 4 numbers: red, green, blue and opacity.",
+      "captions": [
+        "the color of a pixel",
+        "The color of one dot, given by 4 numbers: red, green, blue and opacity.",
+        "Read a picture as rows, columns and numbers for colors"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-16-2.svg",
+      "title": "A photo is made of numbers: what to do",
+      "description": "With Start practice, turn the photo into an array, and read the rows, the columns, the length and the color of one dot. Make the width half and compare.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "With Start practice, turn the photo into an array, and read the rows, the columns, the length and the color of one dot. Make the width half and compare."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-16-3.svg",
+      "title": "If you make the width half, what fraction of the numbers is left?",
+      "description": "Explain that the height becomes half, too, so 200×150×4 = 120,000 numbers become 100×75×4 = 30,000.",
+      "captions": [
+        "If you make the width half, what fraction of the numbers is left?",
+        "The color of one dot, given by 4 numbers: red, green, blue and opacity.",
+        "Explain that the height becomes half, too, so 200×150×4 = 120,000 numbers become 100×75×4 = 30,000."
+      ]
+    }
+  ]
+}

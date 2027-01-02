@@ -29,6 +29,9 @@ lines:
   u13-motivation-0:
     ja: "257個の画素は8個ずつにきっちり分けられないよ。"
     en: "257 pixels can't be split evenly into groups of 8."
+    figure:
+      alt: {ja: "257列を8列ずつの組に分けると、32組で1列あまる。その1列をどう計算するか、という疑問。", en: "Splitting 257 columns into groups of 8 gives 32 groups and leaves 1 column. How do you calculate that column?"}
+      caption: {ja: "257列を8列ずつ。1列あまる", en: "257 columns in groups of 8: 1 is left"}
   u13-motivation-1:
     ja: "端の余分な仕事はどうする？"
     en: "What do you do with the extra work at the edge?"
@@ -71,9 +74,48 @@ lines:
   u13-more-0:
     ja: "各軸に33組。xかyが257以上なら書き込み前に戻る。境界の色の差は小数の精度によっても生じるので、差分画素数だけで範囲外とは決められないよ。"
     en: "There are 33 groups in each direction. If x or y is 257 or more, the unit returns before it writes. Colors at the edge of the set also differ because of decimal precision, so the number of different pixels alone doesn't prove that something went out of range."
+    figure:
+      alt: {ja: "SIZEが257なら33組。33組目は256列目だけを書き、257から263列目は書かない。SIZEが256なら32組でちょうど割り切れる。", en: "With SIZE 257 there are 33 groups. Group 33 writes only column 256 and skips columns 257 to 263. With SIZE 256, 32 groups divide it exactly."}
+      caption: {ja: "33組目は、1列だけ書く", en: "Group 33 writes only 1 column"}
   u13-more-1:
     ja: "両方の SIZE を256に変更し、各軸が32組で足りることを確かめよう。"
     en: "Change SIZE to 256 in both, and check that 32 groups in each direction are enough."
+  u13-feature-figure-0:
+    ja: "GPUには、計算する係がたくさんいるんだね。"
+    en: "A GPU has lots of helpers to calculate."
+    figure:
+      alt: {ja: "CPUは少ない人数で、1人がたくさんの画素を次々に受け持つ。GPUはたくさんの係がいて、1つの係が画素を1つ受け持つ。同じ計算を大量にするのが得意。", en: "A CPU has a few workers, and each one takes many pixels one after another. A GPU has many helpers, and each one takes 1 pixel. It's good at lots of the same work."}
+      caption: {ja: "少人数で順番に、大人数で一度に", en: "A few in turn, or many at once"}
+  u13-feature-figure-1:
+    ja: "CPUが手順とデータを用意して、GPUに計算を頼むよ。"
+    en: "The CPU prepares the steps and the data, and asks the GPU to calculate."
+    figure:
+      alt: {ja: "CPUは、WGSLの手順を書き、画像の大きさなどを送り、何組起動するかをGPUに頼む。GPUは全部の係が同じ手順を実行し、CPUが結果を受け取る。", en: "The CPU writes the steps in WGSL, sends the size of the picture and so on, and asks the GPU to start a number of groups. All the helpers of the GPU run the same steps, and the CPU gets the result."}
+      caption: {ja: "CPUが用意して、GPUに頼む", en: "The CPU prepares and asks the GPU"}
+  u13-feature-figure-2:
+    ja: "係には番号が付いているよ。組の番号×8＋組の中の番号が、受け持つ画素の場所になるんだ。"
+    en: "Each helper has a number. The group number × 8 + the number in the group is the place of its pixel."
+    figure:
+      alt: {ja: "画像を8×8画素の組に分ける。組の番号が横20、縦2で、組の中の番号が横6、縦6なら、横は20×8＋6で166、縦は2×8＋6で22の画素を受け持つ。", en: "The picture is split into groups of 8×8 pixels. With group number x 20, y 2 and number in the group x 6, y 6, the pixel is x = 20×8+6 = 166 and y = 2×8+6 = 22."}
+      caption: {ja: "番号から、担当する画素がわかる", en: "The numbers tell you the pixel"}
+  u13-feature-figure-3:
+    ja: "手順は一つだけ。番号が違うから、違う画素を計算できるんだね。"
+    en: "There's only one set of steps. The numbers differ, so each one calculates a different pixel."
+    figure:
+      alt: {ja: "係は、自分の番号を見て、画像の外なら終わる。中なら、計算をくり返して色を決め、自分の場所だけに書く。画素166, 22なら5820番に書く。", en: "A helper looks at its number and stops if it's outside the picture. If it's inside, it repeats the calculation to decide the color, and writes it only in its own place. Pixel 166, 22 goes to place 5820."}
+      caption: {ja: "どの係も、同じ手順を実行する", en: "Every helper runs the same steps"}
+  u13-more-figure-0:
+    ja: "縦と横を合わせると、書かずに終わる係は3,647もいるんだ。"
+    en: "Counting both sides, 3,647 helpers end without writing anything."
+    figure:
+      alt: {ja: "33組×8で、縦横264の69,696の係が起動する。画像は257×257なので66,049の係が画素を書き、はみ出した3,647の係は書かずに終わる。", en: "33 groups × 8 start 264 by 264, or 69,696 helpers. The picture is 257×257, so 66,049 helpers write a pixel, and the 3,647 outside end without writing."}
+      caption: {ja: "縦と横で、どのくらいはみ出す？", en: "How much sticks out on both sides?"}
+  u13-more-figure-1:
+    ja: "GPUで使う小数は、JavaScriptより桁が少ないよ。境目の近くの画素は、そのせいで色が変わることがあるんだ。"
+    en: "Numbers on the GPU have fewer digits than in JavaScript. That can change the color of a pixel near the border."
+    figure:
+      alt: {ja: "3分の1は、64ビットの小数では0.3333333333333333、32ビットの小数では0.33333334。境目の近くの点では、わずかな違いで回数が変わり、色が違うことがある。", en: "One third is 0.3333333333333333 in 64 bits and 0.33333334 in 32 bits. For a point near the border, a tiny difference changes the count, so the color may differ."}
+      caption: {ja: "小数の細かさが違うと、色が変わることも", en: "Different precision can change a color"}
 figures:
   figures/13.svg:
     - ja: "1組目"
@@ -94,3 +136,149 @@ figures:
       en: "If the column is 20 or more, end without writing (rows too)"
     - ja: "画像 20列"
       en: "picture: 20 columns"
+  figures/13-answer.svg:
+    - ja: "33組目は、1列だけ書く"
+      en: "Group 33 writes only 1 column"
+    - ja: "SIZE 257：33組"
+      en: "SIZE 257: 33 groups"
+    - ja: "32組目"
+      en: "Group 32"
+    - ja: "33組目"
+      en: "Group 33"
+    - ja: "248〜255"
+      en: "248–255"
+    - ja: "257〜263は書かない"
+      en: "skip 257–263"
+    - ja: "SIZE 256：32組"
+      en: "SIZE 256: 32 groups"
+    - ja: "ちょうど割り切れる"
+      en: "Divides exactly"
+    - ja: "256で割り切れても、色の差は残ることがある"
+      en: "Even at 256, some colors may still differ"
+  figures/13-gpu-many.svg:
+    - ja: "少人数で順番に、大人数で一度に"
+      en: "A few in turn, or many at once"
+    - ja: "1人が、たくさんの画素を"
+      en: "Each one takes many pixels,"
+    - ja: "次々に受け持つ"
+      en: "one after another"
+    - ja: "1つの係が、画素を1つ受け持つ"
+      en: "Each helper takes 1 pixel"
+    - ja: "違う仕事も、途中の変更も得意"
+      en: "Good at varied, changing work"
+    - ja: "同じ計算を大量にするのが得意"
+      en: "Good at lots of the same work"
+    - ja: "係の数は説明用。同時に動く数は、GPUによって違う"
+      en: "Just an example. How many run at once depends on the GPU"
+  figures/13-gpu-number.svg:
+    - ja: "番号から、担当する画素がわかる"
+      en: "The numbers tell you the pixel"
+    - ja: "画像を8×8画素の組に分ける"
+      en: "Split the picture into groups of 8×8"
+    - ja: "組の番号"
+      en: "Group"
+    - ja: "横20、縦2"
+      en: "x 20, y 2"
+    - ja: "組の中の番号"
+      en: "In the group"
+    - ja: "横6、縦6"
+      en: "x 6, y 6"
+    - ja: "横：20 × 8 ＋ 6 ＝ 166"
+      en: "x: 20 × 8 + 6 = 166"
+    - ja: "縦：2 × 8 ＋ 6 ＝ 22"
+      en: "y: 2 × 8 + 6 = 22"
+    - ja: "この係は、画素（166, 22）を受け持つ。番号は0から数える"
+      en: "This helper takes pixel (166, 22). Count from 0"
+  figures/13-gpu-overflow.svg:
+    - ja: "縦と横で、どのくらいはみ出す？"
+      en: "How much sticks out on both sides?"
+    - ja: "画素を書く"
+      en: "pixels written"
+    - ja: "33組 × 8 ＝ 264"
+      en: "33 groups × 8 = 264"
+    - ja: "起動した係"
+      en: "started"
+    - ja: "画素を書く係"
+      en: "write a pixel"
+    - ja: "書かずに終わる係"
+      en: "end without writing"
+    - ja: "余りは、全体の約5%"
+      en: "About 5% are extra"
+    - ja: "左の図の幅は、大げさに描いている"
+      en: "The extra width is exaggerated"
+  figures/13-gpu-precision.svg:
+    - ja: "小数の細かさが違うと、色が変わることも"
+      en: "Different precision can change a color"
+    - ja: "3分の1を、小数で表すと"
+      en: "One third as a decimal number"
+    - ja: "JS・Wasm（64ビット）"
+      en: "JS and Wasm (64-bit)"
+    - ja: "WGSL（32ビット）"
+      en: "WGSL (32-bit)"
+    - ja: "先に抜け出す"
+      en: "gets out first"
+    - ja: "まだ抜け出さない"
+      en: "not out yet"
+    - ja: "境目の近くでは、わずかな違いで回数が変わる"
+      en: "Near the border, a tiny difference changes the count"
+    - ja: "点の位置は説明用"
+      en: "The positions are just an example"
+  figures/13-gpu-roles.svg:
+    - ja: "CPUが用意して、GPUに頼む"
+      en: "The CPU prepares and asks the GPU"
+    - ja: "CPU（ブラウザ）"
+      en: "CPU (browser)"
+    - ja: "1 手順を書く（WGSL）"
+      en: "1 Write the steps (WGSL)"
+    - ja: "2 画像の大きさなどを送る"
+      en: "2 Send the size and so on"
+    - ja: "3 「何組」起動するか頼む"
+      en: "3 Ask for so many groups"
+    - ja: "手順を受け取る"
+      en: "get the steps"
+    - ja: "メモリーに置く"
+      en: "keep it in memory"
+    - ja: "4 全部の係が"
+      en: "4 All the helpers"
+    - ja: "同じ手順を実行"
+      en: "run the same steps"
+    - ja: "5 結果を受け取る"
+      en: "5 Get the result"
+    - ja: "教材では、方式 gpu を選ぶだけで、ここまで全部を行う"
+      en: "Here, choosing the method gpu does all of this"
+  figures/13-gpu-steps.svg:
+    - ja: "どの係も、同じ手順を実行する"
+      en: "Every helper runs the same steps"
+    - ja: "自分の番号を見る：（166, 22）"
+      en: "Look at your number: (166, 22)"
+    - ja: "画像の中？　横も縦も257より小さい"
+      en: "Inside? x and y are both under 257"
+    - ja: "外なら"
+      en: "outside:"
+    - ja: "終わる"
+      en: "stop"
+    - ja: "中"
+      en: "inside"
+    - ja: "計算をくり返し"
+      en: "Repeat the calculation"
+    - ja: "抜け出すまでの回数から色を決める"
+      en: "The count until it gets out is the color"
+    - ja: "自分の場所だけに、色を書く"
+      en: "Write the color only in your place"
+    - ja: "22行 × 257列 ＋ 166 ＝ 5820番。ほかの係と重ならない"
+      en: "22 rows × 257 columns + 166 = place 5820. Nobody shares it"
+  figures/13-question.svg:
+    - ja: "257列を8列ずつ。1列あまる"
+      en: "257 columns in groups of 8: 1 is left"
+    - ja: "1組目"
+      en: "Group 1"
+    - ja: "2組目"
+      en: "Group 2"
+    - ja: "32組目"
+      en: "Group 32"
+    - ja: "1列"
+      en: "1 col."
+    - ja: "257 ÷ 8 = 32 あまり 1"
+      en: "257 ÷ 8 = 32, remainder 1"
+    - ja: "あまった1列は、どうやって計算する？"
+      en: "How do you calculate the 1 column left over?"

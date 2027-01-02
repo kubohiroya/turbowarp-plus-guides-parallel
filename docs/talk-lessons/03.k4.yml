@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "1行ごとに画面へ戻ると、どうなる？",
+            "alt": "1行計算するたびに画面に戻り、時計を描き直す。時計は滑らかになるか、全体も早く終わるか、という疑問。"
+          }
         }
       },
       {
@@ -331,7 +336,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "間隔は少し短く、総時間は長く",
+            "alt": "120×80画素の記録。総時間は80行ずつが8.1ミリ秒、1行ずつが339.8ミリ秒。最長の間隔は80行ずつが8.1ミリ秒、1行ずつが7.1ミリ秒。"
+          }
         }
       },
       {
@@ -388,6 +398,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "03-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "03-answer.svg"
     }
   },
   "actors": {

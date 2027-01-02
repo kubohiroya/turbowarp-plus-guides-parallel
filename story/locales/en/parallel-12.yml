@@ -67,6 +67,9 @@ lines:
   u12-motivation-0:
     ja: "8人いれば8倍、16人いれば16倍になるかな。"
     en: "Are 8 people 8 times as fast, and 16 people 16 times?"
+    figure:
+      alt: {ja: "1人の時間を基準に、2人なら2分の1、4人なら4分の1、8人なら8分の1の時間になるか、という疑問。", en: "Compared with the time of 1 worker, do 2 take a half, 4 a quarter, and 8 an eighth of the time?"}
+      caption: {ja: "人数を増やせば、その分だけ速い？", en: "Is it faster by the number of workers?"}
   u12-motivation-1:
     ja: "並列化できない部分が半分なら？"
     en: "What if half of it can't be done in parallel?"
@@ -100,6 +103,9 @@ lines:
   u12-more-0:
     ja: "アムダールの法則では半分が逐次なら理想の高速化率は1÷(0.5＋0.5÷p)。4人で1.6倍、人数を増やしても上限は2倍だよ。"
     en: "By Amdahl's law, if half must be done in order, the ideal speedup is 1 ÷ (0.5 + 0.5 ÷ p). With 4 workers it's 1.6 times, and however many you add, the limit is 2 times."
+    figure:
+      alt: {ja: "仕事の半分が分けられないときの理想の高速化率。1人は1倍、2人は1.33倍、4人は1.6倍、8人は1.78倍、16人は1.88倍。人数を増やしても2倍は超えない。", en: "The ideal speedup when half of the work can't be split: 1 worker 1 time, 2 workers 1.33 times, 4 workers 1.6 times, 8 workers 1.78 times, 16 workers 1.88 times. It never goes over 2 times."}
+      caption: {ja: "半分が分けられないと、上限は2倍", en: "If half can't be split, 2 times is the limit"}
   u12-more-1:
     ja: "最後の workers を8にし、通信や端末の影響で理想と違う理由を考えよう。"
     en: "Set the last workers to 8. Think about why passing messages and your device make it different from the ideal."
@@ -137,3 +143,51 @@ figures:
       en: "speedup 8÷4 = 2, efficiency 67%"
     - ja: "高速化率 8÷5 = 1.6倍、効率 80%"
       en: "speedup 8÷5 = 1.6, efficiency 80%"
+  figures/12-answer.svg:
+    - ja: "半分が分けられないと、上限は2倍"
+      en: "If half can't be split, 2 times is the limit"
+    - ja: "上限 2倍"
+      en: "limit: 2 times"
+    - ja: "1倍"
+      en: "1×"
+    - ja: "1人"
+      en: "1"
+    - ja: "1.33倍"
+      en: "1.33×"
+    - ja: "2人"
+      en: "2"
+    - ja: "1.6倍"
+      en: "1.6×"
+    - ja: "4人"
+      en: "4"
+    - ja: "1.78倍"
+      en: "1.78×"
+    - ja: "8人"
+      en: "8"
+    - ja: "1.88倍"
+      en: "1.88×"
+    - ja: "16人"
+      en: "16"
+    - ja: "計算上の理想の値。実際は、通信や端末の影響も受ける"
+      en: "Ideal values by number of workers. Real ones also vary by device"
+  figures/12-question.svg:
+    - ja: "人数を増やせば、その分だけ速い？"
+      en: "Is it faster by the number of workers?"
+    - ja: "1人"
+      en: "1"
+    - ja: "基準の時間"
+      en: "baseline"
+    - ja: "2人"
+      en: "2"
+    - ja: "1/2 になる？"
+      en: "1/2 of it?"
+    - ja: "4人"
+      en: "4"
+    - ja: "1/4 になる？"
+      en: "1/4 of it?"
+    - ja: "8人"
+      en: "8"
+    - ja: "1/8 になる？"
+      en: "1/8 of it?"
+    - ja: "全員で分けられない仕事があったら？"
+      en: "What if some work can't be split?"

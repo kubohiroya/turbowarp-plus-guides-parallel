@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "計算した絵は、どうやって届く？",
+            "alt": "Workerが計算した絵のデータを、メインの画面へ届ける。もう1つ作るのか、そのまま渡すのか、という疑問。"
+          }
         }
       },
       {
@@ -331,7 +336,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "渡し方を変えても、データ量は同じ",
+            "alt": "320×320画素は409,600バイト。640×640画素は4倍の1,638,400バイト。copyでもtransferでもデータ量は同じ。"
+          }
         }
       },
       {
@@ -388,6 +398,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "09-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "09-answer.svg"
     }
   },
   "actors": {

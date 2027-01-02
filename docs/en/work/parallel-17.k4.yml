@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: 30,000 points, one at a time?
+          alt: Painting the points of the photo one at a time from the upper left. At 1 second each, 30,000 points take 8 hours and 20 minutes.
     - Pura.say:
         anchor: u17-motivation-1
         text: How is this different from calculating 120,000 times with "repeat"?
@@ -120,6 +124,16 @@ scenes:
           asset: schedule
           caption: Use the same function on all numbers
           alt: 2 Workers share the numbers of the photo, and calculate each one with the same function. Red, green and blue become 255 minus the number. The opacity, whose index leaves 3 when divided by 4, stays 255.
+    - Pura.say:
+        anchor: u17-feature-figure-0
+        text: "You can choose what runs a function made of blocks: JavaScript, Wasm or WebGPU."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailEngines
+          caption: One function, three ways to run it
+          alt: One function, change, made of blocks is turned into JavaScript, Wasm or WebGPU and run. JavaScript works on almost any device, Wasm runs on the CPU, and WebGPU runs on the GPU.
     - goto: practice
   practice:
     - stage: board
@@ -242,6 +256,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: Any order makes the same photo
+          alt: "Subtracting 4 numbers from 255. One at a time in order, or shared in another order, the answers are the same: 112, 44, 38 and 181."
     - Moko.say:
         anchor: u17-more-1
         text: What happens to the photo if the factor is 0.5 and the number to add is 0?
@@ -281,6 +299,15 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/17-question.svg
+  answer:
+    kind: image
+    file: figures/17-answer.svg
+  detailEngines:
+    kind: image
+    file: figures/17-engines.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-17-1.svg

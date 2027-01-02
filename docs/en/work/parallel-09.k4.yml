@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: How does the picture get there?
+          alt: The picture calculated by the Worker has to get to the screen of the main thread. Does it make another copy, or hand it over?
     - Pura.say:
         anchor: u09-motivation-1
         text: Can you use the array again after you send it?
@@ -223,6 +227,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: Same amount of data, either way
+          alt: 320×320 pixels are 409,600 bytes. 640×640 pixels are 4 times as much, 1,638,400 bytes. The amount of data is the same with copy and transfer.
     - Moko.say:
         anchor: u09-more-1
         text: Set SIZE to 640 in all three and study the difference between the two ways.
@@ -262,6 +270,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/09-question.svg
+  answer:
+    kind: image
+    file: figures/09-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-09-1.svg

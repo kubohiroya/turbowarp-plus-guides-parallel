@@ -33,6 +33,9 @@ lines:
   u10-motivation-0:
     ja: "4番が先に届いても、合計を出せるかな。"
     en: "If number 4 arrives first, can we still get the total?"
+    figure:
+      alt: {ja: "4番21行、2番20行、3番20行、1番20行の順に届いた。この順番で足して合計が出せるか、という疑問。", en: "No. 4 with 21 rows, No. 2 with 20, No. 3 with 20 and No. 1 with 20 arrived in this order. Can you add them up like this?"}
+      caption: {ja: "4番が、先に届いた", en: "No. 4 came first"}
   u10-motivation-1:
     ja: "同じ仕事が2度届いたら？"
     en: "What if the same job arrives twice?"
@@ -66,6 +69,9 @@ lines:
   u10-more-0:
     ja: "21＋20＋20＋20は81。ただし1番を2番に置き換えても81になる。番号が一度ずつ現れたかも必ず確かめよう。"
     en: "21 + 20 + 20 + 20 is 81. But replacing number 1 with number 2 also gives 81. Always check that each number appears once, too."
+    figure:
+      alt: {ja: "4、2、3、1番を足すと81行。1番の代わりに2番を2回足しても81行になる。合計だけでなく、番号が一度ずつ現れたかも確かめる。", en: "Numbers 4, 2, 3 and 1 add up to 81 rows. With No. 2 twice instead of No. 1, it's still 81. Check not only the total but also that each number appears once."}
+      caption: {ja: "合計が81でも、正しいとは限らない", en: "A total of 81 can still be wrong"}
   u10-more-1:
     ja: "末尾の二つの task 1 を task 2 に変更し、欠落と重複を探そう。"
     en: "Change the last two task 1 to task 2, and find the gap and the repeat."
@@ -97,3 +103,53 @@ figures:
       en: "No. 3: 60−40 = 20"
     - ja: "4番：81−60 = 21"
       en: "No. 4: 81−60 = 21"
+  figures/10-answer.svg:
+    - ja: "合計が81でも、正しいとは限らない"
+      en: "A total of 81 can still be wrong"
+    - ja: "○ 1〜4番が、一度ずつ"
+      en: "○ Each of No. 1 to 4, once"
+    - ja: "4番"
+      en: "No. 4"
+    - ja: "2番"
+      en: "No. 2"
+    - ja: "3番"
+      en: "No. 3"
+    - ja: "1番"
+      en: "No. 1"
+    - ja: "81行"
+      en: "81 rows"
+    - ja: "× 2番が重複、1番が欠落"
+      en: "× No. 2 twice, No. 1 missing"
+    - ja: "合計と番号の、両方を確かめる"
+      en: "Check both the total and the numbers"
+  figures/10-question.svg:
+    - ja: "4番が、先に届いた"
+      en: "No. 4 came first"
+    - ja: "最初"
+      en: "first"
+    - ja: "4番"
+      en: "No. 4"
+    - ja: "21行"
+      en: "21 rows"
+    - ja: "2つ目"
+      en: "second"
+    - ja: "2番"
+      en: "No. 2"
+    - ja: "20行"
+      en: "20 rows"
+    - ja: "3つ目"
+      en: "third"
+    - ja: "3番"
+      en: "No. 3"
+    - ja: "最後"
+      en: "last"
+    - ja: "1番"
+      en: "No. 1"
+    - ja: "合計"
+      en: "total"
+    - ja: "？"
+      en: "?"
+    - ja: "届く順番は、番号の順とは限らない"
+      en: "They may not arrive in the order of their numbers"
+    - ja: "この順番のまま足しても、合っている？"
+      en: "Is the sum still right in this order?"

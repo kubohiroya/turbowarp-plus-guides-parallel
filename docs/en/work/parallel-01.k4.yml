@@ -65,6 +65,10 @@ scenes:
         anchor: motivation-0
         text: When it starts, we both go forward one step at a time. Are the CPUs doing the work of two people as well?
         waitFor: advance
+        figure:
+          asset: question
+          caption: They move alike. So are there 2 CPUs?
+          alt: On the screen, A and B each step to the right. Is 1 CPU moving them, or 2?
     - Pura.say:
         styles:
           - pura
@@ -245,6 +249,10 @@ scenes:
         anchor: more-1
         text: You can make this movement by taking turns, so we can't tell how many were used.
         waitFor: advance
+        figure:
+          asset: answer
+          caption: Two ways to work, one movement
+          alt: One CPU taking turns and two CPUs working at the same time give the same movement on the screen. So the screen alone can't tell you the number of CPUs.
     - Pura.say:
         styles:
           - pura
@@ -284,6 +292,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/01-question.svg
+  answer:
+    kind: image
+    file: figures/01-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-01-1.svg

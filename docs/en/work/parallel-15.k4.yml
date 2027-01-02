@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: Is the same plan good for both?
+          alt: You want to watch the project in class while it moves. You want to finish the picture to hand in quickly. Do you choose main, static or dynamic?
     - Pura.say:
         anchor: u15-motivation-1
         text: Would you choose the same on another device?
@@ -223,6 +227,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: Present your evidence and conditions
+          alt: "Set a goal, and choose a method from three kinds of evidence: correctness, responsiveness and speed. Also write what you haven't tested, such as other devices and other sizes."
     - Moko.say:
         anchor: u15-more-1
         text: Try whether you reach the same conclusion with another input size. If you have no Workers, compare main and yield.
@@ -262,6 +270,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/15-question.svg
+  answer:
+    kind: image
+    file: figures/15-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-15-1.svg

@@ -109,6 +109,19 @@ Copyright 2026 Hiroya Kubo. [MPL-2.0](LICENSE.MPL-2.0)。プラとモコのSVG�
 
 操作を案内する台詞に `point` を指定し、共通テンプレートで対象を検証して `guideAutoPopout` を有効にします。とびだすガイドをオフにすると、同じタブでは次の単元でもその選択を保ちます。
 
+## 説明の図
+
+どの単元も、四つの場面のすべてに図を付けます。
+
+| 場面 | 図 | 定義 |
+|---|---|---|
+| 動機 | 疑問の図。答えは描かない | [scene_figures.py](scripts/scene_figures.py) の `ask` |
+| 機能 | 仕組みの図 | [course_figures.py](scripts/course_figures.py) の `add` |
+| 使い方 | 操作した結果の図 | 次の節 |
+| 補足 | 答えの図 | [scene_figures.py](scripts/scene_figures.py) の `tell` |
+
+WasmとWebGPUの仕組みは、[engine_figures.py](scripts/engine_figures.py) の図で順に見せます（11・13・14・17）。図と一緒に足す台詞は [figure-lines.tsv](story/figure-lines.tsv) に、単元、場面（`feature` か `more`）、話者、台詞、図の名前の順に書きます。図の中の数は、拡張の実際の計算か保存した記録に合わせ、説明用の長さにはそう書きます。英語版では文字が長くなるので、`docs/en/work/figures/` の図で、はみ出しや重なりを目で確かめます。
+
 ## 操作の案内と結果の図
 
 操作や編集を頼むときは、台詞だけで終わらせません。「使い方」の場面で、次の二つを1組にします。

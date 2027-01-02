@@ -50,6 +50,26 @@
           "id": "u13-feature-0",
           "actor": "pura",
           "text": "On the GPU, one unit of work in WGSL is in charge of one pixel. Here it starts them in groups of 8×8."
+        },
+        {
+          "id": "u13-feature-figure-0",
+          "actor": "moko",
+          "text": "A GPU has lots of helpers to calculate. Looks like nobody needs me. Yay!"
+        },
+        {
+          "id": "u13-feature-figure-1",
+          "actor": "pura",
+          "text": "The CPU prepares the steps and the data, and asks the GPU to calculate."
+        },
+        {
+          "id": "u13-feature-figure-2",
+          "actor": "pura",
+          "text": "Each helper has a number. The group number × 8 + the number in the group is the place of its pixel."
+        },
+        {
+          "id": "u13-feature-figure-3",
+          "actor": "moko",
+          "text": "There's only one set of steps. The numbers differ, so each one calculates a different pixel. One sheet of steps for everybody. Easy!"
         }
       ]
     },
@@ -113,6 +133,16 @@
           "id": "u13-more-0",
           "actor": "pura",
           "text": "With 257, there are 33 groups in each direction, which makes 1089 in all, and... never mind. If x or y is 257 or more, the unit returns before it writes. Colors at the edge of the set also differ because of decimal precision, so the number of different pixels alone does not prove that something went out of range."
+        },
+        {
+          "id": "u13-more-figure-0",
+          "actor": "moko",
+          "text": "Counting both sides, 3,647 helpers end without writing anything? I want that job, too."
+        },
+        {
+          "id": "u13-more-figure-1",
+          "actor": "pura",
+          "text": "Numbers on the GPU have fewer digits than in JavaScript. Just to be safe, please remember that this can change the color of a pixel near the border."
         },
         {
           "id": "u13-more-1",

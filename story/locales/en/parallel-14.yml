@@ -23,6 +23,9 @@ lines:
   u14-motivation-0:
     ja: "GPUの計算が短ければ、画面に届くのも早いよね？ GPUって最強でしょ？"
     en: "If the GPU's calculation is short, it reaches the screen sooner, right? The GPU always wins, doesn't it?"
+    figure:
+      alt: {ja: "CPUからGPUへ送り、計算し、画面へ戻す。GPUの計算は短くても、送る時間と戻す時間はまだわからない。", en: "From the CPU to the GPU, then the work, then back to the screen. The GPU's work is short, but you don't know yet how long sending and bringing back take."}
+      caption: {ja: "計算が短ければ、画面にも早く届く？", en: "Short work, so a quick picture?"}
   u14-motivation-1:
     ja: "いつも最強とは限らないんですよ。モコなら、小さい画像にもGPUを使いますか？"
     en: "It does not always win. Moko, would you use the GPU for small pictures, too?"
@@ -65,9 +68,42 @@ lines:
   u14-more-0:
     ja: "3区間のほかに初期化もあります。内部の演算時間だけと解釈せず、同じ解像度で総時間と差分画素数をくらべましょう。WebGPUの読戻しは専用のバッファを通り……おっと、また今度。"
     en: "Besides the 3 times, there is also the setup. Please do not take them as pure calculation time. Compare the total time and the number of different pixels at the same resolution. In WebGPU, the results are read back through a special buffer, and... oh, another time."
+    figure:
+      alt: {ja: "CPUでWebGPUを再現した記録。全部で54.7ミリ秒のうち、初期化34.3、送る0.4、計算と完了待ち17.8、読戻し1.3、その他0.9。JSは9.5ミリ秒。", en: "A record with WebGPU imitated on a CPU. Of 54.7 milliseconds in total, setup is 34.3, sending 0.4, work and waiting 17.8, readback 1.3 and other 0.9. JS takes 9.5 milliseconds."}
+      caption: {ja: "計算のほかにも、時間がかかる", en: "It's not only the calculation"}
   u14-more-1:
     ja: "また今度ね！ どっちかのサイズで iterations だけを倍にしても、順位は同じかな。そっちが気になる。"
     en: "Another time, please! If I double only iterations at one of the sizes, is the order still the same? That's what I want to know."
+  u14-feature-figure-0:
+    ja: "gpu で始まる四つの時間が、どこを測っているか見てみましょう。"
+    en: "Let us see what the four times that start with gpu measure."
+    figure:
+      alt: {ja: "gpuInitはGPUを探して手順を準備する時間。gpuUploadは設定の48バイトを送る時間。gpuComputeは計算を頼んで終わるまで待つ時間。gpuReadbackは結果を取り出す時間。gpu msにはそのほかに確認や後片付けが入る。", en: "gpuInit is the time to find the GPU and prepare the steps. gpuUpload is the time to send 48 bytes of settings. gpuCompute is the time to ask for the work and wait until it's done. gpuReadback is the time to take the result out. gpu ms also includes checks and cleanup."}
+      caption: {ja: "四つの時間は、どこを測っている？", en: "What do the four times measure?"}
+  u14-feature-figure-1:
+    ja: "計算した画素はGPUのメモリーにあるから、取り出す時間もいるんだ。焼けても、オーブンから出さないと食べられないもんね。"
+    en: "The calculated pixels are in the GPU's memory, so taking them out needs time, too. Even when it's baked, you can't eat it until it's out of the oven."
+    figure:
+      alt: {ja: "ブラウザ側の設定をGPU側のメモリーに送る。計算した画素はGPU側にでき、読戻し用の置き場に写してから、ブラウザ側に取り出す。JavaScriptから直接は読めない。", en: "The settings go from the browser's memory to the GPU's memory. The calculated pixels are on the GPU's side. They are copied to a place for readback and then taken out to the browser. JavaScript can't read them directly."}
+      caption: {ja: "結果は、GPUのメモリーにある", en: "The result is in the GPU's memory"}
+  u14-feature-figure-2:
+    ja: "頼んだ直後は、まだ計算が終わっていません。終わるのを待つ時間も gpuCompute に入りますよ。"
+    en: "Right after asking, the calculation is not done yet. The time you wait for it is also part of gpuCompute."
+    figure:
+      alt: {ja: "CPUが計算を頼み、GPUが計算する。CPUは終わるのを待ってから読戻しに進む。gpuComputeは、頼んでから終わるまでの時間。", en: "The CPU asks for the work, and the GPU calculates. The CPU waits until it's done and then goes on to the readback. gpuCompute is the time from asking until done."}
+      caption: {ja: "頼んだだけでは、まだ終わっていない", en: "Asking doesn't mean it's done"}
+  u14-more-figure-0:
+    ja: "絵を大きくすると、増える仕事と、あんまり変わらない仕事があるんだね。"
+    en: "With a bigger picture, some work grows, and some stays about the same."
+    figure:
+      alt: {ja: "128から512にすると画素は16倍。準備の時間はほぼ同じで、送る設定は同じ48バイト。画素の計算は16倍の画素になり、読戻すデータは65,536バイトから1,048,576バイトに増える。", en: "From 128 to 512, there are 16 times the pixels. The setup takes about the same time, and the settings are the same 48 bytes. The GPU calculates 16 times the pixels, and the data to read back grows from 65,536 to 1,048,576 bytes."}
+      caption: {ja: "128から512へ。増えるもの、変わらないもの", en: "From 128 to 512: what grows, what doesn't"}
+  u14-more-figure-1:
+    ja: "同じ表を何度も計算するなら、結果をGPUに置いたまま次に使う方法もあります。読戻しは最後の1回で済むんですよ。"
+    en: "To calculate the same table many times, you can also keep the result on the GPU and use it next. Then one readback at the end is enough."
+    figure:
+      alt: {ja: "計算を3回くり返す例。毎回読戻して送り直すより、結果をGPUに置いたまま次の入力にすると、読戻しが最後の1回ですむ。2枚の表を、読む側と書く側で交代に使う。", en: "An example that repeats a calculation 3 times. Instead of reading back and sending again every time, the result stays on the GPU as the next input, so one readback at the end is enough. The 2 tables take turns being read and written."}
+      caption: {ja: "くり返すなら、GPUに置いたまま", en: "To repeat, keep it on the GPU"}
 figures:
   figures/14.svg:
     - ja: "gpuCompute（完了待ちも）"
@@ -84,3 +120,148 @@ figures:
       en: "calculate"
     - ja: "長さは説明用。どちらが速いかは測って確かめる"
       en: "Lengths are only for explaining. Measure to see which is faster"
+  figures/14-answer.svg:
+    - ja: "計算のほかにも、時間がかかる"
+      en: "It's not only the calculation"
+    - ja: "WebGPU：全部で 54.7 ms"
+      en: "WebGPU: 54.7 ms in total"
+    - ja: "初期化 34.3"
+      en: "setup 34.3"
+    - ja: "計算 17.8"
+      en: "work 17.8"
+    - ja: "初期化"
+      en: "setup"
+    - ja: "送る 0.4"
+      en: "send 0.4"
+    - ja: "計算と完了待ち"
+      en: "work and waiting"
+    - ja: "読戻し 1.3"
+      en: "readback 1.3"
+    - ja: "その他 0.9"
+      en: "other 0.9"
+    - ja: "JS：9.5 ms"
+      en: "JS: 9.5 ms"
+    - ja: "GPUの計算だけを見ても、総時間はわからない"
+      en: "The GPU's work alone doesn't tell the total time"
+    - ja: "240×180画素、CPUでWebGPUを再現した記録（2回目）"
+      en: "240×180 pixels, WebGPU imitated on a CPU (run 2)"
+    - ja: "本物のGPUの速さではない。自分の端末で測ろう"
+      en: "Not the speed of a real GPU. Measure on your device"
+  figures/14-gpu-keep.svg:
+    - ja: "くり返すなら、GPUに置いたまま"
+      en: "To repeat, keep it on the GPU"
+    - ja: "毎回、読戻して送り直す"
+      en: "Read back and send again every time"
+    - ja: "送"
+      en: "send"
+    - ja: "計算"
+      en: "work"
+    - ja: "読戻"
+      en: "read"
+    - ja: "GPUに置いたまま、次の入力にする"
+      en: "Keep it on the GPU as the next input"
+    - ja: "減った時間"
+      en: "time saved"
+    - ja: "表 A"
+      en: "Table A"
+    - ja: "表 B"
+      en: "Table B"
+    - ja: "2枚の表を、読む側と書く側で交代に使う"
+      en: "The 2 tables take turns: one is read, one is written"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"
+  figures/14-gpu-memory.svg:
+    - ja: "結果は、GPUのメモリーにある"
+      en: "The result is in the GPU's memory"
+    - ja: "ブラウザ側のメモリー"
+      en: "Browser's memory"
+    - ja: "GPU側のメモリー"
+      en: "GPU's memory"
+    - ja: "設定 48バイト"
+      en: "settings, 48 bytes"
+    - ja: "設定"
+      en: "settings"
+    - ja: "計算した画素"
+      en: "calculated pixels"
+    - ja: "読戻し用の置き場"
+      en: "place for readback"
+    - ja: "使える画素"
+      en: "pixels you can use"
+    - ja: "JavaScriptから、計算した画素を直接は読めない"
+      en: "JavaScript can't read the calculated pixels directly"
+    - ja: "読める置き場に写してから、取り出す"
+      en: "Copy them to a readable place, then take them out"
+  figures/14-gpu-scale.svg:
+    - ja: "128から512へ。増えるもの、変わらないもの"
+      en: "From 128 to 512: what grows, what doesn't"
+    - ja: "画素は 4 × 4 ＝ 16倍"
+      en: "4 × 4 = 16 times the pixels"
+    - ja: "準備（gpuInit）"
+      en: "Setup (gpuInit)"
+    - ja: "ほぼ同じ"
+      en: "about the same"
+    - ja: "設定を送る"
+      en: "Sending the settings"
+    - ja: "同じ 48バイト"
+      en: "the same 48 bytes"
+    - ja: "画素の計算"
+      en: "Calculating the pixels"
+    - ja: "16倍の画素"
+      en: "16 times the pixels"
+    - ja: "読戻すデータ"
+      en: "Data to read back"
+    - ja: "65,536 → 1,048,576バイト"
+      en: "65,536 → 1,048,576 bytes"
+    - ja: "大きい絵では、準備の割合が小さくなる"
+      en: "In a big picture, setup is a smaller part"
+    - ja: "時間が16倍になるとは限らない。測って確かめよう"
+      en: "The time may not be 16 times as long. Measure it"
+  figures/14-gpu-submit.svg:
+    - ja: "頼んだだけでは、まだ終わっていない"
+      en: "Asking doesn't mean it's done"
+    - ja: "頼む"
+      en: "Ask"
+    - ja: "終わるのを待つ"
+      en: "wait until it's done"
+    - ja: "読戻しへ"
+      en: "readback"
+    - ja: "計算"
+      en: "work"
+    - ja: "gpuCompute：頼んでから終わるまで"
+      en: "gpuCompute: from asking until done"
+    - ja: "頼んだ直後に時計を止めると、計算の時間を測れない"
+      en: "Stop the clock right after asking, and you miss the work"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"
+  figures/14-gpu-times.svg:
+    - ja: "四つの時間は、どこを測っている？"
+      en: "What do the four times measure?"
+    - ja: "GPUを探し、手順を準備する"
+      en: "Find the GPU and prepare the steps"
+    - ja: "設定の48バイトを送る"
+      en: "Send the 48 bytes of settings"
+    - ja: "計算を頼み、全部終わるまで待つ"
+      en: "Ask for the work and wait until it's done"
+    - ja: "結果をブラウザ側へ取り出す"
+      en: "Take the result out to the browser"
+    - ja: "gpu ms ＝ 四つの時間 ＋ 確認や後片付け"
+      en: "gpu ms = the four times + checks and cleanup"
+    - ja: "画面に絵を描く時間は、入っていない"
+      en: "Drawing the picture on the screen isn't included"
+  figures/14-question.svg:
+    - ja: "計算が短ければ、画面にも早く届く？"
+      en: "Short work, so a quick picture?"
+    - ja: "計算は短い"
+      en: "short work"
+    - ja: "画面"
+      en: "Screen"
+    - ja: "送る"
+      en: "send"
+    - ja: "戻す"
+      en: "bring back"
+    - ja: "？"
+      en: "?"
+    - ja: "計算の前と後にも、することがある"
+      en: "There's more to do before and after the work"
+    - ja: "全部を足すと、どのくらいかかる？"
+      en: "How long does it take in total?"

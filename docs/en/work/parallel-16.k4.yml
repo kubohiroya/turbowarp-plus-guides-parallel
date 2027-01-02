@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: Where are the numbers in a photo?
+          alt: Take out the upper left point of a photo of a mountain. Can you write its sky blue in numbers?
     - Pura.say:
         anchor: u16-motivation-1
         text: Yes, even a lunch box. So, if you make the width half, what fraction of the numbers is left?
@@ -242,6 +246,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: Half the width, a quarter of the numbers
+          alt: A photo 200 wide and 150 high is 120,000 numbers. With a width of 100, the height becomes 75, and it's 30,000 numbers.
     - Moko.say:
         anchor: u16-more-1
         text: My guess was wrong! What will the photo look like with a width of 20? This time I'll predict the length first, too.
@@ -281,6 +289,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/16-question.svg
+  answer:
+    kind: image
+    file: figures/16-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-16-1.svg

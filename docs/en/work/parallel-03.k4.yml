@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: What if it returns after every row?
+          alt: After each row, it returns to the screen and redraws the clock. Will the clock be smooth? Will everything end sooner?
     - Pura.say:
         anchor: u03-motivation-1
         text: That is worth checking. If the clock moves at short gaps, can we say the calculation is faster, too?
@@ -223,6 +227,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: A slightly shorter gap, a longer total
+          alt: A record with 120×80 pixels. The total time is 8.1 milliseconds for 80 rows at a time and 339.8 for 1 row at a time. The longest gap is 8.1 milliseconds for 80 rows and 7.1 for 1 row.
     - Moko.say:
         anchor: u03-more-1
         text: Yeah, that'd take a while. I'll set SIZE to 128 in both, and compare it with another record on the lab sheet.
@@ -262,6 +270,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/03-question.svg
+  answer:
+    kind: image
+    file: figures/03-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-03-1.svg

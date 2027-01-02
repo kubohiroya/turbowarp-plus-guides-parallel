@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: What if the first to finish could help?
+          alt: Worker 1 finished early and has nothing to do. Worker 2 still has work left. Could it hand some over?
     - Pura.say:
         anchor: u08-motivation-1
         text: That is a good plan. So, are smaller pieces always better?
@@ -223,6 +227,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: How you split 800 rows sets the jobs
+          alt: 800 rows make 800 jobs at 1 row each, 160 at 5 rows, 80 at 10 rows, 16 at 50 rows and 8 at 100 rows. Smaller jobs are more even, but mean more handovers.
     - Moko.say:
         anchor: u08-more-1
         text: It's like tiny bites that keep your chopsticks too busy. I'll try the fastest size and its neighbors again, and see if the order stays the same.
@@ -262,6 +270,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/08-question.svg
+  answer:
+    kind: image
+    file: figures/08-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-08-1.svg

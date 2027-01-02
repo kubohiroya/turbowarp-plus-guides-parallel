@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "同じ作戦でいい？",
+            "alt": "教室で動かす作品は、動かしながら見たい。提出用の一枚絵は、早く仕上げたい。main、static、dynamicのどれを選ぶか、という疑問。"
+          }
         }
       },
       {
@@ -331,7 +336,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "発表は、証拠と条件をそろえて",
+            "alt": "目的を決め、正しさ、応答性、速さの3つの証拠から、選ぶ方式を結論にする。別の端末や別のサイズなど、未検証の条件も書き添える。"
+          }
         }
       },
       {
@@ -388,6 +398,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "15-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "15-answer.svg"
     }
   },
   "actors": {

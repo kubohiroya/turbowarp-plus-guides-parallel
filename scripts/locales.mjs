@@ -71,7 +71,7 @@ async function unitPages(locale,docs,course,terms){
   };
   html=html.replace(/>([^<]+)</g,(_,value)=>'>'+phrase(value)+'<').replace(/ alt="([^"]*)"/g,(_,alt)=>` alt="${esc(words.text(plain(alt)))}"`);
   // 台本と説明図は、会話付き作品のために作ったものを使う。
-  html=html.replaceAll(`href="${n}.k4.yml"`,`href="../work/${id}.k4.yml"`).replace(/(href|src)="(schedule|\d\d)\.svg"/g,'$1="../work/figures/$2.svg"')
+  html=html.replaceAll(`href="${n}.k4.yml"`,`href="../work/${id}.k4.yml"`).replace(/(href|src)="(schedule|\d\d(?:-[a-z-]+)?)\.svg"/g,'$1="../work/figures/$2.svg"')
    .replace('<html lang="ja">',`<html lang="${locale}">`).replace('editor.html?lang=ja','editor.html?lang='+locale).replaceAll('turbowarp-plus-guides-parallel%2Ftalk-lessons',`turbowarp-plus-guides-parallel%2F${locale}%2Ftalk-lessons`)
    .replace('</nav></header>',`<a href="../../talk-lessons/${n}.html" hreflang="ja" lang="ja">日本語</a></nav></header>`);
   // 日本語では詰めて並べるリンクも、英語では語の間を空ける。

@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: 81 rows, 4 workers. Who takes the rest?
+          alt: Giving 20 of the 81 rows to each of 4 workers leaves 1 row. Who takes it?
     - Pura.say:
         anchor: u06-motivation-1
         text: It would be a problem if they fought. So who should be in charge of the very last row?
@@ -223,6 +227,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: Make the last border 81
+          alt: With borders at 0, 20, 40, 60 and 81, the shares are 20, 20, 20 and 21 rows, which is everything. With just 20 rows 4 times, row 80 is missing.
     - Moko.say:
         anchor: u06-more-1
         text: Phew, I nearly forgot a row. I'll set SIZE to 83 in both, and predict each edge as 83 × number ÷ 4, rounded down.
@@ -262,6 +270,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/06-question.svg
+  answer:
+    kind: image
+    file: figures/06-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-06-1.svg

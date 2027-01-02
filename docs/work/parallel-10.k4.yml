@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "4番が、先に届いた",
+            "alt": "4番21行、2番20行、3番20行、1番20行の順に届いた。この順番で足して合計が出せるか、という疑問。"
+          }
         }
       },
       {
@@ -369,7 +374,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "合計が81でも、正しいとは限らない",
+            "alt": "4、2、3、1番を足すと81行。1番の代わりに2番を2回足しても81行になる。合計だけでなく、番号が一度ずつ現れたかも確かめる。"
+          }
         }
       },
       {
@@ -426,6 +436,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "figures/10-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "figures/10-answer.svg"
     },
     "guideResult1": {
       "kind": "image",

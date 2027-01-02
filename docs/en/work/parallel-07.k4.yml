@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: Same rows, different end times
+          alt: All 4 workers have 80 rows. Workers 2 and 3 finish late, and 1 and 4 finish early.
     - Pura.say:
         anchor: u07-motivation-1
         text: Nobody is cheating. So who worked until the end?
@@ -223,6 +227,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: The end time alone isn't enough
+          alt: Time bars of 4 workers. 1 and 4 calculate for the same length, but 4 starts later, so it also ends later. Compare the calculation bars, not the end times.
     - Moko.say:
         anchor: u07-more-1
         text: With iterations at 64 in both, is it still uneven? I'll find out!
@@ -262,6 +270,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/07-question.svg
+  answer:
+    kind: image
+    file: figures/07-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-07-1.svg

@@ -29,6 +29,9 @@ lines:
   u02-motivation-0:
     ja: "時計って勝手に進むはずなのに、表示が飛んだよ。居眠りしてたのかな。"
     en: "A clock should just go on by itself, but the display jumped. Did it doze off?"
+    figure:
+      alt: {ja: "本当の時間は少しずつ進むのに、画面の時計は1.0のまま止まり、次に急に1.8になる。", en: "Real time goes on little by little, but the clock on the screen stays at 1.0 and then suddenly shows 1.8."}
+      caption: {ja: "時計の数字が、急に飛んだ", en: "The clock suddenly jumped"}
   u02-motivation-1:
     ja: "居眠りではなさそうですよ。時計の針が飛んだ理由は、何だと思いますか？"
     en: "I do not think it was asleep. Why do you think the clock hand jumped?"
@@ -62,6 +65,9 @@ lines:
   u02-more-0:
     ja: "次の表示までに何秒も進んで見える場合があるのは、そのためです。1秒に60回描く画面なら1回の持ち時間は約17ミリ秒で……おっと。総時間 ms と最大間隔 frame は別の量ですよ。"
     en: "That is why the clock can seem to jump several seconds at the next picture. A screen that draws 60 times a second has only about 17 milliseconds each time, and... oh, excuse me. The total time ms and the longest gap frame are different things."
+    figure:
+      alt: {ja: "画面の描画が並ぶ途中に、長い計算が入る。計算の始まりから終わりまでが総時間ms。描画と描画の間が最も長く空いた所が最大間隔frame。", en: "Drawing on the screen is interrupted by a long calculation. From its start to its end is the total time, ms. The longest space between two drawings is the longest gap, frame."}
+      caption: {ja: "ms と frame は、別の長さ", en: "ms and frame are different lengths"}
   u02-more-1:
     ja: "別々に見るんだね。両方の iterations を1024から256に変えて、もう一回くらべてみる。"
     en: "So I look at them separately. I'll change iterations from 1024 to 256 in both and compare again."
@@ -85,3 +91,31 @@ figures:
       en: "While it calculates, it can't draw again"
     - ja: "時間 →　（長さは説明用）"
       en: "time → (lengths only for explaining)"
+  figures/02-answer.svg:
+    - ja: "ms と frame は、別の長さ"
+      en: "ms and frame are different lengths"
+    - ja: "画面"
+      en: "Screen"
+    - ja: "計算"
+      en: "work"
+    - ja: "全画素を計算"
+      en: "Calculate every pixel"
+    - ja: "総時間 ms"
+      en: "total time ms"
+    - ja: "最大間隔 frame"
+      en: "longest gap frame"
+    - ja: "描画"
+      en: "draw"
+    - ja: "msは計算の長さ。frameは、描画が空いた中で最も長い所"
+      en: "ms: how long it calculates. frame: the longest gap in drawing"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"
+  figures/02-question.svg:
+    - ja: "時計の数字が、急に飛んだ"
+      en: "The clock suddenly jumped"
+    - ja: "本当の時間"
+      en: "Real time"
+    - ja: "画面の時計"
+      en: "Screen clock"
+    - ja: "1.0のまま止まり、次は1.8。この間に何があった？"
+      en: "It stays at 1.0, then shows 1.8. What happened?"

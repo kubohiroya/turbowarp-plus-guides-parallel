@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "2つの計算を、どうつなぐ？",
+            "alt": "明るくする計算の結果の写真を、ぼかす計算へどう渡すか。その間、時計の針は止まるか、という疑問。"
+          }
         }
       },
       {
@@ -331,7 +336,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "計算をつないでも、針は動き続ける",
+            "alt": "明るくする計算とぼかす計算をWorkerで続けて行う間も、時計の針は動く。渡しきった写真は手元では使えず、写した写真は手元でも使える。"
+          }
         }
       },
       {
@@ -388,6 +398,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "18-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "18-answer.svg"
     }
   },
   "actors": {

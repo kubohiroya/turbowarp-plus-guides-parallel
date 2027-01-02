@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: The same work in another language
+          alt: The same steps are written in JavaScript and in Wasm. Are the answers the same? Is the speed the same?
     - Pura.say:
         anchor: u11-motivation-1
         text: That is a nice example. As for the speed, let us measure it. Why do you think the first and the second run differ?
@@ -120,6 +124,46 @@ scenes:
           asset: schedule
           caption: The first and the second run include different times
           alt: AssemblyScript is converted to Wasm before running. The measured time of the first run includes start and load, send, calculate and return. If you keep using the Worker, the second run needs no start and load, but if you make a new one, it needs them every time.
+    - Pura.say:
+        anchor: u11-feature-figure-0
+        text: JavaScript arrives as text, and the browser converts it inside. With Wasm, instructions that were already converted arrive. This difference is fascinating, and... yes, please look at the figure.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailWasmPath
+          caption: Who converts it, and when?
+          alt: JavaScript arrives as program text, and the browser reads and converts it before running it. Wasm is converted first by the maker. The browser checks the instructions that arrive, turns them into machine code and runs them.
+    - Moko.say:
+        anchor: u11-feature-figure-1
+        text: With Wasm, you also decide first whether a number has decimals or is whole. Like saying large or regular when you order?
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: detailWasmTypes
+          caption: Decide the kind of number first
+          alt: JavaScript checks the kind of value while running. Wasm decides first whether a number is f64, with decimals, or i32, a whole number. In this course both calculate with 64-bit numbers, so the answers are the same.
+    - Pura.say:
+        anchor: u11-feature-figure-2
+        text: Wasm writes the pixels to its own memory. Then they are copied and given to the main thread. The time for copying is wasmCopy.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailWasmMemory
+          caption: Wasm writes to its own memory
+          alt: In the Worker, Wasm writes the pixels to its own memory from 65536 on. They are copied to data that can be given to the main thread. The time for copying is wasmCopy.
+    - Moko.say:
+        anchor: u11-feature-figure-3
+        text: When 4 workers share the work, all 4 have to set up Wasm. Like getting an apron out for everybody.
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: detailWasmWorkers
+          caption: Each of the 4 sets up its own Wasm
+          alt: 4 Workers each do the setup of Wasm, the calculation and the copying. The setup times overlap. The wasmInit you see is the sum for all 4, so you can't simply subtract it from the total time.
     - goto: practice
   practice:
     - stage: board
@@ -223,6 +267,20 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: Set the first aside. Use the middle of 3
+          alt: Write the first run separately. Of the 3 times from run 2 to run 4, use the middle one as the median. First check that the pixels are the same.
+    - Pura.say:
+        anchor: u11-more-figure-0
+        text: "When you compare, please change only one of these: the language, the place, or the way you split."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailWasmCompare
+          caption: Change only one thing at a time
+          alt: A table with main, static and dynamic in JS, and wasm-main, wasm-static and wasm-dynamic in Wasm. Comparing down shows the difference of the language, and comparing across shows the difference of the place and the split.
     - Moko.say:
         anchor: u11-more-1
         text: I'll change dynamic to static and wasm-dynamic to wasm-static, and compare again. For the main thread alone, I can try main and wasm-main.
@@ -262,6 +320,27 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/11-question.svg
+  answer:
+    kind: image
+    file: figures/11-answer.svg
+  detailWasmPath:
+    kind: image
+    file: figures/11-wasm-path.svg
+  detailWasmTypes:
+    kind: image
+    file: figures/11-wasm-types.svg
+  detailWasmMemory:
+    kind: image
+    file: figures/11-wasm-memory.svg
+  detailWasmWorkers:
+    kind: image
+    file: figures/11-wasm-workers.svg
+  detailWasmCompare:
+    kind: image
+    file: figures/11-wasm-compare.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-11-1.svg

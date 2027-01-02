@@ -29,6 +29,9 @@ lines:
   u08-motivation-0:
     ja: "早く終わった人が、ほかの人の分ももらえたら？ みんな早く帰れるじゃん。"
     en: "What if whoever finishes early takes some of the others' work? Then everybody goes home sooner."
+    figure:
+      alt: {ja: "Worker 1は早く終わって、することがない。Worker 2はまだ計算が残っている。残りを渡せるか、という疑問。", en: "Worker 1 finished early and has nothing to do. Worker 2 still has work left. Could it hand some over?"}
+      caption: {ja: "早く終わった人が、手伝えたら？", en: "What if the first to finish could help?"}
   u08-motivation-1:
     ja: "よい作戦です。では、分ける大きさは、小さいほどよいのでしょうか？"
     en: "That is a good plan. So, are smaller pieces always better?"
@@ -62,6 +65,9 @@ lines:
   u08-more-0:
     ja: "1行ずつだと800件、100行ずつだと8件です。細かくすると偏りは減らしやすいのですが、受け渡しが増えます。ちょうどよい所を探すのが実に楽しくて……あ、つい熱が入りました。"
     en: "With 1 row at a time it is 800 jobs, and with 100 rows it is 8. Small pieces make the load more even, but they mean more handovers. Searching for the best size is such fun that... oh, I got carried away."
+    figure:
+      alt: {ja: "800行を1行ずつなら800件、5行ずつなら160件、10行ずつなら80件、50行ずつなら16件、100行ずつなら8件。細かいほど偏りにくいが、受け渡しは増える。", en: "800 rows make 800 jobs at 1 row each, 160 at 5 rows, 80 at 10 rows, 16 at 50 rows and 8 at 100 rows. Smaller jobs are more even, but mean more handovers."}
+      caption: {ja: "800行の分け方で、件数が変わる", en: "How you split 800 rows sets the jobs"}
   u08-more-1:
     ja: "一口が小さすぎると、おはしが忙しいのと同じだ。最も短かった幅とその隣をもう一回試して、順番が変わらないか見るね。"
     en: "It's like tiny bites that keep your chopsticks too busy. I'll try the fastest size and its neighbors again, and see if the order stays the same."
@@ -73,5 +79,49 @@ figures:
       en: "waiting"
     - ja: "空いた人が、次の帯を受け取る"
       en: "A free worker takes the next strip"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"
+  figures/08-answer.svg:
+    - ja: "800行の分け方で、件数が変わる"
+      en: "How you split 800 rows sets the jobs"
+    - ja: "1件の行数"
+      en: "Rows per job"
+    - ja: "受け渡しの件数"
+      en: "Number of jobs handed over"
+    - ja: "1行"
+      en: "1 row"
+    - ja: "800件"
+      en: "800 jobs"
+    - ja: "5行"
+      en: "5 rows"
+    - ja: "160件"
+      en: "160 jobs"
+    - ja: "10行"
+      en: "10 rows"
+    - ja: "80件"
+      en: "80 jobs"
+    - ja: "50行"
+      en: "50 rows"
+    - ja: "16件"
+      en: "16 jobs"
+    - ja: "100行"
+      en: "100 rows"
+    - ja: "8件"
+      en: "8 jobs"
+    - ja: "偏りにくい"
+      en: "more even"
+    - ja: "細かいほど偏りにくいが、受け渡しは増える"
+      en: "Smaller is more even, but means more handovers"
+    - ja: "いちばん速い幅は、測って探す"
+      en: "Measure to find the fastest size"
+  figures/08-question.svg:
+    - ja: "早く終わった人が、手伝えたら？"
+      en: "What if the first to finish could help?"
+    - ja: "することがない"
+      en: "nothing to do"
+    - ja: "渡す？"
+      en: "Hand over?"
+    - ja: "まだ始めていない分を、受け取れないかな"
+      en: "Could it take the part that hasn't started yet?"
     - ja: "時間 →　（長さは説明用）"
       en: "time → (lengths only for explaining)"

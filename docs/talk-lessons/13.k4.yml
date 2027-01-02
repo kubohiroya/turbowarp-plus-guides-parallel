@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "257列を8列ずつ。1列あまる",
+            "alt": "257列を8列ずつの組に分けると、32組で1列あまる。その1列をどう計算するか、という疑問。"
+          }
         }
       },
       {
@@ -193,6 +198,66 @@
             "asset": "schedule",
             "caption": "8列ずつ起動し、はみ出した分は書かない",
             "alt": "幅20の画像を8列ずつ処理すると3組、24列分が起動する。右端の4列は画像の外なので、書き込まずに終わる。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u13-feature-figure-0",
+          "text": "GPUって、計算する係がたくさんいるんだね。ぼくの出番、なさそう。やった！",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuMany",
+            "caption": "少人数で順番に、大人数で一度に",
+            "alt": "CPUは少ない人数で、1人がたくさんの画素を次々に受け持つ。GPUはたくさんの係がいて、1つの係が画素を1つ受け持つ。同じ計算を大量にするのが得意。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u13-feature-figure-1",
+          "text": "CPUが手順とデータを用意して、GPUに計算を頼みます。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuRoles",
+            "caption": "CPUが用意して、GPUに頼む",
+            "alt": "CPUは、WGSLの手順を書き、画像の大きさなどを送り、何組起動するかをGPUに頼む。GPUは全部の係が同じ手順を実行し、CPUが結果を受け取る。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u13-feature-figure-2",
+          "text": "係には番号が付いています。組の番号×8＋組の中の番号が、受け持つ画素の場所になりますよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuNumber",
+            "caption": "番号から、担当する画素がわかる",
+            "alt": "画像を8×8画素の組に分ける。組の番号が横20、縦2で、組の中の番号が横6、縦6なら、横は20×8＋6で166、縦は2×8＋6で22の画素を受け持つ。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u13-feature-figure-3",
+          "text": "手順は一つだけ。番号が違うから、違う画素を計算できるんだね。手順書、一枚で済むの楽ちん！",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuSteps",
+            "caption": "どの係も、同じ手順を実行する",
+            "alt": "係は、自分の番号を見て、画像の外なら終わる。中なら、計算をくり返して色を決め、自分の場所だけに書く。画素166, 22なら5820番に書く。"
           }
         }
       },
@@ -331,7 +396,42 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "33組目は、1列だけ書く",
+            "alt": "SIZEが257なら33組。33組目は256列目だけを書き、257から263列目は書かない。SIZEが256なら32組でちょうど割り切れる。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u13-more-figure-0",
+          "text": "縦と横を合わせると、書かずに終わる係が3,647もいるの？ それ、ぼくもやりたい。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuOverflow",
+            "caption": "縦と横で、どのくらいはみ出す？",
+            "alt": "33組×8で、縦横264の69,696の係が起動する。画像は257×257なので66,049の係が画素を書き、はみ出した3,647の係は書かずに終わる。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u13-more-figure-1",
+          "text": "GPUで使う小数は、JavaScriptより桁が少ないんです。念のため、境目の近くの画素は、そのせいで色が変わることがありますよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuPrecision",
+            "caption": "小数の細かさが違うと、色が変わることも",
+            "alt": "3分の1は、64ビットの小数では0.3333333333333333、32ビットの小数では0.33333334。境目の近くの点では、わずかな違いで回数が変わり、色が違うことがある。"
+          }
         }
       },
       {
@@ -388,6 +488,38 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "13-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "13-answer.svg"
+    },
+    "detailGpuMany": {
+      "kind": "image",
+      "file": "13-gpu-many.svg"
+    },
+    "detailGpuRoles": {
+      "kind": "image",
+      "file": "13-gpu-roles.svg"
+    },
+    "detailGpuNumber": {
+      "kind": "image",
+      "file": "13-gpu-number.svg"
+    },
+    "detailGpuSteps": {
+      "kind": "image",
+      "file": "13-gpu-steps.svg"
+    },
+    "detailGpuOverflow": {
+      "kind": "image",
+      "file": "13-gpu-overflow.svg"
+    },
+    "detailGpuPrecision": {
+      "kind": "image",
+      "file": "13-gpu-precision.svg"
     }
   },
   "actors": {

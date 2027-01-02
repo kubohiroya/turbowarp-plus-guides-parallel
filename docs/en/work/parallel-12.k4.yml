@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: Is it faster by the number of workers?
+          alt: Compared with the time of 1 worker, do 2 take a half, 4 a quarter, and 8 an eighth of the time?
     - Pura.say:
         anchor: u12-motivation-1
         text: I wish it were so. But what happens if half of the work cannot be done in parallel?
@@ -223,6 +227,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: If half can't be split, 2 times is the limit
+          alt: "The ideal speedup when half of the work can't be split: 1 worker 1 time, 2 workers 1.33 times, 4 workers 1.6 times, 8 workers 1.78 times, 16 workers 1.88 times. It never goes over 2 times."
     - Moko.say:
         anchor: u12-more-1
         text: Only 2 times!? No nap for me, then. I'll set the last workers to 8, and work out why passing messages and my device make it different from the ideal.
@@ -262,6 +270,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/12-question.svg
+  answer:
+    kind: image
+    file: figures/12-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-12-1.svg

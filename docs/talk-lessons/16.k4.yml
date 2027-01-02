@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "写真の中の、どこに数がある？",
+            "alt": "山の写真の左上の点を1つ取り出す。その空色を数で書けるか、という疑問。"
+          }
         }
       },
       {
@@ -331,7 +336,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "幅が半分なら、数は4分の1",
+            "alt": "幅200、高さ150の写真は120,000個の数。幅を100にすると高さも75になり、30,000個の数になる。"
+          }
         }
       },
       {
@@ -388,6 +398,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "16-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "16-answer.svg"
     }
   },
   "actors": {

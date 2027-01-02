@@ -50,6 +50,11 @@
           "id": "u17-feature-0",
           "actor": "pura",
           "text": "Write only the calculation for one number in a function. Then use it on all 120,000 numbers, and let Workers share the work."
+        },
+        {
+          "id": "u17-feature-figure-0",
+          "actor": "pura",
+          "text": "You can choose what runs a function made of blocks: JavaScript, Wasm or WebGPU."
         }
       ]
     },

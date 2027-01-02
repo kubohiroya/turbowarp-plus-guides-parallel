@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "計算を、別の人に頼めたら？",
+            "alt": "左は、メインスレッドが画面と計算を両方受け持つ。右は、計算だけをWorkerに頼み、メインスレッドは画面だけを受け持つ。"
+          }
         }
       },
       {
@@ -373,7 +378,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "画面は動く。でも、早く終わるとは限らない",
+            "alt": "mainでは、計算の間は画面が止まる。Worker1個に頼むと、描画は続けられる。一方、起動、送る、返すの時間が加わり、終わりは遅くなることもある。"
+          }
         }
       },
       {
@@ -430,6 +440,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "figures/04-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "figures/04-answer.svg"
     },
     "guideResult1": {
       "kind": "image",

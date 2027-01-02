@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "人数を増やせば、その分だけ速い？",
+            "alt": "1人の時間を基準に、2人なら2分の1、4人なら4分の1、8人なら8分の1の時間になるか、という疑問。"
+          }
         }
       },
       {
@@ -331,7 +336,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "半分が分けられないと、上限は2倍",
+            "alt": "仕事の半分が分けられないときの理想の高速化率。1人は1倍、2人は1.33倍、4人は1.6倍、8人は1.78倍、16人は1.88倍。人数を増やしても2倍は超えない。"
+          }
         }
       },
       {
@@ -388,6 +398,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "12-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "12-answer.svg"
     }
   },
   "actors": {

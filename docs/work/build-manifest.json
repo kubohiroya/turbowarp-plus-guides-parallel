@@ -19,10 +19,10 @@
   "artifacts": [
     {
       "filename": "parallel-01-4.0.sb3",
-      "bytes": 90184,
-      "sha256": "c4fc4a13efc45d2799c4aa5d621e2d7378116c83475aad9836fcbe1d3ca45f5a",
+      "bytes": 92496,
+      "sha256": "f297f32445af8696ca8f1d36855c03ea9688c177bffed612d2a90d0bfa826fc7",
       "source": "story/lessons/parallel-01.k4.yml",
-      "sourceSha256": "e8eb671b11c1cd651b3f306c0c4cbb2ffc3dcb4cc5a125a48d454844522867a6",
+      "sourceSha256": "7efe9d1228fafbccfba9527b29baef56806920486138769d2c3f405f77025347",
       "sections": 4,
       "speeches": 14,
       "targets": [
@@ -37,10 +37,10 @@
     },
     {
       "filename": "parallel-02-4.0.sb3",
-      "bytes": 122227,
-      "sha256": "7a1b83b52bc60cf170bb9f5d0d8629889675271c13b6c4a561a9a3824dba680f",
+      "bytes": 124318,
+      "sha256": "4c9803e27be1e4d824d6d0946dc510a1880d5354f3b310a4fe229cfc8c719506",
       "source": "story/lessons/parallel-02.k4.yml",
-      "sourceSha256": "d558ecacd66cffaf582f19bfd69531efefed6da0b388358521ae1d5139a56817",
+      "sourceSha256": "ac29a78730239991657b0239fc612cbf2d306cd87b1db107986dcbe8cb70db8a",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -54,10 +54,10 @@
     },
     {
       "filename": "parallel-03-4.0.sb3",
-      "bytes": 123003,
-      "sha256": "949d5af3fc7397e2d5f9e23f3e62196e9817ec819182c4bf2af965e97c676b38",
+      "bytes": 124935,
+      "sha256": "2025de7e6457b6fd2d473452797aeb50f90f6c39ce762ee1329e6b887e479ddb",
       "source": "story/lessons/parallel-03.k4.yml",
-      "sourceSha256": "a9b68598db5bafd7bbdd8e62dc82a5d6baba796ec22c7e18727da09c9becf277",
+      "sourceSha256": "80c6525697394d1db2db791827797ff0ccba0499f0ebf856b9027a6beafb7e3d",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -71,10 +71,10 @@
     },
     {
       "filename": "parallel-04-4.0.sb3",
-      "bytes": 122190,
-      "sha256": "41f2005fbd69b36b264df0d99ae50ecd9aba723eb088e0eaff346a7e406232b1",
+      "bytes": 124313,
+      "sha256": "159e51dd42f51f5810c058cb395e5d46db12217cdaa86b6085d33bf59db8f520",
       "source": "story/lessons/parallel-04.k4.yml",
-      "sourceSha256": "fe4861aa137bb6f232e38b1e9e39212a6bce161756f7f6d93da0dd8c03a8a0c3",
+      "sourceSha256": "c8173bf976ec1682b90ea64433bb43c00695c57c410f37c302dd8c2650629fd5",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -88,10 +88,10 @@
     },
     {
       "filename": "parallel-05-4.0.sb3",
-      "bytes": 123335,
-      "sha256": "e68622c7a8a036ea980d6da526794895610c62ab3941815de8a4da6454cd6867",
+      "bytes": 125269,
+      "sha256": "87903495da4fe75b52d83583f63fe7b6056155317dd5c3260238aa2376c8becd",
       "source": "story/lessons/parallel-05.k4.yml",
-      "sourceSha256": "5e07e09afe32c0caee37c4df56a28ba87ee5c5ff28f29c9df28bf462e627e43a",
+      "sourceSha256": "567c605eefda5921f6abeb91e8e1601de6d4a794430bb012fb3d90183309fbe3",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -105,10 +105,10 @@
     },
     {
       "filename": "parallel-06-4.0.sb3",
-      "bytes": 122845,
-      "sha256": "b50116b9cca857c219bf796ce913d5c0dcac81af022a42380a23d0c79ff6aa0a",
+      "bytes": 124658,
+      "sha256": "3122b653d07c651c0a018e59d89b4b39b72f463d84bc26aa166119848518c439",
       "source": "story/lessons/parallel-06.k4.yml",
-      "sourceSha256": "535f92b1fb29d8eea2d4542815081fe30b404b53ab5bc1610a0c664395907111",
+      "sourceSha256": "961ae49d6fbeb8bbbb0085a9c11bc3242150194af9364230f656ce57c2035a3a",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -122,10 +122,10 @@
     },
     {
       "filename": "parallel-07-4.0.sb3",
-      "bytes": 123500,
-      "sha256": "c57ce1e14927500dfd186c441f0cffd3c5ea3fd90130ce1f820fee32b7eec748",
+      "bytes": 125448,
+      "sha256": "5ab0c9077db3b93f8bf5df108a5e91f68ee42944bf08cbb26d010a79bab9e685",
       "source": "story/lessons/parallel-07.k4.yml",
-      "sourceSha256": "18b7a205cb96949c7be38fa4fa0c49b23cd17b21f980accc090ed92e4fca1c43",
+      "sourceSha256": "fa492fb1ab1c58c9bd2a7b239f7cad7e9a768a02d2723b8d4cfa4ef3fa62a36a",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -139,10 +139,10 @@
     },
     {
       "filename": "parallel-08-4.0.sb3",
-      "bytes": 123653,
-      "sha256": "823b597500b4b35b0f217111b6498d050ff9ebfa2ee30e5101acc97c3c53600e",
+      "bytes": 125441,
+      "sha256": "de2460533c3153ca92a5a3a5a1b73a4cfdf1af75e7deae47cd723f6f05ac3a0c",
       "source": "story/lessons/parallel-08.k4.yml",
-      "sourceSha256": "dec93ebc18d5fbed37db3c46dfbb68f11cc9ae93f26ca4cecd1679dfbcbe64f1",
+      "sourceSha256": "41142583e778e4d15687b61c6182c5d70998a22416e92cd4c9419dbb6cbde83d",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -156,10 +156,10 @@
     },
     {
       "filename": "parallel-09-4.0.sb3",
-      "bytes": 124083,
-      "sha256": "715452dde35fcd1f68c4a5633a820ece05fdbff371b2cbd66a0a364a4d9a5fe2",
+      "bytes": 125954,
+      "sha256": "3c831ce1f372b4c976ed17f6998db8c394729a7ef0c06314c7a1672c9ef74734",
       "source": "story/lessons/parallel-09.k4.yml",
-      "sourceSha256": "6d2b3a50a303d4d0a6e693a43c04104bdaf210565b13d5cc58537e7902dcfa8d",
+      "sourceSha256": "79e5939b5f0d12ee362813171c6b39fcc8774ba3556d47bca562c1b65169cf5f",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -173,10 +173,10 @@
     },
     {
       "filename": "parallel-10-4.0.sb3",
-      "bytes": 124136,
-      "sha256": "8c43014374e7345738f52b14ff18c51d34a3de0198cab4efb5d386404e6f3242",
+      "bytes": 126000,
+      "sha256": "91b29ed4c078c992968a87b531e6653c8f35820517323bb4f06ee8e4a4641352",
       "source": "story/lessons/parallel-10.k4.yml",
-      "sourceSha256": "ff86659c7ff628696cc7a1273a6ad882278ee9ea2867eff00905c9533a58acad",
+      "sourceSha256": "623d10f8d5e22c81c0644cc99aaa3f70b5558f520502531b697f1d922700fc22",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -190,12 +190,12 @@
     },
     {
       "filename": "parallel-11-4.0.sb3",
-      "bytes": 123774,
-      "sha256": "2125f9fdd0f079b6f6b758e0a7536374d5b59d7635965d316d5f40ce7c79b3ee",
+      "bytes": 132640,
+      "sha256": "28434c2203050948617642762aad236ce587a0c468b869fe35d52bc906ba3cf8",
       "source": "story/lessons/parallel-11.k4.yml",
-      "sourceSha256": "feffc31bb53b6064cdb51e0f8eab16d2df9c24864561db97434f47e131e836b6",
+      "sourceSha256": "eb652edb4825d11075e90fce5951cf0a3e771dfccf59fad3ad089abc632caccd",
       "sections": 4,
-      "speeches": 11,
+      "speeches": 16,
       "targets": [
         "Stage",
         "実習",
@@ -207,10 +207,10 @@
     },
     {
       "filename": "parallel-12-4.0.sb3",
-      "bytes": 122446,
-      "sha256": "c11e786fcb47e516310330461efd5a9e9c9fe820b4f9b0ddd32a1cd89959ca1d",
+      "bytes": 123985,
+      "sha256": "ab55669349116f51468f5ada1482c0c467fb824b6008781fd7aadc7a2a7c426d",
       "source": "story/lessons/parallel-12.k4.yml",
-      "sourceSha256": "1174b2e1a7699f9ea79ce46d37550817213fece0b59dee649572e2c12e05bca7",
+      "sourceSha256": "11c64cc096540f9421fbdef3588bc16eef46c99dca0839ea618cef8f5fc40db7",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -224,12 +224,12 @@
     },
     {
       "filename": "parallel-13-4.0.sb3",
-      "bytes": 126449,
-      "sha256": "8f713365448b0d093457ac130a14868199467d0536b4c631bcee24d221b331a2",
+      "bytes": 138162,
+      "sha256": "3c45ed37320a39d8d9932a97d95f660e880156b9ef54416d3b1b3910135ffdd0",
       "source": "story/lessons/parallel-13.k4.yml",
-      "sourceSha256": "2ec52e6803cf75abad9c4190bca67993f159ce5144a472ed5bc42c28b2373e9e",
+      "sourceSha256": "6e1b0fd29be8aeb239eff08eca54033db5b18ec4b179ea1713c64aab6f039a82",
       "sections": 4,
-      "speeches": 13,
+      "speeches": 19,
       "targets": [
         "Stage",
         "実習",
@@ -241,12 +241,12 @@
     },
     {
       "filename": "parallel-14-4.0.sb3",
-      "bytes": 126453,
-      "sha256": "7ca5efe5b777a8534d77bf98a66bc0ec13ceeec812d92ad83cace837c60d2eed",
+      "bytes": 135825,
+      "sha256": "d46ca12132c37efabcbd00d68f7db407b39fa0148e19f119350d64ac478f0ea1",
       "source": "story/lessons/parallel-14.k4.yml",
-      "sourceSha256": "71021a7d9270211ae448deb3ed1b80e9fc0ed0de11b317ed5cd17cd6c2caa77a",
+      "sourceSha256": "af7a0529ffcc70a523a9f531acb246066743d29138cf468f2a677757f13be14a",
       "sections": 4,
-      "speeches": 13,
+      "speeches": 18,
       "targets": [
         "Stage",
         "実習",
@@ -258,10 +258,10 @@
     },
     {
       "filename": "parallel-15-4.0.sb3",
-      "bytes": 123243,
-      "sha256": "ecde7cedb530489340a0861e1bfe747c8a987abbbe82ab49b6ecf452979cdd2a",
+      "bytes": 125113,
+      "sha256": "3084a143a5c5e5e106c233c02015c7fe110c8b59d1be138bd9258d2d78241f39",
       "source": "story/lessons/parallel-15.k4.yml",
-      "sourceSha256": "e6aedaf54e087ba53cea261ba5e23ff3f76259412b60cf3773db6f99ddfed1fd",
+      "sourceSha256": "dcf2e630a003365ef552207d2870fe3a62877d18b446b02a515facab95383a82",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -275,10 +275,10 @@
     },
     {
       "filename": "parallel-16-4.0.sb3",
-      "bytes": 93780,
-      "sha256": "aa7c601f2d092c58c3c61021f968c50a41020418993f7323117a586e850a1abc",
+      "bytes": 98569,
+      "sha256": "ad7af1c837565420810aaef53a5a80a6d1f389eb6f6cba066cfd10f2b31731d3",
       "source": "story/lessons/parallel-16.k4.yml",
-      "sourceSha256": "d8a10e0162330ed968be0a48fd2f724c125c5144a67bb09fc94321545abac21e",
+      "sourceSha256": "5e1f17910621be5a9c67ccb010413d8ee7c3b70df58db0542fa062a00e743675",
       "sections": 4,
       "speeches": 13,
       "targets": [
@@ -292,12 +292,12 @@
     },
     {
       "filename": "parallel-17-4.0.sb3",
-      "bytes": 94831,
-      "sha256": "a99e354f3c7a63e08ce9a86719cc5bcaaf5141453d0ccb7d34430960a82e0aef",
+      "bytes": 99804,
+      "sha256": "c28d4232b1d89e1825cd06a734ce2c714681e5e7cc2212c40067b4a8f67bffd6",
       "source": "story/lessons/parallel-17.k4.yml",
-      "sourceSha256": "9cf32b66defd00d823633e40ef2e25e4e646303583628aac78be60996b7ded8b",
+      "sourceSha256": "0ce3ff82ec5c31e682f3249a2e79112f746df9a18a7ddf4203230ec588e35c3e",
       "sections": 4,
-      "speeches": 13,
+      "speeches": 14,
       "targets": [
         "Stage",
         "実習",
@@ -309,10 +309,10 @@
     },
     {
       "filename": "parallel-18-4.0.sb3",
-      "bytes": 96118,
-      "sha256": "e757a96f1a4b7dc33d23c55cda73491ce63386b06a37bdc49e8c069d52c0332c",
+      "bytes": 98399,
+      "sha256": "cc74a6fc0a94ba316184a0603a43e3423d3bdea7acf5632bb05b562d11e27f5a",
       "source": "story/lessons/parallel-18.k4.yml",
-      "sourceSha256": "7a81d96a2b4bd554d5600632282fdd7501bcad6fb592c216f045d5de1416b0ac",
+      "sourceSha256": "2415bae969bd799515fc507225596abba2eb891d622ec4fc9feba50185c9b236",
       "sections": 4,
       "speeches": 13,
       "targets": [

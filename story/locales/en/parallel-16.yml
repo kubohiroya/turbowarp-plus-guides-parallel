@@ -53,6 +53,9 @@ lines:
   u16-motivation-0:
     ja: "写真も計算できるの？ 数なんて、どこにも書いてないよ。おいしそうなお弁当の写真でも？"
     en: "Can you calculate with a photo, too? I don't see any numbers in it. Even a photo of a yummy lunch box?"
+    figure:
+      alt: {ja: "山の写真の左上の点を1つ取り出す。その空色を数で書けるか、という疑問。", en: "Take out the upper left point of a photo of a mountain. Can you write its sky blue in numbers?"}
+      caption: {ja: "写真の中の、どこに数がある？", en: "Where are the numbers in a photo?"}
   u16-motivation-1:
     ja: "お弁当でも計算できますよ。では、幅を半分にすると、数の個数は何分の1になるでしょうか？"
     en: "Yes, even a lunch box. So, if you make the width half, what fraction of the numbers is left?"
@@ -95,6 +98,9 @@ lines:
   u16-more-0:
     ja: "幅を半分にすると高さも半分です。点の数は4分の1になり、長さは120,000から30,000に減ります。1つの数は0から255の256通り、つまり8ビットで……すみません、続けましょう。"
     en: "If the width is half, the height is half, too. There are a quarter of the dots, and the length goes down from 120,000 to 30,000. Each number has 256 values, from 0 to 255, which is 8 bits, and... sorry, let us go on."
+    figure:
+      alt: {ja: "幅200、高さ150の写真は120,000個の数。幅を100にすると高さも75になり、30,000個の数になる。", en: "A photo 200 wide and 150 high is 120,000 numbers. With a width of 100, the height becomes 75, and it's 30,000 numbers."}
+      caption: {ja: "幅が半分なら、数は4分の1", en: "Half the width, a quarter of the numbers"}
   u16-more-1:
     ja: "予想、はずれた！ 幅を20にしたら、写真はどう見えるかな。今度は長さも先に予想しとく。"
     en: "My guess was wrong! What will the photo look like with a width of 20? This time I'll predict the length first, too."
@@ -120,3 +126,25 @@ figures:
       en: "1st dot"
     - ja: "2つ目の点"
       en: "2nd dot"
+  figures/16-answer.svg:
+    - ja: "幅が半分なら、数は4分の1"
+      en: "Half the width, a quarter of the numbers"
+    - ja: "幅を半分"
+      en: "half width"
+    - ja: "120,000個"
+      en: "120,000 numbers"
+    - ja: "30,000個"
+      en: "30,000 numbers"
+    - ja: "高さも半分になる。点の数は、2分の1の2分の1"
+      en: "The height halves, too. So the points are half of a half"
+    - ja: "絵の点の数は説明用"
+      en: "Not the real number of points"
+  figures/16-question.svg:
+    - ja: "写真の中の、どこに数がある？"
+      en: "Where are the numbers in a photo?"
+    - ja: "1つの点"
+      en: "1 point"
+    - ja: "？"
+      en: "?"
+    - ja: "この色を、数で書けるかな？"
+      en: "Can you write this color in numbers?"

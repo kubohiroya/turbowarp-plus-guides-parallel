@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "早く終わった人が、手伝えたら？",
+            "alt": "Worker 1は早く終わって、することがない。Worker 2はまだ計算が残っている。残りを渡せるか、という疑問。"
+          }
         }
       },
       {
@@ -373,7 +378,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "800行の分け方で、件数が変わる",
+            "alt": "800行を1行ずつなら800件、5行ずつなら160件、10行ずつなら80件、50行ずつなら16件、100行ずつなら8件。細かいほど偏りにくいが、受け渡しは増える。"
+          }
         }
       },
       {
@@ -430,6 +440,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "figures/08-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "figures/08-answer.svg"
     },
     "guideResult1": {
       "kind": "image",

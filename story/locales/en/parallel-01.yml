@@ -29,6 +29,9 @@ lines:
   motivation-0:
     ja: "スタートで、ふたりとも一歩ずつ進むんだね。CPUもふたり分、せっせと働いてるのかな？"
     en: "When it starts, we both go forward one step at a time. Are the CPUs working away for two as well?"
+    figure:
+      alt: {ja: "画面では、AとBが一歩ずつ右へ進む。動かしているCPUは1個か2個か、という疑問。", en: "On the screen, A and B each step to the right. Is 1 CPU moving them, or 2?"}
+      caption: {ja: "同じように進むと、CPUも2個？", en: "They move alike. So are there 2 CPUs?"}
   motivation-1:
     ja: "よい疑問ですね。同時に動いて見えたら、計算も同じ瞬間に進んでいるのでしょうか？ 予想と、その理由を書いてみましょう。"
     en: "That is a good question. If they seem to move at the same time, are the calculations going on at the same moment? Please write down your prediction and the reason."
@@ -71,6 +74,9 @@ lines:
   more-1:
     ja: "言えない！ 交代でもこの動きは作れるもん。見ただけじゃ、いくつ使ったか決められないよ。"
     en: "Nope! You can make this movement by taking turns, too. Just looking doesn't tell us how many were used."
+    figure:
+      alt: {ja: "CPU1個で交代する仕組みと、CPU2個で同時に計算する仕組みの、どちらからも同じ画面の動きになる。だから画面だけではCPUの数を決められない。", en: "One CPU taking turns and two CPUs working at the same time give the same movement on the screen. So the screen alone can't tell you the number of CPUs."}
+      caption: {ja: "2つの仕組みが、同じ動きになる", en: "Two ways to work, one movement"}
   more-2:
     ja: "お見事です。交代を仕切るスケジューラーの話もしたいのですが……まず、Bの待ち時間を0.2秒に戻しましょう。次は、計算を続けている間も画面が動くか試します。"
     en: "Well done. I would love to talk about schedulers, which decide whose turn it is, but... first, please set B's wait back to 0.2 seconds. Next, we will try whether the screen keeps moving during a long calculation."
@@ -88,3 +94,33 @@ figures:
       en: "time →"
     - ja: "説明用の図（実測ではありません）"
       en: "For explaining, not a measurement"
+  figures/01-answer.svg:
+    - ja: "2つの仕組みが、同じ動きになる"
+      en: "Two ways to work, one movement"
+    - ja: "CPU 1個"
+      en: "1 CPU"
+    - ja: "AとBを交代で計算"
+      en: "A and B take turns"
+    - ja: "CPU 2個"
+      en: "2 CPUs"
+    - ja: "AとBを同時に計算"
+      en: "A and B together"
+    - ja: "画面"
+      en: "Screen"
+    - ja: "AもBも進む"
+      en: "Both A and B move"
+    - ja: "画面からは、どちらの仕組みかを決められない"
+      en: "The screen can't tell you which one it is"
+    - ja: "CPUの数は、別の方法で調べる"
+      en: "Find the number of CPUs in another way"
+  figures/01-question.svg:
+    - ja: "同じように進むと、CPUも2個？"
+      en: "They move alike. So are there 2 CPUs?"
+    - ja: "画面：AもBも、一歩ずつ右へ"
+      en: "Screen: both A and B step right"
+    - ja: "CPU 1個？"
+      en: "1 CPU?"
+    - ja: "CPU 2個？"
+      en: "2 CPUs?"
+    - ja: "動きを見るだけで、どちらかわかる？"
+      en: "Can you tell just by watching?"

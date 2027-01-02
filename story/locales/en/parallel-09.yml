@@ -33,6 +33,9 @@ lines:
   u09-motivation-0:
     ja: "計算が終わったら、そのまま画面に絵が届くの？ 出前みたいに？"
     en: "When the calculation ends, does the picture go straight to the screen? Like a food delivery?"
+    figure:
+      alt: {ja: "Workerが計算した絵のデータを、メインの画面へ届ける。もう1つ作るのか、そのまま渡すのか、という疑問。", en: "The picture calculated by the Worker has to get to the screen of the main thread. Does it make another copy, or hand it over?"}
+      caption: {ja: "計算した絵は、どうやって届く？", en: "How does the picture get there?"}
   u09-motivation-1:
     ja: "届けるにも手間がかかるんですよ。ところで、送った配列を、また使えるでしょうか？"
     en: "Delivering takes some work, too. By the way, can you use the array again after you send it?"
@@ -66,6 +69,9 @@ lines:
   u09-more-0:
     ja: "往復には計算も含まれ、並行した区間が重なります。寸法320なら出力は320×320×4バイトです。4は、赤・緑・青・不透明度で……はい、先へ。移転しても出力サイズは同じですよ。"
     en: "The round trips also include the calculation, and times that ran side by side overlap. With size 320, the output is 320×320×4 bytes. The 4 is red, green, blue and opacity, and... yes, moving on. The output is the same size after a transfer."
+    figure:
+      alt: {ja: "320×320画素は409,600バイト。640×640画素は4倍の1,638,400バイト。copyでもtransferでもデータ量は同じ。", en: "320×320 pixels are 409,600 bytes. 640×640 pixels are 4 times as much, 1,638,400 bytes. The amount of data is the same with copy and transfer."}
+      caption: {ja: "渡し方を変えても、データ量は同じ", en: "Same amount of data, either way"}
   u09-more-1:
     ja: "じゃあ、三つの SIZE を640にして、両方式の差がどうなるか調べてみる！"
     en: "Then I'll set SIZE to 640 in all three and see how big the difference between the two ways is!"
@@ -91,3 +97,35 @@ figures:
       en: "Make a copy, or hand over the right to use it?"
     - ja: "送る側"
       en: "sender"
+  figures/09-answer.svg:
+    - ja: "渡し方を変えても、データ量は同じ"
+      en: "Same amount of data, either way"
+    - ja: "320 × 320画素"
+      en: "320 × 320 pixels"
+    - ja: "× 4バイト"
+      en: "× 4 bytes"
+    - ja: "409,600バイト"
+      en: "409,600 bytes"
+    - ja: "640 × 640画素"
+      en: "640 × 640 pixels"
+    - ja: "1,638,400バイト"
+      en: "1,638,400 bytes"
+    - ja: "4倍"
+      en: "4 times"
+    - ja: "copy でも transfer でも、bytes はこの大きさ"
+      en: "bytes is this size with both copy and transfer"
+  figures/09-question.svg:
+    - ja: "計算した絵は、どうやって届く？"
+      en: "How does the picture get there?"
+    - ja: "絵のデータ"
+      en: "picture"
+    - ja: "メイン"
+      en: "Main"
+    - ja: "画面"
+      en: "Screen"
+    - ja: "？"
+      en: "?"
+    - ja: "同じ絵を、もう1つ作る？　そのまま渡す？"
+      en: "Make another copy? Or hand it over as it is?"
+    - ja: "送った後、手元には残る？"
+      en: "Do you still have it after sending?"

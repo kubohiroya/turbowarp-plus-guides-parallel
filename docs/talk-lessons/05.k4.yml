@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "この返事は、どちらの分？",
+            "alt": "依頼Aと、頼み直した依頼BをWorkerに送る。返ってきた返事がどちらの分か、わからない。"
+          }
         }
       },
       {
@@ -331,7 +336,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "取り消しは、間に合わないこともある",
+            "alt": "取り消しが間に合えば番号1の状態は取消。取り消す前に終わっていれば番号1の状態はdone。どちらでも番号2の結果を使う。"
+          }
         }
       },
       {
@@ -388,6 +398,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "05-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "05-answer.svg"
     }
   },
   "actors": {

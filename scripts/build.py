@@ -8,6 +8,8 @@ from urllib.parse import quote
 import sys, csv, json, shutil, yaml
 from practice import project
 from course_figures import FIGURES
+from scene_figures import QUESTION, ANSWER
+from engine_figures import DETAIL
 
 root=Path(__file__).resolve().parents[1]
 out=root/'docs'
@@ -38,6 +40,29 @@ url=bundle(target,Path(sys.argv[1]) if len(sys.argv)>1 else None)
 dialogue=list(csv.reader((story/'dialogue.tsv').read_text().splitlines(),delimiter='\t'))[1:]
 assert len(dialogue)==17
 seen=set()
+# 動機の疑問と補足の答えには、全単元で図を付ける。figure-lines.tsv は、図と一緒に足す台詞（答えの台詞のすぐ後に入れる）。
+figure_lines=list(csv.reader((story/'figure-lines.tsv').read_text().splitlines(),delimiter='\t'))[1:]
+assert all(len(r)==5 and all(r) for r in figure_lines)
+assert sorted(r[4] for r in figure_lines)==sorted(DETAIL)
+def add_figures(book,n):
+    unit=f'{n:02}'
+    def attach(say,asset,file,figure):
+        caption,alt,svg=figure
+        (target/file).write_text(svg)
+        book['assets'][asset]=dict(kind='image',file=file)
+        assert 'figure' not in say
+        say['figure']=dict(asset=asset,caption=caption,alt=alt)
+    def says(key):return [(i,next(iter(a.items()))[1]) for i,a in enumerate(book['scenes'][key]) if next(iter(a)).endswith('.say')]
+    attach(says('motivation')[0][1],'question',f'{unit}-question.svg',QUESTION[unit])
+    # 01だけは、プラの問いの次に、モコが答えを言う。
+    at,answer=says('more')[1 if n==1 else 0]
+    attach(answer,'answer',f'{unit}-answer.svg',ANSWER[unit])
+    for key in ('feature','more'):
+        pos=(says('feature')[-1][0] if key=='feature' else at)+1
+        for j,(_,_,who,text,name) in enumerate(r for r in figure_lines if r[0]==unit and r[1]==key):
+            say=dict(anchor=f'u{unit}-{key}-figure-{j}',text=text,styles=[who.lower()],waitFor='advance')
+            attach(say,'detail'+''.join(w.capitalize() for w in name.split('-')),f'{unit}-{name}.svg',DETAIL[name])
+            book['scenes'][key].insert(pos+j,{who+'.say':say})
 gpu_notes="""<aside><h3>GPUが使えないときの資料</h3>
 <p>Linux・Chromium 141・SwiftShaderでの保存記録。CPUでWebGPUを再現したもので、実機GPUの速さは表しません。拡張の正方形の練習作品とは別に、240×180、128反復、描画なしで測定。</p>
 <table><tr><th>方式</th><th>初回</th><th>2回目</th><th>3回目</th></tr>
@@ -93,6 +118,7 @@ def conversation(n,title,goal):
 for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
     unit=f'{n:02}'
     book=conversation(n,title,goal)
+    add_figures(book,n)
     assert book['kamishibai']=='4.0'
     if n in photo_labs:photo_labs[n](target,n,title)
     elif n>1:lab(target,n,title,url)
@@ -180,9 +206,11 @@ for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
     source=f'lessons/{ident}.k4.yml'
     presentation=f'lessons/{ident}.presentation.json'
     book=json.loads((target/f'{unit}.k4.yml').read_text())
-    fig=book['assets']['schedule']['file']
-    book['assets']['schedule']['file']='figures/'+fig
-    shutil.copyfile(target/fig,story/'lessons/figures'/fig)
+    for asset in book['assets'].values():
+        if asset['kind']=='image':
+            fig=asset['file']
+            asset['file']='figures/'+fig
+            shutil.copyfile(target/fig,story/'lessons/figures'/fig)
     for scene in book['scenes'].values():
         for action in scene:
             for key,value in action.items():

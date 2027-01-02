@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: No. 4 came first
+          alt: No. 4 with 21 rows, No. 2 with 20, No. 3 with 20 and No. 1 with 20 arrived in this order. Can you add them up like this?
     - Pura.say:
         anchor: u10-motivation-1
         text: It would be nice not to have to. And what happens if the same job arrives twice?
@@ -220,6 +224,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: A total of 81 can still be wrong
+          alt: Numbers 4, 2, 3 and 1 add up to 81 rows. With No. 2 twice instead of No. 1, it's still 81. Check not only the total but also that each number appears once.
     - Moko.say:
         anchor: u10-more-1
         text: So it's the right number of snacks, but the wrong ones. I'll change the last two task 1 to task 2, and hunt for the gap and the repeat.
@@ -259,6 +267,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/10-question.svg
+  answer:
+    kind: image
+    file: figures/10-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-10-1.svg

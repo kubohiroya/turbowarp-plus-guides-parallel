@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: "257 columns in groups of 8: 1 is left"
+          alt: Splitting 257 columns into groups of 8 gives 32 groups and leaves 1 column. How do you calculate that column?
     - Pura.say:
         anchor: u13-motivation-1
         text: It was on purpose, in fact. What should we do with the extra work at the edge?
@@ -120,6 +124,46 @@ scenes:
           asset: schedule
           caption: Start 8 columns at a time, and don't write outside
           alt: With a picture 20 wide and 8 columns at a time, 3 groups start, enough for 24 columns. The 4 columns on the right are outside the picture, so they end without writing.
+    - Moko.say:
+        anchor: u13-feature-figure-0
+        text: A GPU has lots of helpers to calculate. Looks like nobody needs me. Yay!
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: detailGpuMany
+          caption: A few in turn, or many at once
+          alt: A CPU has a few workers, and each one takes many pixels one after another. A GPU has many helpers, and each one takes 1 pixel. It's good at lots of the same work.
+    - Pura.say:
+        anchor: u13-feature-figure-1
+        text: The CPU prepares the steps and the data, and asks the GPU to calculate.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailGpuRoles
+          caption: The CPU prepares and asks the GPU
+          alt: The CPU writes the steps in WGSL, sends the size of the picture and so on, and asks the GPU to start a number of groups. All the helpers of the GPU run the same steps, and the CPU gets the result.
+    - Pura.say:
+        anchor: u13-feature-figure-2
+        text: Each helper has a number. The group number × 8 + the number in the group is the place of its pixel.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailGpuNumber
+          caption: The numbers tell you the pixel
+          alt: The picture is split into groups of 8×8 pixels. With group number x 20, y 2 and number in the group x 6, y 6, the pixel is x = 20×8+6 = 166 and y = 2×8+6 = 22.
+    - Moko.say:
+        anchor: u13-feature-figure-3
+        text: There's only one set of steps. The numbers differ, so each one calculates a different pixel. One sheet of steps for everybody. Easy!
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: detailGpuSteps
+          caption: Every helper runs the same steps
+          alt: A helper looks at its number and stops if it's outside the picture. If it's inside, it repeats the calculation to decide the color, and writes it only in its own place. Pixel 166, 22 goes to place 5820.
     - goto: practice
   practice:
     - stage: board
@@ -242,6 +286,30 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: Group 33 writes only 1 column
+          alt: With SIZE 257 there are 33 groups. Group 33 writes only column 256 and skips columns 257 to 263. With SIZE 256, 32 groups divide it exactly.
+    - Moko.say:
+        anchor: u13-more-figure-0
+        text: Counting both sides, 3,647 helpers end without writing anything? I want that job, too.
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: detailGpuOverflow
+          caption: How much sticks out on both sides?
+          alt: 33 groups × 8 start 264 by 264, or 69,696 helpers. The picture is 257×257, so 66,049 helpers write a pixel, and the 3,647 outside end without writing.
+    - Pura.say:
+        anchor: u13-more-figure-1
+        text: Numbers on the GPU have fewer digits than in JavaScript. Just to be safe, please remember that this can change the color of a pixel near the border.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailGpuPrecision
+          caption: Different precision can change a color
+          alt: One third is 0.3333333333333333 in 64 bits and 0.33333334 in 32 bits. For a point near the border, a tiny difference changes the count, so the color may differ.
     - Moko.say:
         anchor: u13-more-1
         text: With SIZE at 256 in both, 32 groups in each direction should be just enough. I'll check.
@@ -281,6 +349,30 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/13-question.svg
+  answer:
+    kind: image
+    file: figures/13-answer.svg
+  detailGpuMany:
+    kind: image
+    file: figures/13-gpu-many.svg
+  detailGpuRoles:
+    kind: image
+    file: figures/13-gpu-roles.svg
+  detailGpuNumber:
+    kind: image
+    file: figures/13-gpu-number.svg
+  detailGpuSteps:
+    kind: image
+    file: figures/13-gpu-steps.svg
+  detailGpuOverflow:
+    kind: image
+    file: figures/13-gpu-overflow.svg
+  detailGpuPrecision:
+    kind: image
+    file: figures/13-gpu-precision.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-13-1.svg

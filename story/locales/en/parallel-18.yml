@@ -69,6 +69,9 @@ lines:
   u18-motivation-0:
     ja: "写真を明るくした後で、ぼかしたいな。その間、時計は止まっちゃう？ おやつの時間がわかんなくなるのは困る。"
     en: "After making the photo brighter, I want to blur it. Will the clock stop meanwhile? I need it to tell me when it's snack time."
+    figure:
+      alt: {ja: "明るくする計算の結果の写真を、ぼかす計算へどう渡すか。その間、時計の針は止まるか、という疑問。", en: "How do you pass the brightened photo to the blurring? Does the clock's hand stop meanwhile?"}
+      caption: {ja: "2つの計算を、どうつなぐ？", en: "How do you chain two calculations?"}
   u18-motivation-1:
     ja: "それは大事ですね。もう一つ考えておきましょう。渡しきった写真を、後でもう一度使うには、どうしますか？"
     en: "That is important. Here is one more thing to think about. How can you use the photo again after you hand it over?"
@@ -111,6 +114,9 @@ lines:
   u18-more-0:
     ja: "渡しきると、配列データは写さずに移りますが、手元では使えなくなります。後で使うなら、写して渡しましょう。どちらでも、ぼかすのはWorkerなので、針は動き続けます。"
     en: "If you hand over an array, it moves without a copy, but you cannot use it any more. If you need it later, please pass a copy. Either way a Worker does the blurring, so the hand keeps moving."
+    figure:
+      alt: {ja: "明るくする計算とぼかす計算をWorkerで続けて行う間も、時計の針は動く。渡しきった写真は手元では使えず、写した写真は手元でも使える。", en: "While Workers brighten and then blur the photo, the clock's hand keeps moving. You can't use a photo you gave away, but you can still use one you copied."}
+      caption: {ja: "計算をつないでも、針は動き続ける", en: "The hand keeps moving while you chain work"}
   u18-more-1:
     ja: "これでおやつの時間もばっちり！ 写して渡したまま、timesを1にしたら、ぼけ方はどうなるかな。"
     en: "Now I won't miss snack time! If I keep passing a copy and set times to 1, how blurred will it be?"
@@ -142,3 +148,45 @@ figures:
       en: "The hand of the clock moves during the blurring"
     - ja: "後で使う写真は、写して渡す"
       en: "Pass a copy of a photo you need later"
+  figures/18-answer.svg:
+    - ja: "計算をつないでも、針は動き続ける"
+      en: "The hand keeps moving while you chain work"
+    - ja: "時計"
+      en: "Clock"
+    - ja: "明るくする"
+      en: "make it brighter"
+    - ja: "ぼかす"
+      en: "blur it"
+    - ja: "写真を渡す"
+      en: "pass the photo"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"
+    - ja: "渡しきる"
+      en: "Give it away"
+    - ja: "手元では使えない"
+      en: "you can't use it anymore"
+    - ja: "写す"
+      en: "Copy it"
+    - ja: "手元でも使える"
+      en: "you can still use it"
+    - ja: "後で使うなら写す。もう使わないなら渡しきる"
+      en: "Need it later? Copy it. Done with it? Give it away"
+  figures/18-question.svg:
+    - ja: "2つの計算を、どうつなぐ？"
+      en: "How do you chain two calculations?"
+    - ja: "計算 1"
+      en: "Work 1"
+    - ja: "明るくする"
+      en: "make it brighter"
+    - ja: "計算 2"
+      en: "Work 2"
+    - ja: "ぼかす"
+      en: "blur it"
+    - ja: "？"
+      en: "?"
+    - ja: "写真を、どう渡す？"
+      en: "How do you pass the photo?"
+    - ja: "その間、時計の針は止まる？"
+      en: "Does the clock's hand stop meanwhile?"
+    - ja: "計算はどちらも、画面とは別の場所で"
+      en: "Both calculate away from the screen"

@@ -181,14 +181,14 @@ def pass_photo(target,n,title):
     s.put('段階',Text('完了'))
     save(target,n,title,s,['渡した写真の赤','ぼかした写真の赤','理由','針が動いた回数','処理 ms','段階'],[ARRAYS,COMPUTE,FUNCTIONS,VALUES,PARALLEL],'時計')
 
-def save(target,n,title,s,shown,extensions,sprite=None):
+def save(target,n,title,s,shown,extensions,sprite=None,urls=URLS,photo=True,note='写真を数にして、画面いっぱいに表示'):
     backdrop=f'''<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">
 <rect width="480" height="360" fill="#eff5fc"/>
 <text x="14" y="26" fill="#123950" font-family="sans-serif" font-size="16">実験 {n:02}　{title}</text>
-<text x="14" y="49" font-size="12" font-family="sans-serif" fill="#206c61">緑の旗で開始　／　写真を数にして、画面いっぱいに表示</text>
+<text x="14" y="49" font-size="12" font-family="sans-serif" fill="#206c61">緑の旗で開始　／　{note}</text>
 </svg>'''
     costumes,files=[],[]
-    for name,svg,w,h in [('実験',backdrop,480,360),*([(sprite,CLOCK,80,80)] if sprite else []),('写真',PHOTO,200,150)]:
+    for name,svg,w,h in [('実験',backdrop,480,360),*([(sprite,CLOCK,80,80)] if sprite else []),*([('写真',PHOTO,200,150)] if photo else [])]:
         asset=hashlib.md5(svg.encode()).hexdigest()
         files.append((asset+'.svg',svg.encode()))
         costumes.append(dict(assetId=asset,name=name,bitmapResolution=1,md5ext=asset+'.svg',dataFormat='svg',
@@ -206,7 +206,7 @@ def save(target,n,title,s,shown,extensions,sprite=None):
             'isStage':False,'name':sprite,'variables':{},'blocks':s.blocks,'costumes':costumes[1:],'layerOrder':1,
             'visible':True,'x':-190,'y':130,'size':100,'direction':90,'draggable':False,'rotationStyle':'all around'})
         stage.update(blocks={},costumes=costumes[:1])
-    doc=dict(targets=targets,monitors=monitors,extensions=extensions,extensionURLs={id:URLS[id] for id in extensions},
+    doc=dict(targets=targets,monitors=monitors,extensions=extensions,extensionURLs={id:urls[id] for id in extensions},
              meta=dict(semver='3.0.0',vm='0.2.0',agent='parallel-lessons'))
     with ZipFile(target/f'parallel-{n:02}.sb3','w') as z:
         for name,data in [*files,('project.json',json.dumps(doc,ensure_ascii=False).encode()),panel(monitors)]:

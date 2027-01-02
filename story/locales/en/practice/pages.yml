@@ -186,6 +186,18 @@ strings:
   en: "The numbers appear in the \"Variables\" panel, not on the stage. If it's closed, open it with \"Panels\" → \"Variables\" in the menu bar. Both reds are for a dot of the wall of the house, 30 from the left and 110 from the top. A reason that starts with MOVED means that the array was handed over. task ms and hand moves vary by device and run."
 - ja: "再試行は緑の旗。初期値に戻すには作品を開き直します。"
   en: "To try again, use the green flag. To go back to the first values, open the project again."
+- ja: "緑の旗で、円の4分の1を10本の棒に分け、面積を足して円周率を求める。棒を100万本に増やしてから、引き算の答えが違うわけを調べて直す。"
+  en: "With the green flag, split a quarter of a circle into 10 sticks and add up their areas to get pi. Use a million sticks, and then find out why the subtraction gives another answer, and fix it."
+- ja: "作品と拡張の提供元を確認し、信頼できる場合だけ TurboWarp-Compute、TurboWarp-Named-Functions のサンドボックス外実行を許可します。ステージのコードを開き、緑の旗で開始。円周率と、2通りの引き算の答えを求めます。"
+  en: "Check who provides the project and the extensions, and let TurboWarp-Compute and TurboWarp-Named-Functions run outside the sandbox only if you trust them. Open the code of the stage and start with the green flag. You get pi, and the answers of a subtraction done in two ways."
+- ja: "「計算して1つにまとめる」ブロックは、個数の分だけ関数を呼び、答えをまとめる関数で1つにします。個数の隣の引数 n は、円の4分の1を何本に分けるかです。個数と n は同じ数にします。"
+  en: "The block \"reduce\" calls a function as many times as the count, and combines the answers into one with the function that combines. n in the arguments below the count is how many sticks a quarter of a circle is split into. Keep the count and n the same."
+- ja: "関数 area は、棒1本の面積の4倍を返します。棒の高さは、三平方の定理から √(1 − 横の位置 × 横の位置) です。全部足すと半径1の円の面積、つまり円周率に近づきます。"
+  en: "The function area returns 4 times the area of one stick. By the Pythagorean theorem, the height of a stick is √(1 − position × position), with its position from left to right. The sum of all comes close to the area of a circle with radius 1, which is pi."
+- ja: "「順番に引く」は、ふつうのブロックで100から1、2、3、4を順に引いた答えです。「まとめて引く」は、同じ計算を関数 value と gather に分け、Compute でまとめた答えです。初期値の100は、最後に1回だけ使います。"
+  en: "in order is 100 minus 1, 2, 3 and 4, one after another, with standard blocks. combined is the same calculation, split into the functions value and gather and combined by Compute. The initial value 100 is used only once, at the end."
+- ja: "数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。小数には小さな誤差があるので、最後のほうの桁は円周率と違います。再試行は緑の旗。初期値に戻すには作品を開き直します。"
+  en: "The numbers appear in the \"Variables\" panel, not on the stage. If it's closed, open it with \"Panels\" → \"Variables\" in the menu bar. Decimals have small errors, so the last digits differ from pi. To try again, use the green flag. To go back to the first values, open the project again."
 plan:
 - ja: "前提知識"
   en: "What you need to know"
@@ -235,3 +247,6 @@ lines:
   parallel-18--u18-practice-0:
     ja: "練習作品を開いて、緑の旗を押してください。明るくした写真が、ぼけて出ます。渡した写真の赤も読めるか、見ておきましょう。"
     en: "Please open the practice project and click the green flag. The brighter photo appears, blurred. Check whether you can read the red of the passed photo, too."
+  parallel-19--u19-practice-0:
+    ja: "練習作品を開いて、緑の旗を押してください。まずは棒10本で、円周率を求めます。その下の2つは、どちらも100から1、2、3、4を引いた答えですよ。"
+    en: "Please open the practice project and click the green flag. First we get pi from 10 sticks. The two values below it are both 100 minus 1, 2, 3 and 4."

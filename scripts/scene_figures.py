@@ -1,4 +1,4 @@
-"""「動機」の疑問の図と、「補足」の答えの図。全18単元に1枚ずつ。scripts/build.py が書き出す。
+"""「動機」の疑問の図と、「補足」の答えの図。全19単元に1枚ずつ。scripts/build.py が書き出す。
 
 疑問の図は答えを描かない。時間の長さは、記録と書いたもの以外は説明用で、実測値ではない。
 """
@@ -363,3 +363,36 @@ for x, n, a, c, dash in ((16, '渡しきる', '手元では使えない', RED, T
     f.box(x, 210, 216, 48, [n, a], c, 15, dash=dash)
 f.t(240, 280, '後で使うなら写す。もう使わないなら渡しきる', 14)
 tell(18, '明るくする計算とぼかす計算をWorkerで続けて行う間も、時計の針は動く。渡しきった写真は手元では使えず、写した写真は手元でも使える。', f)
+
+# 19
+def quarter(f, x, y, r, n, c=BLUE):
+    """左下の角が円の中心の、円の4分の1。n本の棒は、幅の真ん中で高さが円と同じになる。"""
+    w = r / n
+    for i in range(n):
+        h = r * (1 - ((i + .5) / n) ** 2) ** .5
+        f.rect(x + i * w, y - h, w, h, TINT[c], c, 0, sw=1.2 if n < 20 else .5)
+    d = ' '.join(f'{"L" if i else "M"}{x + r * sin(i * 1.5708 / 40):.1f} {y - r * cos(i * 1.5708 / 40):.1f}' for i in range(41))
+    f.out.append(f'<path d="{d}" fill="none" stroke="{RED}" stroke-width="2.5"/>')
+    return f.line((x, y - r), (x, y), (x + r, y), color=INK, sw=1.5)
+f = Fig(244, '百万本の棒を、どう足す？')
+quarter(f, 24, 206, 150, 5)
+for i in range(4): f.box(206, 50 + i * 40, 104, 32, ['棒 0', '棒 1', '棒 2', '…百万本'][i], BLUE, 14).arrow((312, 66 + i * 40), (350, 126 + (i - 1.5) * 10))
+f.dot(376, 126, 24, '？', AMBER).arrow((402, 126), (416, 126)).box(420, 106, 46, 40, '1つ', GREEN, 15)
+f.t(240, 232, '答えを全部ためずに、1つにできる？', 15, RED, bold=True)
+ask(19, '円の4分の1を棒に分ける。百万本の棒の面積を、全部ためずに1つの数にできるか、という疑問。', f)
+
+f = Fig(300, '足し算は、どこで区切ってもいい')
+def grouped(y, title, groups, parts, total, c):
+    left(f, 16, y, title, 14, c, True); x = 24
+    for g, p in zip(groups, parts):
+        w = len(g) * 40
+        for i, v in enumerate(g): f.box(x + i * 40, y + 10, 36, 28, v, GRAY, 15)
+        f.line((x, y + 44), (x + w - 4, y + 44), color=c, sw=3); f.box(x + w / 2 - 24, y + 52, 44, 28, p, c, 15)
+        if g is groups[-1]: f.arrow((x + w / 2 + 24, y + 66), (344, y + 66), color=c)
+        else: f.t(x + w + 5, y + 72, '＋', 16, c, bold=True)
+        x += w + 18
+    f.box(350, y + 46, 104, 40, total, AMBER, 18, bold=True)
+grouped(56, '2つと2つに区切る', ((1, 2), (3, 4)), (3, 7), '＝ 10', BLUE)
+grouped(162, '3つと1つに区切る', ((1, 2, 3), (4,)), (6, 4), '＝ 10', GREEN)
+f.t(240, 282, 'だから、手分けしてからまとめても、同じ答え', 15, bold=True)
+tell(19, '1、2、3、4を足す。2つずつ区切ると3と7で、合わせて10。3つと1つに区切ると6と4で、やはり10になる。', f)

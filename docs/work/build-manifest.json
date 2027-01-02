@@ -323,6 +323,23 @@
         "Heading"
       ],
       "operationWaits": 0
+    },
+    {
+      "filename": "parallel-19-4.0.sb3",
+      "bytes": 110565,
+      "sha256": "bd973c3baa83b56296afd522025b5a611c8d6af57e1916ecfaf3393525c40b93",
+      "source": "story/lessons/parallel-19.k4.yml",
+      "sourceSha256": "6e1837cba814659235d63e7d7e557e2c546c60015ec821276eaacbc3de8ff671",
+      "sections": 4,
+      "speeches": 20,
+      "targets": [
+        "Stage",
+        "実習",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
     }
   ],
   "formatVersion": 1,

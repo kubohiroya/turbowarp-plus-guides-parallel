@@ -132,11 +132,11 @@ try{
     else if(op==='key')await page.evaluate(k=>{vm.runtime.startHats('event_whenkeypressed',{KEY_OPTION:k})},a);
     else if(op==='snap'){
      if(b!=='run'&&await page.evaluate(()=>vm.runtime.threads.some(t=>!t.updateMonitor&&t.topBlock&&t.stack.length)))throw Error(name+': still running');
-     shots.push(await page.evaluate(({label,monitors})=>{
+     shots.push(await page.evaluate(({label,monitors,digits})=>{
       const [stage,...rest]=vm.runtime.targets;
       return {label,backdrop:stage.getCostumes()[stage.currentCostume].asset.decodeText(),sprites:rest.filter(t=>t.visible).map(t=>{const c=t.getCostumes()[t.currentCostume];return {name:t.getName(),x:t.x,y:t.y,size:t.size,direction:t.direction,style:t.rotationStyle,center:[c.rotationCenterX/(c.bitmapResolution||1),c.rotationCenterY/(c.bitmapResolution||1)],svg:c.asset.decodeText(),say:t.getCustomState('Scratch.looks')?.text}}),
-       monitors:monitors.map(m=>{const owner=rest.find(t=>t.getName()===m.sprite)??stage;const v=owner.variables[m.id]??stage.variables[m.id];const tidy=x=>/^-?\d+\.\d{3,}$/.test(String(x))?Math.round(x*100)/100:x;return {name:v.name,value:Array.isArray(v.value)?v.value.map(tidy):tidy(v.value)}})};
-     },{label:t(a),monitors:chosen.map(v=>({id:v.id,sprite:v.sprite}))}));
+       monitors:monitors.map(m=>{const owner=rest.find(t=>t.getName()===m.sprite)??stage;const v=owner.variables[m.id]??stage.variables[m.id];const tidy=x=>/^-?\d+\.\d{3,}$/.test(String(x))?Number(Number(x).toFixed(digits)):x;return {name:v.name,value:Array.isArray(v.value)?v.value.map(tidy):tidy(v.value)}})};
+     },{label:t(a),monitors:chosen.map(v=>({id:v.id,sprite:v.sprite})),digits:figure.digits??2}));
     }else throw Error('Unknown '+op);
     if(!['snap','wait','until'].includes(op))await page.waitForTimeout(120);
    }

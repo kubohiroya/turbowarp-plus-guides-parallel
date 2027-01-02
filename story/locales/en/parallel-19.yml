@@ -1,0 +1,294 @@
+strings:
+- ja: "百万本の棒で円をはかろう"
+  en: "A million sticks to measure a circle"
+- ja: "たくさんの答えを1つにまとめ、まとめ方を選ぶ"
+  en: "Combine many answers into one, and choose how to combine them"
+- ja: "10で、部分の答えを足して1つにした。17で、1つの数の計算を関数にした。"
+  en: "In 10, you added up partial answers into one. In 17, you made a function for one number."
+- ja: "個数、引数の n、まとめる関数、関数 value と gather の掛ける数"
+  en: "the count, n in the arguments, the function that combines; the factors in the functions value and gather"
+- ja: "結合法則"
+  en: "associative law"
+- ja: "どこから先に計算しても、答えが同じになる性質。足し算や掛け算にはあり、引き算にはない。"
+  en: "The answer is the same wherever you start to calculate. It holds for adding and multiplying, but not for subtracting."
+- ja: "実習スタートで、円の4分の1を10本の棒に分け、面積を足して円周率を求める。棒を100万本に増やしてから、引き算の答えが違うわけを調べて直す。"
+  en: "With Start practice, split a quarter of a circle into 10 sticks and add up their areas to get pi. Use a million sticks, and then find out why the subtraction gives another answer, and fix it."
+- ja: "2つの数の平均でまとめると、全体の平均になる？"
+  en: "If you combine by the average of two numbers, do you get the average of all?"
+- ja: "ならないと答え、合計を求めてから個数で割ると説明する。"
+  en: "Answer that you don't, and explain that you get the sum first and then divide it by the count."
+- ja: "棒1本の面積"
+  en: "Area of one stick"
+- ja: "2つずつまとめる"
+  en: "Combine two at a time"
+- ja: "円周率"
+  en: "pi"
+- ja: "順番に引く"
+  en: "in order"
+- ja: "まとめて引く"
+  en: "combined"
+- ja: "[ICON] 関数 area [ARG1] [ARG2] を定義する"
+  en: "[ICON] define area [ARG1] [ARG2]"
+- ja: "円の4分の1を n 本に分けた、棒1本の面積の4倍"
+  en: "4 times the area of one stick, with a quarter of a circle split into n"
+- ja: "[ICON] 関数 add [ARG1] [ARG2] を定義する"
+  en: "[ICON] define add [ARG1] [ARG2]"
+- ja: "2つの数を足す"
+  en: "Adds two numbers"
+- ja: "[ICON] 関数 value [ARG1] を定義する"
+  en: "[ICON] define value [ARG1]"
+- ja: "1つの数を、まとめる前に変える"
+  en: "Changes one number before it is combined"
+- ja: "[ICON] 関数 gather [ARG1] [ARG2] を定義する"
+  en: "[ICON] define gather [ARG1] [ARG2]"
+- ja: "2つの数をまとめる"
+  en: "Combines two numbers"
+- ja: "番号"
+  en: "index"
+- ja: "これまで"
+  en: "so far"
+- ja: "次"
+  en: "next"
+- ja: "数"
+  en: "number"
+- ja: "実験 19　百万本の棒で円をはかろう"
+  en: "Experiment 19: A million sticks to measure a circle"
+- ja: "緑の旗で開始　／　たくさんの答えを1つにまとめる"
+  en: "Green flag to start / Combines many answers into one"
+- ja: "{\"type\": \"object\", \"properties\": {\"番号\": {\"type\": \"number\"}, \"n\": {\"type\": \"number\"}}, \"required\": [\"番号\", \"n\"]}"
+  en: "{\"type\": \"object\", \"properties\": {\"index\": {\"type\": \"number\"}, \"n\": {\"type\": \"number\"}}, \"required\": [\"index\", \"n\"]}"
+- ja: "{\"type\": \"object\", \"properties\": {\"これまで\": {\"type\": \"number\"}, \"次\": {\"type\": \"number\"}}, \"required\": [\"これまで\", \"次\"]}"
+  en: "{\"type\": \"object\", \"properties\": {\"so far\": {\"type\": \"number\"}, \"next\": {\"type\": \"number\"}}, \"required\": [\"so far\", \"next\"]}"
+- ja: "{\"type\": \"object\", \"properties\": {\"数\": {\"type\": \"number\"}}, \"required\": [\"数\"]}"
+  en: "{\"type\": \"object\", \"properties\": {\"number\": {\"type\": \"number\"}}, \"required\": [\"number\"]}"
+lines:
+  u19-motivation-0:
+    ja: "百万本の棒を足すと、円の大きさがわかるの？ ぼくが足してたら、おやつが百万回きちゃうよ。"
+    en: "Add a million sticks, and you know how big the circle is? If I add them up, I'll miss a million snacks!"
+    figure:
+      alt: {ja: "円の4分の1を棒に分ける。百万本の棒の面積を、全部ためずに1つの数にできるか、という疑問。", en: "A quarter of a circle is split into sticks. The question: can the areas of a million sticks become one number without keeping them all?"}
+      caption: {ja: "百万本の棒を、どう足す？", en: "How do you add a million sticks?"}
+  u19-motivation-1:
+    ja: "おやつは1回で済ませましょうね。今日は、まとめ方も考えます。たとえば、2つずつ平均してまとめたら、全体の平均になるでしょうか？"
+    en: "One snack will do. Today we also think about how to combine. For example, if you take the average of two numbers again and again, do you get the average of all of them?"
+  u19-motivation-2:
+    ja: "なるんじゃない？ それより、百万個も答えが出たら、置き場所がなくなっちゃうよ。"
+    en: "Sure, why not? But with a million answers, I'm going to run out of places to put them."
+  u19-feature-0:
+    ja: "棒1本の計算と、2つの数をまとめる計算を、関数に書きます。分けるのも、全部をまとめるのも、Computeがやってくれますよ。"
+    en: [{"span": {"text": "Write two functions: one calculates a single stick, and one combines two numbers.", "style": "keyword"}}, " Compute shares out the work and combines all of it for you."]
+    figure:
+      alt: {ja: "棒の番号ごとに関数areaが面積を求め、関数addが2つの数を足すことを繰り返して、円周率という1つの答えにする。", en: "The function area gets the area for each stick, and the function add adds two numbers again and again, until there is one answer, pi."}
+      caption: {ja: "書くのは、関数2つだけ", en: "You write only two functions"}
+  u19-feature-figure-0:
+    ja: "円の4分の1を、同じ幅の棒に分けます。棒を細くするほど、すき間もはみ出しも小さくなりますよ。"
+    en: "We split a quarter of a circle into sticks of the same width. The thinner the sticks, the smaller the gaps and the bits that stick out."
+    figure:
+      alt: {ja: "円の4分の1を4本、10本、100本の棒に分ける。面積の合計の4倍は、3.18、3.152、3.1419と、円周率に近づく。", en: "A quarter of a circle is split into 4, 10 and 100 sticks. 4 times the sum of the areas is 3.18, 3.152 and 3.1419, closer and closer to pi."}
+      caption: {ja: "棒を細くすると、円に近づく", en: "Thinner sticks are closer to a circle"}
+  u19-feature-figure-1:
+    ja: "百万個の答えは、256個ずつまとめます。出てきた答えを、また256個ずつまとめて、1つになるまで続けます。"
+    en: "The million answers are combined 256 at a time. What comes out is combined 256 at a time again, until only one is left."
+    figure:
+      alt: {ja: "1,000,000個の答えを256個ずつまとめると3,907個、それをまた256個ずつまとめると16個、最後は1個になる。", en: "Combining 1,000,000 answers 256 at a time gives 3,907. Combining those 256 at a time gives 16, and in the end there is 1."}
+      caption: {ja: "256個ずつ、くり返しまとめる", en: "Combine 256 at a time, again and again"}
+  u19-feature-figure-2:
+    ja: "まとめ終わった答えは、捨てちゃっていいんだね。置き場所の心配、いらなかった！"
+    en: "So we can throw away the answers we've combined. No need to worry about places to put them!"
+    figure:
+      alt: {ja: "百万個の答えを全部残すと8,000,000バイト。まとめながら捨てると、受け取る答えは8バイトの数1つだけ。", en: "Keeping all million answers takes 8,000,000 bytes. If they are thrown away while combining, you get just one number of 8 bytes."}
+      caption: {ja: "答えを、全部は残さない", en: "Don't keep all the answers"}
+  try-19:
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+  u19-practice-0:
+    ja: "「実習スタート」を送ってください。まずは棒10本で、円周率を求めます。その下の2つは、どちらも100から1、2、3、4を引いた答えですよ。"
+    en: "Please broadcast \"Start practice\". First we get pi from 10 sticks. The two values below it are both 100 minus 1, 2, 3 and 4."
+  u19-practice-1:
+    ja: "円周率は3.15くらい。おしい！ ……あれ？ 同じ引き算なのに、90と108だ。どっちが本当？"
+    en: "pi is about 3.15. So close! ...Wait. It's the same subtraction, but one says 90 and one says 108. Which one is right?"
+  parallel-19-guide-1-ask:
+    ja: "棒を細くしてみましょう。引数の n を、10から1000に変えてください。まだ、個数の10はそのままですよ。"
+    en: "Let us make the sticks thinner. Please change n in the arguments from 10 to 1000. Leave the count at 10 for now."
+  parallel-19-guide-1-result:
+    ja: "0.04？ 円がぺちゃんこになっちゃった！ ……そっか、棒は細くなったのに、10本しか足してないんだ。"
+    en: "0.04? The circle went flat! ...Oh, I see. The sticks got thinner, but we're still adding only 10 of them."
+    figure:
+      alt: {ja: "引数の n が1000で、個数は10のまま。円周率の欄は0.039999。", en: "n in the arguments is 1000 and the count is still 10. pi is 0.039999."}
+      caption: {ja: "n だけを変えた後", en: "After changing only n"}
+  parallel-19-guide-2-ask:
+    ja: "個数と n は、いつも同じ数にします。今度は両方を、1000000に変えてみてください。"
+    en: "The count and n always have to be the same number. Now please change both of them to 1000000."
+  parallel-19-guide-2-result:
+    ja: "3.141592…って、教科書で見た数だ！ 百万本も足したのに、おやつの時間にもなってないよ。"
+    en: "3.141592... That's the number from my textbook! We added a million sticks, and it's not even snack time."
+    figure:
+      alt: {ja: "個数も引数の n も1000000。円周率の欄は3.14159265。", en: "The count and n in the arguments are both 1000000. pi is 3.14159265."}
+      caption: {ja: "100万本に増やした後", en: "With a million sticks"}
+  parallel-19-guide-3-ask:
+    ja: "次は、引き算を直しましょう。関数 value の1を−1に、関数 gather の−1を1に変えてください。先にマイナスの数にして、足し算でまとめるんです。"
+    en: "Next, let us fix the subtraction. Please change the 1 in the function value to −1, and the −1 in the function gather to 1. We turn the numbers negative first, and then combine them by adding."
+  parallel-19-guide-3-result:
+    ja: "どっちも90になった！ −1、−2、−3、−4を足すと−10。それを100と合わせるから、区切っても平気なんだね。"
+    en: "Now both are 90! −1, −2, −3 and −4 add up to −10, and then it's added to 100. So it doesn't matter how they're grouped."
+    figure:
+      alt: {ja: "関数 value の掛ける数が−1、関数 gather の掛ける数が1で赤い枠。順番に引くと、まとめて引くは、どちらも90。", en: "The factor is −1 in the function value and 1 in the function gather, each with a red frame. in order and combined are both 90."}
+      caption: {ja: "足し算でまとめた後", en: "After combining by adding"}
+  u19-more-0:
+    ja: "正しいのは90です。足し算は、どこで区切っても答えが変わりません。これを結合法則といいます。引き算は、区切る場所で答えが変わってしまうんです。"
+    en: "90 is right. When you add, the answer stays the same however you group the numbers. This is called the associative law. When you subtract, the answer changes with the groups."
+    figure:
+      alt: {ja: "1、2、3、4を足す。2つずつ区切ると3と7で、合わせて10。3つと1つに区切ると6と4で、やはり10になる。", en: "Adding 1, 2, 3 and 4. In groups of two you get 3 and 7, which makes 10. In groups of three and one you get 6 and 4, which also makes 10."}
+      caption: {ja: "足し算は、どこで区切ってもいい", en: "You can group an addition anywhere"}
+  u19-more-figure-0:
+    ja: "108になったのは、先に1、2、3、4だけを引き算でまとめて、−8にしたからです。100から−8を引くと、108ですよ。"
+    en: "You got 108 because 1, 2, 3 and 4 were combined first, by subtracting, which gives −8. And 100 minus −8 is 108."
+    figure:
+      alt: {ja: "100から1、2、3、4を順番に引くと90。先に1−2−3−4をまとめて−8にし、100から−8を引くと108になる。", en: "Subtracting 1, 2, 3 and 4 from 100 in order gives 90. Combining 1 − 2 − 3 − 4 first gives −8, and 100 minus −8 is 108."}
+      caption: {ja: "引き算は、区切ると答えが変わる", en: "Grouping changes a subtraction"}
+  u19-more-figure-1:
+    ja: "2つずつ平均しても、全体の平均にはなりません。先に合計して、最後に個数で割りましょう。ほかの計算は、この表のとおりですよ。"
+    en: "Taking the average of two at a time does not give the average of all. Get the sum first, and divide it by the count at the end. For the others, see this table."
+    figure:
+      alt: {ja: "足し算、掛け算、大きいほうを選ぶ計算は、そのまま使える。引き算はマイナスにして足し、平均は合計してから個数で割る。", en: "Adding, multiplying and taking the larger number work as they are. For subtracting, make the numbers negative and add. For the average, divide the sum by the count."}
+      caption: {ja: "まとめる計算に、使える？", en: "Can you combine with it?"}
+  u19-more-1:
+    ja: "まとめる前に、区切ってもいい計算か確かめればいいんだね。じゃあ、円周率の初期値を1にしたら、どうなるかな。"
+    en: "So before combining, I check that grouping is OK. Then what happens to pi if the initial value is 1?"
+figures:
+  figures/19-answer.svg:
+    - ja: "足し算は、どこで区切ってもいい"
+      en: "You can group an addition anywhere"
+    - ja: "2つと2つに区切る"
+      en: "Groups of two and two"
+    - ja: "＋"
+      en: "+"
+    - ja: "＝ 10"
+      en: "= 10"
+    - ja: "3つと1つに区切る"
+      en: "Groups of three and one"
+    - ja: "だから、手分けしてからまとめても、同じ答え"
+      en: "So sharing the work gives the same answer"
+  figures/19-keep-one.svg:
+    - ja: "答えを、全部は残さない"
+      en: "Don't keep all the answers"
+    - ja: "全部の答えを残すと"
+      en: "Keep all the answers"
+    - ja: "バイト"
+      en: "bytes"
+    - ja: "まとめながら捨てると"
+      en: "Combine and throw away"
+    - ja: "まとめ役"
+      en: "combiner"
+    - ja: "1つ"
+      en: "one"
+    - ja: "1つの数は8バイト。受け取るのは、最後の1つだけ"
+      en: "A number takes 8 bytes. You get only the last one"
+  figures/19-question.svg:
+    - ja: "百万本の棒を、どう足す？"
+      en: "How do you add a million sticks?"
+    - ja: "棒 0"
+      en: "stick 0"
+    - ja: "棒 1"
+      en: "stick 1"
+    - ja: "棒 2"
+      en: "stick 2"
+    - ja: "…百万本"
+      en: "…a million"
+    - ja: "？"
+      en: "?"
+    - ja: "1つ"
+      en: "one"
+    - ja: "答えを全部ためずに、1つにできる？"
+      en: "Can we get one answer without keeping them all?"
+  figures/19-rounds.svg:
+    - ja: "256個ずつ、くり返しまとめる"
+      en: "Combine 256 at a time, again and again"
+    - ja: "1,000,000個"
+      en: "1,000,000"
+    - ja: "256個ずつまとめる"
+      en: "combine 256 at a time"
+    - ja: "3,907個"
+      en: "3,907"
+    - ja: "16個"
+      en: "16"
+    - ja: "1個"
+      en: "1"
+    - ja: "幅は説明用"
+      en: "Widths are examples"
+    - ja: "どの256個も、ほかを待たずにまとめられる"
+      en: "No group of 256 has to wait for another"
+  figures/19-safe-ways.svg:
+    - ja: "まとめる計算に、使える？"
+      en: "Can you combine with it?"
+    - ja: "計算"
+      en: "Calculation"
+    - ja: "使える？"
+      en: "OK?"
+    - ja: "どうする"
+      en: "What to do"
+    - ja: "足し算"
+      en: "add"
+    - ja: "そのまま"
+      en: "use it as it is"
+    - ja: "掛け算"
+      en: "multiply"
+    - ja: "大きいほう"
+      en: "larger one"
+    - ja: "引き算"
+      en: "subtract"
+    - ja: "マイナスにして、足す"
+      en: "make negative, then add"
+    - ja: "平均"
+      en: "average"
+    - ja: "合計してから、個数で割る"
+      en: "sum, then divide by count"
+  figures/19-sticks.svg:
+    - ja: "棒を細くすると、円に近づく"
+      en: "Thinner sticks are closer to a circle"
+    - ja: "4本"
+      en: "4 sticks"
+    - ja: "10本"
+      en: "10 sticks"
+    - ja: "100本"
+      en: "100 sticks"
+    - ja: "赤い線が円。数は、棒の面積の合計の4倍"
+      en: "Red line: circle. Numbers: 4 times the sum of the areas"
+  figures/19-subtract-why.svg:
+    - ja: "引き算は、区切ると答えが変わる"
+      en: "Grouping changes a subtraction"
+    - ja: "順番に引く"
+      en: "Subtract in order"
+    - ja: "先にまとめてから引く"
+      en: "Combine first, then subtract"
+    - ja: "100−1＋2＋3＋4"
+      en: "100−1+2+3+4"
+    - ja: "と同じ計算。"
+      en: "is what this does."
+    - ja: "2、3、4が、足す数に"
+      en: "2, 3 and 4 are"
+    - ja: "なってしまった"
+      en: "added by mistake"
+  figures/19.svg:
+    - ja: "書くのは、関数2つだけ"
+      en: "You write only two functions"
+    - ja: "棒 0"
+      en: "stick 0"
+    - ja: "面積"
+      en: "area"
+    - ja: "棒 1"
+      en: "stick 1"
+    - ja: "棒 2"
+      en: "stick 2"
+    - ja: "2つの数を"
+      en: "add two"
+    - ja: "足す"
+      en: "numbers"
+    - ja: "円周率"
+      en: "pi"
+    - ja: "関数 area"
+      en: "function area"
+    - ja: "関数 add"
+      en: "function add"
+    - ja: "何度も使って1つに"
+      en: "used again and again"

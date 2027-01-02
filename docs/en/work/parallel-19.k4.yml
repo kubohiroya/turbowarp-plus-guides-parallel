@@ -1,0 +1,403 @@
+# A million sticks to measure a circle
+# Generated from the Japanese source story/lessons/parallel-19.k4.yml and story/locales/en/parallel-19.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: A million sticks to measure a circle
+  summary: Combine many answers into one, and choose how to combine them
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u19-motivation-0
+        text: Add a million sticks, and you know how big the circle is? If I add them up, I'll miss a million snacks!
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: question
+          caption: How do you add a million sticks?
+          alt: "A quarter of a circle is split into sticks. The question: can the areas of a million sticks become one number without keeping them all?"
+    - Pura.say:
+        anchor: u19-motivation-1
+        text: One snack will do. Today we also think about how to combine. For example, if you take the average of two numbers again and again, do you get the average of all of them?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u19-motivation-2
+        text: Sure, why not? But with a million answers, I'm going to run out of places to put them.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u19-feature-0
+        text:
+          - span:
+              text: "Write two functions: one calculates a single stick, and one combines two numbers."
+              style: keyword
+          - " Compute shares out the work and combines all of it for you."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: You write only two functions
+          alt: The function area gets the area for each stick, and the function add adds two numbers again and again, until there is one answer, pi.
+    - Pura.say:
+        anchor: u19-feature-figure-0
+        text: We split a quarter of a circle into sticks of the same width. The thinner the sticks, the smaller the gaps and the bits that stick out.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailSticks
+          caption: Thinner sticks are closer to a circle
+          alt: A quarter of a circle is split into 4, 10 and 100 sticks. 4 times the sum of the areas is 3.18, 3.152 and 3.1419, closer and closer to pi.
+    - Pura.say:
+        anchor: u19-feature-figure-1
+        text: The million answers are combined 256 at a time. What comes out is combined 256 at a time again, until only one is left.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailRounds
+          caption: Combine 256 at a time, again and again
+          alt: Combining 1,000,000 answers 256 at a time gives 3,907. Combining those 256 at a time gives 16, and in the end there is 1.
+    - Moko.say:
+        anchor: u19-feature-figure-2
+        text: So we can throw away the answers we've combined. No need to worry about places to put them!
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: detailKeepOne
+          caption: Don't keep all the answers
+          alt: Keeping all million answers takes 8,000,000 bytes. If they are thrown away while combining, you get just one number of 8 bytes.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-19
+        point:
+          block: puraSend
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u19-practice-0
+        text: Please broadcast "Start practice". First we get pi from 10 sticks. The two values below it are both 100 minus 1, 2, 3 and 4.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u19-practice-1
+        text: pi is about 3.15. So close! ...Wait. It's the same subtraction, but one says 90 and one says 108. Which one is right?
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: Let us make the sticks thinner. Please change n in the arguments from 10 to 1000. Leave the count at 10 for now.
+        waitFor: advance
+        anchor: parallel-19-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n3
+          input: ARGS
+    - Moko.say:
+        text: 0.04? The circle went flat! ...Oh, I see. The sticks got thinner, but we're still adding only 10 of them.
+        waitFor: advance
+        anchor: parallel-19-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: n in the arguments is 1000 and the count is still 10. pi is 0.039999.
+          caption: After changing only n
+    - Pura.say:
+        text: The count and n always have to be the same number. Now please change both of them to 1000000.
+        waitFor: advance
+        anchor: parallel-19-guide-2-ask
+        styles:
+          - pura
+        point:
+          block: n3
+          input: ITEMS
+    - Moko.say:
+        text: 3.141592... That's the number from my textbook! We added a million sticks, and it's not even snack time.
+        waitFor: advance
+        anchor: parallel-19-guide-2-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult2
+          alt: The count and n in the arguments are both 1000000. pi is 3.14159265.
+          caption: With a million sticks
+    - Pura.say:
+        text: Next, let us fix the subtraction. Please change the 1 in the function value to −1, and the −1 in the function gather to 1. We turn the numbers negative first, and then combine them by adding.
+        waitFor: advance
+        anchor: parallel-19-guide-3-ask
+        styles:
+          - pura
+        point:
+          block: n44
+          input: NUM2
+    - Moko.say:
+        text: Now both are 90! −1, −2, −3 and −4 add up to −10, and then it's added to 100. So it doesn't matter how they're grouped.
+        waitFor: advance
+        anchor: parallel-19-guide-3-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult3
+          alt: The factor is −1 in the function value and 1 in the function gather, each with a red frame. in order and combined are both 90.
+          caption: After combining by adding
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u19-more-0
+        text: 90 is right. When you add, the answer stays the same however you group the numbers. This is called the associative law. When you subtract, the answer changes with the groups.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: answer
+          caption: You can group an addition anywhere
+          alt: Adding 1, 2, 3 and 4. In groups of two you get 3 and 7, which makes 10. In groups of three and one you get 6 and 4, which also makes 10.
+    - Pura.say:
+        anchor: u19-more-figure-0
+        text: You got 108 because 1, 2, 3 and 4 were combined first, by subtracting, which gives −8. And 100 minus −8 is 108.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailSubtractWhy
+          caption: Grouping changes a subtraction
+          alt: Subtracting 1, 2, 3 and 4 from 100 in order gives 90. Combining 1 − 2 − 3 − 4 first gives −8, and 100 minus −8 is 108.
+    - Pura.say:
+        anchor: u19-more-figure-1
+        text: Taking the average of two at a time does not give the average of all. Get the sum first, and divide it by the count at the end. For the others, see this table.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailSafeWays
+          caption: Can you combine with it?
+          alt: Adding, multiplying and taking the larger number work as they are. For subtracting, make the numbers negative and add. For the average, divide the sum by the count.
+    - Moko.say:
+        anchor: u19-more-1
+        text: So before combining, I check that grouping is OK. Then what happens to pi if the initial value is 1?
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/19.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  question:
+    kind: image
+    file: figures/19-question.svg
+  answer:
+    kind: image
+    file: figures/19-answer.svg
+  detailSticks:
+    kind: image
+    file: figures/19-sticks.svg
+  detailRounds:
+    kind: image
+    file: figures/19-rounds.svg
+  detailKeepOne:
+    kind: image
+    file: figures/19-keep-one.svg
+  detailSubtractWhy:
+    kind: image
+    file: figures/19-subtract-why.svg
+  detailSafeWays:
+    kind: image
+    file: figures/19-safe-ways.svg
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-19-1.svg
+  guideResult2:
+    kind: image
+    file: figures/guide/parallel-19-2.svg
+  guideResult3:
+    kind: image
+    file: figures/guide/parallel-19-3.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

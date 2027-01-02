@@ -12,7 +12,7 @@
   ],
   "term": "calculation for each item",
   "definition": "Doing the same calculation on each number in a line, separately.",
-  "part": "Calculating a whole photo",
+  "part": "Calculating many numbers together",
   "practice": "With Start practice, use a function that changes one number on the 120,000 numbers of a photo. Fix the condition that keeps the opacity, and then make the photo brighter.",
   "question": "How is this different from calculating 120,000 times with \"repeat\"?",
   "rubric": "Explain that every number can be calculated without waiting for the answers of the others.",

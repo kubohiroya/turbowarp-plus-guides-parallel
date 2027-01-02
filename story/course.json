@@ -112,6 +112,12 @@
       "topic": "計算のバトンをつなごう",
       "source": "lessons/parallel-18.k4.yml",
       "presentation": "lessons/parallel-18.presentation.json"
+    },
+    {
+      "id": "parallel-19",
+      "topic": "百万本の棒で円をはかろう",
+      "source": "lessons/parallel-19.k4.yml",
+      "presentation": "lessons/parallel-19.presentation.json"
     }
   ],
   "extras": [

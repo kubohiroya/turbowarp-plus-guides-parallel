@@ -4,15 +4,16 @@ from zipfile import ZipFile
 import base64, hashlib, json
 from labs import EXT, PREFIX
 from photo_lab import URLS
+from reduce_lab import URLS as REDUCE_URLS
 
 def verify(out):
     folder=out/'talk-lessons'
     lock=(folder/'extension.sha256').read_text().strip()
-    assert len(list(folder.glob('parallel-*.sb3')))==18
+    assert len(list(folder.glob('parallel-*.sb3')))==19
     work=out/'work'
     manifest=json.loads((work/'dsl-build-manifest.json').read_text())
     artifacts={item['filename']:item for item in manifest['artifacts']}
-    assert len(artifacts)==len(manifest['artifacts'])==18
+    assert len(artifacts)==len(manifest['artifacts'])==19
     assert set(artifacts)=={p.name for p in work.glob('*.sb3')}
     for n in range(1,19):
         unit=f'{n:02}'
@@ -72,8 +73,8 @@ def verify(out):
             continue
         if n>15:
             used={b['opcode'].split('_')[0] for t in data['targets'] for b in t['blocks'].values()}&set(URLS)
-            assert set(data['extensions'])==used and len(data['extensions'])=={16:1,17:3,18:5}[n]
-            assert data['extensionURLs']=={id:URLS[id] for id in data['extensions']}
+            assert set(data['extensions'])==used and len(data['extensions'])=={16:1,17:3,18:5,19:2}[n]
+            assert data['extensionURLs']=={id:(REDUCE_URLS if n==19 else URLS)[id] for id in data['extensions']}
             continue
         assert data['extensions']==[EXT]
         url=data['extensionURLs'][EXT]

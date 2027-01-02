@@ -1,0 +1,636 @@
+{
+  "kamishibai": "4.0",
+  "stage": {
+    "width": 480,
+    "height": 360,
+    "mode": "short",
+    "fit": "contain"
+  },
+  "presentation": {
+    "layout": "chat",
+    "history": true,
+    "chatTitle": "プラとモコ",
+    "speakers": {
+      "Pura": {
+        "name": "プラ",
+        "side": "left"
+      },
+      "Moko": {
+        "name": "モコ",
+        "side": "right"
+      }
+    }
+  },
+  "inlineStyles": {
+    "keyword": {
+      "color": "#1d4ed8",
+      "fontWeight": "bold"
+    },
+    "important": {
+      "fontWeight": "bold"
+    }
+  },
+  "variables": {
+    "title": "百万本の棒で円をはかろう",
+    "summary": "たくさんの答えを1つにまとめ、まとめ方を選ぶ",
+    "motivation_title": "動機",
+    "feature_title": "機能",
+    "practice_title": "使い方",
+    "more_title": "補足"
+  },
+  "scenes": {
+    "motivation": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n1 ",
+                    {
+                      "variable": "motivation_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u19-motivation-0",
+          "text": "百万本の棒を足すと、円の大きさがわかるの？ ぼくが足してたら、おやつが百万回きちゃうよ。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "百万本の棒を、どう足す？",
+            "alt": "円の4分の1を棒に分ける。百万本の棒の面積を、全部ためずに1つの数にできるか、という疑問。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u19-motivation-1",
+          "text": "おやつは1回で済ませましょうね。今日は、まとめ方も考えます。たとえば、2つずつ平均してまとめたら、全体の平均になるでしょうか？",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u19-motivation-2",
+          "text": "なるんじゃない？ それより、百万個も答えが出たら、置き場所がなくなっちゃうよ。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "goto": "feature"
+      }
+    ],
+    "feature": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n2 ",
+                    {
+                      "variable": "feature_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u19-feature-0",
+          "text": [
+            {
+              "span": {
+                "style": "keyword",
+                "text": "棒1本の計算と、2つの数をまとめる計算を、関数に書きます。"
+              }
+            },
+            "分けるのも、全部をまとめるのも、Computeがやってくれますよ。"
+          ],
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "schedule",
+            "caption": "書くのは、関数2つだけ",
+            "alt": "棒の番号ごとに関数areaが面積を求め、関数addが2つの数を足すことを繰り返して、円周率という1つの答えにする。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u19-feature-figure-0",
+          "text": "円の4分の1を、同じ幅の棒に分けます。棒を細くするほど、すき間もはみ出しも小さくなりますよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailSticks",
+            "caption": "棒を細くすると、円に近づく",
+            "alt": "円の4分の1を4本、10本、100本の棒に分ける。面積の合計の4倍は、3.18、3.152、3.1419と、円周率に近づく。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u19-feature-figure-1",
+          "text": "百万個の答えは、256個ずつまとめます。出てきた答えを、また256個ずつまとめて、1つになるまで続けます。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailRounds",
+            "caption": "256個ずつ、くり返しまとめる",
+            "alt": "1,000,000個の答えを256個ずつまとめると3,907個、それをまた256個ずつまとめると16個、最後は1個になる。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u19-feature-figure-2",
+          "text": "まとめ終わった答えは、捨てちゃっていいんだね。置き場所の心配、いらなかった！",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailKeepOne",
+            "caption": "答えを、全部は残さない",
+            "alt": "百万個の答えを全部残すと8,000,000バイト。まとめながら捨てると、受け取る答えは8バイトの数1つだけ。"
+          }
+        }
+      },
+      {
+        "goto": "practice"
+      }
+    ],
+    "practice": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n3 ",
+                    {
+                      "variable": "practice_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "try-19",
+          "point": {
+            "block": "puraSend"
+          },
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u19-practice-0",
+          "text": "「実習スタート」を送ってください。まずは棒10本で、円周率を求めます。その下の2つは、どちらも100から1、2、3、4を引いた答えですよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u19-practice-1",
+          "text": "円周率は3.15くらい。おしい！ ……あれ？ 同じ引き算なのに、90と108だ。どっちが本当？",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "棒を細くしてみましょう。引数の n を、10から1000に変えてください。まだ、個数の10はそのままですよ。",
+          "waitFor": "advance",
+          "anchor": "parallel-19-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n3",
+            "input": "ARGS"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "0.04？ 円がぺちゃんこになっちゃった！ ……そっか、棒は細くなったのに、10本しか足してないんだ。",
+          "waitFor": "advance",
+          "anchor": "parallel-19-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "引数の n が1000で、個数は10のまま。円周率の欄は0.039999。",
+            "caption": "n だけを変えた後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "個数と n は、いつも同じ数にします。今度は両方を、1000000に変えてみてください。",
+          "waitFor": "advance",
+          "anchor": "parallel-19-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n3",
+            "input": "ITEMS"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "3.141592…って、教科書で見た数だ！ 百万本も足したのに、おやつの時間にもなってないよ。",
+          "waitFor": "advance",
+          "anchor": "parallel-19-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "個数も引数の n も1000000。円周率の欄は3.14159265。",
+            "caption": "100万本に増やした後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "次は、引き算を直しましょう。関数 value の1を−1に、関数 gather の−1を1に変えてください。先にマイナスの数にして、足し算でまとめるんです。",
+          "waitFor": "advance",
+          "anchor": "parallel-19-guide-3-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "n44",
+            "input": "NUM2"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "どっちも90になった！ −1、−2、−3、−4を足すと−10。それを100と合わせるから、区切っても平気なんだね。",
+          "waitFor": "advance",
+          "anchor": "parallel-19-guide-3-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult3",
+            "alt": "関数 value の掛ける数が−1、関数 gather の掛ける数が1で赤い枠。順番に引くと、まとめて引くは、どちらも90。",
+            "caption": "足し算でまとめた後"
+          }
+        }
+      },
+      {
+        "goto": "more"
+      }
+    ],
+    "more": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n4 ",
+                    {
+                      "variable": "more_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u19-more-0",
+          "text": "正しいのは90です。足し算は、どこで区切っても答えが変わりません。これを結合法則といいます。引き算は、区切る場所で答えが変わってしまうんです。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "足し算は、どこで区切ってもいい",
+            "alt": "1、2、3、4を足す。2つずつ区切ると3と7で、合わせて10。3つと1つに区切ると6と4で、やはり10になる。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u19-more-figure-0",
+          "text": "108になったのは、先に1、2、3、4だけを引き算でまとめて、−8にしたからです。100から−8を引くと、108ですよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailSubtractWhy",
+            "caption": "引き算は、区切ると答えが変わる",
+            "alt": "100から1、2、3、4を順番に引くと90。先に1−2−3−4をまとめて−8にし、100から−8を引くと108になる。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u19-more-figure-1",
+          "text": "2つずつ平均しても、全体の平均にはなりません。先に合計して、最後に個数で割りましょう。ほかの計算は、この表のとおりですよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailSafeWays",
+            "caption": "まとめる計算に、使える？",
+            "alt": "足し算、掛け算、大きいほうを選ぶ計算は、そのまま使える。引き算はマイナスにして足し、平均は合計してから個数で割る。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u19-more-1",
+          "text": "まとめる前に、区切ってもいい計算か確かめればいいんだね。じゃあ、円周率の初期値を1にしたら、どうなるかな。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      }
+    ]
+  },
+  "bubbleStyles": {
+    "pura": {
+      "fillColor": "#cfe2ff"
+    },
+    "moko": {
+      "fillColor": "#d3f1c8"
+    }
+  },
+  "textStyles": {
+    "heading": {
+      "background": "#343c78",
+      "color": "#ffffff",
+      "size": 115,
+      "align": "center"
+    }
+  },
+  "assets": {
+    "PuraExplain": {
+      "kind": "costume",
+      "target": "Pura",
+      "name": "PuraExplain"
+    },
+    "MokoThink": {
+      "kind": "costume",
+      "target": "Moko",
+      "name": "MokoThink"
+    },
+    "board": {
+      "kind": "backdrop",
+      "name": "board"
+    },
+    "Heading": {
+      "kind": "costume",
+      "target": "Heading",
+      "name": "Heading"
+    },
+    "schedule": {
+      "kind": "image",
+      "file": "figures/19.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "figures/19-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "figures/19-answer.svg"
+    },
+    "detailSticks": {
+      "kind": "image",
+      "file": "figures/19-sticks.svg"
+    },
+    "detailRounds": {
+      "kind": "image",
+      "file": "figures/19-rounds.svg"
+    },
+    "detailKeepOne": {
+      "kind": "image",
+      "file": "figures/19-keep-one.svg"
+    },
+    "detailSubtractWhy": {
+      "kind": "image",
+      "file": "figures/19-subtract-why.svg"
+    },
+    "detailSafeWays": {
+      "kind": "image",
+      "file": "figures/19-safe-ways.svg"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parallel-19-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/parallel-19-2.svg"
+    },
+    "guideResult3": {
+      "kind": "image",
+      "file": "figures/guide/parallel-19-3.svg"
+    }
+  },
+  "actors": {
+    "Pura": "PuraExplain",
+    "Moko": "MokoThink",
+    "Heading": "Heading"
+  },
+  "cover": {
+    "backdrop": "board"
+  },
+  "controls": {
+    "keymaps": {
+      "tutorial": {
+        "ArrowLeft": "history.previousAction",
+        "ArrowRight": "navigation.nextAction",
+        "ArrowUp": "history.previousScene",
+        "ArrowDown": "navigation.nextScene"
+      }
+    }
+  }
+}

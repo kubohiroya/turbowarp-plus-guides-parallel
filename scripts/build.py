@@ -183,10 +183,10 @@ with (out/'sheet.csv').open('w',encoding='utf-8-sig',newline='') as f:
     writer.writerow(fields)
     writer.writerows([[i]+['']*8 for i in range(1,len(rows)+1)])
 form=''.join(f'<label>{s}<textarea rows="2"></textarea></label>' for s in fields)
-page(out/'sheet.html','実験シート',f'''<h1>実験シート</h1><p>条件ごとに1枚。測っていない欄には「未計測」。01ではAとBの到着順を記録しよう。入力は自動保存されません。移動前に印刷してね。</p>
+page(out/'sheet.html','実験シート',f'''<h1>実験シート</h1><p>条件ごとに1枚。測っていない欄には「未計測」。01ではAとBの到着順を記録しよう。入力は自動保存されません。移動前に印刷してくださいね。</p>
 <a download href="sheet.csv">表計算用CSV</a>　<button onclick="window.print()">印刷・PDF保存</button>
 <form>{form}</form>
-<section class="reference"><h2>03の参考記録</h2><p>{ref["browser"]} で別途測った例。教材拡張での実測値とは区別しよう。120×80画素、上限256回、JSで反復数の合計は全回567994。描画なし。指定した行数ごとにタイマーで処理を再開したよ。</p>
+<section class="reference"><h2>03の参考記録</h2><p>{ref["browser"]} で別途測った例。教材拡張での実測値とは区別しよう。120×80画素、上限256回、JSで反復数の合計は全回567994。描画なし。指定した行数ごとにタイマーで処理を再開しました。</p>
 <table><tr><th>回</th><th>行数</th><th>総時間 ms</th><th>最長間隔 ms</th></tr>{table}</table>
 <p>最長間隔は計算開始から最初の再開、または連続する再開の間の最大値。画面の更新間隔は未計測。初回を除き、中央の値で比べよう。最後の1回だけで判断するとどうなる？</p></section>''')
 print(len(rows),'units,',4*len(rows),'scenes,',len(seen),'lines, 8 recorded trials')

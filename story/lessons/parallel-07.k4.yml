@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "行数は同じ。終わる時刻は違う",
+            "alt": "4人の担当は、どれも80行。計算が終わる時刻は、担当2と3が遅く、担当1と4は早い。"
+          }
         }
       },
       {
@@ -372,7 +377,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "終わりの時刻だけでは、比べられない",
+            "alt": "4人の担当の時間の帯。担当1と4は計算の長さが同じでも、担当4は始まりが遅いので、終わりも遅い。終わりの時刻ではなく計算の区間を比べる。"
+          }
         }
       },
       {
@@ -429,6 +439,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "figures/07-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "figures/07-answer.svg"
     },
     "guideResult1": {
       "kind": "image",

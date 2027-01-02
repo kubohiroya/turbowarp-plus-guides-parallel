@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "81行を4人で。あまりは誰の分？",
+            "alt": "81行を4人で20行ずつ分けると1行あまる。その1行を誰が受け持つか、という疑問。"
+          }
         }
       },
       {
@@ -331,7 +336,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "最後の境界を、81にする",
+            "alt": "境界を0、20、40、60、81にすると、20行、20行、20行、21行で全部を分けられる。20行ずつ4回だけだと、80番の行が抜ける。"
+          }
         }
       },
       {
@@ -388,6 +398,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "06-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "06-answer.svg"
     }
   },
   "actors": {

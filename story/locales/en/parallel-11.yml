@@ -25,6 +25,9 @@ lines:
   u11-motivation-0:
     ja: "同じ計算を別の言葉で書いたら、答えも速さも同じかな。"
     en: "If you write the same calculation in another language, are the answer and the speed the same?"
+    figure:
+      alt: {ja: "同じ計算の手順を、JavaScriptとWasmの2つで書く。答えは同じか、速さは同じか、という疑問。", en: "The same steps are written in JavaScript and in Wasm. Are the answers the same? Is the speed the same?"}
+      caption: {ja: "同じ計算を、別の言葉で", en: "The same work in another language"}
   u11-motivation-1:
     ja: "初回と2回目で差が出る理由は？"
     en: "Why do the first and the second run differ?"
@@ -58,9 +61,42 @@ lines:
   u11-more-0:
     ja: "測るのは初期化や通信を含む全体の時間。繰り返しただけで初期化が消えるとは限らない。画素一致も確かめよう。"
     en: "We measure the whole time, with setup and passing messages. Repeating doesn't always make the setup disappear. Check same pixels, too."
+    figure:
+      alt: {ja: "初回の値は別に書き、2回目から4回目までの3つの時間のうち、真ん中の長さのものを中央値として使う。比べる前に画素一致を確かめる。", en: "Write the first run separately. Of the 3 times from run 2 to run 4, use the middle one as the median. First check that the pixels are the same."}
+      caption: {ja: "初回を分けて、後の3回の真ん中を使う", en: "Set the first aside. Use the middle of 3"}
   u11-more-1:
     ja: "dynamic を static、wasm-dynamic を wasm-static にして再比較しよう。主だけなら main と wasm-main で試せるよ。"
     en: "Change dynamic to static and wasm-dynamic to wasm-static, and compare again. For the main thread alone, you can try main and wasm-main."
+  u11-feature-figure-0:
+    ja: "JavaScriptは文字のまま届いて、ブラウザが中で変換するよ。Wasmは、先に変換した命令が届くんだ。"
+    en: "JavaScript arrives as text, and the browser converts it. With Wasm, instructions that were already converted arrive."
+    figure:
+      alt: {ja: "JavaScriptは文字のプログラムのまま届き、ブラウザが読み取って変換してから実行する。Wasmは作る人が先に変換しておき、届いた命令の数をブラウザが確かめ、機械の命令にして実行する。", en: "JavaScript arrives as program text, and the browser reads and converts it before running it. Wasm is converted first by the maker. The browser checks the instructions that arrive, turns them into machine code and runs them."}
+      caption: {ja: "変換は、いつ、誰がする？", en: "Who converts it, and when?"}
+  u11-feature-figure-1:
+    ja: "Wasmでは、小数か整数かも先に決めておくんだね。"
+    en: "With Wasm, you also decide first whether a number has decimals or is whole."
+    figure:
+      alt: {ja: "JavaScriptは動かしながら数の種類を調べる。Wasmは小数のf64か整数のi32かを先に決めておく。教材の計算はどちらも64ビットの小数を使うので、答えは同じになる。", en: "JavaScript checks the kind of value while running. Wasm decides first whether a number is f64, with decimals, or i32, a whole number. In this course both calculate with 64-bit numbers, so the answers are the same."}
+      caption: {ja: "数の種類を、先に決めておく", en: "Decide the kind of number first"}
+  u11-feature-figure-2:
+    ja: "Wasmは自分のメモリーに画素を書くよ。それを写してからメインに渡すんだ。写す時間が wasmCopy だよ。"
+    en: "Wasm writes the pixels to its own memory. Then they're copied and given to the main thread. The time for copying is wasmCopy."
+    figure:
+      alt: {ja: "Workerの中で、Wasmは自分のメモリーの65536番から画素を書く。それを渡せるデータに写し、メインに渡す。写す時間がwasmCopy。", en: "In the Worker, Wasm writes the pixels to its own memory from 65536 on. They are copied to data that can be given to the main thread. The time for copying is wasmCopy."}
+      caption: {ja: "Wasmは、自分のメモリーに書く", en: "Wasm writes to its own memory"}
+  u11-feature-figure-3:
+    ja: "4人で分けると、4人ともWasmを準備するんだね。"
+    en: "When 4 workers share the work, all 4 have to set up Wasm."
+    figure:
+      alt: {ja: "4つのWorkerが、それぞれWasmの準備、計算、写しを行う。準備の時間は重なっている。表示されるwasmInitは4人分の合計なので、総時間からそのまま引くことはできない。", en: "4 Workers each do the setup of Wasm, the calculation and the copying. The setup times overlap. The wasmInit you see is the sum for all 4, so you can't simply subtract it from the total time."}
+      caption: {ja: "4人が、それぞれWasmを準備する", en: "Each of the 4 sets up its own Wasm"}
+  u11-more-figure-0:
+    ja: "比べるときは、言葉、場所、分け方のうち、どれか一つだけを変えよう。"
+    en: "When you compare, change only one of these: the language, the place, or the way you split."
+    figure:
+      alt: {ja: "JSのmain、static、dynamicと、Wasmのwasm-main、wasm-static、wasm-dynamicの表。縦に比べると言葉の違い、横に比べると場所と分け方の違いがわかる。", en: "A table with main, static and dynamic in JS, and wasm-main, wasm-static and wasm-dynamic in Wasm. Comparing down shows the difference of the language, and comparing across shows the difference of the place and the split."}
+      caption: {ja: "変えるのは、一度に一つだけ", en: "Change only one thing at a time"}
 figures:
   figures/11.svg:
     - ja: "* 前のWorkerを使い続ける場合。作り直せば起動・読込も毎回必要"
@@ -87,3 +123,128 @@ figures:
       en: "send"
     - ja: "長さは説明用"
       en: "lengths are only for explaining"
+  figures/11-answer.svg:
+    - ja: "初回を分けて、後の3回の真ん中を使う"
+      en: "Set the first aside. Use the middle of 3"
+    - ja: "初回"
+      en: "1st"
+    - ja: "2回目"
+      en: "Run 2"
+    - ja: "3回目"
+      en: "Run 3"
+    - ja: "4回目"
+      en: "Run 4"
+    - ja: "別に書いておく"
+      en: "write it separately"
+    - ja: "中央値：4回目"
+      en: "Median: run 4"
+    - ja: "（2番目に短い）"
+      en: "(second shortest)"
+    - ja: "比べる前に、画素一致が yes か確かめる"
+      en: "First check that same pixels is yes"
+    - ja: "Workerを作り直すなら、どの回にも準備の時間が入る"
+      en: "With new Workers, every run includes the setup time"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"
+  figures/11-question.svg:
+    - ja: "同じ計算を、別の言葉で"
+      en: "The same work in another language"
+    - ja: "同じ計算の手順"
+      en: "Same steps"
+    - ja: "と"
+      en: "and"
+    - ja: "答えは、同じ？"
+      en: "Same answer?"
+    - ja: "速さは、同じ？"
+      en: "Same speed?"
+  figures/11-wasm-compare.svg:
+    - ja: "変えるのは、一度に一つだけ"
+      en: "Change only one thing at a time"
+    - ja: "メインだけ"
+      en: "main only"
+    - ja: "先に分ける"
+      en: "split first"
+    - ja: "空いた人へ渡す"
+      en: "give to the free"
+    - ja: "縦に比べる：言葉の違い"
+      en: "Compare down: the language"
+    - ja: "横に比べる：場所と分け方の違い"
+      en: "Compare across: the place and the split"
+  figures/11-wasm-memory.svg:
+    - ja: "Wasmは、自分のメモリーに書く"
+      en: "Wasm writes to its own memory"
+    - ja: "Wasmのメモリー"
+      en: "Memory of Wasm"
+    - ja: "準備用"
+      en: "reserved"
+    - ja: "画素の並び"
+      en: "pixels"
+    - ja: "0番〜"
+      en: "from 0"
+    - ja: "65536番〜"
+      en: "from 65536"
+    - ja: "写す"
+      en: "copy"
+    - ja: "渡せるデータ"
+      en: "data to give"
+    - ja: "渡す"
+      en: "give"
+    - ja: "メイン：画面に描く"
+      en: "Main: draw"
+    - ja: "赤い矢印の「写す」時間"
+      en: "The time of the red arrow"
+    - ja: "Wasmのメモリーは渡しきれないので、写してから渡す"
+      en: "You can't give away Wasm's memory, so copy it first"
+  figures/11-wasm-path.svg:
+    - ja: "変換は、いつ、誰がする？"
+      en: "Who converts it, and when?"
+    - ja: "作品を作る人"
+      en: "the maker"
+    - ja: "ブラウザの中"
+      en: "in the browser"
+    - ja: "文字のプログラム"
+      en: "program text"
+    - ja: "読み取って"
+      en: "read and"
+    - ja: "変換する"
+      en: "convert"
+    - ja: "実行"
+      en: "Run"
+    - ja: "先に変換する"
+      en: "convert first"
+    - ja: "確かめて"
+      en: "check, then"
+    - ja: "機械の命令へ"
+      en: "machine code"
+    - ja: "どちらも、ブラウザの中で仕上げる"
+      en: "The browser does the last step for both"
+  figures/11-wasm-types.svg:
+    - ja: "数の種類を、先に決めておく"
+      en: "Decide the kind of number first"
+    - ja: "動かしながら"
+      en: "While running, checks:"
+    - ja: "数か、文字かを調べる"
+      en: "number or text?"
+    - ja: "f64：小数"
+      en: "f64: with decimals"
+    - ja: "i32：整数"
+      en: "i32: whole numbers"
+    - ja: "教材の計算では、どちらも64ビットの小数を使う"
+      en: "In this course, both calculate with 64-bit numbers"
+    - ja: "だから、答えは同じになる"
+      en: "So the answers are the same"
+  figures/11-wasm-workers.svg:
+    - ja: "4人が、それぞれWasmを準備する"
+      en: "Each of the 4 sets up its own Wasm"
+    - ja: "wasmInit（準備）"
+      en: "wasmInit (setup)"
+    - ja: "計算"
+      en: "work"
+    - ja: "wasmCopy（写す）"
+      en: "wasmCopy (copying)"
+    - ja: "表示される wasmInit は、4人分の合計"
+      en: "The wasmInit you see is the sum for all 4"
+    - ja: "同じ時間に重なるので、総時間からは引けない"
+      en: "They overlap, so don't subtract it from the total"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"

@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "計算が短ければ、画面にも早く届く？",
+            "alt": "CPUからGPUへ送り、計算し、画面へ戻す。GPUの計算は短くても、送る時間と戻す時間はまだわからない。"
+          }
         }
       },
       {
@@ -193,6 +198,51 @@
             "asset": "schedule",
             "caption": "小さい画像では、準備の割合が大きい",
             "alt": "CPUとGPUの時間の内訳を並べた説明図。GPUには初期化、転送、完了待ちを含む計算、読戻しがある。小さい画像では準備の割合が大きく、大きい画像では計算の差が効きやすい。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u14-feature-figure-0",
+          "text": "gpu で始まる四つの時間が、どこを測っているか見てみよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuTimes",
+            "caption": "四つの時間は、どこを測っている？",
+            "alt": "gpuInitはGPUを探して手順を準備する時間。gpuUploadは設定の48バイトを送る時間。gpuComputeは計算を頼んで終わるまで待つ時間。gpuReadbackは結果を取り出す時間。gpu msにはそのほかに確認や後片付けが入る。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u14-feature-figure-1",
+          "text": "計算した画素はGPUのメモリーにあるから、取り出す時間もいるんだね。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuMemory",
+            "caption": "結果は、GPUのメモリーにある",
+            "alt": "ブラウザ側の設定をGPU側のメモリーに送る。計算した画素はGPU側にでき、読戻し用の置き場に写してから、ブラウザ側に取り出す。JavaScriptから直接は読めない。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u14-feature-figure-2",
+          "text": "頼んだ直後は、まだ計算が終わっていないよ。終わるのを待つ時間も gpuCompute に入るんだ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuSubmit",
+            "caption": "頼んだだけでは、まだ終わっていない",
+            "alt": "CPUが計算を頼み、GPUが計算する。CPUは終わるのを待ってから読戻しに進む。gpuComputeは、頼んでから終わるまでの時間。"
           }
         }
       },
@@ -331,7 +381,42 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "計算のほかにも、時間がかかる",
+            "alt": "CPUでWebGPUを再現した記録。全部で54.7ミリ秒のうち、初期化34.3、送る0.4、計算と完了待ち17.8、読戻し1.3、その他0.9。JSは9.5ミリ秒。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u14-more-figure-0",
+          "text": "絵を大きくすると、増える仕事と、あまり変わらない仕事があるんだね。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuScale",
+            "caption": "128から512へ。増えるもの、変わらないもの",
+            "alt": "128から512にすると画素は16倍。準備の時間はほぼ同じで、送る設定は同じ48バイト。画素の計算は16倍の画素になり、読戻すデータは65,536バイトから1,048,576バイトに増える。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u14-more-figure-1",
+          "text": "同じ表を何度も計算するなら、結果をGPUに置いたまま次に使う方法もあるよ。読戻しは最後の1回ですむんだ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailGpuKeep",
+            "caption": "くり返すなら、GPUに置いたまま",
+            "alt": "計算を3回くり返す例。毎回読戻して送り直すより、結果をGPUに置いたまま次の入力にすると、読戻しが最後の1回ですむ。2枚の表を、読む側と書く側で交代に使う。"
+          }
         }
       },
       {
@@ -388,6 +473,34 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "14-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "14-answer.svg"
+    },
+    "detailGpuTimes": {
+      "kind": "image",
+      "file": "14-gpu-times.svg"
+    },
+    "detailGpuMemory": {
+      "kind": "image",
+      "file": "14-gpu-memory.svg"
+    },
+    "detailGpuSubmit": {
+      "kind": "image",
+      "file": "14-gpu-submit.svg"
+    },
+    "detailGpuScale": {
+      "kind": "image",
+      "file": "14-gpu-scale.svg"
+    },
+    "detailGpuKeep": {
+      "kind": "image",
+      "file": "14-gpu-keep.svg"
     }
   },
   "actors": {

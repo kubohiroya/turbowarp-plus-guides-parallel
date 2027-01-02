@@ -33,6 +33,9 @@ lines:
   u05-motivation-0:
     ja: "頼み直したら、最初の返事を間違えて使わないかな。"
     en: "If we ask again, we might use the first reply by mistake."
+    figure:
+      alt: {ja: "依頼Aと、頼み直した依頼BをWorkerに送る。返ってきた返事がどちらの分か、わからない。", en: "Request A and the new request B go to the Worker. You can't tell which one the reply is for."}
+      caption: {ja: "この返事は、どちらの分？", en: "Which one is this reply for?"}
   u05-motivation-1:
     ja: "古い返事をどう見分ける？"
     en: "How do you spot an old reply?"
@@ -66,6 +69,9 @@ lines:
   u05-more-0:
     ja: "取消前に完了する場合もある。依頼ごとの番号で結果を照合しよう。last は今のスクリプトで最後に依頼した番号だよ。"
     en: "It can also be done before the cancel. Match the results by the number of each request. last is the number of the request this script sent last."
+    figure:
+      alt: {ja: "取り消しが間に合えば番号1の状態は取消。取り消す前に終わっていれば番号1の状態はdone。どちらでも番号2の結果を使う。", en: "If the cancel comes in time, No. 1 is canceled. If it had already finished, No. 1 is done. Either way, use the result of No. 2."}
+      caption: {ja: "取り消しは、間に合わないこともある", en: "Canceling may come too late"}
   u05-more-1:
     ja: "cancel の前に「1秒待つ」を入れ、結果の変化を確認しよう。"
     en: "Put \"wait 1 seconds\" before cancel and see how the result changes."
@@ -87,3 +93,39 @@ figures:
       en: "Tell the replies apart by number"
     - ja: "頼む側"
       en: "Asking"
+  figures/05-answer.svg:
+    - ja: "取り消しは、間に合わないこともある"
+      en: "Canceling may come too late"
+    - ja: "間に合った"
+      en: "In time"
+    - ja: "依頼 1"
+      en: "Request 1"
+    - ja: "取り消す"
+      en: "cancel"
+    - ja: "依頼 2"
+      en: "Request 2"
+    - ja: "番号1：取消"
+      en: "No. 1: canceled"
+    - ja: "先に終わっていた"
+      en: "Already finished"
+    - ja: "番号1：done"
+      en: "No. 1: done"
+    - ja: "どちらでも、使うのは番号2の結果"
+      en: "Either way, use the result of No. 2"
+    - ja: "番号を照合すれば、古い返事を使わずにすむ"
+      en: "Check the number, and you won't use an old reply"
+  figures/05-question.svg:
+    - ja: "この返事は、どちらの分？"
+      en: "Which one is this reply for?"
+    - ja: "依頼 A"
+      en: "Request A"
+    - ja: "頼み直した B"
+      en: "New request B"
+    - ja: "返事"
+      en: "Reply"
+    - ja: "Aの？ Bの？"
+      en: "For A? For B?"
+    - ja: "送った順に返ってくるとは限らない"
+      en: "Replies may not come back in order"
+    - ja: "間違えずに受け取るには、何があればいい？"
+      en: "What do you need to tell them apart?"

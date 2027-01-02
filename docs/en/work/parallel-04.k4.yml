@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: What if someone else did the work?
+          alt: On the left, the main thread does both the screen and the work. On the right, a Worker does the work, and the main thread does only the screen.
     - Pura.say:
         anchor: u04-motivation-1
         text: Does it feel different with the same picture?
@@ -223,6 +227,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: The screen moves, but it may not end sooner
+          alt: With main, the screen stops during the calculation. When you ask 1 Worker, drawing goes on. But starting, sending and returning take extra time, so it may end later.
     - Moko.say:
         anchor: u04-more-1
         text: Change band from 10 to 40 and see how the number of exchanges matters.
@@ -262,6 +270,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/04-question.svg
+  answer:
+    kind: image
+    file: figures/04-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-04-1.svg

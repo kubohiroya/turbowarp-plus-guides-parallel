@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: How do you chain two calculations?
+          alt: How do you pass the brightened photo to the blurring? Does the clock's hand stop meanwhile?
     - Pura.say:
         anchor: u18-motivation-1
         text: How can you use the photo again after you hand it over?
@@ -241,6 +245,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: The hand keeps moving while you chain work
+          alt: While Workers brighten and then blur the photo, the clock's hand keeps moving. You can't use a photo you gave away, but you can still use one you copied.
     - Moko.say:
         anchor: u18-more-1
         text: Keep passing a copy, and set times to 1. How blurred will it be?
@@ -280,6 +288,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/18-question.svg
+  answer:
+    kind: image
+    file: figures/18-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-18-1.svg

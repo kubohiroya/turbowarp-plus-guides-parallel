@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: Short work, so a quick picture?
+          alt: From the CPU to the GPU, then the work, then back to the screen. The GPU's work is short, but you don't know yet how long sending and bringing back take.
     - Pura.say:
         anchor: u14-motivation-1
         text: Would you use the GPU for small pictures, too?
@@ -120,6 +124,36 @@ scenes:
           asset: schedule
           caption: With a small picture, getting ready is a big share
           alt: A drawing of what the CPU and GPU times are made of. The GPU has setup, upload, compute with the wait until done, and readback. With a small picture, getting ready is a big share. With a big one, the difference in the calculation counts more.
+    - Pura.say:
+        anchor: u14-feature-figure-0
+        text: Let's see what the four times that start with gpu measure.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailGpuTimes
+          caption: What do the four times measure?
+          alt: gpuInit is the time to find the GPU and prepare the steps. gpuUpload is the time to send 48 bytes of settings. gpuCompute is the time to ask for the work and wait until it's done. gpuReadback is the time to take the result out. gpu ms also includes checks and cleanup.
+    - Moko.say:
+        anchor: u14-feature-figure-1
+        text: The calculated pixels are in the GPU's memory, so taking them out needs time, too.
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: detailGpuMemory
+          caption: The result is in the GPU's memory
+          alt: The settings go from the browser's memory to the GPU's memory. The calculated pixels are on the GPU's side. They are copied to a place for readback and then taken out to the browser. JavaScript can't read them directly.
+    - Pura.say:
+        anchor: u14-feature-figure-2
+        text: Right after asking, the calculation isn't done yet. The time you wait for it is also part of gpuCompute.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailGpuSubmit
+          caption: Asking doesn't mean it's done
+          alt: The CPU asks for the work, and the GPU calculates. The CPU waits until it's done and then goes on to the readback. gpuCompute is the time from asking until done.
     - goto: practice
   practice:
     - stage: board
@@ -242,6 +276,30 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: It's not only the calculation
+          alt: A record with WebGPU imitated on a CPU. Of 54.7 milliseconds in total, setup is 34.3, sending 0.4, work and waiting 17.8, readback 1.3 and other 0.9. JS takes 9.5 milliseconds.
+    - Moko.say:
+        anchor: u14-more-figure-0
+        text: With a bigger picture, some work grows, and some stays about the same.
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: detailGpuScale
+          caption: "From 128 to 512: what grows, what doesn't"
+          alt: From 128 to 512, there are 16 times the pixels. The setup takes about the same time, and the settings are the same 48 bytes. The GPU calculates 16 times the pixels, and the data to read back grows from 65,536 to 1,048,576 bytes.
+    - Pura.say:
+        anchor: u14-more-figure-1
+        text: To calculate the same table many times, you can also keep the result on the GPU and use it next. Then one readback at the end is enough.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailGpuKeep
+          caption: To repeat, keep it on the GPU
+          alt: An example that repeats a calculation 3 times. Instead of reading back and sending again every time, the result stays on the GPU as the next input, so one readback at the end is enough. The 2 tables take turns being read and written.
     - Moko.say:
         anchor: u14-more-1
         text: At one of the sizes, double only iterations. Is the order still the same?
@@ -281,6 +339,27 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/14-question.svg
+  answer:
+    kind: image
+    file: figures/14-answer.svg
+  detailGpuTimes:
+    kind: image
+    file: figures/14-gpu-times.svg
+  detailGpuMemory:
+    kind: image
+    file: figures/14-gpu-memory.svg
+  detailGpuSubmit:
+    kind: image
+    file: figures/14-gpu-submit.svg
+  detailGpuScale:
+    kind: image
+    file: figures/14-gpu-scale.svg
+  detailGpuKeep:
+    kind: image
+    file: figures/14-gpu-keep.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-14-1.svg

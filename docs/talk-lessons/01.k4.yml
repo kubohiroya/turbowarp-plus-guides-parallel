@@ -96,7 +96,12 @@
           ],
           "anchor": "motivation-0",
           "text": "緑の旗で、ふたりとも一歩ずつ進むんだね。CPUもふたり分働いているのかな？",
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "同じように進むと、CPUも2個？",
+            "alt": "画面では、AとBが一歩ずつ右へ進む。動かしているCPUは1個か2個か、という疑問。"
+          }
         }
       },
       {
@@ -371,7 +376,12 @@
           ],
           "anchor": "more-1",
           "text": "交代でもこの動きは作れるから、いくつ使ったかは決められないね。",
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "2つの仕組みが、同じ動きになる",
+            "alt": "CPU1個で交代する仕組みと、CPU2個で同時に計算する仕組みの、どちらからも同じ画面の動きになる。だから画面だけではCPUの数を決められない。"
+          }
         }
       },
       {
@@ -428,6 +438,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "01-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "01-answer.svg"
     }
   },
   "actors": {

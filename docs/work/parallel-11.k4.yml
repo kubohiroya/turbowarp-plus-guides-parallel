@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "同じ計算を、別の言葉で",
+            "alt": "同じ計算の手順を、JavaScriptとWasmの2つで書く。答えは同じか、速さは同じか、という疑問。"
+          }
         }
       },
       {
@@ -192,6 +197,66 @@
             "asset": "schedule",
             "caption": "初回と2回目で、含まれる時間が違う",
             "alt": "AssemblyScriptは実行の前にWasmへ変換しておく。測る時間には、初回は起動と読込、送る、計算、返すが含まれる。Workerを使い続ければ2回目は起動と読込が不要だが、作り直せば毎回必要。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u11-feature-figure-0",
+          "text": "JavaScriptは文字のまま届いて、ブラウザが中で変換するよ。Wasmは、先に変換した命令が届くんだ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailWasmPath",
+            "caption": "変換は、いつ、誰がする？",
+            "alt": "JavaScriptは文字のプログラムのまま届き、ブラウザが読み取って変換してから実行する。Wasmは作る人が先に変換しておき、届いた命令の数をブラウザが確かめ、機械の命令にして実行する。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u11-feature-figure-1",
+          "text": "Wasmでは、小数か整数かも先に決めておくんだね。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailWasmTypes",
+            "caption": "数の種類を、先に決めておく",
+            "alt": "JavaScriptは動かしながら数の種類を調べる。Wasmは小数のf64か整数のi32かを先に決めておく。教材の計算はどちらも64ビットの小数を使うので、答えは同じになる。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u11-feature-figure-2",
+          "text": "Wasmは自分のメモリーに画素を書くよ。それを写してからメインに渡すんだ。写す時間が wasmCopy だよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailWasmMemory",
+            "caption": "Wasmは、自分のメモリーに書く",
+            "alt": "Workerの中で、Wasmは自分のメモリーの65536番から画素を書く。それを渡せるデータに写し、メインに渡す。写す時間がwasmCopy。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u11-feature-figure-3",
+          "text": "4人で分けると、4人ともWasmを準備するんだね。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailWasmWorkers",
+            "caption": "4人が、それぞれWasmを準備する",
+            "alt": "4つのWorkerが、それぞれWasmの準備、計算、写しを行う。準備の時間は重なっている。表示されるwasmInitは4人分の合計なので、総時間からそのまま引くことはできない。"
           }
         }
       },
@@ -372,7 +437,27 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "初回を分けて、後の3回の真ん中を使う",
+            "alt": "初回の値は別に書き、2回目から4回目までの3つの時間のうち、真ん中の長さのものを中央値として使う。比べる前に画素一致を確かめる。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u11-more-figure-0",
+          "text": "比べるときは、言葉、場所、分け方のうち、どれか一つだけを変えよう。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailWasmCompare",
+            "caption": "変えるのは、一度に一つだけ",
+            "alt": "JSのmain、static、dynamicと、Wasmのwasm-main、wasm-static、wasm-dynamicの表。縦に比べると言葉の違い、横に比べると場所と分け方の違いがわかる。"
+          }
         }
       },
       {
@@ -429,6 +514,34 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "figures/11-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "figures/11-answer.svg"
+    },
+    "detailWasmPath": {
+      "kind": "image",
+      "file": "figures/11-wasm-path.svg"
+    },
+    "detailWasmTypes": {
+      "kind": "image",
+      "file": "figures/11-wasm-types.svg"
+    },
+    "detailWasmMemory": {
+      "kind": "image",
+      "file": "figures/11-wasm-memory.svg"
+    },
+    "detailWasmWorkers": {
+      "kind": "image",
+      "file": "figures/11-wasm-workers.svg"
+    },
+    "detailWasmCompare": {
+      "kind": "image",
+      "file": "figures/11-wasm-compare.svg"
     },
     "guideResult1": {
       "kind": "image",

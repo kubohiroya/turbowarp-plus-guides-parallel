@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: Which one is this reply for?
+          alt: Request A and the new request B go to the Worker. You can't tell which one the reply is for.
     - Pura.say:
         anchor: u05-motivation-1
         text: How do you spot an old reply?
@@ -222,6 +226,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: Canceling may come too late
+          alt: If the cancel comes in time, No. 1 is canceled. If it had already finished, No. 1 is done. Either way, use the result of No. 2.
     - Moko.say:
         anchor: u05-more-1
         text: Put "wait 1 seconds" before cancel and see how the result changes.
@@ -261,6 +269,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/05-question.svg
+  answer:
+    kind: image
+    file: figures/05-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-05-1.svg

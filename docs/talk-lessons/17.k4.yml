@@ -96,7 +96,12 @@
           "styles": [
             "moko"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "3万個の点を、1つずつ塗ると？",
+            "alt": "写真の点を左上から順番に1つずつ塗る。1つに1秒かけると30,000個で8時間20分かかる。"
+          }
         }
       },
       {
@@ -193,6 +198,21 @@
             "asset": "schedule",
             "caption": "同じ関数を、全部の数に使う",
             "alt": "写真の数を2つのWorkerが手分けし、1つ1つを同じ関数で計算する。赤、緑、青は255から引いた数になり、番号を4で割った余りが3の不透明度は255のまま残る。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u17-feature-figure-0",
+          "text": "ブロックで作った関数を、JavaScript、Wasm、WebGPUのどれで動かすか選べるよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailEngines",
+            "caption": "一つの関数を、三つの仕組みで",
+            "alt": "ブロックで作った一つの関数changeを、JavaScript、Wasm、WebGPUのどれかに変えて動かす。JavaScriptはどの端末でも動きやすく、WasmはCPU、WebGPUはGPUで計算する。"
           }
         }
       },
@@ -331,7 +351,12 @@
           "styles": [
             "pura"
           ],
-          "waitFor": "advance"
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "順番を変えても、同じ写真になる",
+            "alt": "4つの数を255から引く計算。1つずつ順番に計算しても、手分けして違う順番で計算しても、答えは112、44、38、181で同じ。"
+          }
         }
       },
       {
@@ -388,6 +413,18 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "17-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "17-answer.svg"
+    },
+    "detailEngines": {
+      "kind": "image",
+      "file": "17-engines.svg"
     }
   },
   "actors": {

@@ -50,6 +50,21 @@
           "id": "u14-feature-0",
           "actor": "pura",
           "text": "You have to prepare the data, submit it and wait until it's done, and read back the result. These times are measured from the browser's side."
+        },
+        {
+          "id": "u14-feature-figure-0",
+          "actor": "pura",
+          "text": "Let's see what the four times that start with gpu measure."
+        },
+        {
+          "id": "u14-feature-figure-1",
+          "actor": "moko",
+          "text": "The calculated pixels are in the GPU's memory, so taking them out needs time, too."
+        },
+        {
+          "id": "u14-feature-figure-2",
+          "actor": "pura",
+          "text": "Right after asking, the calculation isn't done yet. The time you wait for it is also part of gpuCompute."
         }
       ]
     },
@@ -113,6 +128,16 @@
           "id": "u14-more-0",
           "actor": "pura",
           "text": "Besides the 3 times, there's also the setup. Don't take them as pure calculation time. Compare the total time and the number of different pixels at the same resolution."
+        },
+        {
+          "id": "u14-more-figure-0",
+          "actor": "moko",
+          "text": "With a bigger picture, some work grows, and some stays about the same."
+        },
+        {
+          "id": "u14-more-figure-1",
+          "actor": "pura",
+          "text": "To calculate the same table many times, you can also keep the result on the GPU and use it next. Then one readback at the end is enough."
         },
         {
           "id": "u14-more-1",

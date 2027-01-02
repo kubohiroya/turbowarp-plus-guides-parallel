@@ -65,6 +65,10 @@ scenes:
         styles:
           - moko
         waitFor: advance
+        figure:
+          asset: question
+          caption: The clock suddenly jumped
+          alt: Real time goes on little by little, but the clock on the screen stays at 1.0 and then suddenly shows 1.8.
     - Pura.say:
         anchor: u02-motivation-1
         text: Why did the clock hand jump?
@@ -223,6 +227,10 @@ scenes:
         styles:
           - pura
         waitFor: advance
+        figure:
+          asset: answer
+          caption: ms and frame are different lengths
+          alt: Drawing on the screen is interrupted by a long calculation. From its start to its end is the total time, ms. The longest space between two drawings is the longest gap, frame.
     - Moko.say:
         anchor: u02-more-1
         text: Change iterations from 1024 to 256 in both and try.
@@ -262,6 +270,12 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  question:
+    kind: image
+    file: figures/02-question.svg
+  answer:
+    kind: image
+    file: figures/02-answer.svg
   guideResult1:
     kind: image
     file: figures/guide/parallel-02-1.svg

@@ -29,6 +29,9 @@ lines:
   u06-motivation-0:
     ja: "81行は4で割り切れないね。最後の行は余るの？"
     en: "81 rows can't be divided evenly by 4. Is the last row left over?"
+    figure:
+      alt: {ja: "81行を4人で20行ずつ分けると1行あまる。その1行を誰が受け持つか、という疑問。", en: "Giving 20 of the 81 rows to each of 4 workers leaves 1 row. Who takes it?"}
+      caption: {ja: "81行を4人で。あまりは誰の分？", en: "81 rows, 4 workers. Who takes the rest?"}
   u06-motivation-1:
     ja: "最後の1行は誰の担当？"
     en: "Who is in charge of the very last row?"
@@ -62,6 +65,9 @@ lines:
   u06-more-0:
     ja: "境界を0、20、40、60、81と置く。最後は60から80まで。20行ずつ4回だけだと80番の行が抜けるね。"
     en: "Put the edges at 0, 20, 40, 60 and 81. The last part is 60 to 80. With just 4 times 20 rows, row 80 would be missing."
+    figure:
+      alt: {ja: "境界を0、20、40、60、81にすると、20行、20行、20行、21行で全部を分けられる。20行ずつ4回だけだと、80番の行が抜ける。", en: "With borders at 0, 20, 40, 60 and 81, the shares are 20, 20, 20 and 21 rows, which is everything. With just 20 rows 4 times, row 80 is missing."}
+      caption: {ja: "最後の境界を、81にする", en: "Make the last border 81"}
   u06-more-1:
     ja: "両方の SIZE を83にして、各境界を83×番号÷4の切り捨てで予想しよう。"
     en: "Set SIZE to 83 in both, and predict each edge as 83 × number ÷ 4, rounded down."
@@ -85,3 +91,39 @@ figures:
       en: "Edges: 0, 3, 6, 10. The next starts where the last one ends"
     - ja: "始まりは含み、終わりは含まない"
       en: "The start is in, the end is out"
+  figures/06-answer.svg:
+    - ja: "最後の境界を、81にする"
+      en: "Make the last border 81"
+    - ja: "○ 境界が 0、20、40、60、81"
+      en: "○ Borders at 0, 20, 40, 60, 81"
+    - ja: "20行"
+      en: "20 rows"
+    - ja: "21行"
+      en: "21 rows"
+    - ja: "最後の人は60から80まで、21行"
+      en: "The last one does 60 to 80: 21 rows"
+    - ja: "× 20行ずつ、4回だけ"
+      en: "× Just 20 rows, 4 times"
+    - ja: "80番の行が抜ける"
+      en: "Row 80 is missing"
+  figures/06-question.svg:
+    - ja: "81行を4人で。あまりは誰の分？"
+      en: "81 rows, 4 workers. Who takes the rest?"
+    - ja: "1人目"
+      en: "No. 1"
+    - ja: "20行"
+      en: "20 rows"
+    - ja: "2人目"
+      en: "No. 2"
+    - ja: "3人目"
+      en: "No. 3"
+    - ja: "4人目"
+      en: "No. 4"
+    - ja: "1行"
+      en: "1 row"
+    - ja: "？"
+      en: "?"
+    - ja: "81 ÷ 4 = 20 あまり 1"
+      en: "81 ÷ 4 = 20, remainder 1"
+    - ja: "最後の1行を、忘れずに割り当てるには？"
+      en: "How do you make sure the last row is done?"

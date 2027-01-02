@@ -59,6 +59,9 @@ lines:
   u17-motivation-0:
     ja: "3万個の点を、1つずつ塗り直すの？ 日が暮れちゃうよ。"
     en: "Paint 30,000 dots again, one by one? It'll be dark before we're done."
+    figure:
+      alt: {ja: "写真の点を左上から順番に1つずつ塗る。1つに1秒かけると30,000個で8時間20分かかる。", en: "Painting the points of the photo one at a time from the upper left. At 1 second each, 30,000 points take 8 hours and 20 minutes."}
+      caption: {ja: "3万個の点を、1つずつ塗ると？", en: "30,000 points, one at a time?"}
   u17-motivation-1:
     ja: "「繰り返す」で12万回計算するのと、何が違う？"
     en: "How is this different from calculating 120,000 times with \"repeat\"?"
@@ -101,9 +104,18 @@ lines:
   u17-more-0:
     ja: "どの数も、ほかの数の答えを使わずに計算できる。だから、どう分けても、どの順でも、同じ写真になるよ。「繰り返す」は1つずつ順番に進むね。"
     en: "Every number can be calculated without the answers of the others. So however you split them, and in whatever order, you get the same photo. \"repeat\" goes on one by one, in order."
+    figure:
+      alt: {ja: "4つの数を255から引く計算。1つずつ順番に計算しても、手分けして違う順番で計算しても、答えは112、44、38、181で同じ。", en: "Subtracting 4 numbers from 255. One at a time in order, or shared in another order, the answers are the same: 112, 44, 38 and 181."}
+      caption: {ja: "順番を変えても、同じ写真になる", en: "Any order makes the same photo"}
   u17-more-1:
     ja: "掛ける数を0.5、足す数を0にしたら、写真はどうなるかな。"
     en: "What happens to the photo if the factor is 0.5 and the number to add is 0?"
+  u17-feature-figure-0:
+    ja: "ブロックで作った関数を、JavaScript、Wasm、WebGPUのどれで動かすか選べるよ。"
+    en: "You can choose what runs a function made of blocks: JavaScript, Wasm or WebGPU."
+    figure:
+      alt: {ja: "ブロックで作った一つの関数changeを、JavaScript、Wasm、WebGPUのどれかに変えて動かす。JavaScriptはどの端末でも動きやすく、WasmはCPU、WebGPUはGPUで計算する。", en: "One function, change, made of blocks is turned into JavaScript, Wasm or WebGPU and run. JavaScript works on almost any device, Wasm runs on the CPU, and WebGPU runs on the GPU."}
+      caption: {ja: "一つの関数を、三つの仕組みで", en: "One function, three ways to run it"}
 figures:
   figures/17.svg:
     - ja: "同じ関数を、全部の数に使う"
@@ -116,3 +128,58 @@ figures:
       en: "255 − number"
     - ja: "番号を4で割った余りが3なら不透明度。そのまま残す"
       en: "If index ÷ 4 leaves 3, it's the opacity. Keep it"
+  figures/17-answer.svg:
+    - ja: "順番を変えても、同じ写真になる"
+      en: "Any order makes the same photo"
+    - ja: "「繰り返す」：1つずつ順番に"
+      en: "\"repeat\": one at a time, in order"
+    - ja: "1番目"
+      en: "1st"
+    - ja: "2番目"
+      en: "2nd"
+    - ja: "3番目"
+      en: "3rd"
+    - ja: "4番目"
+      en: "4th"
+    - ja: "手分け：どの順でもいい"
+      en: "Shared: any order is fine"
+    - ja: "先"
+      en: "now"
+    - ja: "後"
+      en: "later"
+    - ja: "どちらも"
+      en: "Both ways:"
+    - ja: "同じ答え"
+      en: "same answer"
+  figures/17-engines.svg:
+    - ja: "一つの関数を、三つの仕組みで"
+      en: "One function, three ways to run it"
+    - ja: "関数 change（ブロック）"
+      en: "function change (blocks)"
+    - ja: "どの端末でも"
+      en: "works on"
+    - ja: "動きやすい"
+      en: "almost any device"
+    - ja: "CPUで計算"
+      en: "runs on the CPU,"
+    - ja: "Workerで手分け"
+      en: "shared by Workers"
+    - ja: "GPUで計算"
+      en: "runs on the GPU,"
+    - ja: "使えない端末もある"
+      en: "not on every device"
+    - ja: "計算後の写真"
+      en: "the new photo"
+  figures/17-question.svg:
+    - ja: "3万個の点を、1つずつ塗ると？"
+      en: "30,000 points, one at a time?"
+    - ja: "左上から、順番に1つずつ"
+      en: "From the upper left, one at a time"
+    - ja: "1つに1秒なら"
+      en: "1 second each:"
+    - ja: "30,000秒"
+      en: "30,000 seconds"
+    - ja: "8時間20分"
+      en: "8 h 20 min"
+    - ja: "全部をいっぺんに塗る方法は？"
+      en: "Is there a way to paint them all at once?"

@@ -27,6 +27,9 @@ lines:
   u07-motivation-0:
     ja: "同じ80行なのに、どうして終わる時刻が違うの？"
     en: "It's the same 80 rows each. Why do they end at different times?"
+    figure:
+      alt: {ja: "4人の担当は、どれも80行。計算が終わる時刻は、担当2と3が遅く、担当1と4は早い。", en: "All 4 workers have 80 rows. Workers 2 and 3 finish late, and 1 and 4 finish early."}
+      caption: {ja: "行数は同じ。終わる時刻は違う", en: "Same rows, different end times"}
   u07-motivation-1:
     ja: "最後まで働いたのは誰？"
     en: "Who worked until the end?"
@@ -60,6 +63,9 @@ lines:
   u07-more-0:
     ja: "同じ行数でも各画素の計算量が違う。さらに起動時刻にも差があるから、最終時刻だけで判断せず計算区間も比べよう。"
     en: "Even with the same number of rows, each pixel needs a different amount of work. The start times differ too, so don't judge by the end time alone. Compare the calculation bars as well."
+    figure:
+      alt: {ja: "4人の担当の時間の帯。担当1と4は計算の長さが同じでも、担当4は始まりが遅いので、終わりも遅い。終わりの時刻ではなく計算の区間を比べる。", en: "Time bars of 4 workers. 1 and 4 calculate for the same length, but 4 starts later, so it also ends later. Compare the calculation bars, not the end times."}
+      caption: {ja: "終わりの時刻だけでは、比べられない", en: "The end time alone isn't enough"}
   u07-more-1:
     ja: "両方の iterations を64にして偏りが残るか調べよう。"
     en: "Set iterations to 64 in both and see whether the unevenness stays."
@@ -81,3 +87,41 @@ figures:
       en: "work (total iterations)"
     - ja: "黒：上限まで計算する点"
       en: "black: goes to the limit"
+  figures/07-answer.svg:
+    - ja: "終わりの時刻だけでは、比べられない"
+      en: "The end time alone isn't enough"
+    - ja: "担当1"
+      en: "No. 1"
+    - ja: "計算"
+      en: "work"
+    - ja: "担当2"
+      en: "No. 2"
+    - ja: "担当3"
+      en: "No. 3"
+    - ja: "担当4"
+      en: "No. 4"
+    - ja: "始まるまで"
+      en: "before start"
+    - ja: "担当1と4は、計算の長さは同じ。始まりが違う"
+      en: "1 and 4 work equally long, but start apart"
+    - ja: "帯の長さ（計算の区間）を比べよう"
+      en: "Compare the length of the bars"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"
+  figures/07-question.svg:
+    - ja: "行数は同じ。終わる時刻は違う"
+      en: "Same rows, different end times"
+    - ja: "担当1"
+      en: "No. 1"
+    - ja: "80行"
+      en: "80 rows"
+    - ja: "担当2"
+      en: "No. 2"
+    - ja: "担当3"
+      en: "No. 3"
+    - ja: "担当4"
+      en: "No. 4"
+    - ja: "同じ大きさに分けたのに、なぜ？"
+      en: "The shares are equal. So why?"
+    - ja: "時間 →　（長さは説明用）"
+      en: "time → (lengths only for explaining)"

@@ -4,7 +4,7 @@
   "lessons": 18,
   "sources": {
     "story/course.json": "66cf0073d05926e719237e8b9cf6ccb74dbc22523901adc5b80d8da91b9802cd",
-    "story/activities.json": "c2de83dbd177f103b21a21c9c2aef02c66a8c0471cb1b4f5cedb85be4fa1655c",
+    "story/activities.json": "e72210f4f4a5d6bbd011ec489bca6f25ad8ab041d72fd0b81224ed0fe93645c6",
     "story/lessons/parallel-01.k4.yml": "7efe9d1228fafbccfba9527b29baef56806920486138769d2c3f405f77025347",
     "story/lessons/parallel-01.presentation.json": "26ce45c2ab5f14f417268d93de0140480915f8dbe4695e8f6064c13e4960a6d7",
     "story/lessons/parallel-02.k4.yml": "ac29a78730239991657b0239fc612cbf2d306cd87b1db107986dcbe8cb70db8a",
@@ -44,7 +44,7 @@
   },
   "files": {
     "docs/index.html": "1f8b849e6af1618a565441e37a9b12fb64271daf5833678194c7dc106a3475db",
-    "docs/talk-lessons/index.html": "b9b1956b0bdb70c3f1a56823acd7df7a4628ed957f981fd200050e5308e222aa",
+    "docs/talk-lessons/index.html": "57e1742b14bb0d98a3ba68258c746e9ae9588c7aa229616c2b3be545cc90669f",
     "docs/learning-path.html": "a1c2a82691a906f71273c72c71ebc667e1570d0e29bffd181a3cb6b6f72bf6d3",
     "docs/practice-guide.html": "3eaf3fcc4cdf3a584a5b0cb8459d07a081bf4e2859fe29762bcfb13dba50efc7",
     "docs/glossary.html": "f3bbd396d5d894072730c7da631e8b40ad07c1ed6cb619ad7220af3b4150e2c1",

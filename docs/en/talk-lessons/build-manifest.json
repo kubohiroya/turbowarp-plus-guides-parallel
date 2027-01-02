@@ -4,7 +4,7 @@
   "lessons": 18,
   "sources": {
     "story/course.json": "66cf0073d05926e719237e8b9cf6ccb74dbc22523901adc5b80d8da91b9802cd",
-    "story/activities.json": "c2de83dbd177f103b21a21c9c2aef02c66a8c0471cb1b4f5cedb85be4fa1655c",
+    "story/activities.json": "e72210f4f4a5d6bbd011ec489bca6f25ad8ab041d72fd0b81224ed0fe93645c6",
     "story/lessons/parallel-01.k4.yml": "7efe9d1228fafbccfba9527b29baef56806920486138769d2c3f405f77025347",
     "story/lessons/parallel-01.presentation.json": "26ce45c2ab5f14f417268d93de0140480915f8dbe4695e8f6064c13e4960a6d7",
     "story/lessons/parallel-02.k4.yml": "ac29a78730239991657b0239fc612cbf2d306cd87b1db107986dcbe8cb70db8a",
@@ -54,7 +54,7 @@
     "story/locales/en/parallel-09.yml": "062e58c6f863fb592bd5aa902990caf97daa0b1a525f04dd4902817b1aa7a8bd",
     "story/locales/en/parallel-10.yml": "fd0db1aabd8a1a46ae0aa7c99ba5c9a38ef36c6941b8a8454aaa009a2b9b8c89",
     "story/locales/en/parallel-11.yml": "10700ec8b0a78a32f44a742dd16385f19097ebf977e164a7c3ed2fcc18b5c553",
-    "story/locales/en/parallel-12.yml": "b4c3c93ce2435bee0d5d9619c12cf355a39cad0b8ca9120c0d31d3c913ff5bef",
+    "story/locales/en/parallel-12.yml": "bb8fe5997e39fed974eebda7b13057b43f8c37064743ce1efc40bc31914b991f",
     "story/locales/en/parallel-13.yml": "89632fed5c9d34b96c772b0c7b9328bb344847728939b430b922e05457795bad",
     "story/locales/en/parallel-14.yml": "b9f109cdc87a505e39cf2728664769fd508955f9621cdfff287442510e9f546d",
     "story/locales/en/parallel-15.yml": "6857f930894b302f258ddab3ca5537ffd59bfa76c3b31d081338db102cb56732",

@@ -105,7 +105,7 @@ Copyright 2026 Hiroya Kubo. [MPL-2.0](LICENSE.MPL-2.0)。プラとモコのSVG�
 
 各単元の会話を対象に、`story/terms.tsv` の各行を ID、見出し語、ひらがなの読み、定義の順にタブで区切ります。見出し語は台本の表記に合わせます。長い一致を優先し、Web版の最初の出現に説明を添えます。Node.js 24以降を用意して `npm run build` で再生成し、`npm run check:glossary` で全語・全単元・会話と台本のリンク先を検査します。
 
-生成・検査の正本は [Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git) です。版は `glossary.lock.json` に固定しています。更新時のみ、レビュー済みの版を隣にチェックアウトし、`node scripts/sync-glossary.mjs ../turbowarp-plus-guides-git` で取り込み、再生成・検査します。
+生成・検査の正本は [講座の共通テンプレート](https://github.com/kubohiroya/turbowarp-plus-guides-template) の `src/glossary.mjs` です。版は `package.json` と `package-lock.json` で固定し、更新するときは依存の版を上げて再生成・検査します。
 
 操作を案内する台詞に `point` を指定し、共通テンプレートで対象を検証して `guideAutoPopout` を有効にします。とびだすガイドをオフにすると、同じタブでは次の単元でもその選択を保ちます。
 

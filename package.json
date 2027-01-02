@@ -13,11 +13,11 @@
     "figures:guide": "node scripts/render-guide-figures.mjs",
     "check:variable-panel": "pura-guides check:variable-panel --hint 上の「変数」 --expect-visible 17",
     "test": "npm run check:variable-panel && npm run check:glossary && python -B scripts/check.py && node --test tests/locales.mjs",
-    "check:glossary": "node scripts/sync-glossary.mjs && node scripts/load-specialist.mjs --check"
+    "check:glossary": "node scripts/load-specialist.mjs --check"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.140",
-    "@kubohiroya/turbowarp-plus-guides-template": "0.13.3"
+    "@kubohiroya/turbowarp-plus-guides-template": "0.14.0"
   },
   "devDependencies": {
     "playwright": "1.64.1"

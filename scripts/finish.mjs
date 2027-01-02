@@ -5,9 +5,7 @@ import {createHash} from 'node:crypto';
 import {addGuideNavigation} from '@kubohiroya/turbowarp-plus-guides-template/src/guide-navigation.mjs';
 import {addExperimentPlan} from './learning-path.mjs';
 addExperimentPlan();
-for (const script of ['sync-glossary','load-specialist']) {
-    execFileSync(process.execPath,['scripts/'+script+'.mjs'],{stdio:'inherit'});
-}
+execFileSync(process.execPath,['scripts/load-specialist.mjs'],{stdio:'inherit'});
 // The glossary and the annotated transcripts are written after the template added its navigation.
 await addGuideNavigation('.','parallel',{includeScripts:true});
 const path='docs/talk-lessons/build-manifest.json';

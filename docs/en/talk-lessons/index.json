@@ -172,7 +172,7 @@
       "id": "parallel-16",
       "number": 16,
       "title": "A photo is made of numbers",
-      "topic": "Calculating a whole photo",
+      "topic": "Calculating many numbers together",
       "summary": "Read a picture as rows, columns and numbers for colors",
       "file": "parallel-16.json",
       "project": "../work/parallel-16-4.0.sb3",
@@ -183,7 +183,7 @@
       "id": "parallel-17",
       "number": 17,
       "title": "30,000 dots all at once",
-      "topic": "Calculating a whole photo",
+      "topic": "Calculating many numbers together",
       "summary": "Make a function for one number, and use it on all numbers of a photo",
       "file": "parallel-17.json",
       "project": "../work/parallel-17-4.0.sb3",
@@ -194,12 +194,23 @@
       "id": "parallel-18",
       "number": 18,
       "title": "Pass the baton of calculation",
-      "topic": "Calculating a whole photo",
+      "topic": "Calculating many numbers together",
       "summary": "Pass the result of one calculation on to the next",
       "file": "parallel-18.json",
       "project": "../work/parallel-18-4.0.sb3",
       "script": "../work/parallel-18.k4.yml",
       "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-18-4.0.sb3"
+    },
+    {
+      "id": "parallel-19",
+      "number": 19,
+      "title": "A million sticks to measure a circle",
+      "topic": "Calculating many numbers together",
+      "summary": "Combine many answers into one, and choose how to combine them",
+      "file": "parallel-19.json",
+      "project": "../work/parallel-19-4.0.sb3",
+      "script": "../work/parallel-19.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fen%2Fwork%2Fparallel-19-4.0.sb3"
     }
   ]
 }

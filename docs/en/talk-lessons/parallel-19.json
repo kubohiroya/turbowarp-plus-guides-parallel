@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "id": "parallel-19",
+  "title": "A million sticks to measure a circle",
+  "goal": "Combine many answers into one, and choose how to combine them",
+  "requires": "In 10, you added up partial answers into one. In 17, you made a function for one number.",
+  "focus": "the count, n in the arguments, the function that combines; the factors in the functions value and gather",
+  "sequence": [
+    "Area of one stick",
+    "Combine two at a time",
+    "pi"
+  ],
+  "term": "associative law",
+  "definition": "The answer is the same wherever you start to calculate. It holds for adding and multiplying, but not for subtracting.",
+  "part": "Calculating many numbers together",
+  "practice": "With Start practice, split a quarter of a circle into 10 sticks and add up their areas to get pi. Use a million sticks, and then find out why the subtraction gives another answer, and fix it.",
+  "question": "If you combine by the average of two numbers, do you get the average of all?",
+  "rubric": "Answer that you don't, and explain that you get the sum first and then divide it by the count.",
+  "device": "Wasm",
+  "project": "talk-lessons/parallel-19.sb3",
+  "page": "talk-lessons/19.html",
+  "summary": "Combine many answers into one, and choose how to combine them",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u19-motivation-0",
+          "actor": "moko",
+          "text": "Add a million sticks, and you know how big the circle is? If I add them up, I'll miss a million snacks!"
+        },
+        {
+          "id": "u19-motivation-1",
+          "actor": "pura",
+          "text": "One snack will do. Today we also think about how to combine. For example, if you take the average of two numbers again and again, do you get the average of all of them?"
+        },
+        {
+          "id": "u19-motivation-2",
+          "actor": "moko",
+          "text": "Sure, why not? But with a million answers, I'm going to run out of places to put them."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u19-feature-0",
+          "actor": "pura",
+          "text": "Write two functions: one calculates a single stick, and one combines two numbers. Compute shares out the work and combines all of it for you."
+        },
+        {
+          "id": "u19-feature-figure-0",
+          "actor": "pura",
+          "text": "We split a quarter of a circle into sticks of the same width. The thinner the sticks, the smaller the gaps and the bits that stick out."
+        },
+        {
+          "id": "u19-feature-figure-1",
+          "actor": "pura",
+          "text": "The million answers are combined 256 at a time. What comes out is combined 256 at a time again, until only one is left."
+        },
+        {
+          "id": "u19-feature-figure-2",
+          "actor": "moko",
+          "text": "So we can throw away the answers we've combined. No need to worry about places to put them!"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-19",
+          "actor": "pura",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u19-practice-0",
+          "actor": "pura",
+          "text": "Please broadcast \"Start practice\". First we get pi from 10 sticks. The two values below it are both 100 minus 1, 2, 3 and 4."
+        },
+        {
+          "id": "u19-practice-1",
+          "actor": "moko",
+          "text": "pi is about 3.15. So close! ...Wait. It's the same subtraction, but one says 90 and one says 108. Which one is right?"
+        },
+        {
+          "id": "parallel-19-guide-1-ask",
+          "actor": "pura",
+          "text": "Let us make the sticks thinner. Please change n in the arguments from 10 to 1000. Leave the count at 10 for now.",
+          "point": {
+            "block": "n3",
+            "input": "ARGS"
+          }
+        },
+        {
+          "id": "parallel-19-guide-1-result",
+          "actor": "moko",
+          "text": "0.04? The circle went flat! ...Oh, I see. The sticks got thinner, but we're still adding only 10 of them."
+        },
+        {
+          "id": "parallel-19-guide-2-ask",
+          "actor": "pura",
+          "text": "The count and n always have to be the same number. Now please change both of them to 1000000.",
+          "point": {
+            "block": "n3",
+            "input": "ITEMS"
+          }
+        },
+        {
+          "id": "parallel-19-guide-2-result",
+          "actor": "moko",
+          "text": "3.141592... That's the number from my textbook! We added a million sticks, and it's not even snack time."
+        },
+        {
+          "id": "parallel-19-guide-3-ask",
+          "actor": "pura",
+          "text": "Next, let us fix the subtraction. Please change the 1 in the function value to −1, and the −1 in the function gather to 1. We turn the numbers negative first, and then combine them by adding.",
+          "point": {
+            "block": "n44",
+            "input": "NUM2"
+          }
+        },
+        {
+          "id": "parallel-19-guide-3-result",
+          "actor": "moko",
+          "text": "Now both are 90! −1, −2, −3 and −4 add up to −10, and then it's added to 100. So it doesn't matter how they're grouped."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u19-more-0",
+          "actor": "pura",
+          "text": "90 is right. When you add, the answer stays the same however you group the numbers. This is called the associative law. When you subtract, the answer changes with the groups."
+        },
+        {
+          "id": "u19-more-figure-0",
+          "actor": "pura",
+          "text": "You got 108 because 1, 2, 3 and 4 were combined first, by subtracting, which gives −8. And 100 minus −8 is 108."
+        },
+        {
+          "id": "u19-more-figure-1",
+          "actor": "pura",
+          "text": "Taking the average of two at a time does not give the average of all. Get the sum first, and divide it by the count at the end. For the others, see this table."
+        },
+        {
+          "id": "u19-more-1",
+          "actor": "moko",
+          "text": "So before combining, I check that grouping is OK. Then what happens to pi if the initial value is 1?"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-19-0.svg",
+      "title": "A million sticks to measure a circle",
+      "description": "Combine many answers into one, and choose how to combine them",
+      "captions": [
+        "Area of one stick",
+        "Combine two at a time",
+        "pi"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-19-1.svg",
+      "title": "associative law",
+      "description": "The answer is the same wherever you start to calculate. It holds for adding and multiplying, but not for subtracting.",
+      "captions": [
+        "associative law",
+        "The answer is the same wherever you start to calculate. It holds for adding and multiplying, but not for subtracting.",
+        "Combine many answers into one, and choose how to combine them"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-19-2.svg",
+      "title": "A million sticks to measure a circle: what to do",
+      "description": "With Start practice, split a quarter of a circle into 10 sticks and add up their areas to get pi. Use a million sticks, and then find out why the subtraction gives another answer, and fix it.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "With Start practice, split a quarter of a circle into 10 sticks and add up their areas to get pi. Use a million sticks, and then find out why the subtraction gives another answer, and fix it."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-19-3.svg",
+      "title": "If you combine by the average of two numbers, do you get the average of all?",
+      "description": "Answer that you don't, and explain that you get the sum first and then divide it by the count.",
+      "captions": [
+        "If you combine by the average of two numbers, do you get the average of all?",
+        "The answer is the same wherever you start to calculate. It holds for adding and multiplying, but not for subtracting.",
+        "Answer that you don't, and explain that you get the sum first and then divide it by the count."
+      ]
+    }
+  ]
+}

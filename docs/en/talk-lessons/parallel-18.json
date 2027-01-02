@@ -12,7 +12,7 @@
   ],
   "term": "connecting calculations",
   "definition": "Passing the result of one calculation as the input of the next.",
-  "part": "Calculating a whole photo",
+  "part": "Calculating many numbers together",
   "practice": "With Start practice, make the photo brighter, and pass the result to a Worker that blurs it. Compare handing it over with copying it, and then blur more times.",
   "question": "How can you use the photo again after you hand it over?",
   "rubric": "Explain that if you copy the photo instead of handing it over, you keep the original, too.",

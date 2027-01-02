@@ -88,5 +88,10 @@
     "id": "parallel-18",
     "fixture": "../talk-lessons/parallel-18.sb3",
     "check": "渡しきる代わりに写せば、元の写真も手元に残ると説明する。"
+  },
+  {
+    "id": "parallel-19",
+    "fixture": "../talk-lessons/parallel-19.sb3",
+    "check": "ならないと答え、合計を求めてから個数で割ると説明する。"
   }
 ]

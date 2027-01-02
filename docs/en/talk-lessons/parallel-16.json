@@ -12,7 +12,7 @@
   ],
   "term": "the color of a pixel",
   "definition": "The color of one dot, given by 4 numbers: red, green, blue and opacity.",
-  "part": "Calculating a whole photo",
+  "part": "Calculating many numbers together",
   "practice": "With Start practice, turn the photo into an array, and read the rows, the columns, the length and the color of one dot. Make the width half and compare.",
   "question": "If you make the width half, what fraction of the numbers is left?",
   "rubric": "Explain that the height becomes half, too, so 200×150×4 = 120,000 numbers become 100×75×4 = 30,000.",

@@ -4,7 +4,7 @@
 時間の長さは説明用で、実測値ではない。
 """
 from figure_kit import *
-from scene_figures import bar, span, note, left
+from scene_figures import bar, span, note, left, quarter
 
 DETAIL = {}   # 図の名前: (図の見出し, 代替テキスト, SVG)
 def add(name, alt, f): DETAIL[name] = (f.title, alt, f.svg())
@@ -181,3 +181,49 @@ for i, (n, c, rows) in enumerate((('JavaScript', AMBER, ('どの端末でも', '
     f.box(x, 120, 144, 36, n, c, 16, solid=True).box(x, 160, 144, 52, rows, c, 13).arrow((x + 72, 214), (240 + (i - 1) * 60, 236), color=c)
 f.box(130, 240, 220, 36, '計算後の写真', BLUE, 15)
 add('engines', 'ブロックで作った一つの関数changeを、JavaScript、Wasm、WebGPUのどれかに変えて動かす。JavaScriptはどの端末でも動きやすく、WasmはCPU、WebGPUはGPUで計算する。', f)
+
+# ---- 19 1つにまとめる ----
+f = Fig(252, '棒を細くすると、円に近づく')
+for i, (n, v) in enumerate(((4, '3.18…'), (10, '3.152…'), (100, '3.1419…'))):
+    x = 22 + i * 156
+    quarter(f, x, 180, 124, n); f.t(x + 62, 204, f'{n}本', 15, BLUE, bold=True).t(x + 62, 228, v, 17, bold=True)
+f.t(464, 246, '赤い線が円。数は、棒の面積の合計の4倍', 12, MUTE, 'end')
+add('sticks', '円の4分の1を4本、10本、100本の棒に分ける。面積の合計の4倍は、3.18、3.152、3.1419と、円周率に近づく。', f)
+
+f = Fig(290, '256個ずつ、くり返しまとめる')
+for i, (n, w, c) in enumerate((('1,000,000個', 440, BLUE), ('3,907個', 300, GREEN), ('16個', 170, AMBER), ('1個', 70, RED))):
+    y = 48 + i * 58
+    f.box(240 - w / 2, y, w, 32, n, c, 16, bold=True)
+    if i < 3: f.arrow((240, y + 34), (240, y + 55), color=MUTE, sw=3); left(f, 254, y + 50, '256個ずつまとめる', 13, MUTE)
+f.t(464, 282, '幅は説明用', 12, MUTE, 'end'); left(f, 16, 282, 'どの256個も、ほかを待たずにまとめられる', 13)
+add('rounds', '1,000,000個の答えを256個ずつまとめると3,907個、それをまた256個ずつまとめると16個、最後は1個になる。', f)
+
+f = Fig(250, '答えを、全部は残さない')
+left(f, 16, 58, '全部の答えを残すと', 15, RED, True)
+for r in range(3):
+    for c in range(22): f.rect(20 + c * 14, 70 + r * 14, 12, 12, TINT[RED], RED, 0, sw=1)
+f.t(404, 86, '8,000,000', 17, RED, bold=True).t(404, 106, 'バイト', 14)
+left(f, 16, 148, 'まとめながら捨てると', 15, GREEN, True)
+for c in range(6): f.rect(20 + c * 14, 168, 12, 12, '#fff', GRAY, 0, dash=True, sw=1)
+f.arrow((110, 174), (150, 174)).box(156, 158, 84, 32, 'まとめ役', GREEN, 14).arrow((242, 174), (280, 174)).box(286, 158, 42, 32, '1つ', GREEN, 15, solid=True)
+f.t(404, 172, '8', 17, GREEN, bold=True).t(404, 192, 'バイト', 14)
+f.t(240, 228, '1つの数は8バイト。受け取るのは、最後の1つだけ', 14)
+add('keep-one', '百万個の答えを全部残すと8,000,000バイト。まとめながら捨てると、受け取る答えは8バイトの数1つだけ。', f)
+
+f = Fig(290, '引き算は、区切ると答えが変わる')
+left(f, 16, 58, '順番に引く', 15, GREEN, True)
+for i, (v, m) in enumerate(((100, '−1'), (99, '−2'), (97, '−3'), (94, '−4'), (90, ''))):
+    x = 16 + i * 92; f.box(x, 70, 52, 34, v, GREEN, 16, solid=i == 4)
+    if m: f.arrow((x + 55, 87), (x + 89, 87), color=GREEN).t(x + 71, 78, m, 13, GREEN, bold=True)
+left(f, 16, 140, '先にまとめてから引く', 15, RED, True)
+f.box(16, 154, 190, 36, '1 − 2 − 3 − 4', RED, 16).arrow((208, 172), (256, 172), color=RED).box(260, 154, 62, 36, '−8', RED, 17)
+f.box(16, 206, 190, 36, '100 − (−8)', RED, 16).arrow((291, 192), (291, 224), (210, 224), color=RED); f.arrow((111, 244), (111, 262), (256, 262), color=RED).box(260, 246, 62, 34, '108', RED, 17, solid=True)
+f.t(400, 172, '100−1＋2＋3＋4', 15, RED, bold=True).t(400, 194, 'と同じ計算。', 14).t(400, 226, '2、3、4が、足す数に', 14).t(400, 246, 'なってしまった', 14)
+add('subtract-why', '100から1、2、3、4を順番に引くと90。先に1−2−3−4をまとめて−8にし、100から−8を引くと108になる。', f)
+
+f = Fig(282, 'まとめる計算に、使える？')
+for x, w, s in ((16, 112, '計算'), (136, 92, '使える？'), (236, 228, 'どうする')): f.t(x + w / 2, 58, s, 13, MUTE)
+for i, (n, ok, how) in enumerate((('足し算', True, 'そのまま'), ('掛け算', True, 'そのまま'), ('大きいほう', True, 'そのまま'), ('引き算', False, 'マイナスにして、足す'), ('平均', False, '合計してから、個数で割る'))):
+    y, c = 68 + i * 41, GREEN if ok else RED
+    f.box(16, y, 112, 34, n, c, 15, bold=True).box(136, y, 92, 34, '○' if ok else '×', c, 18, bold=True).box(236, y, 228, 34, how, c, 14)
+add('safe-ways', '足し算、掛け算、大きいほうを選ぶ計算は、そのまま使える。引き算はマイナスにして足し、平均は合計してから個数で割る。', f)

@@ -2,6 +2,7 @@ from pathlib import Path
 from html import escape
 from labs import bundle, lab
 from photo_lab import photo_labs
+from reduce_lab import reduce_labs
 from supplements import notes
 from copy import deepcopy
 from urllib.parse import quote
@@ -32,13 +33,14 @@ def page(path,title,body,base=''):
 <nav><a href="{base}learning-path.html">学習パス</a><a href="{base}talk-lessons/index.html">単元一覧</a><a href="{base}sheet.html">実験シート</a><a data-language href="{base}en/{path.relative_to(out).as_posix()}" hreflang="en" lang="en">English version</a></nav></header>
 <main>{body}</main><footer><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">ダッシュボードの講座一覧</a></footer></html>''')
 
-parts=['同時に進める','分担して集める','速さの理由を調べる','写真をまとめて計算する']
+parts=['同時に進める','分担して集める','速さの理由を調べる','たくさんの数をまとめて計算する']
+photo_labs|=reduce_labs
 rows=list(csv.reader((story/'course.tsv').read_text().splitlines(),delimiter='\t'))[1:]
-assert len(rows)==18 and all(len(r)==8 and all(r) for r in rows)
+assert len(rows)==19 and all(len(r)==8 and all(r) for r in rows)
 
 url=bundle(target,Path(sys.argv[1]) if len(sys.argv)>1 else None)
 dialogue=list(csv.reader((story/'dialogue.tsv').read_text().splitlines(),delimiter='\t'))[1:]
-assert len(dialogue)==17
+assert len(dialogue)==18
 seen=set()
 # 動機の疑問と補足の答えには、全単元で図を付ける。figure-lines.tsv は、図と一緒に足す台詞（答えの台詞のすぐ後に入れる）。
 figure_lines=list(csv.reader((story/'figure-lines.tsv').read_text().splitlines(),delimiter='\t'))[1:]
@@ -88,7 +90,13 @@ PHOTO_NOTES={16:"""<p>作品と拡張の提供元を確認し、信頼できる�
 <p>処理「parallel/average」は、どの点も、まわり9つの点の平均の色に変えます。times はそれを繰り返す回数で、大きいほどぼけます。処理は、スコープの名前 pixels に入れた配列データを受け取ります。</p>
 <p>pixels に「配列データを渡しきる」を入れると、写さずに渡します。変数「計算後の写真」をそのまま入れると、写して渡します。</p>
 <p>数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。2つの赤は、左から30、上から110の、家の壁の点です。MOVED で始まる理由は、その配列データを渡しきったことを表します。処理 ms と針が動いた回数は、端末や回によって変わります。</p>
-<p>再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>"""}
+<p>再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>""",
+19:"""<p>作品と拡張の提供元を確認し、信頼できる場合だけ TurboWarp-Compute、TurboWarp-Named-Functions のサンドボックス外実行を許可します。ステージのコードを開き、緑の旗で開始。円周率と、2通りの引き算の答えを求めます。</p>
+<details><summary>入力欄と表示の読み方</summary>
+<p>「計算して1つにまとめる」ブロックは、個数の分だけ関数を呼び、答えをまとめる関数で1つにします。個数の隣の引数 n は、円の4分の1を何本に分けるかです。個数と n は同じ数にします。</p>
+<p>関数 area は、棒1本の面積の4倍を返します。棒の高さは、三平方の定理から √(1 − 横の位置 × 横の位置) です。全部足すと半径1の円の面積、つまり円周率に近づきます。</p>
+<p>「順番に引く」は、ふつうのブロックで100から1、2、3、4を順に引いた答えです。「まとめて引く」は、同じ計算を関数 value と gather に分け、Compute でまとめた答えです。初期値の100は、最後に1回だけ使います。</p>
+<p>数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。小数には小さな誤差があるので、最後のほうの桁は円周率と違います。再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>"""}
 
 def conversation(n,title,goal):
     if n==1:return lesson

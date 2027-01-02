@@ -111,3 +111,6 @@ terms:
   array-data:
     name: {ja: "配列データ", en: "array"}
     definition: {ja: "たくさんの数を順番に並べて、ひとまとめにしたもの。写真のように数の多いデータを、計算やWorkerに渡すときに使います。", en: "Many numbers in order, put together as one. It is used to pass data with many numbers, such as a photo, to calculations and Workers."}
+  associative:
+    name: {ja: "結合法則", en: "associative law"}
+    definition: {ja: "どこから先に計算しても、答えが同じになる性質。(1＋2)＋3と1＋(2＋3)は同じ答えだが、(1−2)−3と1−(2−3)は違う答えになる。", en: "The answer is the same wherever you start to calculate. (1 + 2) + 3 and 1 + (2 + 3) are the same, but (1 − 2) − 3 and 1 − (2 − 3) are not."}

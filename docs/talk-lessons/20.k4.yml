@@ -1,0 +1,524 @@
+{
+  "kamishibai": "4.0",
+  "stage": {
+    "width": 480,
+    "height": 360,
+    "mode": "short",
+    "fit": "contain"
+  },
+  "presentation": {
+    "layout": "chat",
+    "history": true,
+    "chatTitle": "プラとモコ",
+    "speakers": {
+      "Pura": {
+        "name": "プラ",
+        "side": "left"
+      },
+      "Moko": {
+        "name": "モコ",
+        "side": "right"
+      }
+    }
+  },
+  "inlineStyles": {
+    "keyword": {
+      "color": "#1d4ed8",
+      "fontWeight": "bold"
+    },
+    "important": {
+      "fontWeight": "bold"
+    }
+  },
+  "variables": {
+    "title": "あと何回で、熱は落ち着くの？",
+    "summary": "くり返しを落ち着いたところで終え、答えを確かめる",
+    "motivation_title": "動機",
+    "feature_title": "機能",
+    "practice_title": "使い方",
+    "more_title": "補足"
+  },
+  "scenes": {
+    "motivation": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n1 ",
+                    {
+                      "variable": "motivation_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u20-motivation-0",
+          "text": "板の上だけ温めたら、熱はどこまで届くの？ あと何回計算したら終わりか、わかんないと、おやつに行けないよ。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "question",
+            "caption": "熱は、あと何回で落ち着く？",
+            "alt": "上の端だけが100度で、ほかは0度の板。計算をくり返すと熱が広がる。何回でやめていいか、という疑問。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u20-motivation-1",
+          "text": "おやつは、落ち着いてからにしましょう。では、進めた回数が、最大の回数と同じだったとします。その答えを使ってもいいでしょうか？",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u20-motivation-2",
+          "text": "変わらなくなったら終わりって、勝手に決めてくれるの？ 真ん中も、ちょっとはあったかくなるよね。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "goto": "feature"
+      }
+    ],
+    "feature": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n2 ",
+                    {
+                      "variable": "feature_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u20-feature-0",
+          "text": [
+            {
+              "span": {
+                "style": "keyword",
+                "text": "1回ごとに、どのマスも、まわりの4マスの平均の温度に変えます。"
+              }
+            },
+            "どのマスもほとんど変わらなくなったら、そこで終わりにしましょう。"
+          ],
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "schedule",
+            "caption": "次の温度は、まわり4マスの平均",
+            "alt": "上のマスが100度、左、右、下のマスが0度のとき、真ん中のマスの次の温度は、4つの平均の25度になる。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u20-feature-figure-0",
+          "text": "板は2枚使います。片方から読んで、もう片方に書くんです。読むほうの板は変わらないので、どのマスから計算しても、答えは同じですよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailTwoBoards",
+            "caption": "2枚の板を、かわりばんこに使う",
+            "alt": "1回目は板Aを読んで板Bに書き、2回目は板Bを読んで板Aに書く。読む板は変わらないので、どの順番で計算しても同じ答えになる。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u20-feature-figure-1",
+          "text": "1つでも大きく変わったマスがあれば、まだ続けます。全部のマスの違いが、決めた値以下になったら終わりです。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailSettleJudge",
+            "caption": "1つでも大きく変わったら、続ける",
+            "alt": "許す違いが1のとき、違いが1.4のマスが1つあれば、まだ続ける。全部のマスの違いが1以下なら終える。"
+          }
+        }
+      },
+      {
+        "goto": "practice"
+      }
+    ],
+    "practice": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n3 ",
+                    {
+                      "variable": "practice_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u20-practice-0",
+          "text": "練習作品を開いて、緑の旗を押してください。どのマスの違いも1度以下になったら、終わります。進めた回数と、真ん中の温度を見てくださいね。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u20-practice-1",
+          "text": "25回で終わった。早い！ ……あれ、真ん中は0度のままだ。熱がまだ届いてないのに、終わっちゃった。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      },
+      {
+        "goto": "more"
+      }
+    ],
+    "more": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n4 ",
+                    {
+                      "variable": "more_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u20-more-0",
+          "text": "1回の違いが小さくても、何百回も続けば、大きく変わります。だから、小さい違いだけで終わりと決めると、早すぎることがあるんです。答えが決まった値に近づくことを、収束といいますよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "answer",
+            "caption": "早く終えると、熱が届かない",
+            "alt": "同じ板の比較。白い枠が真ん中。違いが1以下で終えると25回で、真ん中は0度。0.001以下で終えると3278回で、真ん中は24.7度。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u20-more-figure-0",
+          "text": "25回目の違いは、どのマスも1度以下でした。でも、その後も少しずつ上がり続けて、真ん中は25度くらいになるんです。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailSlowChange",
+            "caption": "ゆっくりでも、大きく変わる",
+            "alt": "進めた回数と真ん中の温度のグラフ。25回では0度、1000回で13.0度、3278回で24.7度、5218回で25.4度。上がり方は、だんだんゆっくりになる。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u20-more-figure-1",
+          "text": "進めた回数が最大と同じときは、落ち着いたんじゃなくて、止められただけかもしれないんだね。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailStepsLimit",
+            "caption": "進めた回数を、最大の回数と比べる",
+            "alt": "進めた回数が1000で最大も1000なら、止められただけかもしれない。3278で最大が20000なら、落ち着いて終わった。同じだったら、最大の回数を増やしてもう一度計算する。"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "anchor": "u20-more-figure-2",
+          "text": "ライフゲームという計算では、点いたり消えたりをくり返す形が残ります。前の回とはいつも違うので、2回前と比べて、落ち着いたか調べますよ。",
+          "styles": [
+            "pura"
+          ],
+          "waitFor": "advance",
+          "figure": {
+            "asset": "detailTwoAgo",
+            "caption": "点滅する形は、2回前と比べる",
+            "alt": "縦に3つ並んだマスが、次の回は横に3つ、その次はまた縦に3つになる。今の回は前の回とは違うが、2回前とは同じ。"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "anchor": "u20-more-1",
+          "text": "終わったって言われても、すぐ信じちゃだめなんだね。じゃあ、上の端を50度にしたら、真ん中も半分になるかな。",
+          "styles": [
+            "moko"
+          ],
+          "waitFor": "advance"
+        }
+      }
+    ]
+  },
+  "bubbleStyles": {
+    "pura": {
+      "fillColor": "#cfe2ff"
+    },
+    "moko": {
+      "fillColor": "#d3f1c8"
+    }
+  },
+  "textStyles": {
+    "heading": {
+      "background": "#343c78",
+      "color": "#ffffff",
+      "size": 115,
+      "align": "center"
+    }
+  },
+  "assets": {
+    "PuraExplain": {
+      "kind": "costume",
+      "target": "Pura",
+      "name": "PuraExplain"
+    },
+    "MokoThink": {
+      "kind": "costume",
+      "target": "Moko",
+      "name": "MokoThink"
+    },
+    "board": {
+      "kind": "backdrop",
+      "name": "board"
+    },
+    "Heading": {
+      "kind": "costume",
+      "target": "Heading",
+      "name": "Heading"
+    },
+    "schedule": {
+      "kind": "image",
+      "file": "20.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "question": {
+      "kind": "image",
+      "file": "20-question.svg"
+    },
+    "answer": {
+      "kind": "image",
+      "file": "20-answer.svg"
+    },
+    "detailTwoBoards": {
+      "kind": "image",
+      "file": "20-two-boards.svg"
+    },
+    "detailSettleJudge": {
+      "kind": "image",
+      "file": "20-settle-judge.svg"
+    },
+    "detailSlowChange": {
+      "kind": "image",
+      "file": "20-slow-change.svg"
+    },
+    "detailStepsLimit": {
+      "kind": "image",
+      "file": "20-steps-limit.svg"
+    },
+    "detailTwoAgo": {
+      "kind": "image",
+      "file": "20-two-ago.svg"
+    }
+  },
+  "actors": {
+    "Pura": "PuraExplain",
+    "Moko": "MokoThink",
+    "Heading": "Heading"
+  },
+  "cover": {
+    "backdrop": "board"
+  },
+  "controls": {
+    "keymaps": {
+      "tutorial": {
+        "ArrowLeft": "history.previousAction",
+        "ArrowRight": "navigation.nextAction",
+        "ArrowUp": "history.previousScene",
+        "ArrowDown": "navigation.nextScene"
+      }
+    }
+  }
+}

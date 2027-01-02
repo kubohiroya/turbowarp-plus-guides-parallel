@@ -2,16 +2,16 @@
 
 [英語版](https://kubohiroya.github.io/turbowarp-plus-guides-parallel/en/)
 
-[Epic #255](https://github.com/kubohiroya/turbowarp-plus-packages/issues/255) の15単元と、たくさんの数を題材にした応用編4単元です。[図解目次](docs/talk-lessons/index.html) から会話付き作品を開きます。右上の「ステージ」に切り替え、左上の「実習スタートを送る」ブロックをクリックします。実験手順のページからは、緑の旗で実行する従来の実習単独版も開けます。
+[Epic #255](https://github.com/kubohiroya/turbowarp-plus-packages/issues/255) の15単元と、たくさんの数を題材にした応用編5単元です。[図解目次](docs/talk-lessons/index.html) から会話付き作品を開きます。右上の「ステージ」に切り替え、左上の「実習スタートを送る」ブロックをクリックします。実験手順のページからは、緑の旗で実行する従来の実習単独版も開けます。
 
 | 編 | 内容 | 課題 |
 |---|---|---|
 | [前編 01〜05](docs/talk-lessons/index.html#p1) | 同時進行・画面の応答性・非同期の依頼 | [#265](https://github.com/kubohiroya/turbowarp-plus-packages/issues/265) |
 | [中編 06〜10](docs/talk-lessons/index.html#p2) | 分割・固定割当・動的割当・所有権・集約 | [#268](https://github.com/kubohiroya/turbowarp-plus-packages/issues/268) |
 | [後編 11〜15](docs/talk-lessons/index.html#p3) | Wasm・高速化率・WebGPU・授業内発表 | [#266](https://github.com/kubohiroya/turbowarp-plus-packages/issues/266) |
-| [応用編 16〜19](docs/talk-lessons/index.html#p4) | 写真を数の配列にする・全部の数に関数を使う・計算の結果を次の計算に渡す・たくさんの答えを1つにまとめる | — |
+| [応用編 16〜20](docs/talk-lessons/index.html#p4) | 写真を数の配列にする・全部の数に関数を使う・計算の結果を次の計算に渡す・たくさんの答えを1つにまとめる・落ち着くまでくり返す | — |
 
-[学習パス](docs/learning-path.html) では、各編のリンクから単元を確認できます。各単元に前提知識、目標、注目するブロックと設定、操作、問い、端末条件を示し、「説明できたか確かめる」で評価の観点を確認できます。01は標準ブロックを使います。02〜15のSB3は、配布元を確認できる場合だけ TurboWarp-Parallel のサンドボックス外実行を許可してください。16〜19が使う拡張は、各単元の手順ページに書いてあります。実行できない場合は「未実施」と記録してください。[13](docs/talk-lessons/13.html)・[14](docs/talk-lessons/14.html) にはソフトウェア実行の記録と考察問題もあります。物理GPUの測定値とは区別します。
+[学習パス](docs/learning-path.html) では、各編のリンクから単元を確認できます。各単元に前提知識、目標、注目するブロックと設定、操作、問い、端末条件を示し、「説明できたか確かめる」で評価の観点を確認できます。01は標準ブロックを使います。02〜15のSB3は、配布元を確認できる場合だけ TurboWarp-Parallel のサンドボックス外実行を許可してください。16〜20が使う拡張は、各単元の手順ページに書いてあります。実行できない場合は「未実施」と記録してください。[13](docs/talk-lessons/13.html)・[14](docs/talk-lessons/14.html) にはソフトウェア実行の記録と考察問題もあります。物理GPUの測定値とは区別します。
 
 [実験シート](docs/sheet.html) と [CSV](docs/sheet.csv) を条件ごとに使います。回答は自動送信されません。観察後に解答例を開き、条件を変えて再試行します。授業中の実験では、初回値と3回の中央値、画素の一致と差分、経過時間と画面の応答性を分けて記録します。未計測値をゼロとして扱いません。
 
@@ -34,9 +34,9 @@ npm test
 git diff --stat -- docs story
 ```
 
-`npm test` は共通の `npm run check:variable-panel` を実行します。実習単体と会話付き作品を照合し、変数・リストの表示対象がある18単元に「変数」ボタンの案内があることも確認します。
+`npm test` は共通の `npm run check:variable-panel` を実行します。実習単体と会話付き作品を照合し、変数・リストの表示対象がある19単元に「変数」ボタンの案内があることも確認します。
 
-単元ごとの条件は [story/course.tsv](story/course.tsv) で編集します。共通テンプレートの学習パスに [scripts/learning-path.mjs](scripts/learning-path.mjs) が実験条件と手順へのリンクを加え、生成後の検査で全19単元を照合します。第15単元も固定割当と動的割当を使うため Web Worker が必要です。
+単元ごとの条件は [story/course.tsv](story/course.tsv) で編集します。共通テンプレートの学習パスに [scripts/learning-path.mjs](scripts/learning-path.mjs) が実験条件と手順へのリンクを加え、生成後の検査で全20単元を照合します。第15単元も固定割当と動的割当を使うため Web Worker が必要です。
 
 ## 英語版
 
@@ -77,7 +77,7 @@ npm run build
 python -B scripts/check.py
 ```
 
-正本は [course.tsv](story/course.tsv)、[図解用語](story/diagram-terms.tsv)、[初回の台本](story/lessons/parallel-start.k4.yml)、[02〜19の会話](story/dialogue.tsv)、[実験補足](scripts/supplements.py)。単独版と会話付き作品では実習の開始操作が異なります。
+正本は [course.tsv](story/course.tsv)、[図解用語](story/diagram-terms.tsv)、[初回の台本](story/lessons/parallel-start.k4.yml)、[02〜20の会話](story/dialogue.tsv)、[実験補足](scripts/supplements.py)。単独版と会話付き作品では実習の開始操作が異なります。
 
 [実習生成器](scripts/labs.py) は02のSB3に記録されたJavaScriptと [SHA-256](docs/talk-lessons/extension.sha256) を照合してから、02〜15のSB3を生成する。CIは外部から最新版を自動取得しない。明示的な拡張更新に限り、npmで公開された `@kubohiroya/turbowarp-parallel` のファイルを取得して渡す。公式の公開版と1バイトでも違うとEditorで確認画面が出るため、内容は書き換えない。
 
@@ -89,7 +89,7 @@ npm run build:course
 python -B scripts/check.py
 ```
 
-[写真の実習の生成器](scripts/photo_lab.py) は16〜18のSB3を、[1つにまとめる実習の生成器](scripts/reduce_lab.py) は19のSB3を作る。拡張は埋め込まず、版を固定したCDNのURLで読み込む。版を上げるときは、それぞれの `URLS` を直し、その単元を公開中の Plus Editor で動かして、会話に出てくる値と照らし合わせる。Named Functions 0.30.0 以降には、Compute 0.6.1 以降と Parallel 0.5.1 以降が必要。変数のIDは名前と別にする。同じだと、英語版でコスチュームの名前を訳せない。
+[写真の実習の生成器](scripts/photo_lab.py) は16〜18のSB3を、[1つにまとめる実習の生成器](scripts/reduce_lab.py) は19のSB3を、[落ち着くまでくり返す実習の生成器](scripts/heat_lab.py) は20のSB3を作る。拡張は埋め込まず、版を固定したCDNのURLで読み込む。版を上げるときは、それぞれの `URLS` を直し、その単元を公開中の Plus Editor で動かして、会話に出てくる値と照らし合わせる。Named Functions 0.30.0 以降には、Compute 0.6.1 以降と Parallel 0.5.1 以降が必要。変数のIDは名前と別にする。同じだと、英語版でコスチュームの名前を訳せない。
 
 窓幅320・768・1280で内部リンク、レイアウト、図、入力欄を検証し、SB3の構造を検査する。ブラウザ実測の取り直しは `python scripts/reference.py` を明示実行し、本文の数値と測定環境も更新する。
 
@@ -120,7 +120,7 @@ Copyright 2026 Hiroya Kubo. [MPL-2.0](LICENSE.MPL-2.0)。プラとモコのSVG�
 | 使い方 | 操作した結果の図 | 次の節 |
 | 補足 | 答えの図 | [scene_figures.py](scripts/scene_figures.py) の `tell` |
 
-WasmとWebGPUの仕組みは、[engine_figures.py](scripts/engine_figures.py) の図で順に見せます（11・13・14・17）。19の図も同じファイルにあります。図と一緒に足す台詞は [figure-lines.tsv](story/figure-lines.tsv) に、単元、場面（`feature` か `more`）、話者、台詞、図の名前の順に書きます。図の中の数は、拡張の実際の計算か保存した記録に合わせ、説明用の長さにはそう書きます。英語版では文字が長くなるので、`docs/en/work/figures/` の図で、はみ出しや重なりを目で確かめます。
+WasmとWebGPUの仕組みは、[engine_figures.py](scripts/engine_figures.py) の図で順に見せます（11・13・14・17）。19と20の図も同じファイルにあります。図と一緒に足す台詞は [figure-lines.tsv](story/figure-lines.tsv) に、単元、場面（`feature` か `more`）、話者、台詞、図の名前の順に書きます。図の中の数は、拡張の実際の計算か保存した記録に合わせ、説明用の長さにはそう書きます。英語版では文字が長くなるので、`docs/en/work/figures/` の図で、はみ出しや重なりを目で確かめます。
 
 ## 操作の案内と結果の図
 

@@ -118,6 +118,12 @@
       "topic": "百万本の棒で円をはかろう",
       "source": "lessons/parallel-19.k4.yml",
       "presentation": "lessons/parallel-19.presentation.json"
+    },
+    {
+      "id": "parallel-20",
+      "topic": "あと何回で、熱は落ち着くの？",
+      "source": "lessons/parallel-20.k4.yml",
+      "presentation": "lessons/parallel-20.presentation.json"
     }
   ],
   "extras": [

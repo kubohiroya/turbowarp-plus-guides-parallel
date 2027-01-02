@@ -93,5 +93,10 @@
     "id": "parallel-19",
     "fixture": "../talk-lessons/parallel-19.sb3",
     "check": "ならないと答え、合計を求めてから個数で割ると説明する。"
+  },
+  {
+    "id": "parallel-20",
+    "fixture": "../talk-lessons/parallel-20.sb3",
+    "check": "使えないと答え、最大の回数を増やして、落ち着いて終わるか確かめると説明する。"
   }
 ]

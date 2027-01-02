@@ -1,9 +1,9 @@
 {
   "version": 1,
   "course": "parallel",
-  "lessons": 19,
+  "lessons": 20,
   "sources": {
-    "story/course.json": "a395d52d03fb8623951431073dd9e2434ed857971ca08927e0fef2b29469cdd7",
+    "story/course.json": "f9c833e95b7e62b42e2a9295f76ea2990e7f22621e77c85dddee3a3558ad52ab",
     "story/activities.json": "e72210f4f4a5d6bbd011ec489bca6f25ad8ab041d72fd0b81224ed0fe93645c6",
     "story/lessons/parallel-01.k4.yml": "7efe9d1228fafbccfba9527b29baef56806920486138769d2c3f405f77025347",
     "story/lessons/parallel-01.presentation.json": "26ce45c2ab5f14f417268d93de0140480915f8dbe4695e8f6064c13e4960a6d7",
@@ -42,14 +42,16 @@
     "story/lessons/parallel-18.k4.yml": "2415bae969bd799515fc507225596abba2eb891d622ec4fc9feba50185c9b236",
     "story/lessons/parallel-18.presentation.json": "a71f9e3f309932a66e5419c5c8608ce69373af4825359b20743af61975b8569c",
     "story/lessons/parallel-19.k4.yml": "6e1837cba814659235d63e7d7e557e2c546c60015ec821276eaacbc3de8ff671",
-    "story/lessons/parallel-19.presentation.json": "d337c3c9fbffd89fe9510418137bf67b29d999ddd79ca584e2632e7535ca0a33"
+    "story/lessons/parallel-19.presentation.json": "d337c3c9fbffd89fe9510418137bf67b29d999ddd79ca584e2632e7535ca0a33",
+    "story/lessons/parallel-20.k4.yml": "40be16e6333ee09ced9a010a8a23c5d34b7daa1d27c0775d219df82e3482f05a",
+    "story/lessons/parallel-20.presentation.json": "5f80f89e8b21e83bf5d493258fe08193dad205738ce3fa06f6bb6f9baae61d0c"
   },
   "files": {
-    "docs/index.html": "054f7bca9f55211c2bffb9d72ef96e07fcbed24b04967bb0040ceb76a52d0222",
-    "docs/talk-lessons/index.html": "9d44e67deab75e252fcf3f4a8590a4a561777910f5c457956646493f714d6c0c",
-    "docs/learning-path.html": "031a6fa9269ae31bb9d0a98aba418e17dca26892170f4bb8cb654f3b2196bb5b",
-    "docs/practice-guide.html": "2746e83733e879db86833ca2d827b0af8a78bebc9474fd18805a46aeaf2b86bf",
-    "docs/glossary.html": "c913f69597723ad665aa5c7ff8e7b6dd4cf22109576b957eb351a00949b88ab2",
+    "docs/index.html": "9411eba309944d91e70210caa94d18376cca8824a7522ca11e96b6e43a698872",
+    "docs/talk-lessons/index.html": "c1f6ba067e14de4576c1b6cceb518e140bf1bd401f765c703d1d22beaa551937",
+    "docs/learning-path.html": "80a2b8b028e14b51b5c3cebb85bf1cbea097c06fbc6b0a016308fedf06afe633",
+    "docs/practice-guide.html": "0835fd10c392e388c2dafe244d536182308d27dd032f83b869692a0fde9ebb74",
+    "docs/glossary.html": "f8315c431f49d9cfa705e8faad49886ff976e55d6943e80d2966b215cd4791eb",
     "docs/sheet.html": "e1487e6e7b7c6c850a829c70b445aff89141eb9feb329b51dc6cb12194c14d9c",
     "docs/systems.html": "b1fc974b8fd4294748f7a28ac91cea8a04b064e83bbd6567967ef96a34cf0106",
     "docs/talk-lessons/parallel-01.json": "0e53c70cd8d7cbc540ceb9318e0c2f752fd6687606be307d082f6edf2f37e6b5",
@@ -70,7 +72,8 @@
     "docs/talk-lessons/parallel-16.json": "40ce78b77e6c1e1704243115500fa951ece7037c0371bfb4288add3e447c3c1d",
     "docs/talk-lessons/parallel-17.json": "fb1f1065be2be25b610b0da4e8ab52939f22e899ff31e08960adb76e980b1c8b",
     "docs/talk-lessons/parallel-18.json": "7318035b48d145bb23b3f4415df0f72f6197f9cebdfb15abe7ea3ba1c6e9996b",
-    "docs/talk-lessons/parallel-19.json": "65fbc34a14c7ecf1035627f53a9e23cda6d30b398c46135d306fb0b8f0afabf2"
+    "docs/talk-lessons/parallel-19.json": "65fbc34a14c7ecf1035627f53a9e23cda6d30b398c46135d306fb0b8f0afabf2",
+    "docs/talk-lessons/parallel-20.json": "3ed63b6a4c66b85350a67ecfe279c0236a02fbfcac2788e0a41a831fa18cafe3"
   },
   "template": {
     "name": "@kubohiroya/turbowarp-plus-guides-template",

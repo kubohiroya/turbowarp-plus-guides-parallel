@@ -340,6 +340,23 @@
         "Heading"
       ],
       "operationWaits": 0
+    },
+    {
+      "filename": "parallel-20-4.0.sb3",
+      "bytes": 106375,
+      "sha256": "8ff06d2f95e49594d93b1d0893aa76a3260936bbc3454044e86be98a69c8a8a9",
+      "source": "docs/en/work/parallel-20.k4.yml",
+      "sourceSha256": "73241a6128268e167bff268d98cca374bd1bcf2e03b098cb13d193b6be6bf2b6",
+      "sections": 4,
+      "speeches": 20,
+      "targets": [
+        "Stage",
+        "Practice",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
     }
   ],
   "formatVersion": 1,

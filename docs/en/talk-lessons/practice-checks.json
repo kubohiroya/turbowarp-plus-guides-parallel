@@ -93,5 +93,10 @@
     "id": "parallel-19",
     "fixture": "../talk-lessons/parallel-19.sb3",
     "check": "Answer that you don't, and explain that you get the sum first and then divide it by the count."
+  },
+  {
+    "id": "parallel-20",
+    "fixture": "../talk-lessons/parallel-20.sb3",
+    "check": "Answer that you can't, and explain that you raise the maximum and check that it ends by settling."
   }
 ]

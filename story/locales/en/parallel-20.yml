@@ -1,0 +1,290 @@
+strings:
+- ja: "あと何回で、熱は落ち着くの？"
+  en: "How many more steps until the heat settles?"
+- ja: "くり返しを落ち着いたところで終え、答えを確かめる"
+  en: "Stop repeating when things settle, and check the answer"
+- ja: "17で、1つの数の計算を関数にした。19で、全部の答えを1つにまとめた。"
+  en: "In 17, you made a function for one number. In 19, you combined all the answers into one."
+- ja: "「落ち着くまで表のマスを進める」の最大の回数と許す違い、進めた回数、真ん中の温度"
+  en: "the maximum number of steps and the allowed change in the block \"step all cells ... until they settle\"; steps done, middle temperature"
+- ja: "収束"
+  en: "convergence"
+- ja: "くり返すうちに、値がある決まった値に近づいて、ほとんど変わらなくなること。"
+  en: "As you repeat, a value gets closer and closer to a certain value, until it hardly changes."
+- ja: "実習スタートで、上の端だけが熱い板の温度を、落ち着くまで計算する。許す違いと最大の回数を変えて、進めた回数と真ん中の温度を比べる。"
+  en: "With Start practice, heat the top edge of a plate until it settles. Try other limits, and compare the steps done and the middle temperature."
+- ja: "進めた回数が、最大の回数と同じだった。この答えを使ってよい？"
+  en: "The steps done are the same as the maximum. Can you use this answer?"
+- ja: "使えないと答え、最大の回数を増やして、落ち着いて終わるか確かめると説明する。"
+  en: "Answer that you can't, and explain that you raise the maximum and check that it ends by settling."
+- ja: "まわりの平均"
+  en: "Average of neighbors"
+- ja: "くり返す"
+  en: "Repeat"
+- ja: "落ち着いたら終わり"
+  en: "Stop when it settles"
+- ja: "進めた回数"
+  en: "steps done"
+- ja: "真ん中の温度"
+  en: "middle temperature"
+- ja: "板"
+  en: "plate"
+- ja: "計算"
+  en: "task"
+- ja: "絵"
+  en: "picture"
+- ja: "熱"
+  en: "heat"
+- ja: "色"
+  en: "color"
+- ja: "[ICON] 関数 heat [ARG1] [ARG2] を定義する"
+  en: "[ICON] define heat [ARG1] [ARG2]"
+- ja: "1つのマスの、次の温度"
+  en: "The next temperature of one cell"
+- ja: "[ICON] 関数 paint [ARG1] を定義する"
+  en: "[ICON] define paint [ARG1]"
+- ja: "温度を、色の数に変える"
+  en: "Changes a temperature into a number for color"
+- ja: "温度"
+  en: "temperature"
+- ja: "番号"
+  en: "index"
+- ja: "実験 20　あと何回で、熱は落ち着くの？"
+  en: "Experiment 20: How many more steps until the heat settles?"
+- ja: "緑の旗で開始　／　板の熱が落ち着くまで計算する"
+  en: "Green flag to start / Calculates until the heat of the plate settles"
+- ja: "{\"type\": \"object\", \"properties\": {\"温度\": {\"type\": \"number\"}, \"番号\": {\"type\": \"number\"}}, \"required\": [\"温度\", \"番号\"]}"
+  en: "{\"type\": \"object\", \"properties\": {\"temperature\": {\"type\": \"number\"}, \"index\": {\"type\": \"number\"}}, \"required\": [\"temperature\", \"index\"]}"
+- ja: "{\"type\": \"object\", \"properties\": {\"番号\": {\"type\": \"number\"}}, \"required\": [\"番号\"]}"
+  en: "{\"type\": \"object\", \"properties\": {\"index\": {\"type\": \"number\"}}, \"required\": [\"index\"]}"
+lines:
+  u20-motivation-0:
+    ja: "板の上だけ温めたら、熱はどこまで届くの？ あと何回計算したら終わりか、わかんないと、おやつに行けないよ。"
+    en: "If we warm only the top of a plate, how far does the heat go? I can't go for a snack until I know how many more steps there are!"
+    figure:
+      alt: {ja: "上の端だけが100度で、ほかは0度の板。計算をくり返すと熱が広がる。何回でやめていいか、という疑問。", en: "A plate with 100 degrees at the top edge only and 0 degrees elsewhere. The heat spreads step by step. The question: after how many steps can we stop?"}
+      caption: {ja: "熱は、あと何回で落ち着く？", en: "How many steps until it settles?"}
+  u20-motivation-1:
+    ja: "おやつは、落ち着いてからにしましょう。では、進めた回数が、最大の回数と同じだったとします。その答えを使ってもいいでしょうか？"
+    en: "Let us have the snack after things settle. Now, suppose the steps done are the same as the maximum number of steps. Is it all right to use that answer?"
+  u20-motivation-2:
+    ja: "変わらなくなったら終わりって、勝手に決めてくれるの？ 真ん中も、ちょっとはあったかくなるよね。"
+    en: "So it stops by itself when nothing changes? I bet the middle gets a little warm, too."
+  u20-feature-0:
+    ja: "1回ごとに、どのマスも、まわりの4マスの平均の温度に変えます。どのマスもほとんど変わらなくなったら、そこで終わりにしましょう。"
+    en: [{"span": {"text": "In each step, every cell changes to the average temperature of the 4 cells around it.", "style": "keyword"}}, " When hardly any cell changes any more, we stop there."]
+    figure:
+      alt: {ja: "上のマスが100度、左、右、下のマスが0度のとき、真ん中のマスの次の温度は、4つの平均の25度になる。", en: "The cell above is 100 degrees, and the cells on the left, on the right and below are 0 degrees. The next temperature of the middle cell is the average of the 4, 25 degrees."}
+      caption: {ja: "次の温度は、まわり4マスの平均", en: "Next temperature: average of 4 neighbors"}
+  u20-feature-figure-0:
+    ja: "板は2枚使います。片方から読んで、もう片方に書くんです。読むほうの板は変わらないので、どのマスから計算しても、答えは同じですよ。"
+    en: "We use two plates. We read from one and write to the other. The plate we read does not change, so the answer is the same whichever cell we start with."
+    figure:
+      alt: {ja: "1回目は板Aを読んで板Bに書き、2回目は板Bを読んで板Aに書く。読む板は変わらないので、どの順番で計算しても同じ答えになる。", en: "Step 1 reads plate A and writes plate B. Step 2 reads plate B and writes plate A. The plate that is read does not change, so any order gives the same answer."}
+      caption: {ja: "2枚の板を、かわりばんこに使う", en: "Two plates take turns"}
+  u20-feature-figure-1:
+    ja: "1つでも大きく変わったマスがあれば、まだ続けます。全部のマスの違いが、決めた値以下になったら終わりです。"
+    en: "If even one cell changed a lot, we go on. When the change in every cell is no more than the value we set, we stop."
+    figure:
+      alt: {ja: "許す違いが1のとき、違いが1.4のマスが1つあれば、まだ続ける。全部のマスの違いが1以下なら終える。", en: "The allowed change is 1. If one cell changed by 1.4, go on. If every cell changed by 1 or less, stop."}
+      caption: {ja: "1つでも大きく変わったら、続ける", en: "If even one cell changed a lot, go on"}
+  try-20:
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+  u20-practice-0:
+    ja: "「実習スタート」を送ってください。どのマスの違いも1度以下になったら、終わります。進めた回数と、真ん中の温度を見てくださいね。"
+    en: "Please broadcast \"Start practice\". It stops when no cell changes by more than 1 degree. Please look at the steps done and the middle temperature."
+  u20-practice-1:
+    ja: "25回で終わった。早い！ ……あれ、真ん中は0度のままだ。熱がまだ届いてないのに、終わっちゃった。"
+    en: "It stopped after 25 steps. That was quick! ...Wait, the middle is still 0 degrees. It stopped before the heat even got there."
+  parallel-20-guide-1-ask:
+    ja: "まず、もっと細かく見張りましょう。許す違いの1を、0.001に変えてください。"
+    en: "First, let us watch more closely. Please change the allowed change from 1 to 0.001."
+  parallel-20-guide-1-result:
+    ja: "13度くらいになった！ でも、進めた回数が1000で、最大の回数とぴったり同じだよ。"
+    en: "Now it's about 13 degrees! But the steps done are 1000, exactly the same as the maximum."
+    figure:
+      alt: {ja: "許す違いが0.001、最大は1000のまま。進めた回数は1000、真ん中の温度は13.03。", en: "The allowed change is 0.001 and the maximum is still 1000. steps done is 1000 and middle temperature is 13.03."}
+      caption: {ja: "許す違いを小さくした後", en: "With a smaller allowed change"}
+  parallel-20-guide-2-ask:
+    ja: "落ち着く前に、最大の回数で止まったようです。最大の1000を、20000に増やしてください。"
+    en: "It seems it stopped at the maximum before settling. Please raise the maximum from 1000 to 20000."
+  parallel-20-guide-2-result:
+    ja: "3278回で終わった。20000回まで行かずに、ちゃんと落ち着いたんだ。真ん中は25度くらい！"
+    en: "It stopped after 3278 steps. It didn't go all the way to 20000, so it really settled. The middle is about 25 degrees!"
+    figure:
+      alt: {ja: "許す違いが0.001、最大が20000。進めた回数は3278、真ん中の温度は24.69。", en: "The allowed change is 0.001 and the maximum is 20000. steps done is 3278 and middle temperature is 24.69."}
+      caption: {ja: "最大の回数を増やした後", en: "With a higher maximum"}
+  parallel-20-guide-3-ask:
+    ja: "最後に、答えを確かめます。許す違いを、さらに10分の1の0.0001にしてください。答えがあまり動かなければ、ひとまず安心です。"
+    en: "Last, let us check the answer. Please make the allowed change 10 times smaller, 0.0001. If the answer hardly moves, we can feel safe for now."
+  parallel-20-guide-3-result:
+    ja: "5218回やって、25.45度。回数はすごく増えたのに、1度も変わらなかったよ。"
+    en: "5218 steps, and 25.45 degrees. It took a lot more steps, but the answer moved by less than 1 degree."
+    figure:
+      alt: {ja: "許す違いが0.0001、最大が20000。進めた回数は5218、真ん中の温度は25.45。", en: "The allowed change is 0.0001 and the maximum is 20000. steps done is 5218 and middle temperature is 25.45."}
+      caption: {ja: "答えを確かめた後", en: "After checking the answer"}
+  u20-more-0:
+    ja: "1回の違いが小さくても、何百回も続けば、大きく変わります。だから、小さい違いだけで終わりと決めると、早すぎることがあるんです。答えが決まった値に近づくことを、収束といいますよ。"
+    en: "Even if one step changes little, hundreds of steps can add up to a big change. So if you stop just because the change is small, it may be too early. Getting closer and closer to a certain value is called convergence."
+    figure:
+      alt: {ja: "同じ板の比較。白い枠が真ん中。違いが1以下で終えると25回で、真ん中は0度。0.001以下で終えると3278回で、真ん中は24.7度。", en: "The same plate twice, with a white frame in the middle. Stopping at a change of 1 or less takes 25 steps, and the middle is 0 degrees. Stopping at 0.001 or less takes 3278 steps, and the middle is 24.7 degrees."}
+      caption: {ja: "早く終えると、熱が届かない", en: "Stop too early, and the heat is not there yet"}
+  u20-more-figure-0:
+    ja: "25回目の違いは、どのマスも1度以下でした。でも、その後も少しずつ上がり続けて、真ん中は25度くらいになるんです。"
+    en: "At step 25, no cell changed by more than 1 degree. But after that the temperature keeps going up little by little, and the middle gets to about 25 degrees."
+    figure:
+      alt: {ja: "進めた回数と真ん中の温度のグラフ。25回では0度、1000回で13.0度、3278回で24.7度、5218回で25.4度。上がり方は、だんだんゆっくりになる。", en: "A graph of the steps done and the middle temperature: 0 degrees at step 25, 13.0 at step 1000, 24.7 at step 3278 and 25.4 at step 5218. It rises more and more slowly."}
+      caption: {ja: "ゆっくりでも、大きく変わる", en: "Slow changes add up"}
+  u20-more-figure-1:
+    ja: "進めた回数が最大と同じときは、落ち着いたんじゃなくて、止められただけかもしれないんだね。"
+    en: "If the steps done are the same as the maximum, maybe it didn't settle. Maybe it was just stopped."
+    figure:
+      alt: {ja: "進めた回数が1000で最大も1000なら、止められただけかもしれない。3278で最大が20000なら、落ち着いて終わった。同じだったら、最大の回数を増やしてもう一度計算する。", en: "If the steps done are 1000 and the maximum is 1000, it may just have been stopped. If they are 3278 and the maximum is 20000, it settled. If they are the same, raise the maximum and calculate again."}
+      caption: {ja: "進めた回数を、最大の回数と比べる", en: "Compare the steps done with the maximum"}
+  u20-more-figure-2:
+    ja: "ライフゲームという計算では、点いたり消えたりをくり返す形が残ります。前の回とはいつも違うので、2回前と比べて、落ち着いたか調べますよ。"
+    en: "In a calculation called the Game of Life, some shapes keep blinking on and off. They always differ from the step before, so we compare with two steps ago to see if they have settled."
+    figure:
+      alt: {ja: "縦に3つ並んだマスが、次の回は横に3つ、その次はまた縦に3つになる。今の回は前の回とは違うが、2回前とは同じ。", en: "Three cells in a column become three cells in a row in the next step, and then a column again. This step differs from the last one, but is the same as two steps ago."}
+      caption: {ja: "点滅する形は、2回前と比べる", en: "Blinking shapes: compare with two steps ago"}
+  u20-more-1:
+    ja: "終わったって言われても、すぐ信じちゃだめなんだね。じゃあ、上の端を50度にしたら、真ん中も半分になるかな。"
+    en: "So even when it says it's done, I shouldn't believe it right away. Then if the top edge is 50 degrees, will the middle be half as warm, too?"
+figures:
+  figures/20-answer.svg:
+    - ja: "早く終えると、熱が届かない"
+      en: "Stop too early, and the heat is not there yet"
+    - ja: "違い 1 以下で終える"
+      en: "Stop at 1 or less"
+    - ja: "25回"
+      en: "25 steps"
+    - ja: "真ん中は 0度"
+      en: "middle: 0°"
+    - ja: "違い 0.001 以下で終える"
+      en: "Stop at 0.001 or less"
+    - ja: "3278回"
+      en: "3278 steps"
+    - ja: "真ん中は 24.7度"
+      en: "middle: 24.7°"
+  figures/20-question.svg:
+    - ja: "熱は、あと何回で落ち着く？"
+      en: "How many steps until it settles?"
+    - ja: "上の端だけ、100度"
+      en: "Only the top edge: 100°"
+    - ja: "ほかは、0度"
+      en: "The rest: 0°"
+    - ja: "1回"
+      en: "1"
+    - ja: "2回"
+      en: "2"
+    - ja: "3回"
+      en: "3"
+    - ja: "？"
+      en: "?"
+    - ja: "計算をくり返すたびに"
+      en: "Step by step,"
+    - ja: "熱が下へ広がっていく"
+      en: "the heat spreads down"
+    - ja: "いつ、やめていい？"
+      en: "When can we stop?"
+  figures/20-settle-judge.svg:
+    - ja: "1つでも大きく変わったら、続ける"
+      en: "If even one cell changed a lot, go on"
+    - ja: "許す違いが 1 のとき"
+      en: "When the allowed change is 1"
+    - ja: "前の回"
+      en: "Change"
+    - ja: "との違い"
+      en: "in a step"
+    - ja: "まだ続ける"
+      en: "Go on"
+    - ja: "終える"
+      en: "Stop"
+    - ja: "調べるのは、真ん中だけでなく、全部のマス"
+      en: "We check every cell, not just the middle"
+  figures/20-slow-change.svg:
+    - ja: "ゆっくりでも、大きく変わる"
+      en: "Slow changes add up"
+    - ja: "0度"
+      en: "0°"
+    - ja: "10度"
+      en: "10°"
+    - ja: "20度"
+      en: "20°"
+    - ja: "25回：0度"
+      en: "step 25: 0°"
+    - ja: "1000回：13.0度"
+      en: "step 1000: 13.0°"
+    - ja: "3278回：24.7度"
+      en: "step 3278: 24.7°"
+    - ja: "5218回：25.4度"
+      en: "step 5218: 25.4°"
+    - ja: "進めた回数と、真ん中の温度"
+      en: "Steps done and middle temperature"
+  figures/20-steps-limit.svg:
+    - ja: "進めた回数を、最大の回数と比べる"
+      en: "Compare the steps done with the maximum"
+    - ja: "進めた回数"
+      en: "steps done"
+    - ja: "最大の回数"
+      en: "maximum"
+    - ja: "＝"
+      en: "="
+    - ja: "止められただけ"
+      en: "It may just have"
+    - ja: "かもしれない"
+      en: "been stopped"
+    - ja: "＜"
+      en: "<"
+    - ja: "落ち着いて"
+      en: "It settled"
+    - ja: "終わった"
+      en: "and ended"
+    - ja: "同じだったら、最大の回数を増やして、もう一度"
+      en: "If they are the same, raise the maximum and try again"
+  figures/20-two-ago.svg:
+    - ja: "点滅する形は、2回前と比べる"
+      en: "Blinking shapes: compare with two steps ago"
+    - ja: "2回前"
+      en: "Two ago"
+    - ja: "前の回"
+      en: "One ago"
+    - ja: "今の回"
+      en: "Now"
+    - ja: "違う"
+      en: "different"
+    - ja: "同じ"
+      en: "same"
+    - ja: "2回前と同じなら、あとは同じくり返し"
+      en: "Same as two steps ago: it will only repeat"
+  figures/20-two-boards.svg:
+    - ja: "2枚の板を、かわりばんこに使う"
+      en: "Two plates take turns"
+    - ja: "1回目"
+      en: "Step 1"
+    - ja: "板A"
+      en: "plate A"
+    - ja: "読む"
+      en: "read"
+    - ja: "板B"
+      en: "plate B"
+    - ja: "書く"
+      en: "write"
+    - ja: "平均"
+      en: "average"
+    - ja: "2回目"
+      en: "Step 2"
+    - ja: "読む板は変わらないから、計算する順番は関係ない"
+      en: "The plate we read stays the same, so order doesn't matter"
+  figures/20.svg:
+    - ja: "次の温度は、まわり4マスの平均"
+      en: "Next temperature: average of 4 neighbors"
+    - ja: "？"
+      en: "?"
+    - ja: "100＋0＋0＋0"
+      en: "100+0+0+0"
+    - ja: "を、4で割る"
+      en: "divided by 4"
+    - ja: "どのマスも、同じ関数 heat で計算する"
+      en: "Every cell uses the same function, heat"

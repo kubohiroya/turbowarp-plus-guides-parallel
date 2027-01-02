@@ -2,6 +2,7 @@ from pathlib import Path
 from html import escape
 from labs import bundle, lab
 from photo_lab import photo_labs
+from heat_lab import heat_labs
 from reduce_lab import reduce_labs
 from supplements import notes
 from copy import deepcopy
@@ -34,13 +35,13 @@ def page(path,title,body,base=''):
 <main>{body}</main><footer><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">ダッシュボードの講座一覧</a></footer></html>''')
 
 parts=['同時に進める','分担して集める','速さの理由を調べる','たくさんの数をまとめて計算する']
-photo_labs|=reduce_labs
+photo_labs|=reduce_labs|heat_labs
 rows=list(csv.reader((story/'course.tsv').read_text().splitlines(),delimiter='\t'))[1:]
-assert len(rows)==19 and all(len(r)==8 and all(r) for r in rows)
+assert len(rows)==20 and all(len(r)==8 and all(r) for r in rows)
 
 url=bundle(target,Path(sys.argv[1]) if len(sys.argv)>1 else None)
 dialogue=list(csv.reader((story/'dialogue.tsv').read_text().splitlines(),delimiter='\t'))[1:]
-assert len(dialogue)==18
+assert len(dialogue)==19
 seen=set()
 # 動機の疑問と補足の答えには、全単元で図を付ける。figure-lines.tsv は、図と一緒に足す台詞（答えの台詞のすぐ後に入れる）。
 figure_lines=list(csv.reader((story/'figure-lines.tsv').read_text().splitlines(),delimiter='\t'))[1:]
@@ -96,7 +97,13 @@ PHOTO_NOTES={16:"""<p>作品と拡張の提供元を確認し、信頼できる�
 <p>「計算して1つにまとめる」ブロックは、個数の分だけ関数を呼び、答えをまとめる関数で1つにします。個数の隣の引数 n は、円の4分の1を何本に分けるかです。個数と n は同じ数にします。</p>
 <p>関数 area は、棒1本の面積の4倍を返します。棒の高さは、三平方の定理から √(1 − 横の位置 × 横の位置) です。全部足すと半径1の円の面積、つまり円周率に近づきます。</p>
 <p>「順番に引く」は、ふつうのブロックで100から1、2、3、4を順に引いた答えです。「まとめて引く」は、同じ計算を関数 value と gather に分け、Compute でまとめた答えです。初期値の100は、最後に1回だけ使います。</p>
-<p>数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。小数には小さな誤差があるので、最後のほうの桁は円周率と違います。再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>"""}
+<p>数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。小数には小さな誤差があるので、最後のほうの桁は円周率と違います。再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>""",
+20:"""<p>作品と拡張の提供元を確認し、信頼できる場合だけ TurboWarp-Arrays、TurboWarp-Compute、TurboWarp-Named-Functions のサンドボックス外実行を許可します。ステージのコードを開き、緑の旗で開始。板の熱を計算し、温度を色にしてステージに出します。赤いほど熱く、青いほど冷たいところです。</p>
+<details><summary>入力欄と表示の読み方</summary>
+<p>板は64×64マスです。「落ち着くまで表のマスを進める」ブロックは、全部のマスに関数 heat を使い、出てきた答えを次の回の板にします。「前の回」との違いが、どのマスも決めた値以下になるか、最大の回数になると終わります。</p>
+<p>関数 heat は、上の端のマス（番号が64より小さいマス）なら100を、ほかのマスなら上下左右の温度の平均を返します。板の外は0度とみなします。関数 paint は、温度を色の数に変えるだけです。</p>
+<p>「真ん中の温度」は、上からも左からも32番目（0から数える）のマスの温度です。</p>
+<p>数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>"""}
 
 def conversation(n,title,goal):
     if n==1:return lesson

@@ -114,3 +114,6 @@ terms:
   associative:
     name: {ja: "結合法則", en: "associative law"}
     definition: {ja: "どこから先に計算しても、答えが同じになる性質。(1＋2)＋3と1＋(2＋3)は同じ答えだが、(1−2)−3と1−(2−3)は違う答えになる。", en: "The answer is the same wherever you start to calculate. (1 + 2) + 3 and 1 + (2 + 3) are the same, but (1 − 2) − 3 and 1 − (2 − 3) are not."}
+  convergence:
+    name: {ja: "収束", en: "convergence"}
+    definition: {ja: "くり返すうちに、値がある決まった値に近づいて、ほとんど変わらなくなること。1回の変化が小さいだけでは、収束したとは言いきれない。", en: "As you repeat, a value gets closer and closer to a certain value, until it hardly changes. A small change in one step does not prove convergence."}

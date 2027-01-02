@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "id": "parallel-20",
+  "title": "How many more steps until the heat settles?",
+  "goal": "Stop repeating when things settle, and check the answer",
+  "requires": "In 17, you made a function for one number. In 19, you combined all the answers into one.",
+  "focus": "the maximum number of steps and the allowed change in the block \"step all cells ... until they settle\"; steps done, middle temperature",
+  "sequence": [
+    "Average of neighbors",
+    "Repeat",
+    "Stop when it settles"
+  ],
+  "term": "convergence",
+  "definition": "As you repeat, a value gets closer and closer to a certain value, until it hardly changes.",
+  "part": "Calculating many numbers together",
+  "practice": "With Start practice, heat the top edge of a plate until it settles. Try other limits, and compare the steps done and the middle temperature.",
+  "question": "The steps done are the same as the maximum. Can you use this answer?",
+  "rubric": "Answer that you can't, and explain that you raise the maximum and check that it ends by settling.",
+  "device": "Wasm",
+  "project": "talk-lessons/parallel-20.sb3",
+  "page": "talk-lessons/20.html",
+  "summary": "Stop repeating when things settle, and check the answer",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "u20-motivation-0",
+          "actor": "moko",
+          "text": "If we warm only the top of a plate, how far does the heat go? I can't go for a snack until I know how many more steps there are!"
+        },
+        {
+          "id": "u20-motivation-1",
+          "actor": "pura",
+          "text": "Let us have the snack after things settle. Now, suppose the steps done are the same as the maximum number of steps. Is it all right to use that answer?"
+        },
+        {
+          "id": "u20-motivation-2",
+          "actor": "moko",
+          "text": "So it stops by itself when nothing changes? I bet the middle gets a little warm, too."
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "How it works",
+      "steps": [
+        {
+          "id": "u20-feature-0",
+          "actor": "pura",
+          "text": "In each step, every cell changes to the average temperature of the 4 cells around it. When hardly any cell changes any more, we stop there."
+        },
+        {
+          "id": "u20-feature-figure-0",
+          "actor": "pura",
+          "text": "We use two plates. We read from one and write to the other. The plate we read does not change, so the answer is the same whichever cell we start with."
+        },
+        {
+          "id": "u20-feature-figure-1",
+          "actor": "pura",
+          "text": "If even one cell changed a lot, we go on. When the change in every cell is no more than the value we set, we stop."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "steps": [
+        {
+          "id": "try-20",
+          "actor": "pura",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "point": {
+            "block": "puraSend"
+          }
+        },
+        {
+          "id": "u20-practice-0",
+          "actor": "pura",
+          "text": "Please broadcast \"Start practice\". It stops when no cell changes by more than 1 degree. Please look at the steps done and the middle temperature."
+        },
+        {
+          "id": "u20-practice-1",
+          "actor": "moko",
+          "text": "It stopped after 25 steps. That was quick! ...Wait, the middle is still 0 degrees. It stopped before the heat even got there."
+        },
+        {
+          "id": "parallel-20-guide-1-ask",
+          "actor": "pura",
+          "text": "First, let us watch more closely. Please change the allowed change from 1 to 0.001.",
+          "point": {
+            "block": "n9",
+            "input": "WITHIN"
+          }
+        },
+        {
+          "id": "parallel-20-guide-1-result",
+          "actor": "moko",
+          "text": "Now it's about 13 degrees! But the steps done are 1000, exactly the same as the maximum."
+        },
+        {
+          "id": "parallel-20-guide-2-ask",
+          "actor": "pura",
+          "text": "It seems it stopped at the maximum before settling. Please raise the maximum from 1000 to 20000.",
+          "point": {
+            "block": "n9",
+            "input": "TIMES"
+          }
+        },
+        {
+          "id": "parallel-20-guide-2-result",
+          "actor": "moko",
+          "text": "It stopped after 3278 steps. It didn't go all the way to 20000, so it really settled. The middle is about 25 degrees!"
+        },
+        {
+          "id": "parallel-20-guide-3-ask",
+          "actor": "pura",
+          "text": "Last, let us check the answer. Please make the allowed change 10 times smaller, 0.0001. If the answer hardly moves, we can feel safe for now.",
+          "point": {
+            "block": "n9",
+            "input": "WITHIN"
+          }
+        },
+        {
+          "id": "parallel-20-guide-3-result",
+          "actor": "moko",
+          "text": "5218 steps, and 25.45 degrees. It took a lot more steps, but the answer moved by less than 1 degree."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "u20-more-0",
+          "actor": "pura",
+          "text": "Even if one step changes little, hundreds of steps can add up to a big change. So if you stop just because the change is small, it may be too early. Getting closer and closer to a certain value is called convergence."
+        },
+        {
+          "id": "u20-more-figure-0",
+          "actor": "pura",
+          "text": "At step 25, no cell changed by more than 1 degree. But after that the temperature keeps going up little by little, and the middle gets to about 25 degrees."
+        },
+        {
+          "id": "u20-more-figure-1",
+          "actor": "moko",
+          "text": "If the steps done are the same as the maximum, maybe it didn't settle. Maybe it was just stopped."
+        },
+        {
+          "id": "u20-more-figure-2",
+          "actor": "pura",
+          "text": "In a calculation called the Game of Life, some shapes keep blinking on and off. They always differ from the step before, so we compare with two steps ago to see if they have settled."
+        },
+        {
+          "id": "u20-more-1",
+          "actor": "moko",
+          "text": "So even when it says it's done, I shouldn't believe it right away. Then if the top edge is 50 degrees, will the middle be half as warm, too?"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "src": "assets/parallel-20-0.svg",
+      "title": "How many more steps until the heat settles?",
+      "description": "Stop repeating when things settle, and check the answer",
+      "captions": [
+        "Average of neighbors",
+        "Repeat",
+        "Stop when it settles"
+      ]
+    },
+    {
+      "category": "Terms",
+      "src": "assets/parallel-20-1.svg",
+      "title": "convergence",
+      "description": "As you repeat, a value gets closer and closer to a certain value, until it hardly changes.",
+      "captions": [
+        "convergence",
+        "As you repeat, a value gets closer and closer to a certain value, until it hardly changes.",
+        "Stop repeating when things settle, and check the answer"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "src": "assets/parallel-20-2.svg",
+      "title": "How many more steps until the heat settles?: what to do",
+      "description": "With Start practice, heat the top edge of a plate until it settles. Try other limits, and compare the steps done and the middle temperature.",
+      "captions": [
+        "Open the conversation and click the stage",
+        "Click \"broadcast Start practice\"",
+        "With Start practice, heat the top edge of a plate until it settles. Try other limits, and compare the steps done and the middle temperature."
+      ]
+    },
+    {
+      "category": "FAQ",
+      "src": "assets/parallel-20-3.svg",
+      "title": "The steps done are the same as the maximum. Can you use this answer?",
+      "description": "Answer that you can't, and explain that you raise the maximum and check that it ends by settling.",
+      "captions": [
+        "The steps done are the same as the maximum. Can you use this answer?",
+        "As you repeat, a value gets closer and closer to a certain value, until it hardly changes.",
+        "Answer that you can't, and explain that you raise the maximum and check that it ends by settling."
+      ]
+    }
+  ]
+}

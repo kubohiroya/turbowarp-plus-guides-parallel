@@ -28,17 +28,17 @@
         {
           "id": "u03-motivation-0",
           "actor": "moko",
-          "text": "If it goes back to the screen after every row, does the whole calculation end sooner, too?"
+          "text": "If it goes back to the screen after every row, does the whole calculation end sooner, too? That'd be nice and easy."
         },
         {
           "id": "u03-motivation-1",
           "actor": "pura",
-          "text": "If the clock moves at short gaps, is it faster?"
+          "text": "That is worth checking. If the clock moves at short gaps, can we say the calculation is faster, too?"
         },
         {
           "id": "u03-motivation-2",
           "actor": "moko",
-          "text": "If it gives back often, the clock might move smoothly."
+          "text": "Dunno. But if it gives back often, the clock might move smoothly."
         }
       ]
     },
@@ -49,7 +49,7 @@
         {
           "id": "u03-feature-0",
           "actor": "pura",
-          "text": "yield gives control back to the browser after every row. Each time, it also has to wait before it can go on."
+          "text": "yield gives control back to the browser after every row. However, each time it also has to wait before it can go on."
         }
       ]
     },
@@ -60,7 +60,7 @@
         {
           "id": "try-03",
           "actor": "pura",
-          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
           "point": {
             "block": "puraSend"
           }
@@ -68,17 +68,17 @@
         {
           "id": "u03-practice-0",
           "actor": "pura",
-          "text": "Write down the time and the longest gap of the baseline main and of yield, at the same size."
+          "text": "Please write down the time and the longest gap for the baseline main and for yield. When you compare, always use the same size."
         },
         {
           "id": "u03-practice-1",
           "actor": "moko",
-          "text": "Even if the time gets longer, frame may get smaller."
+          "text": "Even if the time gets longer, frame may get smaller. It's like cooking and stopping for a nibble every minute."
         },
         {
           "id": "parallel-03-guide-1-ask",
           "actor": "pura",
-          "text": "Change the size here from 256 to 128. Don't forget to set the baseline to the same 128.",
+          "text": "Please change the size here from 256 to 128. One more time, because it matters: do not forget to set the baseline to the same 128.",
           "point": {
             "block": "n7",
             "input": "SIZE"
@@ -87,7 +87,7 @@
         {
           "id": "parallel-03-guide-1-result",
           "actor": "moko",
-          "text": "The pictures match, but yield's total time is much longer than the baseline. It waits to go on after every row. Look at \"does it end soon\" and \"does the screen move\" separately."
+          "text": "The pictures match. But yield's total time is much longer than the baseline! It's the wait after every row. \"Does it end soon\" and \"does the screen move\" are two different things."
         }
       ]
     },
@@ -98,12 +98,12 @@
         {
           "id": "u03-more-0",
           "actor": "pura",
-          "text": "Giving back control gives more chances to update the screen. But the waits before going on also grow, so the total time can get longer."
+          "text": "That is right. Giving back control gives more chances to update the screen, but the waits also grow, so the total time can get longer. The event loop, which decides the order, is also... no, let us save that for another day."
         },
         {
           "id": "u03-more-1",
           "actor": "moko",
-          "text": "Set SIZE to 128 in both, and compare it with another record on the lab sheet."
+          "text": "Yeah, that'd take a while. I'll set SIZE to 128 in both, and compare it with another record on the lab sheet."
         }
       ]
     }

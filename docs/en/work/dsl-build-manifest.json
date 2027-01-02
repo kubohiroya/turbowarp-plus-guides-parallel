@@ -11,10 +11,10 @@
   "artifacts": [
     {
       "filename": "parallel-01-4.0.sb3",
-      "bytes": 90279,
-      "sha256": "1ed24af245e928338338107f13b029a4d9c69d47c9ecfb1dad3c0e826c28993f",
+      "bytes": 90585,
+      "sha256": "72f6b7bc0ddba1faba299aa1ba08164d722958fbed126848bbaa79fc238dfc9f",
       "source": "docs/en/work/parallel-01.k4.yml",
-      "sourceSha256": "deea655a5193e97ee7052a397cd46b16fe88a3994f5f435a91a2a247266daa96",
+      "sourceSha256": "d1c23811ab3874ffe0fde8e8e9e1791ea7fbcd87af40150778e88036e8e0c30e",
       "sections": 4,
       "speeches": 14,
       "targets": [
@@ -29,10 +29,10 @@
     },
     {
       "filename": "parallel-02-4.0.sb3",
-      "bytes": 122047,
-      "sha256": "9364f2dbdf74890babea82f4c05b14d60657383bc4b9f330e99185b5118cb248",
+      "bytes": 122382,
+      "sha256": "8afa4caeab5842191758016c1922dc1c84398e4ab46f7417f58ca5e68cdc8c22",
       "source": "docs/en/work/parallel-02.k4.yml",
-      "sourceSha256": "167baaf5d63f56fd70e558f95176a8157e5346a7bf089dcaa840b3d6e9e97c91",
+      "sourceSha256": "6f0e86b032b43f8ddca4b74665c3b0675b3436cb4deaeb64b0ecafae9e91d3c6",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -46,10 +46,10 @@
     },
     {
       "filename": "parallel-03-4.0.sb3",
-      "bytes": 123040,
-      "sha256": "1666ce70fd77c42bc93131a158b2d67dd79857e6d5ca5037fe3815614c4ab91b",
+      "bytes": 123467,
+      "sha256": "c70451369ce6745312ed95235ee15990fbf68b6cef8743bc5ddc12bba012be26",
       "source": "docs/en/work/parallel-03.k4.yml",
-      "sourceSha256": "11a0362aaea8b4e63f776058e2c5c11237a6379a5cb509940fccd6b4b962366d",
+      "sourceSha256": "9211b6a68aaa54d3e4b352efd75e9a7c53a9b9411652f9be87f530b7e7d53217",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -63,10 +63,10 @@
     },
     {
       "filename": "parallel-04-4.0.sb3",
-      "bytes": 122080,
-      "sha256": "0a69203529cace213332b50a29206d845bdf5d57cae2e6f1bf4ce01599677876",
+      "bytes": 122468,
+      "sha256": "a8f81164377affda15dc0713ad39520419cbb75fbfffd3559c37e169ca90ac23",
       "source": "docs/en/work/parallel-04.k4.yml",
-      "sourceSha256": "47167d2d5102961787dcb55ca02d72c311a27982cb925bc39ba5d6235ee4ff58",
+      "sourceSha256": "1b08443993dae034554021c7f24b2e94635546a274c558d08bf4832edaa3ef87",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -80,10 +80,10 @@
     },
     {
       "filename": "parallel-05-4.0.sb3",
-      "bytes": 123397,
-      "sha256": "55665526adbe5117b6a8851c5cc28eae56d4616a211b803eec1b5183e543bc72",
+      "bytes": 123594,
+      "sha256": "911bdc123ce150bee614a34b680191debb1b52f2d979d15ce20213c1fca6f612",
       "source": "docs/en/work/parallel-05.k4.yml",
-      "sourceSha256": "f690a4738abad13ce7d8389231e2c7c28bb58c987995642906c7dad90d72c0cf",
+      "sourceSha256": "98b577761e9248fc03e797dff33d6e1f91328392baff17881d422b1a2057001e",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -97,10 +97,10 @@
     },
     {
       "filename": "parallel-06-4.0.sb3",
-      "bytes": 122758,
-      "sha256": "2ef207dfd259245382e5860d29a57a557ef96f24d296f9da0216c15590ab661e",
+      "bytes": 123013,
+      "sha256": "8bd4eaf530cb63e52dc3f70fb484e16f40cf526546aee80efb09072bee1639a8",
       "source": "docs/en/work/parallel-06.k4.yml",
-      "sourceSha256": "1a1bcd21d8fdbb03b728be50ffe36942a92a11c5e9ea8afa10fc319fdf6f6942",
+      "sourceSha256": "0f0b3f29be0cf37447b1aa19d522f22e145119cba9e2eb102c432d172bffb491",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -114,10 +114,10 @@
     },
     {
       "filename": "parallel-07-4.0.sb3",
-      "bytes": 123310,
-      "sha256": "fb69ed2418f248bce9eac4d6a8d286867566e7d0fabebef8466038bdafb79b4a",
+      "bytes": 123660,
+      "sha256": "1acca83dcda8223542242e91261dc55001ecb5d55fe55b103e557edbe1ee789d",
       "source": "docs/en/work/parallel-07.k4.yml",
-      "sourceSha256": "5b66c179d2e91092a4efa3111374c00a1c21a6d8ffa466922bfe6cfa47820021",
+      "sourceSha256": "051399b2a2fa0812f8422e14ec0ec7d8f51ee1ea0aa85c4c8dd8a084fbd8751a",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -131,10 +131,10 @@
     },
     {
       "filename": "parallel-08-4.0.sb3",
-      "bytes": 123227,
-      "sha256": "cead9f7d89360f959b499d5e4a014a71dad0d25a1a40a251ade2e9a4119265eb",
+      "bytes": 123641,
+      "sha256": "368035d2cf9574ce49bcde911efe1fddc73c5d86593958153ca5129c87aa5e1e",
       "source": "docs/en/work/parallel-08.k4.yml",
-      "sourceSha256": "3b401d1ade67943d41b35774343246bd2d760a229d04f6d2dd715e46b283cf86",
+      "sourceSha256": "bdefdf19118ea209356fd8ecf2d218e36bc3607d2097bc197282b9d56d8ce422",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -148,10 +148,10 @@
     },
     {
       "filename": "parallel-09-4.0.sb3",
-      "bytes": 124024,
-      "sha256": "be1564a25d3a3ed2ea6b3a1704fec3467d59595af1a899f053a769e89be3126f",
+      "bytes": 124308,
+      "sha256": "ac8ab4c8f16ce47be4f4b79ede1d10390e2fd0240a4ee899a5876c445e2b23b2",
       "source": "docs/en/work/parallel-09.k4.yml",
-      "sourceSha256": "b2c911cd7112a37bf7eb4a37c5003cedf5a60087ddd76cfd7c6ac2d8f0549b2d",
+      "sourceSha256": "df4f3bc10df79d6355bf246c1d30947747e270761e0b66247cea54c3473e4e74",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -165,10 +165,10 @@
     },
     {
       "filename": "parallel-10-4.0.sb3",
-      "bytes": 123733,
-      "sha256": "8eaad15601d8800ba8bfc266aa2db3fac5ae488eeef5d4062690b89586d22694",
+      "bytes": 124085,
+      "sha256": "72d12b6a1904dec669797e8a7b0d6a45c3e586a24c09b9ab66f71e64a2b9d023",
       "source": "docs/en/work/parallel-10.k4.yml",
-      "sourceSha256": "f469b9386659e85a9e46cef719e6bf09ae0dec61cbda16a2868261d5e4e9d8a1",
+      "sourceSha256": "81a1e187ac49fb63a6cb4316bc02e597bee781c969fb23671a8782b7278ec833",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -182,10 +182,10 @@
     },
     {
       "filename": "parallel-11-4.0.sb3",
-      "bytes": 129504,
-      "sha256": "397d2d4b2bca1e4f07710316d387748aa7456e9cd330b330a78466dd2bc67ad8",
+      "bytes": 130032,
+      "sha256": "851658de681e063dac4b2e895f7a689a352b4155d07a88d4fda19fe9127a063e",
       "source": "docs/en/work/parallel-11.k4.yml",
-      "sourceSha256": "fc0f8b0d8d42f0177f1deef790d7a059d7a60367abc653dc8e8acfba840eff49",
+      "sourceSha256": "3c2a8011e6b71805f0ae5e1e65ab5e2aee6a6a70f5cf3b1f786c5106dc2d1385",
       "sections": 4,
       "speeches": 16,
       "targets": [
@@ -199,10 +199,10 @@
     },
     {
       "filename": "parallel-12-4.0.sb3",
-      "bytes": 122029,
-      "sha256": "d73e530381a86727930b9e135f2dafc2aa6f665f3642fbb5fd44a286362bb324",
+      "bytes": 122441,
+      "sha256": "d70f65b065540f4645470c7f745dc80f40c592a87e00a357accb5f9e82dca03f",
       "source": "docs/en/work/parallel-12.k4.yml",
-      "sourceSha256": "3f51a2e961fcaae15c676a3ab35add2e7e313f6fb03c61954fd0d2c2f49e30c3",
+      "sourceSha256": "ba8a553946c09322163aac5c82015bd3168c400c37d6b93515ef682d73308a68",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -216,10 +216,10 @@
     },
     {
       "filename": "parallel-13-4.0.sb3",
-      "bytes": 135043,
-      "sha256": "168910e35caaa448590626f34415ad5fbac58d4d868ebc77d9ffc1ab9495a788",
+      "bytes": 135548,
+      "sha256": "b4c94dfa608b873b512a6c0a390d5dd12fd87b6805bd3d597c0f3ce9545fe7bd",
       "source": "docs/en/work/parallel-13.k4.yml",
-      "sourceSha256": "7ff921a8ed745ca645dcb73f24763c64b9e566f76aca0989feacac2846893e6b",
+      "sourceSha256": "3a0310dc53dc776ca3eb936872d1011206abb7eee631573e9d4731a7f1674349",
       "sections": 4,
       "speeches": 19,
       "targets": [
@@ -233,10 +233,10 @@
     },
     {
       "filename": "parallel-14-4.0.sb3",
-      "bytes": 132625,
-      "sha256": "2bb0779484ab0842c927cdea3216e3bcfca9628d92552d13dc77f8ed742835d5",
+      "bytes": 133061,
+      "sha256": "118d5ce8f653e7992cab4cdf4b4235f7d5ef96238fc733ef2fd78cad83fc68ce",
       "source": "docs/en/work/parallel-14.k4.yml",
-      "sourceSha256": "fe6c21043cd9fd676165b8eeca282631c8e284fcf24e380bd24aab619f427a5b",
+      "sourceSha256": "e9c5cade8668048ba8a39845b8c43922ab8093a9331487406b33bfc47e345021",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -250,10 +250,10 @@
     },
     {
       "filename": "parallel-15-4.0.sb3",
-      "bytes": 123075,
-      "sha256": "3b0c3438de012fb142cca627297b744a3fe660c12ae873ab43aea045e355600f",
+      "bytes": 123299,
+      "sha256": "5faf306f0cb4c77b7872a25f184fb60b21191820c4595ea3369c6e4aad5c8402",
       "source": "docs/en/work/parallel-15.k4.yml",
-      "sourceSha256": "35a93ce267a54ed7a1a987621c2f67db08605c8eec920408fe0d170ab85edc1e",
+      "sourceSha256": "442f8a4c2de2e42da5049870d203f55c61df1a99e13434100e159dbd9797068f",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -267,10 +267,10 @@
     },
     {
       "filename": "parallel-16-4.0.sb3",
-      "bytes": 96710,
-      "sha256": "5d4450fca94997dd43b683a6f566169f2c7e58c7883c6e7fe67b6c5313afed70",
+      "bytes": 96989,
+      "sha256": "a896be3ac9021059551586d5f141fe46c5becf36b9075560ddb594fb26ba15fe",
       "source": "docs/en/work/parallel-16.k4.yml",
-      "sourceSha256": "d34c2aa4fecb2a563640b4f6817fd22db5689f3e5324ce27f97cdfb9e21385dc",
+      "sourceSha256": "bec387dc67b3eb2d78123bb24ca338d3c0f1fd7313f62a6b310d7041aa4de986",
       "sections": 4,
       "speeches": 13,
       "targets": [
@@ -284,10 +284,10 @@
     },
     {
       "filename": "parallel-17-4.0.sb3",
-      "bytes": 99010,
-      "sha256": "b10447fe0515e196c12accf2a22e0db610b63c63653bb9b710a8587d6345fae7",
+      "bytes": 99259,
+      "sha256": "18ce7a7afd0e89fff703e25e843fe7c26d73bf9282ef57b694603ececd034608",
       "source": "docs/en/work/parallel-17.k4.yml",
-      "sourceSha256": "1f56950a7640141d3212d4646c0aec256fdcb37b3d1f464418e38f204f716d63",
+      "sourceSha256": "d224e214ef811114f2650268d7d2aa3f1e9f9b6360f37fbd852c9258d9cec6bd",
       "sections": 4,
       "speeches": 14,
       "targets": [
@@ -301,10 +301,10 @@
     },
     {
       "filename": "parallel-18-4.0.sb3",
-      "bytes": 97319,
-      "sha256": "5fe97e2417158d52a9fd9768bf1f5f1782c0028592e1edababe97fe43c1ad55a",
+      "bytes": 97633,
+      "sha256": "111c5d3767affd15c332dac6cadbae7944c553ee2d1b629ffb101475ee4197f6",
       "source": "docs/en/work/parallel-18.k4.yml",
-      "sourceSha256": "bbd4cfdc3cb6683344ace63141dc1dfb2f241e4da4021ccc6840aedee73da8ec",
+      "sourceSha256": "e2ccb839d0e398ae46be336337d080069b327e92b11dc7840cb6a034450cae7b",
       "sections": 4,
       "speeches": 13,
       "targets": [

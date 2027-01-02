@@ -61,13 +61,13 @@ scenes:
       styles:
       - moko
       anchor: motivation-0
-      text: 緑の旗で、ふたりとも一歩ずつ進むんだね。CPUもふたり分働いているのかな？
+      text: 緑の旗で、ふたりとも一歩ずつ進むんだね。CPUもふたり分、せっせと働いてるのかな？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: motivation-1
-      text: 同時に動いて見えたら、計算も同じ瞬間に進んでいるのかな。予想とその理由を書こう。
+      text: よい疑問ですね。同時に動いて見えたら、計算も同じ瞬間に進んでいるのでしょうか？ 予想と、その理由を書いてみましょう。
       waitFor: advance
   - goto: feature
   feature:
@@ -107,7 +107,7 @@ scenes:
       - span:
           text: 並行
           style: keyword
-      - して進むよ。
+      - して進む、といいます。図の上の段がその例です。
       waitFor: advance
       figure:
         asset: schedule
@@ -117,18 +117,18 @@ scenes:
       styles:
       - moko
       anchor: feature-1
-      text: 下の図は、AとBが同じ瞬間に別々の場所で計算しているね。
+      text: 下の段は、AとBが同じ瞬間に別々の場所で計算してる。コンロが二つある台所だ！
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-2
       text:
-      - これが
+      - はい、そちらが
       - span:
           text: 並列処理
           style: keyword
-      - の例だよ。図の時間は説明用。実際の速さは測って確かめよう。
+      - の例です。念のため、図の時間は説明用ですので、実際の速さは測って確かめましょうね。
       waitFor: advance
   - goto: practice
   practice:
@@ -163,19 +163,19 @@ scenes:
       styles:
       - moko
       anchor: practice-0
-      text: 練習作品を開いて、緑の旗を押そう。青いAと緑のBはどんな順番で動く？
+      text: 練習作品を開いて、緑の旗を押すよ。青いAと緑のB、どんな順番で動くのかな？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-1
-      text: Bだけ「0.2秒待つ」を「0.4秒待つ」にして、もう一度緑の旗を押そう。どちらが先に着くかな。
+      text: Bだけ「0.2秒待つ」を「0.4秒待つ」にして、もう一度緑の旗を押してください。どちらが先に着くでしょうか？
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-2
-      text: 待っている間もAは進んだよ。ふたりが交代しても、同じ見え方になるかも。
+      text: Bが待ってる間も、Aはどんどん進んだよ。でもこれ、ふたりが交代しても同じ見え方になるかも？
       waitFor: advance
   - goto: more
   more:
@@ -210,19 +210,19 @@ scenes:
       styles:
       - pura
       anchor: more-0
-      text: 画面だけを見て「CPUを2個使った」と言えるかな。理由も考えてね。
+      text: ここで問題です。画面だけを見て「CPUを2個使った」と言えるでしょうか？ 理由も考えてみてくださいね。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: more-1
-      text: 交代でもこの動きは作れるから、いくつ使ったかは決められないね。
+      text: 言えない！ 交代でもこの動きは作れるもん。見ただけじゃ、いくつ使ったか決められないよ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: more-2
-      text: Bの待ち時間を0.2秒に戻そう。次は、計算を続けている間も画面が動くか試すよ。
+      text: お見事です。交代を仕切るスケジューラーの話もしたいのですが……まず、Bの待ち時間を0.2秒に戻しましょう。次は、計算を続けている間も画面が動くか試します。
       waitFor: advance
 bubbleStyles:
   pura:

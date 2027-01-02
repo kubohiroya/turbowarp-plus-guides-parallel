@@ -61,7 +61,7 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u09-motivation-0
-        text: When the calculation ends, does the picture reach the screen right away?
+        text: When the calculation ends, does the picture go straight to the screen? Like a food delivery?
         styles:
           - moko
         waitFor: advance
@@ -71,13 +71,13 @@ scenes:
           alt: The picture calculated by the Worker has to get to the screen of the main thread. Does it make another copy, or hand it over?
     - Pura.say:
         anchor: u09-motivation-1
-        text: Can you use the array again after you send it?
+        text: Delivering takes some work, too. By the way, can you use the array again after you send it?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u09-motivation-2
-        text: The picture is the same, but what's left in your hands after sending is different.
+        text: Oh, I see. It's the same picture, but what's left in my hands after sending is different.
         styles:
           - moko
         waitFor: advance
@@ -116,7 +116,7 @@ scenes:
           - span:
               text: copy makes a duplicate for the receiver.
               style: keyword
-          - " With transfer, you hand over the buffer, and the sender can no longer use that memory."
+          - " With transfer, on the other hand, you hand over the buffer, and the sender can no longer use that memory."
         styles:
           - pura
         waitFor: advance
@@ -157,13 +157,13 @@ scenes:
         anchor: try-09
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u09-practice-0
-        text: Check send in the two dynamic blocks, and compare ms and the round trips. bytes is the amount of image data.
+        text: Please check send in the two dynamic blocks, and compare ms and the round trips. By the way, bytes is the amount of image data.
         styles:
           - pura
         waitFor: advance
@@ -174,7 +174,7 @@ scenes:
           - moko
         waitFor: advance
     - Pura.say:
-        text: "Double SIZE from 320 to 640. Change all three places: the baseline, copy and dynamic."
+        text: "Let us double SIZE from 320 to 640. Please change all three places: the baseline, copy and dynamic."
         waitFor: advance
         anchor: parallel-09-guide-1-ask
         styles:
@@ -183,7 +183,7 @@ scenes:
           block: n11
           input: SIZE
     - Moko.say:
-        text: bytes is 1638400. When a side is twice as long, there are twice as many pixels both down and across, so the data is 4 times as big. Before, it was 409600.
+        text: bytes is 1638400. It was 409600 before. That's a lot more! Oh, twice the side means twice as many down and across, so 4 times the data. Just like pizza sizes.
         waitFor: advance
         anchor: parallel-09-guide-1-result
         styles:
@@ -223,7 +223,7 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u09-more-0
-        text: The round trips also include the calculation, and times that ran side by side overlap. With size 320, the output is 320×320×4 bytes. It's the same size after a transfer.
+        text: The round trips also include the calculation, and times that ran side by side overlap. With size 320, the output is 320×320×4 bytes. The 4 is red, green, blue and opacity, and... yes, moving on. The output is the same size after a transfer.
         styles:
           - pura
         waitFor: advance
@@ -233,7 +233,7 @@ scenes:
           alt: 320×320 pixels are 409,600 bytes. 640×640 pixels are 4 times as much, 1,638,400 bytes. The amount of data is the same with copy and transfer.
     - Moko.say:
         anchor: u09-more-1
-        text: Set SIZE to 640 in all three and study the difference between the two ways.
+        text: Then I'll set SIZE to 640 in all three and see how big the difference between the two ways is!
         styles:
           - moko
         waitFor: advance

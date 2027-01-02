@@ -27,59 +27,59 @@ strings:
   en: "It looks simultaneous"
 lines:
   motivation-0:
-    ja: "スタートで、ふたりとも一歩ずつ進むんだね。CPUもふたり分働いているのかな？"
-    en: "When it starts, we both go forward one step at a time. Are the CPUs doing the work of two people as well?"
+    ja: "スタートで、ふたりとも一歩ずつ進むんだね。CPUもふたり分、せっせと働いてるのかな？"
+    en: "When it starts, we both go forward one step at a time. Are the CPUs working away for two as well?"
     figure:
       alt: {ja: "画面では、AとBが一歩ずつ右へ進む。動かしているCPUは1個か2個か、という疑問。", en: "On the screen, A and B each step to the right. Is 1 CPU moving them, or 2?"}
       caption: {ja: "同じように進むと、CPUも2個？", en: "They move alike. So are there 2 CPUs?"}
   motivation-1:
-    ja: "同時に動いて見えたら、計算も同じ瞬間に進んでいるのかな。予想とその理由を書こう。"
-    en: "If they seem to move at the same time, are the calculations going on at the same moment? Write down your prediction and the reason."
+    ja: "よい疑問ですね。同時に動いて見えたら、計算も同じ瞬間に進んでいるのでしょうか？ 予想と、その理由を書いてみましょう。"
+    en: "That is a good question. If they seem to move at the same time, are the calculations going on at the same moment? Please write down your prediction and the reason."
   feature-0:
-    ja: "AとBが交代しながら進むときも、ふたつの仕事は並行して進むよ。"
-    en: ["Even when A and B take turns to go forward, the two jobs are ", {"span": {"text": "concurrent", "style": "keyword"}}, "."]
+    ja: "AとBが交代しながら進むときも、ふたつの仕事は並行して進む、といいます。図の上の段がその例です。"
+    en: ["Even when A and B take turns to go forward, we say the two jobs are ", {"span": {"text": "concurrent", "style": "keyword"}}, ". The upper row of the picture is an example."]
     figure:
       alt: {ja: "上段ではAとBが交代し、下段では同時に計算する。", en: "In the upper row, A and B take turns. In the lower row, they calculate at the same time."}
       caption: {ja: "計算の順序を比べよう", en: "Compare the order of the calculations"}
   feature-1:
-    ja: "下の図は、AとBが同じ瞬間に別々の場所で計算しているね。"
-    en: "In the lower picture, A and B calculate in separate places at the same moment."
+    ja: "下の段は、AとBが同じ瞬間に別々の場所で計算してる。コンロが二つある台所だ！"
+    en: "In the lower row, A and B calculate in separate places at the same moment. It's a kitchen with two stoves!"
   feature-2:
-    ja: "これが並列処理の例だよ。図の時間は説明用。実際の速さは測って確かめよう。"
-    en: ["This is an example of ", {"span": {"text": "parallel processing", "style": "keyword"}}, ". The times in the picture are only for explaining. Measure to find the real speed."]
+    ja: "はい、そちらが並列処理の例です。念のため、図の時間は説明用ですので、実際の速さは測って確かめましょうね。"
+    en: ["Yes, that one is an example of ", {"span": {"text": "parallel processing", "style": "keyword"}}, ". Please note that the times in the picture are only for explaining. Measure to find the real speed."]
   try-01:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left."
   practice-0:
-    ja: "「実習スタート」を送ろう。青いAと緑のBはどんな順番で動く？"
-    en: "Click \"broadcast Start practice\". In what order do blue A and green B move?"
+    ja: "「実習スタート」を送るよ。青いAと緑のB、どんな順番で動くのかな？"
+    en: "I'll click \"broadcast Start practice\". In what order do blue A and green B move?"
   practice-1:
-    ja: "Bだけ「0.2秒待つ」を「0.4秒待つ」にして、もう一度「実習スタート」を送ろう。どちらが先に着くかな。"
-    en: "For B only, change \"wait 0.2 seconds\" to \"wait 0.4 seconds\" and click \"broadcast Start practice\" again. Which one arrives first?"
+    ja: "Bだけ「0.2秒待つ」を「0.4秒待つ」にして、もう一度「実習スタート」を送ってください。どちらが先に着くでしょうか？"
+    en: "For B only, please change \"wait 0.2 seconds\" to \"wait 0.4 seconds\" and click \"broadcast Start practice\" again. Which one arrives first?"
   practice-2:
-    ja: "待っている間もAは進んだよ。ふたりが交代しても、同じ見え方になるかも。"
-    en: "A kept going while B was waiting. It might look the same even if the two of us took turns."
+    ja: "Bが待ってる間も、Aはどんどん進んだよ。でもこれ、ふたりが交代しても同じ見え方になるかも？"
+    en: "A kept right on going while B was waiting. But hey, it might look the same even if the two of us took turns?"
   parallel-01-guide-1-ask:
-    ja: "Bの速さを変えてみよう。スプライトの一覧で「B」を選んで、「0.2秒待つ」を0.4に変えたら、「実習スタートを送る」をクリックしてね。"
-    en: "Let's change B's speed. Choose \"B\" in the sprite list, change \"wait 0.2 seconds\" to 0.4, and click \"broadcast Start practice\"."
+    ja: "では、Bの速さを変えましょう。スプライトの一覧で「B」を選び、「0.2秒待つ」を0.4に変えたら、「実習スタートを送る」をクリックしてくださいね。"
+    en: "Now let us change B's speed. Please choose \"B\" in the sprite list, change \"wait 0.2 seconds\" to 0.4, and click \"broadcast Start practice\"."
   parallel-01-guide-1-result:
-    ja: "Aが着いたとき、Bはまだ途中。待ち時間が2倍だから、同じ12歩でも時間も2倍だね。Bが待っている間も、Aは止まらなかったよ。"
-    en: "When A arrived, B was still on the way. The wait is twice as long, so the same 12 steps take twice the time. A didn't stop while B was waiting."
+    ja: "Aが着いたのに、Bはまだ途中。待ち時間が2倍だと、同じ12歩でも時間も2倍かかるんだ。Bが待ってる間も、Aは止まらなかったよ。"
+    en: "A arrived, but B was still on the way. With twice the wait, the same 12 steps take twice the time. And A didn't stop while B was waiting."
     figure:
       alt: {ja: "「0.4秒待つ」が赤い枠。上のAは右の線に着き、下のBは半分くらいの所にいる。", en: "\"wait 0.4 seconds\" has a red frame. A at the top has reached the line on the right, and B at the bottom is about halfway."}
       caption: {ja: "Bの待ち時間を2倍にした後", en: "After making B's wait twice as long"}
   more-0:
-    ja: "画面だけを見て「CPUを2個使った」と言えるかな。理由も考えてね。"
-    en: "Looking only at the screen, can you say \"it used 2 CPUs\"? Think about the reason, too."
+    ja: "ここで問題です。画面だけを見て「CPUを2個使った」と言えるでしょうか？ 理由も考えてみてくださいね。"
+    en: "Here is a question for you. Looking only at the screen, can you say \"it used 2 CPUs\"? Please think about the reason, too."
   more-1:
-    ja: "交代でもこの動きは作れるから、いくつ使ったかは決められないね。"
-    en: "You can make this movement by taking turns, so we can't tell how many were used."
+    ja: "言えない！ 交代でもこの動きは作れるもん。見ただけじゃ、いくつ使ったか決められないよ。"
+    en: "Nope! You can make this movement by taking turns, too. Just looking doesn't tell us how many were used."
     figure:
       alt: {ja: "CPU1個で交代する仕組みと、CPU2個で同時に計算する仕組みの、どちらからも同じ画面の動きになる。だから画面だけではCPUの数を決められない。", en: "One CPU taking turns and two CPUs working at the same time give the same movement on the screen. So the screen alone can't tell you the number of CPUs."}
       caption: {ja: "2つの仕組みが、同じ動きになる", en: "Two ways to work, one movement"}
   more-2:
-    ja: "Bの待ち時間を0.2秒に戻そう。次は、計算を続けている間も画面が動くか試すよ。"
-    en: "Set B's wait back to 0.2 seconds. Next, we'll try whether the screen keeps moving during a long calculation."
+    ja: "お見事です。交代を仕切るスケジューラーの話もしたいのですが……まず、Bの待ち時間を0.2秒に戻しましょう。次は、計算を続けている間も画面が動くか試します。"
+    en: "Well done. I would love to talk about schedulers, which decide whose turn it is, but... first, please set B's wait back to 0.2 seconds. Next, we will try whether the screen keeps moving during a long calculation."
 figures:
   figures/schedule.svg:
     - ja: "1つの実行場所で交代する例"

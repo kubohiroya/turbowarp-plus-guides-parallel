@@ -65,50 +65,50 @@ strings:
   en: "The 40 seconds belong to the example. In real measurements, the part done in order and the handover times can be different. Did you think about uneven work and extra costs, and explain your choice with measured values?"
 lines:
   u12-motivation-0:
-    ja: "8人いれば8倍、16人いれば16倍になるかな。"
-    en: "Are 8 people 8 times as fast, and 16 people 16 times?"
+    ja: "8人いれば8倍、16人いれば16倍！ 人を増やせば、ぼくは寝ててもいいよね？"
+    en: "8 people, 8 times as fast! 16 people, 16 times! If we keep adding people, I can go to sleep, right?"
     figure:
       alt: {ja: "1人の時間を基準に、2人なら2分の1、4人なら4分の1、8人なら8分の1の時間になるか、という疑問。", en: "Compared with the time of 1 worker, do 2 take a half, 4 a quarter, and 8 an eighth of the time?"}
       caption: {ja: "人数を増やせば、その分だけ速い？", en: "Is it faster by the number of workers?"}
   u12-motivation-1:
-    ja: "並列化できない部分が半分なら？"
-    en: "What if half of it can't be done in parallel?"
+    ja: "そうだとよいのですが。並列化できない部分が半分あったら、どうなるでしょうか？"
+    en: "I wish it were so. But what happens if half of the work cannot be done in parallel?"
   u12-motivation-2:
-    ja: "全員で分けられない仕事が残るよね。"
-    en: "Some of the work can't be shared by everyone."
+    ja: "うっ。全員で分けられない仕事が残るのか。ひとつの鍋は、みんなで混ぜられないもんね。"
+    en: "Uh-oh. Some work is left that we can't all share. You can't have everyone stirring one pot."
   u12-feature-0:
-    ja: "1人の時間をp人の時間で割ると高速化率。さらにpで割ると効率だよ。"
+    ja: "1人の時間をp人の時間で割ると高速化率です。それをさらにpで割ると、効率になります。"
     en: [{"span": {"text": "The time for 1 worker divided by the time for p workers is the speedup.", "style": "keyword"}}, " Divide that by p, and you get the efficiency."]
     figure:
       alt: {ja: "分けられない仕事2秒、分けられる仕事6秒の例。1人は8秒、2人は5秒で1.6倍・効率80%、3人は4秒で2倍・効率67%。", en: "An example with 2 seconds of work that can't be split and 6 seconds that can. 1 worker needs 8 seconds. 2 workers need 5 seconds: 1.6 times, efficiency 80%. 3 workers need 4 seconds: 2 times, efficiency 67%."}
       caption: {ja: "分けられない仕事は、短くならない", en: "Work you can't split doesn't get shorter"}
   try-12:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u12-practice-0:
-    ja: "one、two、dynamic は同じ dynamic を1、2、4人で実行した値。3回の中央値で比べよう。"
-    en: "one, two and dynamic are the same dynamic run with 1, 2 and 4 workers. Compare the medians of 3 runs."
+    ja: "one、two、dynamic は、同じ dynamic を1、2、4人で実行した値です。たまたまの一回に引っぱられないよう、3回の中央値でくらべましょう。"
+    en: "one, two and dynamic are the same dynamic run with 1, 2 and 4 workers. Please compare the medians of 3 runs, so that one odd run does not mislead you."
   u12-practice-1:
-    ja: "画面の speedup はその回の比率だね。半分が一人でしかできないなら？"
-    en: "speedup on the screen is the ratio for that run only. What if half of it can only be done by one worker?"
+    ja: "画面の speedup は、その回だけの比率だね。で、半分が一人でしかできない仕事だったら、どこまで速くなるの？"
+    en: "speedup on the screen is the ratio for that run only. So if half of it can only be done by one worker, how fast can it get?"
   parallel-12-guide-1-ask:
-    ja: "最後の dynamic の人数を、4から8に増やそう。8倍速くなるかな？"
-    en: "Raise the number of workers in the last dynamic from 4 to 8. Will it be 8 times as fast?"
+    ja: "最後の dynamic の人数を、4から8に増やしてください。8倍速くなるでしょうか？"
+    en: "Please raise the number of workers in the last dynamic from 4 to 8. Will it be 8 times as fast?"
   parallel-12-guide-1-result:
-    ja: "この測定例では、speedup は8にぜんぜん届かない。efficiency は speedup を8人で割った数だよ。準備や受け渡しもあるし、端末が同時に動かせる数にも限りがあるんだね。"
+    ja: "この測定例だと、speedup は8にぜんぜん届かない。efficiency は speedup を8人で割った数だね。準備や受け渡しもあるし、端末が同時に動かせる数にも限りがあるんだ。"
     en: "In this example, speedup is nowhere near 8. efficiency is speedup divided by 8 workers. Getting ready and handing over take time, and a device can only run so many at once."
     figure:
       alt: {ja: "dynamicの人数が8で赤い枠。speedup は1より小さく、efficiency はそれを8で割った値。", en: "The number of workers in dynamic is 8 with a red frame. speedup is less than 1, and efficiency is that value divided by 8."}
       caption: {ja: "8人に増やした後", en: "After raising it to 8 workers"}
   u12-more-0:
-    ja: "アムダールの法則では半分が逐次なら理想の高速化率は1÷(0.5＋0.5÷p)。4人で1.6倍、人数を増やしても上限は2倍だよ。"
-    en: "By Amdahl's law, if half must be done in order, the ideal speedup is 1 ÷ (0.5 + 0.5 ÷ p). With 4 workers it's 1.6 times, and however many you add, the limit is 2 times."
+    ja: "アムダールの法則では、半分が逐次なら理想の高速化率は1÷(0.5＋0.5÷p)です。4人で1.6倍、増やしても上限は2倍です。1967年の発表がもとで、いまも……はい、ここまでにします。"
+    en: "By Amdahl's law, if half must be done in order, the ideal speedup is 1 ÷ (0.5 + 0.5 ÷ p). With 4 workers it is 1.6 times, and however many you add, the limit is 2 times. It goes back to a talk in 1967, and even now... yes, I will stop here."
     figure:
       alt: {ja: "仕事の半分が分けられないときの理想の高速化率。1人は1倍、2人は1.33倍、4人は1.6倍、8人は1.78倍、16人は1.88倍。人数を増やしても2倍は超えない。", en: "The ideal speedup when half of the work can't be split: 1 worker 1 time, 2 workers 1.33 times, 4 workers 1.6 times, 8 workers 1.78 times, 16 workers 1.88 times. It never goes over 2 times."}
       caption: {ja: "半分が分けられないと、上限は2倍", en: "If half can't be split, 2 times is the limit"}
   u12-more-1:
-    ja: "最後の workers を8にし、通信や端末の影響で理想と違う理由を考えよう。"
-    en: "Set the last workers to 8. Think about why passing messages and your device make it different from the ideal."
+    ja: "上限2倍！？ 寝てられないじゃん。最後の workers を8にして、通信や端末のせいで理想と違っちゃう理由を考えてみる。"
+    en: "Only 2 times!? No nap for me, then. I'll set the last workers to 8, and work out why passing messages and my device make it different from the ideal."
 figures:
   figures/12.svg:
     - ja: "1人"

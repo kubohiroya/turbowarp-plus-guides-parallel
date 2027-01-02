@@ -28,17 +28,17 @@
         {
           "id": "u05-motivation-0",
           "actor": "moko",
-          "text": "If we ask again, we might use the first reply by mistake."
+          "text": "If I ask again, the first reply might turn up later, and I'd use it by mistake."
         },
         {
           "id": "u05-motivation-1",
           "actor": "pura",
-          "text": "How do you spot an old reply?"
+          "text": "That can happen. So how would you spot an old reply?"
         },
         {
           "id": "u05-motivation-2",
           "actor": "moko",
-          "text": "If A and B have numbers, we can tell them apart."
+          "text": "How about giving A and B numbers? Like the order numbers at a food court."
         }
       ]
     },
@@ -49,7 +49,7 @@
         {
           "id": "u05-feature-0",
           "actor": "pura",
-          "text": "Asynchronous requests don't always end in the order you sent them. When you call a function with Comlink, a Promise stands for the result you'll receive later."
+          "text": "Asynchronous requests do not always end in the order you sent them. When you call a function with Comlink, a Promise stands for the result you will receive later."
         }
       ]
     },
@@ -60,7 +60,7 @@
         {
           "id": "try-05",
           "actor": "pura",
-          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
           "point": {
             "block": "puraSend"
           }
@@ -68,17 +68,17 @@
         {
           "id": "u05-practice-0",
           "actor": "pura",
-          "text": "Right after the first dynamic, it saves the ID and cancels. The next dynamic waits. Follow the order."
+          "text": "Right after the first dynamic, it saves the ID and cancels. The next dynamic waits. Please follow this order in the blocks."
         },
         {
           "id": "u05-practice-1",
           "actor": "moko",
-          "text": "Are the canceled ID and the resubmitted ID different? Can the cancel result be done, too?"
+          "text": "Are the canceled ID and the resubmitted ID different numbers? And can the cancel result be done, even though I canceled?"
         },
         {
           "id": "parallel-05-guide-1-ask",
           "actor": "pura",
-          "text": "What if the cancel comes late? Put \"wait 1 seconds\" just above this cancel block.",
+          "text": "What happens if the cancel comes late? Please put \"wait 1 seconds\" just above this cancel block.",
           "point": {
             "block": "n8"
           }
@@ -86,7 +86,7 @@
         {
           "id": "parallel-05-guide-1-result",
           "actor": "moko",
-          "text": "The cancel result became done instead of cancelled. It had already ended before the cancel. The canceled ID and the resubmitted ID differ, so the number tells you which reply it is."
+          "text": "The cancel result became done instead of cancelled. It had already ended before the cancel! The canceled ID and the resubmitted ID differ, so the number tells me which reply it is."
         }
       ]
     },
@@ -97,12 +97,12 @@
         {
           "id": "u05-more-0",
           "actor": "pura",
-          "text": "It can also be done before the cancel. Match the results by the number of each request. last is the number of the request this script sent last."
+          "text": "Yes, it can also be done before the cancel. Please match the results by the number of each request. By the way, last is the number of the request this script sent last."
         },
         {
           "id": "u05-more-1",
           "actor": "moko",
-          "text": "Put \"wait 1 seconds\" before cancel and see how the result changes."
+          "text": "I'll put \"wait 1 seconds\" before cancel once more. I want to see for myself how the result changes."
         }
       ]
     }

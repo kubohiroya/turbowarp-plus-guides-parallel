@@ -28,17 +28,17 @@
         {
           "id": "u06-motivation-0",
           "actor": "moko",
-          "text": "81 rows can't be divided evenly by 4. Is the last row left over?"
+          "text": "81 rows don't divide evenly by 4. Is the last row left over? Do we fight for it, like the last piece of fried chicken?"
         },
         {
           "id": "u06-motivation-1",
           "actor": "pura",
-          "text": "Who is in charge of the very last row?"
+          "text": "It would be a problem if they fought. So who should be in charge of the very last row?"
         },
         {
           "id": "u06-motivation-2",
           "actor": "moko",
-          "text": "Let's give the middle to two people, 20 rows each."
+          "text": "First, let's leave the middle to two people, 20 rows each."
         }
       ]
     },
@@ -49,7 +49,7 @@
         {
           "id": "u06-feature-0",
           "actor": "pura",
-          "text": "Row numbers start from 0. If each range includes its start and leaves out its end, the edges don't overlap."
+          "text": "Row numbers start from 0. If each range includes its start and leaves out its end, the edges do not overlap."
         }
       ]
     },
@@ -60,7 +60,7 @@
         {
           "id": "try-06",
           "actor": "pura",
-          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
           "point": {
             "block": "puraSend"
           }
@@ -68,17 +68,17 @@
         {
           "id": "u06-practice-0",
           "actor": "pura",
-          "text": "Write the ranges of 4 people on paper and compare them with the areas of static. Check the first row, the last row and same pixels."
+          "text": "Please write the ranges of 4 people on paper and compare them with the areas of static. Check the first row, the last row and same pixels, too."
         },
         {
           "id": "u06-practice-1",
           "actor": "moko",
-          "text": "If 3 people have 20 rows each and the other one has 21, that's 81 in all."
+          "text": "3 people have 20 rows each, and the other one has 21. Add them up... 81 in all. No leftovers!"
         },
         {
           "id": "parallel-06-guide-1-ask",
           "actor": "pura",
-          "text": "With 83 rows, how do 4 people share them? Change SIZE to 83 in both the baseline and here, and check.",
+          "text": "With 83 rows, how do 4 people share them? Please change SIZE to 83 in both the baseline and here, and check.",
           "point": {
             "block": "n5",
             "input": "SIZE"
@@ -87,7 +87,7 @@
         {
           "id": "parallel-06-guide-1-result",
           "actor": "moko",
-          "text": "There are 4 jobs, and same pixels is yes. The edges are 0, 20, 41, 62 and 83, so one person has 20 rows and three have 21. Even when it doesn't divide evenly, there are no gaps and no overlaps."
+          "text": "4 jobs, and same pixels is yes. The edges are 0, 20, 41, 62 and 83. One person has 20 rows and three have 21. It doesn't divide evenly, but no gaps and no overlaps!"
         }
       ]
     },
@@ -98,12 +98,12 @@
         {
           "id": "u06-more-0",
           "actor": "pura",
-          "text": "Put the edges at 0, 20, 40, 60 and 81. The last part is 60 to 80. With just 4 times 20 rows, row 80 would be missing."
+          "text": "For 81 rows, the edges are 0, 20, 40, 60 and 81, and the last part is 60 to 80. Please note that with just 4 times 20 rows, row 80 would be missing."
         },
         {
           "id": "u06-more-1",
           "actor": "moko",
-          "text": "Set SIZE to 83 in both, and predict each edge as 83 × number ÷ 4, rounded down."
+          "text": "Phew, I nearly forgot a row. I'll set SIZE to 83 in both, and predict each edge as 83 × number ÷ 4, rounded down."
         }
       ]
     }

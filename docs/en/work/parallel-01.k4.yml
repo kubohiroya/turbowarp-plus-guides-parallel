@@ -63,7 +63,7 @@ scenes:
         styles:
           - moko
         anchor: motivation-0
-        text: When it starts, we both go forward one step at a time. Are the CPUs doing the work of two people as well?
+        text: When it starts, we both go forward one step at a time. Are the CPUs working away for two as well?
         waitFor: advance
         figure:
           asset: question
@@ -73,7 +73,7 @@ scenes:
         styles:
           - pura
         anchor: motivation-1
-        text: If they seem to move at the same time, are the calculations going on at the same moment? Write down your prediction and the reason.
+        text: That is a good question. If they seem to move at the same time, are the calculations going on at the same moment? Please write down your prediction and the reason.
         waitFor: advance
     - goto: feature
   feature:
@@ -109,11 +109,11 @@ scenes:
           - pura
         anchor: feature-0
         text:
-          - "Even when A and B take turns to go forward, the two jobs are "
+          - "Even when A and B take turns to go forward, we say the two jobs are "
           - span:
               text: concurrent
               style: keyword
-          - .
+          - . The upper row of the picture is an example.
         waitFor: advance
         figure:
           asset: schedule
@@ -123,18 +123,18 @@ scenes:
         styles:
           - moko
         anchor: feature-1
-        text: In the lower picture, A and B calculate in separate places at the same moment.
+        text: In the lower row, A and B calculate in separate places at the same moment. It's a kitchen with two stoves!
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-2
         text:
-          - "This is an example of "
+          - "Yes, that one is an example of "
           - span:
               text: parallel processing
               style: keyword
-          - . The times in the picture are only for explaining. Measure to find the real speed.
+          - . Please note that the times in the picture are only for explaining. Measure to find the real speed.
         waitFor: advance
     - goto: practice
   practice:
@@ -169,7 +169,7 @@ scenes:
         anchor: try-01
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left.
         styles:
           - pura
         waitFor: advance
@@ -177,29 +177,29 @@ scenes:
         styles:
           - moko
         anchor: practice-0
-        text: Click "broadcast Start practice". In what order do blue A and green B move?
+        text: I'll click "broadcast Start practice". In what order do blue A and green B move?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-1
-        text: For B only, change "wait 0.2 seconds" to "wait 0.4 seconds" and click "broadcast Start practice" again. Which one arrives first?
+        text: For B only, please change "wait 0.2 seconds" to "wait 0.4 seconds" and click "broadcast Start practice" again. Which one arrives first?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-2
-        text: A kept going while B was waiting. It might look the same even if the two of us took turns.
+        text: A kept right on going while B was waiting. But hey, it might look the same even if the two of us took turns?
         waitFor: advance
     - Pura.say:
-        text: Let's change B's speed. Choose "B" in the sprite list, change "wait 0.2 seconds" to 0.4, and click "broadcast Start practice".
+        text: Now let us change B's speed. Please choose "B" in the sprite list, change "wait 0.2 seconds" to 0.4, and click "broadcast Start practice".
         waitFor: advance
         anchor: parallel-01-guide-1-ask
         styles:
           - pura
         point: sprite.list
     - Moko.say:
-        text: When A arrived, B was still on the way. The wait is twice as long, so the same 12 steps take twice the time. A didn't stop while B was waiting.
+        text: A arrived, but B was still on the way. With twice the wait, the same 12 steps take twice the time. And A didn't stop while B was waiting.
         waitFor: advance
         anchor: parallel-01-guide-1-result
         styles:
@@ -241,13 +241,13 @@ scenes:
         styles:
           - pura
         anchor: more-0
-        text: Looking only at the screen, can you say "it used 2 CPUs"? Think about the reason, too.
+        text: Here is a question for you. Looking only at the screen, can you say "it used 2 CPUs"? Please think about the reason, too.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: more-1
-        text: You can make this movement by taking turns, so we can't tell how many were used.
+        text: Nope! You can make this movement by taking turns, too. Just looking doesn't tell us how many were used.
         waitFor: advance
         figure:
           asset: answer
@@ -257,7 +257,7 @@ scenes:
         styles:
           - pura
         anchor: more-2
-        text: Set B's wait back to 0.2 seconds. Next, we'll try whether the screen keeps moving during a long calculation.
+        text: Well done. I would love to talk about schedulers, which decide whose turn it is, but... first, please set B's wait back to 0.2 seconds. Next, we will try whether the screen keeps moving during a long calculation.
         waitFor: advance
 bubbleStyles:
   pura:

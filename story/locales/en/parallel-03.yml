@@ -25,50 +25,50 @@ strings:
   en: "Experiment 03: Is it enough to calculate bit by bit?"
 lines:
   u03-motivation-0:
-    ja: "一行ごとに画面に戻ったら、全部の計算も早く終わる？"
-    en: "If it goes back to the screen after every row, does the whole calculation end sooner, too?"
+    ja: "一行ごとに画面に戻ったら、全部の計算も早く終わる？ それなら楽でいいな。"
+    en: "If it goes back to the screen after every row, does the whole calculation end sooner, too? That'd be nice and easy."
     figure:
       alt: {ja: "1行計算するたびに画面に戻り、時計を描き直す。時計は滑らかになるか、全体も早く終わるか、という疑問。", en: "After each row, it returns to the screen and redraws the clock. Will the clock be smooth? Will everything end sooner?"}
       caption: {ja: "1行ごとに画面へ戻ると、どうなる？", en: "What if it returns after every row?"}
   u03-motivation-1:
-    ja: "短い間隔で時計が動けば速い？"
-    en: "If the clock moves at short gaps, is it faster?"
+    ja: "気になりますね。短い間隔で時計が動けば、計算も速いといえるのでしょうか？"
+    en: "That is worth checking. If the clock moves at short gaps, can we say the calculation is faster, too?"
   u03-motivation-2:
-    ja: "こまめに返せば、時計は滑らかになるかな。"
-    en: "If it gives back often, the clock might move smoothly."
+    ja: "わかんない。でも、こまめに返せば、時計は滑らかになりそう。"
+    en: "Dunno. But if it gives back often, the clock might move smoothly."
   u03-feature-0:
-    ja: "yield は一行ごとにブラウザへ制御を返すよ。そのたびに再開を待つ時間も生じるんだ。"
-    en: [{"span": {"text": "yield gives control back to the browser after every row.", "style": "keyword"}}, " Each time, it also has to wait before it can go on."]
+    ja: "yield は一行ごとにブラウザへ制御を返します。ただし、返すたびに、再開を待つ時間も生じるんです。"
+    en: [{"span": {"text": "yield gives control back to the browser after every row.", "style": "keyword"}}, " However, each time it also has to wait before it can go on."]
     figure:
       alt: {ja: "mainは4行をまとめて計算するので、描画の間隔が長い。yieldは1行ごとに描画へ戻るので間隔は短いが、再開を待つ時間が加わり全体は長くなる。", en: "main calculates 4 rows together, so the gap between drawings is long. yield goes back to drawing after every row, so the gap is short, but the waits before going on make the total longer."}
       caption: {ja: "画面に戻すと、間隔は短く、全体は長く", en: "Going back to the screen: shorter gaps, longer total"}
   try-03:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u03-practice-0:
-    ja: "基準の main と yield の時間と最大間隔を、同じサイズで記録しよう。"
-    en: "Write down the time and the longest gap of the baseline main and of yield, at the same size."
+    ja: "基準の main と yield について、時間と最大間隔を記録してください。くらべるときは、必ず同じサイズにそろえましょう。"
+    en: "Please write down the time and the longest gap for the baseline main and for yield. When you compare, always use the same size."
   u03-practice-1:
-    ja: "時間が長くなっても frame は小さくなるかもしれないね。"
-    en: "Even if the time gets longer, frame may get smaller."
+    ja: "時間が長くなっても、frame は小さくなるかもしれないね。つまみ食いしながらの料理みたいに。"
+    en: "Even if the time gets longer, frame may get smaller. It's like cooking and stopping for a nibble every minute."
   parallel-03-guide-1-ask:
-    ja: "大きさをここで256から128に変えよう。基準のほうも、忘れずに同じ128にしてね。"
-    en: "Change the size here from 256 to 128. Don't forget to set the baseline to the same 128."
+    ja: "大きさを、ここで256から128に変えましょう。大事なことなので、もう一度。基準のほうも、忘れずに同じ128にしてくださいね。"
+    en: "Please change the size here from 256 to 128. One more time, because it matters: do not forget to set the baseline to the same 128."
   parallel-03-guide-1-result:
-    ja: "絵は一致したけれど、yield の総時間は基準よりずっと長い。一行ごとに再開を待つからだね。早く終わるかと、画面が動くかは、別々に見よう。"
-    en: "The pictures match, but yield's total time is much longer than the baseline. It waits to go on after every row. Look at \"does it end soon\" and \"does the screen move\" separately."
+    ja: "絵は一致した。でも yield の総時間、基準よりずっと長いよ！ 一行ごとに再開を待つからか。早く終わるかと、画面が動くかは、別の話なんだね。"
+    en: "The pictures match. But yield's total time is much longer than the baseline! It's the wait after every row. \"Does it end soon\" and \"does the screen move\" are two different things."
     figure:
       alt: {ja: "基準とyieldの SIZE が128で赤い枠。画素一致はyes、yield ms は基準 ms より長い。", en: "SIZE is 128 with red frames in the baseline and yield. same pixels is yes, and yield ms is longer than baseline ms."}
       caption: {ja: "両方の大きさを128にした後", en: "After setting both sizes to 128"}
   u03-more-0:
-    ja: "制御を返すと画面を更新する機会が増える。一方で再開の待ち時間も増えるから、総時間は延びうるよ。"
-    en: "Giving back control gives more chances to update the screen. But the waits before going on also grow, so the total time can get longer."
+    ja: "そのとおりです。制御を返すと画面を更新する機会が増えますが、再開の待ち時間も増えるので、総時間は延びることがあります。その順番を決めるイベントループがまた……いえ、またの機会に。"
+    en: "That is right. Giving back control gives more chances to update the screen, but the waits also grow, so the total time can get longer. The event loop, which decides the order, is also... no, let us save that for another day."
     figure:
       alt: {ja: "120×80画素の記録。総時間は80行ずつが8.1ミリ秒、1行ずつが339.8ミリ秒。最長の間隔は80行ずつが8.1ミリ秒、1行ずつが7.1ミリ秒。", en: "A record with 120×80 pixels. The total time is 8.1 milliseconds for 80 rows at a time and 339.8 for 1 row at a time. The longest gap is 8.1 milliseconds for 80 rows and 7.1 for 1 row."}
       caption: {ja: "間隔は少し短く、総時間は長く", en: "A slightly shorter gap, a longer total"}
   u03-more-1:
-    ja: "両方の SIZE を128にして、実験シートの別記録とも比べよう。"
-    en: "Set SIZE to 128 in both, and compare it with another record on the lab sheet."
+    ja: "長くなりそうだもんね。両方の SIZE を128にして、実験シートの別記録ともくらべてみるよ。"
+    en: "Yeah, that'd take a while. I'll set SIZE to 128 in both, and compare it with another record on the lab sheet."
 figures:
   figures/03.svg:
     - ja: "1行"

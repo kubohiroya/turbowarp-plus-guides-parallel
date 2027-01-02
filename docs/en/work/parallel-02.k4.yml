@@ -61,7 +61,7 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u02-motivation-0
-        text: The clock should go on by itself, but the display jumped.
+        text: A clock should just go on by itself, but the display jumped. Did it doze off?
         styles:
           - moko
         waitFor: advance
@@ -71,13 +71,13 @@ scenes:
           alt: Real time goes on little by little, but the clock on the screen stays at 1.0 and then suddenly shows 1.8.
     - Pura.say:
         anchor: u02-motivation-1
-        text: Why did the clock hand jump?
+        text: I do not think it was asleep. Why do you think the clock hand jumped?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u02-motivation-2
-        text: Even if the hand stops, time must be going on.
+        text: Hmm. Even if the hand stops, time must be going on. Snack time comes even when I'm asleep.
         styles:
           - moko
         waitFor: advance
@@ -116,7 +116,7 @@ scenes:
           - span:
               text: Updating the screen and calculating both use the same main thread.
               style: keyword
-          - " Can it draw again during a long calculation?"
+          - " So can it draw again during a long calculation?"
         styles:
           - pura
         waitFor: advance
@@ -157,24 +157,24 @@ scenes:
         anchor: try-02
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u02-practice-0
-        text: Let's make a picture of the Mandelbrot set with main. The limit of the calculation that decides a color is iterations.
+        text: Let us make a picture of the Mandelbrot set with main. By the way, iterations is the limit of the calculation that decides a color.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u02-practice-1
-        text: I'll watch the clock's number and frame. frame shows roughly the longest gap between updates.
+        text: So I watch the clock's number and frame. frame is roughly the longest gap between updates. Got it.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
-        text: Here is the limit of the calculation. Change 1024 to 256 in both the first "baseline" and this "main", and run it.
+        text: Here is the limit of the calculation. Please change 1024 to 256 in both the first "baseline" and this "main", and run it.
         waitFor: advance
         anchor: parallel-02-guide-1-ask
         styles:
@@ -183,7 +183,7 @@ scenes:
           block: n7
           input: ITER
     - Moko.say:
-        text: main ms and frame are almost the same length. It can't draw at all while it calculates, so the longer the calculation, the longer the clock stops.
+        text: main ms and frame are almost the same length. It can't draw at all while it calculates. So the longer the calculation, the longer the clock is stuck.
         waitFor: advance
         anchor: parallel-02-guide-1-result
         styles:
@@ -223,7 +223,7 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u02-more-0
-        text: If it can't draw during the calculation, the clock can seem to jump several seconds at the next picture. The total time ms and the longest gap frame are different things.
+        text: That is why the clock can seem to jump several seconds at the next picture. A screen that draws 60 times a second has only about 17 milliseconds each time, and... oh, excuse me. The total time ms and the longest gap frame are different things.
         styles:
           - pura
         waitFor: advance
@@ -233,7 +233,7 @@ scenes:
           alt: Drawing on the screen is interrupted by a long calculation. From its start to its end is the total time, ms. The longest space between two drawings is the longest gap, frame.
     - Moko.say:
         anchor: u02-more-1
-        text: Change iterations from 1024 to 256 in both and try.
+        text: So I look at them separately. I'll change iterations from 1024 to 256 in both and compare again.
         styles:
           - moko
         waitFor: advance

@@ -31,50 +31,50 @@ strings:
   en: "dynamic round trips"
 lines:
   u09-motivation-0:
-    ja: "計算が終われば、そのまま画面に絵が届くの？"
-    en: "When the calculation ends, does the picture reach the screen right away?"
+    ja: "計算が終わったら、そのまま画面に絵が届くの？ 出前みたいに？"
+    en: "When the calculation ends, does the picture go straight to the screen? Like a food delivery?"
     figure:
       alt: {ja: "Workerが計算した絵のデータを、メインの画面へ届ける。もう1つ作るのか、そのまま渡すのか、という疑問。", en: "The picture calculated by the Worker has to get to the screen of the main thread. Does it make another copy, or hand it over?"}
       caption: {ja: "計算した絵は、どうやって届く？", en: "How does the picture get there?"}
   u09-motivation-1:
-    ja: "送った配列をまた使える？"
-    en: "Can you use the array again after you send it?"
+    ja: "届けるにも手間がかかるんですよ。ところで、送った配列を、また使えるでしょうか？"
+    en: "Delivering takes some work, too. By the way, can you use the array again after you send it?"
   u09-motivation-2:
-    ja: "同じ絵でも、送った後の手元は違うんだ。"
-    en: "The picture is the same, but what's left in your hands after sending is different."
+    ja: "そっか。同じ絵でも、送った後にぼくの手元に残るかどうかが違うんだ。"
+    en: "Oh, I see. It's the same picture, but what's left in my hands after sending is different."
   u09-feature-0:
-    ja: "copy は受け手に複製を作る。transfer はバッファを渡すと送った側からその領域を使えなくなるよ。"
-    en: [{"span": {"text": "copy makes a duplicate for the receiver.", "style": "keyword"}}, " With transfer, you hand over the buffer, and the sender can no longer use that memory."]
+    ja: "copy は受け手に複製を作ります。一方 transfer はバッファを渡すので、送った側からはその領域を使えなくなります。"
+    en: [{"span": {"text": "copy makes a duplicate for the receiver.", "style": "keyword"}}, " With transfer, on the other hand, you hand over the buffer, and the sender can no longer use that memory."]
     figure:
       alt: {ja: "copyでは送る側と受け取る側の両方が画像データを持つ。transferでは受け取る側へ移り、送る側では使えなくなる。画像の大きさは同じ。", en: "With copy, both the sender and the receiver have the image data. With transfer, it moves to the receiver and the sender can no longer use it. The size of the picture is the same."}
       caption: {ja: "複製するか、使う権利を渡すか", en: "Make a copy, or hand over the right to use it?"}
   try-09:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u09-practice-0:
-    ja: "二つの dynamic の send を確認して、ms と往復計を比較しよう。bytes は画像のデータ量だよ。"
-    en: "Check send in the two dynamic blocks, and compare ms and the round trips. bytes is the amount of image data."
+    ja: "二つの dynamic の send を確認して、ms と往復計を比較しましょう。ちなみに bytes は、画像のデータ量です。"
+    en: "Please check send in the two dynamic blocks, and compare ms and the round trips. By the way, bytes is the amount of image data."
   u09-practice-1:
-    ja: "転送しても絵の大きさは変わらないね。往復計は通信だけの時間かな。"
+    ja: "転送しても、絵の大きさは変わらないね。往復計って、通信だけの時間なのかな？"
     en: "The size of the picture doesn't change with a transfer. Are the round trips only the time for passing messages?"
   parallel-09-guide-1-ask:
-    ja: "SIZE を320から640へ、2倍にしよう。基準、copy、dynamic の三か所とも変えてね。"
-    en: "Double SIZE from 320 to 640. Change all three places: the baseline, copy and dynamic."
+    ja: "SIZE を320から640へ、2倍にしましょう。基準、copy、dynamic の三か所とも変えてくださいね。"
+    en: "Let us double SIZE from 320 to 640. Please change all three places: the baseline, copy and dynamic."
   parallel-09-guide-1-result:
-    ja: "bytes は1638400。一辺が2倍なら、画素は縦も横も2倍だから、データは4倍になるんだね。前は409600だったよ。"
-    en: "bytes is 1638400. When a side is twice as long, there are twice as many pixels both down and across, so the data is 4 times as big. Before, it was 409600."
+    ja: "bytes は1638400。前は409600だったのに、増えすぎ！ あ、一辺が2倍だと縦も横も2倍だから、データは4倍か。ピザの大きさと同じだ。"
+    en: "bytes is 1638400. It was 409600 before. That's a lot more! Oh, twice the side means twice as many down and across, so 4 times the data. Just like pizza sizes."
     figure:
       alt: {ja: "三つの SIZE が640で赤い枠。bytesは1638400。", en: "SIZE is 640 with red frames in three places. bytes is 1638400."}
       caption: {ja: "三つとも640にした後", en: "After setting all three to 640"}
   u09-more-0:
-    ja: "往復には計算も含まれ、並行した区間が重なる。寸法320なら出力は320×320×4バイト。移転しても出力サイズは同じだよ。"
-    en: "The round trips also include the calculation, and times that ran side by side overlap. With size 320, the output is 320×320×4 bytes. It's the same size after a transfer."
+    ja: "往復には計算も含まれ、並行した区間が重なります。寸法320なら出力は320×320×4バイトです。4は、赤・緑・青・不透明度で……はい、先へ。移転しても出力サイズは同じですよ。"
+    en: "The round trips also include the calculation, and times that ran side by side overlap. With size 320, the output is 320×320×4 bytes. The 4 is red, green, blue and opacity, and... yes, moving on. The output is the same size after a transfer."
     figure:
       alt: {ja: "320×320画素は409,600バイト。640×640画素は4倍の1,638,400バイト。copyでもtransferでもデータ量は同じ。", en: "320×320 pixels are 409,600 bytes. 640×640 pixels are 4 times as much, 1,638,400 bytes. The amount of data is the same with copy and transfer."}
       caption: {ja: "渡し方を変えても、データ量は同じ", en: "Same amount of data, either way"}
   u09-more-1:
-    ja: "三つの SIZE を640にして両方式の差を調べよう。"
-    en: "Set SIZE to 640 in all three and study the difference between the two ways."
+    ja: "じゃあ、三つの SIZE を640にして、両方式の差がどうなるか調べてみる！"
+    en: "Then I'll set SIZE to 640 in all three and see how big the difference between the two ways is!"
 figures:
   figures/09.svg:
     - ja: "copy：複製"

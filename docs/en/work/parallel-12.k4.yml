@@ -61,7 +61,7 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u12-motivation-0
-        text: Are 8 people 8 times as fast, and 16 people 16 times?
+        text: 8 people, 8 times as fast! 16 people, 16 times! If we keep adding people, I can go to sleep, right?
         styles:
           - moko
         waitFor: advance
@@ -71,13 +71,13 @@ scenes:
           alt: Compared with the time of 1 worker, do 2 take a half, 4 a quarter, and 8 an eighth of the time?
     - Pura.say:
         anchor: u12-motivation-1
-        text: What if half of it can't be done in parallel?
+        text: I wish it were so. But what happens if half of the work cannot be done in parallel?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u12-motivation-2
-        text: Some of the work can't be shared by everyone.
+        text: Uh-oh. Some work is left that we can't all share. You can't have everyone stirring one pot.
         styles:
           - moko
         waitFor: advance
@@ -157,24 +157,24 @@ scenes:
         anchor: try-12
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u12-practice-0
-        text: one, two and dynamic are the same dynamic run with 1, 2 and 4 workers. Compare the medians of 3 runs.
+        text: one, two and dynamic are the same dynamic run with 1, 2 and 4 workers. Please compare the medians of 3 runs, so that one odd run does not mislead you.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u12-practice-1
-        text: speedup on the screen is the ratio for that run only. What if half of it can only be done by one worker?
+        text: speedup on the screen is the ratio for that run only. So if half of it can only be done by one worker, how fast can it get?
         styles:
           - moko
         waitFor: advance
     - Pura.say:
-        text: Raise the number of workers in the last dynamic from 4 to 8. Will it be 8 times as fast?
+        text: Please raise the number of workers in the last dynamic from 4 to 8. Will it be 8 times as fast?
         waitFor: advance
         anchor: parallel-12-guide-1-ask
         styles:
@@ -223,7 +223,7 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u12-more-0
-        text: By Amdahl's law, if half must be done in order, the ideal speedup is 1 ÷ (0.5 + 0.5 ÷ p). With 4 workers it's 1.6 times, and however many you add, the limit is 2 times.
+        text: By Amdahl's law, if half must be done in order, the ideal speedup is 1 ÷ (0.5 + 0.5 ÷ p). With 4 workers it is 1.6 times, and however many you add, the limit is 2 times. It goes back to a talk in 1967, and even now... yes, I will stop here.
         styles:
           - pura
         waitFor: advance
@@ -233,7 +233,7 @@ scenes:
           alt: "The ideal speedup when half of the work can't be split: 1 worker 1 time, 2 workers 1.33 times, 4 workers 1.6 times, 8 workers 1.78 times, 16 workers 1.88 times. It never goes over 2 times."
     - Moko.say:
         anchor: u12-more-1
-        text: Set the last workers to 8. Think about why passing messages and your device make it different from the ideal.
+        text: Only 2 times!? No nap for me, then. I'll set the last workers to 8, and work out why passing messages and my device make it different from the ideal.
         styles:
           - moko
         waitFor: advance

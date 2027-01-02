@@ -1,18 +1,18 @@
 単元	場面	話者	台詞	図
-11	feature	Pura	JavaScriptは文字のまま届いて、ブラウザが中で変換するよ。Wasmは、先に変換した命令が届くんだ。	wasm-path
-11	feature	Moko	Wasmでは、小数か整数かも先に決めておくんだね。	wasm-types
-11	feature	Pura	Wasmは自分のメモリーに画素を書くよ。それを写してからメインに渡すんだ。写す時間が wasmCopy だよ。	wasm-memory
-11	feature	Moko	4人で分けると、4人ともWasmを準備するんだね。	wasm-workers
-11	more	Pura	比べるときは、言葉、場所、分け方のうち、どれか一つだけを変えよう。	wasm-compare
-13	feature	Moko	GPUには、計算する係がたくさんいるんだね。	gpu-many
-13	feature	Pura	CPUが手順とデータを用意して、GPUに計算を頼むよ。	gpu-roles
-13	feature	Pura	係には番号が付いているよ。組の番号×8＋組の中の番号が、受け持つ画素の場所になるんだ。	gpu-number
-13	feature	Moko	手順は一つだけ。番号が違うから、違う画素を計算できるんだね。	gpu-steps
-13	more	Moko	縦と横を合わせると、書かずに終わる係は3,647もいるんだ。	gpu-overflow
-13	more	Pura	GPUで使う小数は、JavaScriptより桁が少ないよ。境目の近くの画素は、そのせいで色が変わることがあるんだ。	gpu-precision
-14	feature	Pura	gpu で始まる四つの時間が、どこを測っているか見てみよう。	gpu-times
-14	feature	Moko	計算した画素はGPUのメモリーにあるから、取り出す時間もいるんだね。	gpu-memory
-14	feature	Pura	頼んだ直後は、まだ計算が終わっていないよ。終わるのを待つ時間も gpuCompute に入るんだ。	gpu-submit
-14	more	Moko	絵を大きくすると、増える仕事と、あまり変わらない仕事があるんだね。	gpu-scale
-14	more	Pura	同じ表を何度も計算するなら、結果をGPUに置いたまま次に使う方法もあるよ。読戻しは最後の1回ですむんだ。	gpu-keep
-17	feature	Pura	ブロックで作った関数を、JavaScript、Wasm、WebGPUのどれで動かすか選べるよ。	engines
+11	feature	Pura	JavaScriptは文字のまま届いて、ブラウザが中で変換します。Wasmは、先に変換した命令が届くんです。この違いがまた面白くて……はい、図を見てください。	wasm-path
+11	feature	Moko	Wasmだと、小数か整数かも先に決めとくんだ。注文のとき、大盛りか並かまで言うみたいな感じ？	wasm-types
+11	feature	Pura	Wasmは自分のメモリーに画素を書きます。それを写してからメインに渡すんです。写す時間が wasmCopy ですよ。	wasm-memory
+11	feature	Moko	4人で分けたら、4人ともWasmの準備がいるのか。全員分のエプロンを出すみたいだね。	wasm-workers
+11	more	Pura	比べるときは、言葉、場所、分け方のうち、どれか一つだけを変えましょう。	wasm-compare
+13	feature	Moko	GPUって、計算する係がたくさんいるんだね。ぼくの出番、なさそう。やった！	gpu-many
+13	feature	Pura	CPUが手順とデータを用意して、GPUに計算を頼みます。	gpu-roles
+13	feature	Pura	係には番号が付いています。組の番号×8＋組の中の番号が、受け持つ画素の場所になりますよ。	gpu-number
+13	feature	Moko	手順は一つだけ。番号が違うから、違う画素を計算できるんだね。手順書、一枚で済むの楽ちん！	gpu-steps
+13	more	Moko	縦と横を合わせると、書かずに終わる係が3,647もいるの？ それ、ぼくもやりたい。	gpu-overflow
+13	more	Pura	GPUで使う小数は、JavaScriptより桁が少ないんです。念のため、境目の近くの画素は、そのせいで色が変わることがありますよ。	gpu-precision
+14	feature	Pura	gpu で始まる四つの時間が、どこを測っているか見てみましょう。	gpu-times
+14	feature	Moko	計算した画素はGPUのメモリーにあるから、取り出す時間もいるんだ。焼けても、オーブンから出さないと食べられないもんね。	gpu-memory
+14	feature	Pura	頼んだ直後は、まだ計算が終わっていません。終わるのを待つ時間も gpuCompute に入りますよ。	gpu-submit
+14	more	Moko	絵を大きくすると、増える仕事と、あんまり変わらない仕事があるんだね。	gpu-scale
+14	more	Pura	同じ表を何度も計算するなら、結果をGPUに置いたまま次に使う方法もあります。読戻しは最後の1回で済むんですよ。	gpu-keep
+17	feature	Pura	ブロックで作った関数を、JavaScript、Wasm、WebGPUのどれで動かすか選べますよ。	engines

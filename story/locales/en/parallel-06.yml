@@ -27,50 +27,50 @@ strings:
   en: "Experiment 06: Let's draw with 4 people"
 lines:
   u06-motivation-0:
-    ja: "81行は4で割り切れないね。最後の行は余るの？"
-    en: "81 rows can't be divided evenly by 4. Is the last row left over?"
+    ja: "81行って、4で割り切れないじゃん。最後の行は余るの？ 余ったからあげみたいに、取り合い？"
+    en: "81 rows don't divide evenly by 4. Is the last row left over? Do we fight for it, like the last piece of fried chicken?"
     figure:
       alt: {ja: "81行を4人で20行ずつ分けると1行あまる。その1行を誰が受け持つか、という疑問。", en: "Giving 20 of the 81 rows to each of 4 workers leaves 1 row. Who takes it?"}
       caption: {ja: "81行を4人で。あまりは誰の分？", en: "81 rows, 4 workers. Who takes the rest?"}
   u06-motivation-1:
-    ja: "最後の1行は誰の担当？"
-    en: "Who is in charge of the very last row?"
+    ja: "取り合いになると困りますね。最後の1行は、誰の担当にしましょうか？"
+    en: "It would be a problem if they fought. So who should be in charge of the very last row?"
   u06-motivation-2:
-    ja: "中央は20行ずつの二人に任せよう。"
-    en: "Let's give the middle to two people, 20 rows each."
+    ja: "まず中央は、20行ずつの二人に任せちゃおう。"
+    en: "First, let's leave the middle to two people, 20 rows each."
   u06-feature-0:
-    ja: "行番号は0から。上端を含み、下端を含まない範囲で区切ると、端が重ならないよ。"
-    en: [{"span": {"text": "Row numbers start from 0.", "style": "keyword"}}, " If each range includes its start and leaves out its end, the edges don't overlap."]
+    ja: "行番号は0から始まります。上端を含み、下端を含まない範囲で区切ると、端が重なりません。"
+    en: [{"span": {"text": "Row numbers start from 0.", "style": "keyword"}}, " If each range includes its start and leaves out its end, the edges do not overlap."]
     figure:
       alt: {ja: "0番から9番の10行を3人で分ける例。Aは0から3の前、Bは3から6の前、Cは6から10の前。始まりを含み終わりを含まないので、重複も抜けもない。", en: "An example of 3 people sharing 10 rows, 0 to 9. A has 0 up to before 3, B has 3 up to before 6, C has 6 up to before 10. The start is in and the end is out, so there are no overlaps and no gaps."}
       caption: {ja: "始まりは含み、終わりは含まない", en: "The start is in, the end is out"}
   try-06:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u06-practice-0:
-    ja: "紙に4人の範囲を書き、static の担当領域と比べよう。最初と最後の行、画素一致を確かめて。"
-    en: "Write the ranges of 4 people on paper and compare them with the areas of static. Check the first row, the last row and same pixels."
+    ja: "紙に4人の範囲を書き、static の担当領域とくらべてください。最初と最後の行、それに画素一致も確かめましょう。"
+    en: "Please write the ranges of 4 people on paper and compare them with the areas of static. Check the first row, the last row and same pixels, too."
   u06-practice-1:
-    ja: "3人は20行ずつ、残りは21行なら全部で81行だ。"
-    en: "If 3 people have 20 rows each and the other one has 21, that's 81 in all."
+    ja: "3人が20行ずつで、残りのひとりが21行。足したら……全部で81行。余らなかった！"
+    en: "3 people have 20 rows each, and the other one has 21. Add them up... 81 in all. No leftovers!"
   parallel-06-guide-1-ask:
-    ja: "83行にしたら、4人でどう分ける？ 基準とここの SIZE を、両方とも83に変えて確かめよう。"
-    en: "With 83 rows, how do 4 people share them? Change SIZE to 83 in both the baseline and here, and check."
+    ja: "83行にしたら、4人でどう分けるでしょうか？ 基準とここの SIZE を、両方とも83に変えて確かめてください。"
+    en: "With 83 rows, how do 4 people share them? Please change SIZE to 83 in both the baseline and here, and check."
   parallel-06-guide-1-result:
-    ja: "仕事は4件で、画素一致もyes。境界は0、20、41、62、83だから、20行が一人、21行が三人。割り切れなくても、抜けも重なりもないね。"
-    en: "There are 4 jobs, and same pixels is yes. The edges are 0, 20, 41, 62 and 83, so one person has 20 rows and three have 21. Even when it doesn't divide evenly, there are no gaps and no overlaps."
+    ja: "仕事は4件、画素一致もyes。境界は0、20、41、62、83だ。20行が一人で、21行が三人。割り切れないのに、抜けも重なりもないよ！"
+    en: "4 jobs, and same pixels is yes. The edges are 0, 20, 41, 62 and 83. One person has 20 rows and three have 21. It doesn't divide evenly, but no gaps and no overlaps!"
     figure:
       alt: {ja: "基準とstaticの SIZE が83で赤い枠。tasksは4、画素一致はyes。", en: "SIZE is 83 with red frames in the baseline and static. tasks is 4, and same pixels is yes."}
       caption: {ja: "83行を4人で分けた結果", en: "83 rows shared by 4 people"}
   u06-more-0:
-    ja: "境界を0、20、40、60、81と置く。最後は60から80まで。20行ずつ4回だけだと80番の行が抜けるね。"
-    en: "Put the edges at 0, 20, 40, 60 and 81. The last part is 60 to 80. With just 4 times 20 rows, row 80 would be missing."
+    ja: "81行の境界は0、20、40、60、81で、最後は60から80までです。念のため、20行ずつ4回だけでは、80番の行が抜けてしまいますよ。"
+    en: "For 81 rows, the edges are 0, 20, 40, 60 and 81, and the last part is 60 to 80. Please note that with just 4 times 20 rows, row 80 would be missing."
     figure:
       alt: {ja: "境界を0、20、40、60、81にすると、20行、20行、20行、21行で全部を分けられる。20行ずつ4回だけだと、80番の行が抜ける。", en: "With borders at 0, 20, 40, 60 and 81, the shares are 20, 20, 20 and 21 rows, which is everything. With just 20 rows 4 times, row 80 is missing."}
       caption: {ja: "最後の境界を、81にする", en: "Make the last border 81"}
   u06-more-1:
-    ja: "両方の SIZE を83にして、各境界を83×番号÷4の切り捨てで予想しよう。"
-    en: "Set SIZE to 83 in both, and predict each edge as 83 × number ÷ 4, rounded down."
+    ja: "あぶない、一行忘れるとこだった。両方の SIZE を83にして、各境界を83×番号÷4の切り捨てで予想してみる。"
+    en: "Phew, I nearly forgot a row. I'll set SIZE to 83 in both, and predict each edge as 83 × number ÷ 4, rounded down."
 figures:
   figures/06.svg:
     - ja: "3行"

@@ -28,12 +28,12 @@
         {
           "id": "motivation-0",
           "actor": "moko",
-          "text": "When it starts, we both go forward one step at a time. Are the CPUs doing the work of two people as well?"
+          "text": "When it starts, we both go forward one step at a time. Are the CPUs working away for two as well?"
         },
         {
           "id": "motivation-1",
           "actor": "pura",
-          "text": "If they seem to move at the same time, are the calculations going on at the same moment? Write down your prediction and the reason."
+          "text": "That is a good question. If they seem to move at the same time, are the calculations going on at the same moment? Please write down your prediction and the reason."
         }
       ]
     },
@@ -44,17 +44,17 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "Even when A and B take turns to go forward, the two jobs are concurrent."
+          "text": "Even when A and B take turns to go forward, we say the two jobs are concurrent. The upper row of the picture is an example."
         },
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "In the lower picture, A and B calculate in separate places at the same moment."
+          "text": "In the lower row, A and B calculate in separate places at the same moment. It's a kitchen with two stoves!"
         },
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "This is an example of parallel processing. The times in the picture are only for explaining. Measure to find the real speed."
+          "text": "Yes, that one is an example of parallel processing. Please note that the times in the picture are only for explaining. Measure to find the real speed."
         }
       ]
     },
@@ -65,7 +65,7 @@
         {
           "id": "try-01",
           "actor": "pura",
-          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left.",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left.",
           "point": {
             "block": "puraSend"
           }
@@ -73,28 +73,28 @@
         {
           "id": "practice-0",
           "actor": "moko",
-          "text": "Click \"broadcast Start practice\". In what order do blue A and green B move?"
+          "text": "I'll click \"broadcast Start practice\". In what order do blue A and green B move?"
         },
         {
           "id": "practice-1",
           "actor": "pura",
-          "text": "For B only, change \"wait 0.2 seconds\" to \"wait 0.4 seconds\" and click \"broadcast Start practice\" again. Which one arrives first?"
+          "text": "For B only, please change \"wait 0.2 seconds\" to \"wait 0.4 seconds\" and click \"broadcast Start practice\" again. Which one arrives first?"
         },
         {
           "id": "practice-2",
           "actor": "moko",
-          "text": "A kept going while B was waiting. It might look the same even if the two of us took turns."
+          "text": "A kept right on going while B was waiting. But hey, it might look the same even if the two of us took turns?"
         },
         {
           "id": "parallel-01-guide-1-ask",
           "actor": "pura",
-          "text": "Let's change B's speed. Choose \"B\" in the sprite list, change \"wait 0.2 seconds\" to 0.4, and click \"broadcast Start practice\".",
+          "text": "Now let us change B's speed. Please choose \"B\" in the sprite list, change \"wait 0.2 seconds\" to 0.4, and click \"broadcast Start practice\".",
           "point": "sprite.list"
         },
         {
           "id": "parallel-01-guide-1-result",
           "actor": "moko",
-          "text": "When A arrived, B was still on the way. The wait is twice as long, so the same 12 steps take twice the time. A didn't stop while B was waiting."
+          "text": "A arrived, but B was still on the way. With twice the wait, the same 12 steps take twice the time. And A didn't stop while B was waiting."
         }
       ]
     },
@@ -105,17 +105,17 @@
         {
           "id": "more-0",
           "actor": "pura",
-          "text": "Looking only at the screen, can you say \"it used 2 CPUs\"? Think about the reason, too."
+          "text": "Here is a question for you. Looking only at the screen, can you say \"it used 2 CPUs\"? Please think about the reason, too."
         },
         {
           "id": "more-1",
           "actor": "moko",
-          "text": "You can make this movement by taking turns, so we can't tell how many were used."
+          "text": "Nope! You can make this movement by taking turns, too. Just looking doesn't tell us how many were used."
         },
         {
           "id": "more-2",
           "actor": "pura",
-          "text": "Set B's wait back to 0.2 seconds. Next, we'll try whether the screen keeps moving during a long calculation."
+          "text": "Well done. I would love to talk about schedulers, which decide whose turn it is, but... first, please set B's wait back to 0.2 seconds. Next, we will try whether the screen keeps moving during a long calculation."
         }
       ]
     }

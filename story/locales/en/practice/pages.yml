@@ -218,20 +218,20 @@ record:
 # 単独の作品は緑の旗で動かすので、会話付き作品と違う台詞。
 lines:
   parallel-01--motivation-0:
-    ja: "緑の旗で、ふたりとも一歩ずつ進むんだね。CPUもふたり分働いているのかな？"
-    en: "With the green flag, we both go forward one step at a time. Are the CPUs doing the work of two people as well?"
+    ja: "緑の旗で、ふたりとも一歩ずつ進むんだね。CPUもふたり分、せっせと働いてるのかな？"
+    en: "With the green flag, we both go forward one step at a time. Are the CPUs working away for two as well?"
   parallel-01--practice-0:
-    ja: "練習作品を開いて、緑の旗を押そう。青いAと緑のBはどんな順番で動く？"
-    en: "Open the practice project and click the green flag. In what order do blue A and green B move?"
+    ja: "練習作品を開いて、緑の旗を押すよ。青いAと緑のB、どんな順番で動くのかな？"
+    en: "I'll open the practice project and click the green flag. In what order do blue A and green B move?"
   parallel-01--practice-1:
-    ja: "Bだけ「0.2秒待つ」を「0.4秒待つ」にして、もう一度緑の旗を押そう。どちらが先に着くかな。"
-    en: "For B only, change \"wait 0.2 seconds\" to \"wait 0.4 seconds\" and click the green flag again. Which one arrives first?"
+    ja: "Bだけ「0.2秒待つ」を「0.4秒待つ」にして、もう一度緑の旗を押してください。どちらが先に着くでしょうか？"
+    en: "For B only, please change \"wait 0.2 seconds\" to \"wait 0.4 seconds\" and click the green flag again. Which one arrives first?"
   parallel-16--u16-practice-0:
-    ja: "練習作品を開いて、緑の旗を押そう。列数×行数×4が、長さと同じか確かめよう。"
-    en: "Open the practice project and click the green flag. Check whether Columns × Rows × 4 is the same as Length."
+    ja: "練習作品を開いて、緑の旗を押してください。列数×行数×4が、長さと同じになるか確かめましょう。"
+    en: "Please open the practice project and click the green flag. Check whether Columns × Rows × 4 is the same as Length."
   parallel-17--u17-practice-0:
-    ja: "練習作品を開いて、緑の旗を押そう。色を逆にした写真が出るはずだけど、何が見えるかな。"
-    en: "Open the practice project and click the green flag. A photo with opposite colors should appear. What do you see?"
+    ja: "練習作品を開いて、緑の旗を押してください。色を逆にした写真が出るはずなのですが、何が見えるでしょうか？"
+    en: "Please open the practice project and click the green flag. A photo with opposite colors should appear. What do you see?"
   parallel-18--u18-practice-0:
-    ja: "練習作品を開いて、緑の旗を押そう。明るくした写真が、ぼけて出るよ。渡した写真の赤も読めるかな。"
-    en: "Open the practice project and click the green flag. The brighter photo appears, blurred. Can you read the red of the passed photo, too?"
+    ja: "練習作品を開いて、緑の旗を押してください。明るくした写真が、ぼけて出ます。渡した写真の赤も読めるか、見ておきましょう。"
+    en: "Please open the practice project and click the green flag. The brighter photo appears, blurred. Check whether you can read the red of the passed photo, too."

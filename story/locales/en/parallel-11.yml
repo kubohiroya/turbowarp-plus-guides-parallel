@@ -23,77 +23,77 @@ strings:
   en: "Experiment 11: The same calculation, a different speed"
 lines:
   u11-motivation-0:
-    ja: "同じ計算を別の言葉で書いたら、答えも速さも同じかな。"
-    en: "If you write the same calculation in another language, are the answer and the speed the same?"
+    ja: "同じ計算を別の言葉で書いたら、答えも速さも同じかな。「おにぎり」も「rice ball」も、味は同じだけど。"
+    en: "If you write the same calculation in another language, are the answer and the speed the same? \"Onigiri\" and \"rice ball\" taste the same."
     figure:
       alt: {ja: "同じ計算の手順を、JavaScriptとWasmの2つで書く。答えは同じか、速さは同じか、という疑問。", en: "The same steps are written in JavaScript and in Wasm. Are the answers the same? Is the speed the same?"}
       caption: {ja: "同じ計算を、別の言葉で", en: "The same work in another language"}
   u11-motivation-1:
-    ja: "初回と2回目で差が出る理由は？"
-    en: "Why do the first and the second run differ?"
+    ja: "よいたとえですね。速さのほうは、測ってみましょう。初回と2回目で差が出る理由は、何だと思いますか？"
+    en: "That is a nice example. As for the speed, let us measure it. Why do you think the first and the second run differ?"
   u11-motivation-2:
-    ja: "初めて使うときだけ準備に時間がかかるかな。"
-    en: "Does it take time to get ready only the first time?"
+    ja: "初めて使うときだけ、準備に時間がかかるとか？ ぼくも朝いちばんは遅いし。"
+    en: "Maybe it takes time to get ready only the first time? I'm slow first thing in the morning, too."
   u11-feature-0:
-    ja: "AssemblyScriptを事前にWebAssemblyへ変換したものがここで使うWasmだよ。"
-    en: [{"span": {"text": "The Wasm we use here is AssemblyScript converted to WebAssembly in advance.", "style": "keyword"}}]
+    ja: "AssemblyScriptを事前にWebAssemblyへ変換したものが、ここで使うWasmです。命令を小さなバイナリにまとめた形で、中をのぞくと実に……あ、実行しましょう。"
+    en: [{"span": {"text": "The Wasm we use here is AssemblyScript converted to WebAssembly in advance.", "style": "keyword"}}, " It packs the instructions into a small binary, and if you look inside, it is really... oh, let us run it."]
     figure:
       alt: {ja: "AssemblyScriptは実行の前にWasmへ変換しておく。測る時間には、初回は起動と読込、送る、計算、返すが含まれる。Workerを使い続ければ2回目は起動と読込が不要だが、作り直せば毎回必要。", en: "AssemblyScript is converted to Wasm before running. The measured time of the first run includes start and load, send, calculate and return. If you keep using the Worker, the second run needs no start and load, but if you make a new one, it needs them every time."}
       caption: {ja: "初回と2回目で、含まれる時間が違う", en: "The first and the second run include different times"}
   try-11:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u11-practice-0:
-    ja: "dynamic と wasm-dynamic を4人、帯幅10で比べる。最初の値と後の3回は分けて書こう。"
-    en: "Compare dynamic and wasm-dynamic with 4 workers and strips of 10. Write the first value and the 3 later ones separately."
+    ja: "dynamic と wasm-dynamic を4人、帯幅10でくらべてください。最初の値と、後の3回は分けて書きましょう。"
+    en: "Please compare dynamic and wasm-dynamic with 4 workers and strips of 10. Write the first value and the 3 later ones separately."
   u11-practice-1:
-    ja: "毎回Workerを作り直すなら、準備もやり直すね。"
-    en: "If it makes new Workers every time, it also has to get ready again every time."
+    ja: "毎回Workerを作り直すなら、準備も毎回やり直しだね。うわ、めんどくさそう。"
+    en: "If it makes new Workers every time, it has to get ready again every time, too. Ugh, what a pain."
   parallel-11-guide-1-ask:
-    ja: "分け方を変えて比べよう。ここの dynamic を static に、次の wasm-dynamic を wasm-static に変えてね。"
-    en: "Let's compare with another way of splitting. Change dynamic here to static, and the next wasm-dynamic to wasm-static."
+    ja: "分け方を変えてくらべましょう。ここの dynamic を static に、次の wasm-dynamic を wasm-static に変えてください。"
+    en: "Let us compare with another way of splitting. Please change dynamic here to static, and the next wasm-dynamic to wasm-static."
   parallel-11-guide-1-result:
-    ja: "画素一致はyes。言葉や分け方を変えても、答えは同じだ。でも変数の名前は「dynamic ms」のまま。記録するときは、変えた条件も書かないと取り違えるね。"
-    en: "same pixels is yes. The answer is the same in another language and with another way of splitting. But the variable is still called \"dynamic ms\". If we don't write down what we changed, we'll mix them up."
+    ja: "画素一致はyes。言葉や分け方を変えても、答えは同じだ！ でも変数の名前は「dynamic ms」のまま。変えた条件も書いとかないと、取り違えるね。"
+    en: "same pixels is yes. Another language, another way of splitting, same answer! But the variable is still called \"dynamic ms\". I'd better write down what I changed, or I'll mix them up."
     figure:
       alt: {ja: "二つの方式が static と wasm-static で赤い枠。画素一致はyes。変数名は dynamic ms、wasm-dynamic ms のまま。", en: "The two modes are static and wasm-static with red frames. same pixels is yes. The variables are still called dynamic ms and wasm-dynamic ms."}
       caption: {ja: "どちらも static にした後", en: "After setting both to static"}
   u11-more-0:
-    ja: "測るのは初期化や通信を含む全体の時間。繰り返しただけで初期化が消えるとは限らない。画素一致も確かめよう。"
-    en: "We measure the whole time, with setup and passing messages. Repeating doesn't always make the setup disappear. Check same pixels, too."
+    ja: "測るのは、初期化や通信を含む全体の時間です。念のため、繰り返しただけで初期化が消えるとは限りません。画素一致も確かめましょうね。"
+    en: "We measure the whole time, with setup and passing messages. Please note that repeating does not always make the setup disappear. Check same pixels, too."
     figure:
       alt: {ja: "初回の値は別に書き、2回目から4回目までの3つの時間のうち、真ん中の長さのものを中央値として使う。比べる前に画素一致を確かめる。", en: "Write the first run separately. Of the 3 times from run 2 to run 4, use the middle one as the median. First check that the pixels are the same."}
       caption: {ja: "初回を分けて、後の3回の真ん中を使う", en: "Set the first aside. Use the middle of 3"}
   u11-more-1:
-    ja: "dynamic を static、wasm-dynamic を wasm-static にして再比較しよう。主だけなら main と wasm-main で試せるよ。"
-    en: "Change dynamic to static and wasm-dynamic to wasm-static, and compare again. For the main thread alone, you can try main and wasm-main."
+    ja: "dynamic を static、wasm-dynamic を wasm-static にして、もう一回くらべる。主だけなら、main と wasm-main で試せるんだね。"
+    en: "I'll change dynamic to static and wasm-dynamic to wasm-static, and compare again. For the main thread alone, I can try main and wasm-main."
   u11-feature-figure-0:
-    ja: "JavaScriptは文字のまま届いて、ブラウザが中で変換するよ。Wasmは、先に変換した命令が届くんだ。"
-    en: "JavaScript arrives as text, and the browser converts it. With Wasm, instructions that were already converted arrive."
+    ja: "JavaScriptは文字のまま届いて、ブラウザが中で変換します。Wasmは、先に変換した命令が届くんです。この違いがまた面白くて……はい、図を見てください。"
+    en: "JavaScript arrives as text, and the browser converts it inside. With Wasm, instructions that were already converted arrive. This difference is fascinating, and... yes, please look at the figure."
     figure:
       alt: {ja: "JavaScriptは文字のプログラムのまま届き、ブラウザが読み取って変換してから実行する。Wasmは作る人が先に変換しておき、届いた命令の数をブラウザが確かめ、機械の命令にして実行する。", en: "JavaScript arrives as program text, and the browser reads and converts it before running it. Wasm is converted first by the maker. The browser checks the instructions that arrive, turns them into machine code and runs them."}
       caption: {ja: "変換は、いつ、誰がする？", en: "Who converts it, and when?"}
   u11-feature-figure-1:
-    ja: "Wasmでは、小数か整数かも先に決めておくんだね。"
-    en: "With Wasm, you also decide first whether a number has decimals or is whole."
+    ja: "Wasmだと、小数か整数かも先に決めとくんだ。注文のとき、大盛りか並かまで言うみたいな感じ？"
+    en: "With Wasm, you also decide first whether a number has decimals or is whole. Like saying large or regular when you order?"
     figure:
       alt: {ja: "JavaScriptは動かしながら数の種類を調べる。Wasmは小数のf64か整数のi32かを先に決めておく。教材の計算はどちらも64ビットの小数を使うので、答えは同じになる。", en: "JavaScript checks the kind of value while running. Wasm decides first whether a number is f64, with decimals, or i32, a whole number. In this course both calculate with 64-bit numbers, so the answers are the same."}
       caption: {ja: "数の種類を、先に決めておく", en: "Decide the kind of number first"}
   u11-feature-figure-2:
-    ja: "Wasmは自分のメモリーに画素を書くよ。それを写してからメインに渡すんだ。写す時間が wasmCopy だよ。"
-    en: "Wasm writes the pixels to its own memory. Then they're copied and given to the main thread. The time for copying is wasmCopy."
+    ja: "Wasmは自分のメモリーに画素を書きます。それを写してからメインに渡すんです。写す時間が wasmCopy ですよ。"
+    en: "Wasm writes the pixels to its own memory. Then they are copied and given to the main thread. The time for copying is wasmCopy."
     figure:
       alt: {ja: "Workerの中で、Wasmは自分のメモリーの65536番から画素を書く。それを渡せるデータに写し、メインに渡す。写す時間がwasmCopy。", en: "In the Worker, Wasm writes the pixels to its own memory from 65536 on. They are copied to data that can be given to the main thread. The time for copying is wasmCopy."}
       caption: {ja: "Wasmは、自分のメモリーに書く", en: "Wasm writes to its own memory"}
   u11-feature-figure-3:
-    ja: "4人で分けると、4人ともWasmを準備するんだね。"
-    en: "When 4 workers share the work, all 4 have to set up Wasm."
+    ja: "4人で分けたら、4人ともWasmの準備がいるのか。全員分のエプロンを出すみたいだね。"
+    en: "When 4 workers share the work, all 4 have to set up Wasm. Like getting an apron out for everybody."
     figure:
       alt: {ja: "4つのWorkerが、それぞれWasmの準備、計算、写しを行う。準備の時間は重なっている。表示されるwasmInitは4人分の合計なので、総時間からそのまま引くことはできない。", en: "4 Workers each do the setup of Wasm, the calculation and the copying. The setup times overlap. The wasmInit you see is the sum for all 4, so you can't simply subtract it from the total time."}
       caption: {ja: "4人が、それぞれWasmを準備する", en: "Each of the 4 sets up its own Wasm"}
   u11-more-figure-0:
-    ja: "比べるときは、言葉、場所、分け方のうち、どれか一つだけを変えよう。"
-    en: "When you compare, change only one of these: the language, the place, or the way you split."
+    ja: "比べるときは、言葉、場所、分け方のうち、どれか一つだけを変えましょう。"
+    en: "When you compare, please change only one of these: the language, the place, or the way you split."
     figure:
       alt: {ja: "JSのmain、static、dynamicと、Wasmのwasm-main、wasm-static、wasm-dynamicの表。縦に比べると言葉の違い、横に比べると場所と分け方の違いがわかる。", en: "A table with main, static and dynamic in JS, and wasm-main, wasm-static and wasm-dynamic in Wasm. Comparing down shows the difference of the language, and comparing across shows the difference of the place and the split."}
       caption: {ja: "変えるのは、一度に一つだけ", en: "Change only one thing at a time"}

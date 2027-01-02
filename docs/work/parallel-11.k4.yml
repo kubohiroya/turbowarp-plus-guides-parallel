@@ -92,7 +92,7 @@
       {
         "Moko.say": {
           "anchor": "u11-motivation-0",
-          "text": "同じ計算を別の言葉で書いたら、答えも速さも同じかな。",
+          "text": "同じ計算を別の言葉で書いたら、答えも速さも同じかな。「おにぎり」も「rice ball」も、味は同じだけど。",
           "styles": [
             "moko"
           ],
@@ -107,7 +107,7 @@
       {
         "Pura.say": {
           "anchor": "u11-motivation-1",
-          "text": "初回と2回目で差が出る理由は？",
+          "text": "よいたとえですね。速さのほうは、測ってみましょう。初回と2回目で差が出る理由は、何だと思いますか？",
           "styles": [
             "pura"
           ],
@@ -117,7 +117,7 @@
       {
         "Moko.say": {
           "anchor": "u11-motivation-2",
-          "text": "初めて使うときだけ準備に時間がかかるかな。",
+          "text": "初めて使うときだけ、準備に時間がかかるとか？ ぼくも朝いちばんは遅いし。",
           "styles": [
             "moko"
           ],
@@ -185,9 +185,10 @@
             {
               "span": {
                 "style": "keyword",
-                "text": "AssemblyScriptを事前にWebAssemblyへ変換したものがここで使うWasmだよ。"
+                "text": "AssemblyScriptを事前にWebAssemblyへ変換したものが、ここで使うWasmです。"
               }
-            }
+            },
+            "命令を小さなバイナリにまとめた形で、中をのぞくと実に……あ、実行しましょう。"
           ],
           "styles": [
             "pura"
@@ -203,7 +204,7 @@
       {
         "Pura.say": {
           "anchor": "u11-feature-figure-0",
-          "text": "JavaScriptは文字のまま届いて、ブラウザが中で変換するよ。Wasmは、先に変換した命令が届くんだ。",
+          "text": "JavaScriptは文字のまま届いて、ブラウザが中で変換します。Wasmは、先に変換した命令が届くんです。この違いがまた面白くて……はい、図を見てください。",
           "styles": [
             "pura"
           ],
@@ -218,7 +219,7 @@
       {
         "Moko.say": {
           "anchor": "u11-feature-figure-1",
-          "text": "Wasmでは、小数か整数かも先に決めておくんだね。",
+          "text": "Wasmだと、小数か整数かも先に決めとくんだ。注文のとき、大盛りか並かまで言うみたいな感じ？",
           "styles": [
             "moko"
           ],
@@ -233,7 +234,7 @@
       {
         "Pura.say": {
           "anchor": "u11-feature-figure-2",
-          "text": "Wasmは自分のメモリーに画素を書くよ。それを写してからメインに渡すんだ。写す時間が wasmCopy だよ。",
+          "text": "Wasmは自分のメモリーに画素を書きます。それを写してからメインに渡すんです。写す時間が wasmCopy ですよ。",
           "styles": [
             "pura"
           ],
@@ -248,7 +249,7 @@
       {
         "Moko.say": {
           "anchor": "u11-feature-figure-3",
-          "text": "4人で分けると、4人ともWasmを準備するんだね。",
+          "text": "4人で分けたら、4人ともWasmの準備がいるのか。全員分のエプロンを出すみたいだね。",
           "styles": [
             "moko"
           ],
@@ -320,7 +321,7 @@
           "point": {
             "block": "puraSend"
           },
-          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。",
+          "text": "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。",
           "styles": [
             "pura"
           ],
@@ -330,7 +331,7 @@
       {
         "Pura.say": {
           "anchor": "u11-practice-0",
-          "text": "dynamic と wasm-dynamic を4人、帯幅10で比べる。最初の値と後の3回は分けて書こう。",
+          "text": "dynamic と wasm-dynamic を4人、帯幅10でくらべてください。最初の値と、後の3回は分けて書きましょう。",
           "styles": [
             "pura"
           ],
@@ -340,7 +341,7 @@
       {
         "Moko.say": {
           "anchor": "u11-practice-1",
-          "text": "毎回Workerを作り直すなら、準備もやり直すね。",
+          "text": "毎回Workerを作り直すなら、準備も毎回やり直しだね。うわ、めんどくさそう。",
           "styles": [
             "moko"
           ],
@@ -349,7 +350,7 @@
       },
       {
         "Pura.say": {
-          "text": "分け方を変えて比べよう。ここの dynamic を static に、次の wasm-dynamic を wasm-static に変えてね。",
+          "text": "分け方を変えてくらべましょう。ここの dynamic を static に、次の wasm-dynamic を wasm-static に変えてください。",
           "waitFor": "advance",
           "anchor": "parallel-11-guide-1-ask",
           "styles": [
@@ -363,7 +364,7 @@
       },
       {
         "Moko.say": {
-          "text": "画素一致はyes。言葉や分け方を変えても、答えは同じだ。でも変数の名前は「dynamic ms」のまま。記録するときは、変えた条件も書かないと取り違えるね。",
+          "text": "画素一致はyes。言葉や分け方を変えても、答えは同じだ！ でも変数の名前は「dynamic ms」のまま。変えた条件も書いとかないと、取り違えるね。",
           "waitFor": "advance",
           "anchor": "parallel-11-guide-1-result",
           "styles": [
@@ -433,7 +434,7 @@
       {
         "Pura.say": {
           "anchor": "u11-more-0",
-          "text": "測るのは初期化や通信を含む全体の時間。繰り返しただけで初期化が消えるとは限らない。画素一致も確かめよう。",
+          "text": "測るのは、初期化や通信を含む全体の時間です。念のため、繰り返しただけで初期化が消えるとは限りません。画素一致も確かめましょうね。",
           "styles": [
             "pura"
           ],
@@ -448,7 +449,7 @@
       {
         "Pura.say": {
           "anchor": "u11-more-figure-0",
-          "text": "比べるときは、言葉、場所、分け方のうち、どれか一つだけを変えよう。",
+          "text": "比べるときは、言葉、場所、分け方のうち、どれか一つだけを変えましょう。",
           "styles": [
             "pura"
           ],
@@ -463,7 +464,7 @@
       {
         "Moko.say": {
           "anchor": "u11-more-1",
-          "text": "dynamic を static、wasm-dynamic を wasm-static にして再比較しよう。主だけなら main と wasm-main で試せるよ。",
+          "text": "dynamic を static、wasm-dynamic を wasm-static にして、もう一回くらべる。主だけなら、main と wasm-main で試せるんだね。",
           "styles": [
             "moko"
           ],

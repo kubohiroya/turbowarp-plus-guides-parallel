@@ -28,17 +28,17 @@
         {
           "id": "u07-motivation-0",
           "actor": "moko",
-          "text": "It's the same 80 rows each. Why do they end at different times?"
+          "text": "It's the same 80 rows each. Why do they end at different times? Is somebody cheating?"
         },
         {
           "id": "u07-motivation-1",
           "actor": "pura",
-          "text": "Who worked until the end?"
+          "text": "Nobody is cheating. So who worked until the end?"
         },
         {
           "id": "u07-motivation-2",
           "actor": "moko",
-          "text": "The black part in the middle seems to have many points that go all the way to the limit."
+          "text": "Maybe whoever has the black part in the middle. It looks full of points that go all the way to the limit. That's the extra-large serving."
         }
       ]
     },
@@ -49,7 +49,7 @@
         {
           "id": "u07-feature-0",
           "actor": "pura",
-          "text": "In the Mandelbrot set, the number of iterations that decides a color differs from point to point."
+          "text": "In the Mandelbrot set, the number of iterations that decides a color differs from point to point. The same number of rows does not always mean the same amount of work."
         }
       ]
     },
@@ -60,7 +60,7 @@
         {
           "id": "try-07",
           "actor": "pura",
-          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
           "point": {
             "block": "puraSend"
           }
@@ -68,17 +68,17 @@
         {
           "id": "u07-practice-0",
           "actor": "pura",
-          "text": "Split it into 4 with static. In the chart, find how long each strip took and who finished last."
+          "text": "Please split it into 4 with static. In the chart, find how long each strip took and who finished last. The edge of the set shows patterns however far you zoom in, and... no, please look at the chart."
         },
         {
           "id": "u07-practice-1",
           "actor": "moko",
-          "text": "wait is the total time spent waiting in the queue. I want to see each worker's idle time in the chart, too."
+          "text": "wait is the total time spent waiting in the queue. I want to see each worker's idle time in the chart, too. Who had nothing to do?"
         },
         {
           "id": "parallel-07-guide-1-ask",
           "actor": "pura",
-          "text": "Let's stop the heavy points earlier. Change iterations from 512 to 64 in both the baseline and here.",
+          "text": "Let us stop the heavy points earlier. Please change iterations from 512 to 64 in both the baseline and here.",
           "point": {
             "block": "n5",
             "input": "ITER"
@@ -87,7 +87,7 @@
         {
           "id": "parallel-07-guide-1-result",
           "actor": "moko",
-          "text": "There are still 4 jobs, and same pixels is yes. The limit is lower, so the heavy points should need less calculation. I'll look in the parallel record to see if the 4 strips have the same length now."
+          "text": "Still 4 jobs, and same pixels is yes. I lowered the limit, so the heavy points should need less work. I'll look in the parallel record to see if the 4 strips are the same length now."
         }
       ]
     },
@@ -98,12 +98,12 @@
         {
           "id": "u07-more-0",
           "actor": "pura",
-          "text": "Even with the same number of rows, each pixel needs a different amount of work. The start times differ too, so don't judge by the end time alone. Compare the calculation bars as well."
+          "text": "Even with the same number of rows, each pixel needs a different amount of work. The start times differ too, so please do not judge by the end time alone. Compare the calculation bars as well."
         },
         {
           "id": "u07-more-1",
           "actor": "moko",
-          "text": "Set iterations to 64 in both and see whether the unevenness stays."
+          "text": "With iterations at 64 in both, is it still uneven? I'll find out!"
         }
       ]
     }

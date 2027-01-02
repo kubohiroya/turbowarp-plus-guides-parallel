@@ -28,17 +28,17 @@
         {
           "id": "u14-motivation-0",
           "actor": "moko",
-          "text": "If the GPU's calculation is short, it reaches the screen sooner, right?"
+          "text": "If the GPU's calculation is short, it reaches the screen sooner, right? The GPU always wins, doesn't it?"
         },
         {
           "id": "u14-motivation-1",
           "actor": "pura",
-          "text": "Would you use the GPU for small pictures, too?"
+          "text": "It does not always win. Moko, would you use the GPU for small pictures, too?"
         },
         {
           "id": "u14-motivation-2",
           "actor": "moko",
-          "text": "With a small picture, getting ready might take longer."
+          "text": "With a small picture... getting ready might take longer. It's like heating a huge oven for one cookie."
         }
       ]
     },
@@ -49,22 +49,22 @@
         {
           "id": "u14-feature-0",
           "actor": "pura",
-          "text": "You have to prepare the data, submit it and wait until it's done, and read back the result. These times are measured from the browser's side."
+          "text": "You have to prepare the data, submit it and wait until it is done, and read back the result. Please note that these times are measured from the browser's side."
         },
         {
           "id": "u14-feature-figure-0",
           "actor": "pura",
-          "text": "Let's see what the four times that start with gpu measure."
+          "text": "Let us see what the four times that start with gpu measure."
         },
         {
           "id": "u14-feature-figure-1",
           "actor": "moko",
-          "text": "The calculated pixels are in the GPU's memory, so taking them out needs time, too."
+          "text": "The calculated pixels are in the GPU's memory, so taking them out needs time, too. Even when it's baked, you can't eat it until it's out of the oven."
         },
         {
           "id": "u14-feature-figure-2",
           "actor": "pura",
-          "text": "Right after asking, the calculation isn't done yet. The time you wait for it is also part of gpuCompute."
+          "text": "Right after asking, the calculation is not done yet. The time you wait for it is also part of gpuCompute."
         }
       ]
     },
@@ -75,7 +75,7 @@
         {
           "id": "try-14",
           "actor": "pura",
-          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
           "point": {
             "block": "puraSend"
           }
@@ -83,17 +83,17 @@
         {
           "id": "u14-practice-0",
           "actor": "pura",
-          "text": "Try SIZE 128 and 512 in both, and write down baseline ms, gpu ms, the number of different pixels and the 3 times."
+          "text": "Please try SIZE 128 and 512 in both. Write down baseline ms, gpu ms, the number of different pixels and the 3 times."
         },
         {
           "id": "u14-practice-1",
           "actor": "moko",
-          "text": "gpuCompute also includes the time waiting until it's done."
+          "text": "That's a lot to write. Oh, gpuCompute also includes the time waiting until it's done."
         },
         {
           "id": "parallel-14-guide-1-ask",
           "actor": "pura",
-          "text": "Let's run it with 128 first. This block asks the GPU. After you click, compare the four times that start with gpu.",
+          "text": "Let us run it with 128 first. This block asks the GPU. After you click, please compare the four times that start with gpu.",
           "point": {
             "block": "n5",
             "input": "SIZE"
@@ -102,12 +102,12 @@
         {
           "id": "parallel-14-guide-1-result",
           "actor": "moko",
-          "text": "In this example, the longest is gpuInit, the setup at the beginning. It's longer than gpuCompute, the calculation. With a small picture, getting ready is a big share."
+          "text": "In this example, the longest is gpuInit, the setup at the beginning. It's longer than gpuCompute, the calculation! With a small picture, it's mostly just getting ready."
         },
         {
           "id": "parallel-14-guide-2-ask",
           "actor": "pura",
-          "text": "Next, set SIZE to 512 in both main and gpu. That's 16 times as many pixels. Will all four times be 16 times as long?",
+          "text": "Next, please set SIZE to 512 in both main and gpu. That is 16 times as many pixels. Will all four times be 16 times as long?",
           "point": {
             "block": "n1",
             "input": "SIZE"
@@ -116,7 +116,7 @@
         {
           "id": "parallel-14-guide-2-result",
           "actor": "moko",
-          "text": "Mostly gpuCompute, the calculation, got longer. gpuInit, the setup, hardly changed. The times in the picture are an example with the CPU standing in for the GPU, so write down the values of your own device."
+          "text": "Mostly gpuCompute, the calculation, got longer. gpuInit, the setup, hardly changed. The times in the picture are an example with the CPU standing in for the GPU, so I'll write down the values from my own device."
         }
       ]
     },
@@ -127,7 +127,7 @@
         {
           "id": "u14-more-0",
           "actor": "pura",
-          "text": "Besides the 3 times, there's also the setup. Don't take them as pure calculation time. Compare the total time and the number of different pixels at the same resolution."
+          "text": "Besides the 3 times, there is also the setup. Please do not take them as pure calculation time. Compare the total time and the number of different pixels at the same resolution. In WebGPU, the results are read back through a special buffer, and... oh, another time."
         },
         {
           "id": "u14-more-figure-0",
@@ -142,7 +142,7 @@
         {
           "id": "u14-more-1",
           "actor": "moko",
-          "text": "At one of the sizes, double only iterations. Is the order still the same?"
+          "text": "Another time, please! If I double only iterations at one of the sizes, is the order still the same? That's what I want to know."
         }
       ]
     }

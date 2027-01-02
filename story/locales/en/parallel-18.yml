@@ -67,59 +67,59 @@ strings:
   en: "Experiment 18: Pass the baton of calculation"
 lines:
   u18-motivation-0:
-    ja: "写真を明るくした後で、ぼかしたいな。その間、時計は止まっちゃう？"
-    en: "After making the photo brighter, I want to blur it. Will the clock stop meanwhile?"
+    ja: "写真を明るくした後で、ぼかしたいな。その間、時計は止まっちゃう？ おやつの時間がわかんなくなるのは困る。"
+    en: "After making the photo brighter, I want to blur it. Will the clock stop meanwhile? I need it to tell me when it's snack time."
     figure:
       alt: {ja: "明るくする計算の結果の写真を、ぼかす計算へどう渡すか。その間、時計の針は止まるか、という疑問。", en: "How do you pass the brightened photo to the blurring? Does the clock's hand stop meanwhile?"}
       caption: {ja: "2つの計算を、どうつなぐ？", en: "How do you chain two calculations?"}
   u18-motivation-1:
-    ja: "渡しきった写真を、後でもう一度使うには？"
-    en: "How can you use the photo again after you hand it over?"
+    ja: "それは大事ですね。もう一つ考えておきましょう。渡しきった写真を、後でもう一度使うには、どうしますか？"
+    en: "That is important. Here is one more thing to think about. How can you use the photo again after you hand it over?"
   u18-motivation-2:
-    ja: "ぼかすのもWorkerなら、時計の針は動き続けそう。"
-    en: "If a Worker does the blurring, too, I think the hand of the clock keeps moving."
+    ja: "えっ、渡しちゃったのに？ えっと、ぼかすのもWorkerなら、時計の針は動き続けそう。"
+    en: "Huh, after I gave it away? Well, if a Worker does the blurring, too, I think the hand of the clock keeps moving."
   u18-feature-0:
-    ja: "明るくした写真の配列データを、次のWorkerに渡すよ。リレーのバトンみたいに、計算をつなぐんだ。"
+    ja: "明るくした写真の配列データを、次のWorkerに渡します。リレーのバトンのように、計算をつなぐんです。"
     en: [{"span": {"text": "Pass the array of the brighter photo to the next Worker.", "style": "keyword"}}, " We connect the calculations, like the baton in a relay."]
     figure:
       alt: {ja: "Computeが明るくした写真の配列データを、Parallelに渡してぼかす。渡しきると手元では使えなくなり、写すと手元にも残る。どちらの計算もWorkerで行い、時計の針は動き続ける。", en: "The array of the photo that Compute made brighter is passed to Parallel, which blurs it. If you hand it over, you can't use it any more. If you copy it, you keep it, too. Workers do both calculations, and the hand of the clock keeps moving."}
       caption: {ja: "写真を、次の計算に渡す", en: "Pass the photo on to the next calculation"}
   try-18:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u18-practice-0:
-    ja: "「実習スタート」を送ろう。明るくした写真が、ぼけて出るよ。渡した写真の赤も読めるかな。"
-    en: "Broadcast \"Start practice\". The brighter photo appears, blurred. Can you read the red of the passed photo, too?"
+    ja: "「実習スタート」を送ってください。明るくした写真が、ぼけて出ます。渡した写真の赤も読めるか、見ておきましょう。"
+    en: "Please broadcast \"Start practice\". The brighter photo appears, blurred. Check whether you can read the red of the passed photo, too."
   u18-practice-1:
-    ja: "ぼけた写真が出た！ でも「渡した写真の赤」は空っぽ。理由は MOVED。バトンは、もう手元にないんだ。"
-    en: "The blurred photo appeared! But \"red of passed photo\" is empty. The reason is MOVED. We don't have the baton any more."
+    ja: "ぼけた写真が出た！ でも「渡した写真の赤」は空っぽだ。理由は MOVED。そっか、バトンはもう手元にないんだ。"
+    en: "The blurred photo appeared! But \"red of passed photo\" is empty. The reason is MOVED. Oh, we don't have the baton any more."
   parallel-18-guide-1-ask:
-    ja: "渡した後も、明るくした写真を使いたいね。ここの「計算後の写真」だけを取り出して、「渡しきる」のブロックと入れかえてみよう。"
-    en: "We'd like to use the brighter photo after passing it, too. Take out only \"new photo\" here, and put it in place of the \"hand over\" block."
+    ja: "渡した後も、明るくした写真を使いたいですよね。ここの「計算後の写真」だけを取り出して、「渡しきる」のブロックと入れかえてみてください。"
+    en: "You would like to use the brighter photo after passing it, too. Please take out only \"new photo\" here, and put it in place of the \"hand over\" block."
   parallel-18-guide-1-result:
-    ja: "「渡した写真の赤」が255と読めた！ そのまま入れると、写した配列データが渡るんだね。ぼかした方は251だよ。"
-    en: "Now \"red of passed photo\" is 255! If you put it in as it is, a copy of the array is passed. The blurred one is 251."
+    ja: "「渡した写真の赤」が255って読めた！ そのまま入れると、写した配列データが渡るんだね。ぼかした方は251だよ。"
+    en: "Now I can read \"red of passed photo\": 255! If you put it in as it is, a copy of the array is passed. The blurred one is 251."
     figure:
       alt: {ja: "pixelsに計算後の写真をそのまま入れ、赤い枠。渡した写真の赤は255、ぼかした写真の赤は251、理由は空。", en: "new photo is put into pixels as it is, with a red frame. red of passed photo is 255, red of blurred photo is 251, and reason is empty."}
       caption: {ja: "写して渡した後", en: "After passing a copy"}
   parallel-18-guide-2-ask:
-    ja: "今度は、長い計算にしよう。timesの3を1000に変えて、時計の針を見ていてね。"
-    en: "Now let's make it a long calculation. Change the 3 in times to 1000, and watch the hand of the clock."
+    ja: "今度は、長い計算にしてみましょう。timesの3を1000に変えて、時計の針を見ていてください。"
+    en: "Now let us make it a long calculation. Please change the 3 in times to 1000, and watch the hand of the clock."
   parallel-18-guide-2-result:
-    ja: "すごくぼけて、もとの写真がわからない！ でも、ぼかしている間も針は動いていたよ。"
-    en: "It's so blurred that I can't tell what the photo was! But the hand kept moving during the blurring."
+    ja: "すごくぼけて、もとの写真がわからない！ スープみたい。でも、ぼかしてる間も針はちゃんと動いてたよ。"
+    en: "It's so blurred that I can't tell what the photo was! It looks like soup. But the hand kept moving the whole time."
     figure:
       alt: {ja: "timesが1000で赤い枠。渡した写真の赤は255、ぼかした写真の赤は134。針が動いた回数が増えた。", en: "times is 1000 with a red frame. red of passed photo is 255 and red of blurred photo is 134. hand moves went up."}
       caption: {ja: "1000回ぼかした後", en: "After blurring 1000 times"}
   u18-more-0:
-    ja: "渡しきると、配列データは写さずに移るけれど、手元では使えなくなる。後で使うなら写して渡そう。どちらでも、ぼかすのはWorkerだから、針は動き続けるよ。"
-    en: "If you hand over an array, it moves without a copy, but you can't use it any more. If you need it later, pass a copy. Either way a Worker does the blurring, so the hand keeps moving."
+    ja: "渡しきると、配列データは写さずに移りますが、手元では使えなくなります。後で使うなら、写して渡しましょう。どちらでも、ぼかすのはWorkerなので、針は動き続けます。"
+    en: "If you hand over an array, it moves without a copy, but you cannot use it any more. If you need it later, please pass a copy. Either way a Worker does the blurring, so the hand keeps moving."
     figure:
       alt: {ja: "明るくする計算とぼかす計算をWorkerで続けて行う間も、時計の針は動く。渡しきった写真は手元では使えず、写した写真は手元でも使える。", en: "While Workers brighten and then blur the photo, the clock's hand keeps moving. You can't use a photo you gave away, but you can still use one you copied."}
       caption: {ja: "計算をつないでも、針は動き続ける", en: "The hand keeps moving while you chain work"}
   u18-more-1:
-    ja: "写して渡したまま、timesを1にしたら、ぼけ方はどうなるかな。"
-    en: "Keep passing a copy, and set times to 1. How blurred will it be?"
+    ja: "これでおやつの時間もばっちり！ 写して渡したまま、timesを1にしたら、ぼけ方はどうなるかな。"
+    en: "Now I won't miss snack time! If I keep passing a copy and set times to 1, how blurred will it be?"
 figures:
   figures/18.svg:
     - ja: "写真を、次の計算に渡す"

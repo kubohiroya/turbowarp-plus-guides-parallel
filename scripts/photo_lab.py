@@ -30,7 +30,7 @@ class Script:
 
     def value(self,value,parent):
         if isinstance(value,tuple):
-            condition=value[0]=='operator_equals'
+            condition=value[0] in ('operator_equals','operator_lt')
             key=self.make(*value,parent=parent)
             return [2,key] if condition else [3,key,[10,'']]
         if isinstance(value,Text):return [1,[10,value]]

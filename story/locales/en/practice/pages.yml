@@ -198,6 +198,18 @@ strings:
   en: "in order is 100 minus 1, 2, 3 and 4, one after another, with standard blocks. combined is the same calculation, split into the functions value and gather and combined by Compute. The initial value 100 is used only once, at the end."
 - ja: "数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。小数には小さな誤差があるので、最後のほうの桁は円周率と違います。再試行は緑の旗。初期値に戻すには作品を開き直します。"
   en: "The numbers appear in the \"Variables\" panel, not on the stage. If it's closed, open it with \"Panels\" → \"Variables\" in the menu bar. Decimals have small errors, so the last digits differ from pi. To try again, use the green flag. To go back to the first values, open the project again."
+- ja: "緑の旗で、上の端だけが熱い板の温度を、落ち着くまで計算する。許す違いと最大の回数を変えて、進めた回数と真ん中の温度を比べる。"
+  en: "With the green flag, heat the top edge of a plate until it settles. Try other limits, and compare the steps done and the middle temperature."
+- ja: "作品と拡張の提供元を確認し、信頼できる場合だけ TurboWarp-Arrays、TurboWarp-Compute、TurboWarp-Named-Functions のサンドボックス外実行を許可します。ステージのコードを開き、緑の旗で開始。板の熱を計算し、温度を色にしてステージに出します。赤いほど熱く、青いほど冷たいところです。"
+  en: "Check who provides the project and the extensions, and let TurboWarp-Arrays, TurboWarp-Compute and TurboWarp-Named-Functions run outside the sandbox only if you trust them. Open the code of the stage and start with the green flag. The project calculates the heat of the plate and shows the temperatures as colors on the stage. Red is hot and blue is cold."
+- ja: "板は64×64マスです。「落ち着くまで表のマスを進める」ブロックは、全部のマスに関数 heat を使い、出てきた答えを次の回の板にします。「前の回」との違いが、どのマスも決めた値以下になるか、最大の回数になると終わります。"
+  en: "The plate has 64×64 cells. The block \"step all cells ... until they settle\" uses the function heat on every cell, and the answers become the plate for the next step. It ends when the change from the previous step is no more than the value you set in every cell, or when it reaches the maximum number of steps."
+- ja: "関数 heat は、上の端のマス（番号が64より小さいマス）なら100を、ほかのマスなら上下左右の温度の平均を返します。板の外は0度とみなします。関数 paint は、温度を色の数に変えるだけです。"
+  en: "The function heat returns 100 for a cell at the top edge (with an index below 64), and the average of the temperatures above, below, left and right for the other cells. Outside the plate counts as 0 degrees. The function paint only changes a temperature into a number for color."
+- ja: "「真ん中の温度」は、上からも左からも32番目（0から数える）のマスの温度です。"
+  en: "middle temperature is the temperature of the cell that is number 32 from the top and from the left, counting from 0."
+- ja: "数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。再試行は緑の旗。初期値に戻すには作品を開き直します。"
+  en: "The numbers appear in the \"Variables\" panel, not on the stage. If it's closed, open it with \"Panels\" → \"Variables\" in the menu bar. To try again, use the green flag. To go back to the first values, open the project again."
 plan:
 - ja: "前提知識"
   en: "What you need to know"
@@ -250,3 +262,6 @@ lines:
   parallel-19--u19-practice-0:
     ja: "練習作品を開いて、緑の旗を押してください。まずは棒10本で、円周率を求めます。その下の2つは、どちらも100から1、2、3、4を引いた答えですよ。"
     en: "Please open the practice project and click the green flag. First we get pi from 10 sticks. The two values below it are both 100 minus 1, 2, 3 and 4."
+  parallel-20--u20-practice-0:
+    ja: "練習作品を開いて、緑の旗を押してください。どのマスの違いも1度以下になったら、終わります。進めた回数と、真ん中の温度を見てくださいね。"
+    en: "Please open the practice project and click the green flag. It stops when no cell changes by more than 1 degree. Please look at the steps done and the middle temperature."

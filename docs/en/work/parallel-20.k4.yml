@@ -1,0 +1,403 @@
+# How many more steps until the heat settles?
+# Generated from the Japanese source story/lessons/parallel-20.k4.yml and story/locales/en/parallel-20.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: How many more steps until the heat settles?
+  summary: Stop repeating when things settle, and check the answer
+  motivation_title: Motivation
+  feature_title: How it works
+  practice_title: Practice
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        anchor: u20-motivation-0
+        text: If we warm only the top of a plate, how far does the heat go? I can't go for a snack until I know how many more steps there are!
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: question
+          caption: How many steps until it settles?
+          alt: "A plate with 100 degrees at the top edge only and 0 degrees elsewhere. The heat spreads step by step. The question: after how many steps can we stop?"
+    - Pura.say:
+        anchor: u20-motivation-1
+        text: Let us have the snack after things settle. Now, suppose the steps done are the same as the maximum number of steps. Is it all right to use that answer?
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u20-motivation-2
+        text: So it stops by itself when nothing changes? I bet the middle gets a little warm, too.
+        styles:
+          - moko
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        anchor: u20-feature-0
+        text:
+          - span:
+              text: In each step, every cell changes to the average temperature of the 4 cells around it.
+              style: keyword
+          - " When hardly any cell changes any more, we stop there."
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: schedule
+          caption: "Next temperature: average of 4 neighbors"
+          alt: The cell above is 100 degrees, and the cells on the left, on the right and below are 0 degrees. The next temperature of the middle cell is the average of the 4, 25 degrees.
+    - Pura.say:
+        anchor: u20-feature-figure-0
+        text: We use two plates. We read from one and write to the other. The plate we read does not change, so the answer is the same whichever cell we start with.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailTwoBoards
+          caption: Two plates take turns
+          alt: Step 1 reads plate A and writes plate B. Step 2 reads plate B and writes plate A. The plate that is read does not change, so any order gives the same answer.
+    - Pura.say:
+        anchor: u20-feature-figure-1
+        text: If even one cell changed a lot, we go on. When the change in every cell is no more than the value we set, we stop.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailSettleJudge
+          caption: If even one cell changed a lot, go on
+          alt: The allowed change is 1. If one cell changed by 1.4, go on. If every cell changed by 1 or less, stop.
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        anchor: try-20
+        point:
+          block: puraSend
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        styles:
+          - pura
+        waitFor: advance
+    - Pura.say:
+        anchor: u20-practice-0
+        text: Please broadcast "Start practice". It stops when no cell changes by more than 1 degree. Please look at the steps done and the middle temperature.
+        styles:
+          - pura
+        waitFor: advance
+    - Moko.say:
+        anchor: u20-practice-1
+        text: It stopped after 25 steps. That was quick! ...Wait, the middle is still 0 degrees. It stopped before the heat even got there.
+        styles:
+          - moko
+        waitFor: advance
+    - Pura.say:
+        text: First, let us watch more closely. Please change the allowed change from 1 to 0.001.
+        waitFor: advance
+        anchor: parallel-20-guide-1-ask
+        styles:
+          - pura
+        point:
+          block: n9
+          input: WITHIN
+    - Moko.say:
+        text: Now it's about 13 degrees! But the steps done are 1000, exactly the same as the maximum.
+        waitFor: advance
+        anchor: parallel-20-guide-1-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult1
+          alt: The allowed change is 0.001 and the maximum is still 1000. steps done is 1000 and middle temperature is 13.03.
+          caption: With a smaller allowed change
+    - Pura.say:
+        text: It seems it stopped at the maximum before settling. Please raise the maximum from 1000 to 20000.
+        waitFor: advance
+        anchor: parallel-20-guide-2-ask
+        styles:
+          - pura
+        point:
+          block: n9
+          input: TIMES
+    - Moko.say:
+        text: It stopped after 3278 steps. It didn't go all the way to 20000, so it really settled. The middle is about 25 degrees!
+        waitFor: advance
+        anchor: parallel-20-guide-2-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult2
+          alt: The allowed change is 0.001 and the maximum is 20000. steps done is 3278 and middle temperature is 24.69.
+          caption: With a higher maximum
+    - Pura.say:
+        text: Last, let us check the answer. Please make the allowed change 10 times smaller, 0.0001. If the answer hardly moves, we can feel safe for now.
+        waitFor: advance
+        anchor: parallel-20-guide-3-ask
+        styles:
+          - pura
+        point:
+          block: n9
+          input: WITHIN
+    - Moko.say:
+        text: 5218 steps, and 25.45 degrees. It took a lot more steps, but the answer moved by less than 1 degree.
+        waitFor: advance
+        anchor: parallel-20-guide-3-result
+        styles:
+          - moko
+        figure:
+          asset: guideResult3
+          alt: The allowed change is 0.0001 and the maximum is 20000. steps done is 5218 and middle temperature is 25.45.
+          caption: After checking the answer
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        anchor: u20-more-0
+        text: Even if one step changes little, hundreds of steps can add up to a big change. So if you stop just because the change is small, it may be too early. Getting closer and closer to a certain value is called convergence.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: answer
+          caption: Stop too early, and the heat is not there yet
+          alt: The same plate twice, with a white frame in the middle. Stopping at a change of 1 or less takes 25 steps, and the middle is 0 degrees. Stopping at 0.001 or less takes 3278 steps, and the middle is 24.7 degrees.
+    - Pura.say:
+        anchor: u20-more-figure-0
+        text: At step 25, no cell changed by more than 1 degree. But after that the temperature keeps going up little by little, and the middle gets to about 25 degrees.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailSlowChange
+          caption: Slow changes add up
+          alt: "A graph of the steps done and the middle temperature: 0 degrees at step 25, 13.0 at step 1000, 24.7 at step 3278 and 25.4 at step 5218. It rises more and more slowly."
+    - Moko.say:
+        anchor: u20-more-figure-1
+        text: If the steps done are the same as the maximum, maybe it didn't settle. Maybe it was just stopped.
+        styles:
+          - moko
+        waitFor: advance
+        figure:
+          asset: detailStepsLimit
+          caption: Compare the steps done with the maximum
+          alt: If the steps done are 1000 and the maximum is 1000, it may just have been stopped. If they are 3278 and the maximum is 20000, it settled. If they are the same, raise the maximum and calculate again.
+    - Pura.say:
+        anchor: u20-more-figure-2
+        text: In a calculation called the Game of Life, some shapes keep blinking on and off. They always differ from the step before, so we compare with two steps ago to see if they have settled.
+        styles:
+          - pura
+        waitFor: advance
+        figure:
+          asset: detailTwoAgo
+          caption: "Blinking shapes: compare with two steps ago"
+          alt: Three cells in a column become three cells in a row in the next step, and then a column again. This step differs from the last one, but is the same as two steps ago.
+    - Moko.say:
+        anchor: u20-more-1
+        text: So even when it says it's done, I shouldn't believe it right away. Then if the top edge is 50 degrees, will the middle be half as warm, too?
+        styles:
+          - moko
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  schedule:
+    kind: image
+    file: figures/20.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  question:
+    kind: image
+    file: figures/20-question.svg
+  answer:
+    kind: image
+    file: figures/20-answer.svg
+  detailTwoBoards:
+    kind: image
+    file: figures/20-two-boards.svg
+  detailSettleJudge:
+    kind: image
+    file: figures/20-settle-judge.svg
+  detailSlowChange:
+    kind: image
+    file: figures/20-slow-change.svg
+  detailStepsLimit:
+    kind: image
+    file: figures/20-steps-limit.svg
+  detailTwoAgo:
+    kind: image
+    file: figures/20-two-ago.svg
+  guideResult1:
+    kind: image
+    file: figures/guide/parallel-20-1.svg
+  guideResult2:
+    kind: image
+    file: figures/guide/parallel-20-2.svg
+  guideResult3:
+    kind: image
+    file: figures/guide/parallel-20-3.svg
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

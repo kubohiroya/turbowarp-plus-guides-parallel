@@ -7,8 +7,8 @@ root=Path(__file__).resolve().parents[1]
 out=root/'docs'
 verify(out)
 def check_path(page):
-    # 前編・中編・後編は5単元ずつ、応用編は4単元。
-    for part, units in enumerate([5, 5, 5, 4], 1):
+    # 前編・中編・後編は5単元ずつ、応用編は5単元。
+    for part, units in enumerate([5, 5, 5, 5], 1):
         assert page.locator(f'nav a[href="#p{part}"]').count() == 1
         assert page.locator(f'#p{part} article').count() == units
     cards = page.locator('article').evaluate_all("""articles => articles.map(card => ({
@@ -18,7 +18,7 @@ def check_path(page):
         check: card.querySelector('details').textContent,
         lab: card.querySelector('dl + a').getAttribute('href')
     }))""")
-    assert len(cards) == 19
+    assert len(cards) == 20
     for n, card in enumerate(cards, 1):
         unit = f'{n:02}'
         m = json.loads((out / f'talk-lessons/parallel-{unit}.json').read_text())
@@ -27,7 +27,7 @@ def check_path(page):
         assert card['labels'] == ['前提知識', '目標', '注目するブロックと設定', '操作', '問い', '端末条件']
         assert card['values'][:-1] == [m[k] for k in ('requires', 'goal', 'focus', 'practice', 'question')]
         assert m['rubric'] in card['check']
-        expected = {1: '標準ブロック', 2: 'メインスレッド', 3: 'メインスレッド', 16: 'メインスレッド', 17: 'WebAssembly', 19: 'WebAssembly',
+        expected = {1: '標準ブロック', 2: 'メインスレッド', 3: 'メインスレッド', 16: 'メインスレッド', 17: 'WebAssembly', 19: 'WebAssembly', 20: 'WebAssembly',
                     11: 'WebAssembly', 13: 'WebGPU', 14: 'WebGPU'}.get(n, 'Web Worker')
         assert expected in card['values'][-1], unit
 
@@ -53,8 +53,8 @@ with sync_playwright() as p:
         for file in out.rglob('*.html'):
             page.goto(file.as_uri())
             if file==out/'talk-lessons/index.html':
-                assert page.locator('.di-card').count()==19
-                assert page.locator('a[data-project]').count()==19
+                assert page.locator('.di-card').count()==20
+                assert page.locator('a[data-project]').count()==20
                 for mode in range(4):
                     page.locator(f'button[data-category="{mode}"]').click()
                     page.locator(".di-card").first.scroll_into_view_if_needed()

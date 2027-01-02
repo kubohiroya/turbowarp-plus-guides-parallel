@@ -211,6 +211,17 @@
       "project": "../work/parallel-19-4.0.sb3",
       "script": "../work/parallel-19.k4.yml",
       "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-19-4.0.sb3"
+    },
+    {
+      "id": "parallel-20",
+      "number": 20,
+      "title": "あと何回で、熱は落ち着くの？",
+      "topic": "たくさんの数をまとめて計算する",
+      "summary": "くり返しを落ち着いたところで終え、答えを確かめる",
+      "file": "parallel-20.json",
+      "project": "../work/parallel-20-4.0.sb3",
+      "script": "../work/parallel-20.k4.yml",
+      "launchHref": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Fwork%2Fparallel-20-4.0.sb3"
     }
   ]
 }

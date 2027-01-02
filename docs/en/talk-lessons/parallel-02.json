@@ -28,17 +28,17 @@
         {
           "id": "u02-motivation-0",
           "actor": "moko",
-          "text": "The clock should go on by itself, but the display jumped."
+          "text": "A clock should just go on by itself, but the display jumped. Did it doze off?"
         },
         {
           "id": "u02-motivation-1",
           "actor": "pura",
-          "text": "Why did the clock hand jump?"
+          "text": "I do not think it was asleep. Why do you think the clock hand jumped?"
         },
         {
           "id": "u02-motivation-2",
           "actor": "moko",
-          "text": "Even if the hand stops, time must be going on."
+          "text": "Hmm. Even if the hand stops, time must be going on. Snack time comes even when I'm asleep."
         }
       ]
     },
@@ -49,7 +49,7 @@
         {
           "id": "u02-feature-0",
           "actor": "pura",
-          "text": "Updating the screen and calculating both use the same main thread. Can it draw again during a long calculation?"
+          "text": "Updating the screen and calculating both use the same main thread. So can it draw again during a long calculation?"
         }
       ]
     },
@@ -60,7 +60,7 @@
         {
           "id": "try-02",
           "actor": "pura",
-          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
           "point": {
             "block": "puraSend"
           }
@@ -68,17 +68,17 @@
         {
           "id": "u02-practice-0",
           "actor": "pura",
-          "text": "Let's make a picture of the Mandelbrot set with main. The limit of the calculation that decides a color is iterations."
+          "text": "Let us make a picture of the Mandelbrot set with main. By the way, iterations is the limit of the calculation that decides a color."
         },
         {
           "id": "u02-practice-1",
           "actor": "moko",
-          "text": "I'll watch the clock's number and frame. frame shows roughly the longest gap between updates."
+          "text": "So I watch the clock's number and frame. frame is roughly the longest gap between updates. Got it."
         },
         {
           "id": "parallel-02-guide-1-ask",
           "actor": "pura",
-          "text": "Here is the limit of the calculation. Change 1024 to 256 in both the first \"baseline\" and this \"main\", and run it.",
+          "text": "Here is the limit of the calculation. Please change 1024 to 256 in both the first \"baseline\" and this \"main\", and run it.",
           "point": {
             "block": "n7",
             "input": "ITER"
@@ -87,7 +87,7 @@
         {
           "id": "parallel-02-guide-1-result",
           "actor": "moko",
-          "text": "main ms and frame are almost the same length. It can't draw at all while it calculates, so the longer the calculation, the longer the clock stops."
+          "text": "main ms and frame are almost the same length. It can't draw at all while it calculates. So the longer the calculation, the longer the clock is stuck."
         }
       ]
     },
@@ -98,12 +98,12 @@
         {
           "id": "u02-more-0",
           "actor": "pura",
-          "text": "If it can't draw during the calculation, the clock can seem to jump several seconds at the next picture. The total time ms and the longest gap frame are different things."
+          "text": "That is why the clock can seem to jump several seconds at the next picture. A screen that draws 60 times a second has only about 17 milliseconds each time, and... oh, excuse me. The total time ms and the longest gap frame are different things."
         },
         {
           "id": "u02-more-1",
           "actor": "moko",
-          "text": "Change iterations from 1024 to 256 in both and try."
+          "text": "So I look at them separately. I'll change iterations from 1024 to 256 in both and compare again."
         }
       ]
     }

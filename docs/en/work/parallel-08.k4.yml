@@ -61,19 +61,19 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u08-motivation-0
-        text: What if those who finish early could take over some of the others' work?
+        text: What if whoever finishes early takes some of the others' work? Then everybody goes home sooner.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
         anchor: u08-motivation-1
-        text: Are smaller pieces always better?
+        text: That is a good plan. So, are smaller pieces always better?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u08-motivation-2
-        text: With 1 row at a time, everyone could work until the end.
+        text: With 1 row at a time, everyone could work until the end. I'd rather be the one who watches, though.
         styles:
           - moko
         waitFor: advance
@@ -112,6 +112,7 @@ scenes:
           - span:
               text: In dynamic assignment, the jobs go into a queue, and a free Worker gets the next strip.
               style: keyword
+          - " In other words, whoever is free takes the next job."
         styles:
           - pura
         waitFor: advance
@@ -152,24 +153,24 @@ scenes:
         anchor: try-08
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u08-practice-0
-        text: Leave static as it is. Change dynamic's band to 1, 5, 10, 50 and 100, and write down tasks and the time each time.
+        text: Please leave static as it is. Change dynamic's band to 1, 5, 10, 50 and 100, and write down tasks and the time each time.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u08-practice-1
-        text: 800 rows in pieces of 10 make 80 jobs. How many jobs would be the fastest?
+        text: Five times? Aww... but I'm curious. 800 rows in pieces of 10 make 80 jobs. How many jobs would be the fastest?
         styles:
           - moko
         waitFor: advance
     - Pura.say:
-        text: Change the rows at a time here in dynamic from 10 to 100. static is what we compare with, so leave it as it is.
+        text: Please change the rows at a time here in dynamic from 10 to 100. static is what we compare with, so leave it as it is.
         waitFor: advance
         anchor: parallel-08-guide-1-ask
         styles:
@@ -178,7 +179,7 @@ scenes:
           block: n9
           input: ROWS
     - Moko.say:
-        text: 800 rows in pieces of 100 make 8 tasks. There are fewer handovers, but each job is heavier, so we may wait longer for the last worker.
+        text: 800 rows in pieces of 100 make 8 tasks. Fewer handovers! But each job is heavier, so we may wait longer for the last worker.
         waitFor: advance
         anchor: parallel-08-guide-1-result
         styles:
@@ -218,13 +219,13 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u08-more-0
-        text: With 1 row at a time it's 800 jobs, with 100 rows it's 8. Small pieces make the load more even, but they mean more handovers.
+        text: With 1 row at a time it is 800 jobs, and with 100 rows it is 8. Small pieces make the load more even, but they mean more handovers. Searching for the best size is such fun that... oh, I got carried away.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u08-more-1
-        text: Try the fastest size and its neighbors again, and check whether the order stays the same.
+        text: It's like tiny bites that keep your chopsticks too busy. I'll try the fastest size and its neighbors again, and see if the order stays the same.
         styles:
           - moko
         waitFor: advance

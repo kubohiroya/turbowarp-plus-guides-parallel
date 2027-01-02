@@ -51,53 +51,53 @@ strings:
   en: "Experiment 16: A photo is made of numbers"
 lines:
   u16-motivation-0:
-    ja: "写真も計算できるの？ 数なんて、どこにも書いていないよ。"
-    en: "Can you calculate with a photo, too? I don't see any numbers in it."
+    ja: "写真も計算できるの？ 数なんて、どこにも書いてないよ。おいしそうなお弁当の写真でも？"
+    en: "Can you calculate with a photo, too? I don't see any numbers in it. Even a photo of a yummy lunch box?"
   u16-motivation-1:
-    ja: "幅を半分にすると、数の個数は何分の1？"
-    en: "If you make the width half, what fraction of the numbers is left?"
+    ja: "お弁当でも計算できますよ。では、幅を半分にすると、数の個数は何分の1になるでしょうか？"
+    en: "Yes, even a lunch box. So, if you make the width half, what fraction of the numbers is left?"
   u16-motivation-2:
-    ja: "幅が半分なら、数も半分かな。"
-    en: "If the width is half, I guess the numbers are half, too."
+    ja: "幅が半分なら、数も半分でしょ。かんたん！"
+    en: "Half the width, half the numbers. Easy!"
   u16-feature-0:
-    ja: "写真は、小さな点の集まり。1つの点の色を、赤・緑・青・不透明度の4つの数で表すよ。"
+    ja: "写真は、小さな点の集まりです。1つの点の色を、赤・緑・青・不透明度の4つの数で表します。"
     en: [{"span": {"text": "A photo is a lot of small dots.", "style": "keyword"}}, " The color of one dot is given by 4 numbers: red, green, blue and opacity."]
     figure:
       alt: {ja: "写真を拡大すると、小さな点が並んでいる。空の1点は、赤143、緑211、青255、不透明度255の4つの数になる。次の点の4つの数がその後に続き、1列の長い並びになる。", en: "If you enlarge a photo, you see small dots side by side. One dot of the sky becomes 4 numbers: red 143, green 211, blue 255 and opacity 255. The 4 numbers of the next dot follow, and make one long line."}
       caption: {ja: "写真の1点は、4つの数", en: "One dot of a photo is 4 numbers"}
   try-16:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u16-practice-0:
-    ja: "「実習スタート」を送ろう。列数×行数×4が、長さと同じか確かめよう。"
-    en: "Broadcast \"Start practice\". Check whether Columns × Rows × 4 is the same as Length."
+    ja: "「実習スタート」を送ってください。列数×行数×4が、長さと同じになるか確かめましょう。"
+    en: "Please broadcast \"Start practice\". Check whether Columns × Rows × 4 is the same as Length."
   u16-practice-1:
-    ja: "調べた点は空。赤143、緑211、青255だから、青がいちばん大きいね。"
-    en: "The dot you checked is the sky. It's red 143, green 211 and blue 255, so blue is the largest."
+    ja: "調べた点は空だね。赤143、緑211、青255。青がいちばん大きい！ だから青く見えるんだ。"
+    en: "The dot we checked is the sky. Red 143, green 211, blue 255. Blue is the largest! That's why it looks blue."
   parallel-16-guide-1-ask:
-    ja: "調べる場所を変えよう。ここの「調べるx」を50、すぐ下の「調べるy」を56にしてね。山の上の雪だよ。"
-    en: "Let's check another place. Change \"x to check\" here to 50, and \"y to check\" just below to 56. That's the snow on the mountain."
+    ja: "調べる場所を変えましょう。ここの「調べるx」を50、すぐ下の「調べるy」を56にしてください。山の上の雪ですよ。"
+    en: "Let us check another place. Please change \"x to check\" here to 50, and \"y to check\" just below to 56. That is the snow on the mountain."
   parallel-16-guide-1-result:
-    ja: "赤も緑も青も255！ 白は、三つの色がどれもいちばん大きいんだね。番号は45000。1列に並んだ数を、0から数えた場所だよ。"
-    en: "Red, green and blue are all 255! In white, all three colors are at their largest. The index is 45000. That's the place in the long line of numbers, counted from 0."
+    ja: "赤も緑も青も255！ 白って、三つの色がどれもいちばん大きいんだ。番号は45000。1列に並んだ数を、0から数えた場所だね。数えたくないなあ。"
+    en: "Red, green and blue are all 255! White means all three colors are at their largest. The index is 45000. That's the place in the long line of numbers, counted from 0. I'm not counting that by hand."
     figure:
       alt: {ja: "調べるxが50、調べるyが56で赤い枠。赤、緑、青はどれも255、番号は45000、番号の数は255。", en: "x to check is 50 and y to check is 56 with a red frame. Red, green and blue are all 255, the index is 45000, and the number at index is 255."}
       caption: {ja: "雪の点を調べた後", en: "After checking a dot of the snow"}
   parallel-16-guide-2-ask:
-    ja: "次は写真の幅を、ここで200から100に変えよう。長さは半分になるかな？"
-    en: "Next, change the width of the photo here from 200 to 100. Will Length be half?"
+    ja: "次は写真の幅を、ここで200から100に変えてください。モコの予想どおり、長さは半分になるでしょうか？"
+    en: "Next, please change the width of the photo here from 200 to 100. Will Length be half, as you predicted, Moko?"
   parallel-16-guide-2-result:
-    ja: "長さは30000。半分ではなくて4分の1だ！ 高さも半分になったんだね。同じ x 50、y 56 なのに、今度は草の緑色だよ。"
-    en: "Length is 30000. Not half, but a quarter! The height became half, too. x 50 and y 56 are the same as before, but now it's the green of the grass."
+    ja: "長さは30000。半分じゃなくて4分の1だ！ 高さも半分になったんだね。同じ x 50、y 56 なのに、今度は草の緑色だよ。"
+    en: "Length is 30000. Not half, a quarter! The height became half, too. Same x 50 and y 56, but now it's the green of the grass."
     figure:
       alt: {ja: "幅が100で赤い枠。行数75、列数100、長さ30000。調べるx 50、調べるy 56の色は、赤95、緑174、青87。", en: "The width is 100 with a red frame. Rows is 75, Columns is 100, and Length is 30000. The color at x 50 and y 56 is red 95, green 174 and blue 87."}
       caption: {ja: "幅を100にした後", en: "After setting the width to 100"}
   u16-more-0:
-    ja: "幅を半分にすると高さも半分。点の数は4分の1になり、長さは120,000から30,000に減るよ。"
-    en: "If the width is half, the height is half, too. There are a quarter of the dots, and the length goes down from 120,000 to 30,000."
+    ja: "幅を半分にすると高さも半分です。点の数は4分の1になり、長さは120,000から30,000に減ります。1つの数は0から255の256通り、つまり8ビットで……すみません、続けましょう。"
+    en: "If the width is half, the height is half, too. There are a quarter of the dots, and the length goes down from 120,000 to 30,000. Each number has 256 values, from 0 to 255, which is 8 bits, and... sorry, let us go on."
   u16-more-1:
-    ja: "幅を20にしたら、写真はどう見えるかな。長さも先に予想しよう。"
-    en: "What will the photo look like with a width of 20? Predict the length first, too."
+    ja: "予想、はずれた！ 幅を20にしたら、写真はどう見えるかな。今度は長さも先に予想しとく。"
+    en: "My guess was wrong! What will the photo look like with a width of 20? This time I'll predict the length first, too."
 figures:
   figures/16.svg:
     - ja: "写真の1点は、4つの数"

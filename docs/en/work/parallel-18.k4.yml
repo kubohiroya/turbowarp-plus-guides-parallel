@@ -61,19 +61,19 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u18-motivation-0
-        text: After making the photo brighter, I want to blur it. Will the clock stop meanwhile?
+        text: After making the photo brighter, I want to blur it. Will the clock stop meanwhile? I need it to tell me when it's snack time.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
         anchor: u18-motivation-1
-        text: How can you use the photo again after you hand it over?
+        text: That is important. Here is one more thing to think about. How can you use the photo again after you hand it over?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u18-motivation-2
-        text: If a Worker does the blurring, too, I think the hand of the clock keeps moving.
+        text: Huh, after I gave it away? Well, if a Worker does the blurring, too, I think the hand of the clock keeps moving.
         styles:
           - moko
         waitFor: advance
@@ -153,24 +153,24 @@ scenes:
         anchor: try-18
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u18-practice-0
-        text: Broadcast "Start practice". The brighter photo appears, blurred. Can you read the red of the passed photo, too?
+        text: Please broadcast "Start practice". The brighter photo appears, blurred. Check whether you can read the red of the passed photo, too.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u18-practice-1
-        text: The blurred photo appeared! But "red of passed photo" is empty. The reason is MOVED. We don't have the baton any more.
+        text: The blurred photo appeared! But "red of passed photo" is empty. The reason is MOVED. Oh, we don't have the baton any more.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
-        text: We'd like to use the brighter photo after passing it, too. Take out only "new photo" here, and put it in place of the "hand over" block.
+        text: You would like to use the brighter photo after passing it, too. Please take out only "new photo" here, and put it in place of the "hand over" block.
         waitFor: advance
         anchor: parallel-18-guide-1-ask
         styles:
@@ -178,7 +178,7 @@ scenes:
         point:
           block: n36
     - Moko.say:
-        text: Now "red of passed photo" is 255! If you put it in as it is, a copy of the array is passed. The blurred one is 251.
+        text: 'Now I can read "red of passed photo": 255! If you put it in as it is, a copy of the array is passed. The blurred one is 251.'
         waitFor: advance
         anchor: parallel-18-guide-1-result
         styles:
@@ -188,7 +188,7 @@ scenes:
           alt: new photo is put into pixels as it is, with a red frame. red of passed photo is 255, red of blurred photo is 251, and reason is empty.
           caption: After passing a copy
     - Pura.say:
-        text: Now let's make it a long calculation. Change the 3 in times to 1000, and watch the hand of the clock.
+        text: Now let us make it a long calculation. Please change the 3 in times to 1000, and watch the hand of the clock.
         waitFor: advance
         anchor: parallel-18-guide-2-ask
         styles:
@@ -197,7 +197,7 @@ scenes:
           block: n37
           input: DATA
     - Moko.say:
-        text: It's so blurred that I can't tell what the photo was! But the hand kept moving during the blurring.
+        text: It's so blurred that I can't tell what the photo was! It looks like soup. But the hand kept moving the whole time.
         waitFor: advance
         anchor: parallel-18-guide-2-result
         styles:
@@ -237,13 +237,13 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u18-more-0
-        text: If you hand over an array, it moves without a copy, but you can't use it any more. If you need it later, pass a copy. Either way a Worker does the blurring, so the hand keeps moving.
+        text: If you hand over an array, it moves without a copy, but you cannot use it any more. If you need it later, please pass a copy. Either way a Worker does the blurring, so the hand keeps moving.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u18-more-1
-        text: Keep passing a copy, and set times to 1. How blurred will it be?
+        text: Now I won't miss snack time! If I keep passing a copy and set times to 1, how blurred will it be?
         styles:
           - moko
         waitFor: advance

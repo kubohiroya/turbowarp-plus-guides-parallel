@@ -31,44 +31,44 @@ strings:
   en: "resubmitted ID"
 lines:
   u05-motivation-0:
-    ja: "頼み直したら、最初の返事を間違えて使わないかな。"
-    en: "If we ask again, we might use the first reply by mistake."
+    ja: "頼み直したら、最初の返事が後から来て、間違えて使っちゃわないかな。"
+    en: "If I ask again, the first reply might turn up later, and I'd use it by mistake."
   u05-motivation-1:
-    ja: "古い返事をどう見分ける？"
-    en: "How do you spot an old reply?"
+    ja: "起こりうることです。では、古い返事をどう見分けますか？"
+    en: "That can happen. So how would you spot an old reply?"
   u05-motivation-2:
-    ja: "AとBに番号を付けたら見分けられるね。"
-    en: "If A and B have numbers, we can tell them apart."
+    ja: "AとBに番号を付けといたら？ フードコートの呼び出し番号みたいに。"
+    en: "How about giving A and B numbers? Like the order numbers at a food court."
   u05-feature-0:
-    ja: "非同期の依頼は送った順に終わるとは限らない。Comlinkで関数を呼ぶと、後で受け取る結果をPromiseで扱えるよ。"
-    en: [{"span": {"text": "Asynchronous requests don't always end in the order you sent them.", "style": "keyword"}}, " When you call a function with Comlink, a Promise stands for the result you'll receive later."]
+    ja: "非同期の依頼は、送った順に終わるとは限りません。Comlinkで関数を呼ぶと、後で受け取る結果をPromiseで扱えます。"
+    en: [{"span": {"text": "Asynchronous requests do not always end in the order you sent them.", "style": "keyword"}}, " When you call a function with Comlink, a Promise stands for the result you will receive later."]
     figure:
       alt: {ja: "番号1の依頼Aを取り消し、番号2の依頼Bを出す。番号1の返事は取消の場合も完了の場合もあるため、番号2の返事だけを使う。", en: "Cancel request A, number 1, and send request B, number 2. The reply of number 1 can be canceled or done, so use only the reply of number 2."}
       caption: {ja: "番号で、返事を見分ける", en: "Tell the replies apart by number"}
   try-05:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u05-practice-0:
-    ja: "最初の dynamic の直後でIDを保存して cancel、次の dynamic は wait で待つ順番を追おう。"
-    en: "Right after the first dynamic, it saves the ID and cancels. The next dynamic waits. Follow the order."
+    ja: "最初の dynamic の直後でIDを保存して cancel、次の dynamic は wait で待ちます。この順番を、ブロックで追ってみましょう。"
+    en: "Right after the first dynamic, it saves the ID and cancels. The next dynamic waits. Please follow this order in the blocks."
   u05-practice-1:
-    ja: "取消IDと再投入IDは違うかな。取消結果が done になる場合もある？"
-    en: "Are the canceled ID and the resubmitted ID different? Can the cancel result be done, too?"
+    ja: "取消IDと再投入ID、違う番号になるかな。あと、取り消したのに結果が done ってこともあるの？"
+    en: "Are the canceled ID and the resubmitted ID different numbers? And can the cancel result be done, even though I canceled?"
   parallel-05-guide-1-ask:
-    ja: "取り消すのが遅れたら、どうなるかな？ この「取り消す」のすぐ上に「1秒待つ」を入れてみよう。"
-    en: "What if the cancel comes late? Put \"wait 1 seconds\" just above this cancel block."
+    ja: "取り消すのが遅れたら、どうなるでしょうか？ この「取り消す」のすぐ上に「1秒待つ」を入れてみてください。"
+    en: "What happens if the cancel comes late? Please put \"wait 1 seconds\" just above this cancel block."
   parallel-05-guide-1-result:
-    ja: "取消結果が cancelled ではなく done になった。取り消す前に終わっていたんだ。取消IDと再投入IDは違うから、どちらの返事かは番号で見分けられるね。"
-    en: "The cancel result became done instead of cancelled. It had already ended before the cancel. The canceled ID and the resubmitted ID differ, so the number tells you which reply it is."
+    ja: "取消結果が cancelled じゃなくて done になった。取り消す前に終わってたんだ！ 取消IDと再投入IDは違うから、どっちの返事かは番号でわかるね。"
+    en: "The cancel result became done instead of cancelled. It had already ended before the cancel! The canceled ID and the resubmitted ID differ, so the number tells me which reply it is."
     figure:
       alt: {ja: "「1秒待つ」が取り消しの上に足されて赤い枠。取消IDは2、取消結果はdone、再投入IDは3。", en: "\"wait 1 seconds\" was added above the cancel block, with a red frame. canceled ID is 2, cancel result is done, resubmitted ID is 3."}
       caption: {ja: "取り消す前に1秒待つようにした後", en: "After adding a wait of 1 second before the cancel"}
   u05-more-0:
-    ja: "取消前に完了する場合もある。依頼ごとの番号で結果を照合しよう。last は今のスクリプトで最後に依頼した番号だよ。"
-    en: "It can also be done before the cancel. Match the results by the number of each request. last is the number of the request this script sent last."
+    ja: "はい、取消前に完了する場合もあります。依頼ごとの番号で結果を照合しましょう。ちなみに last は、今のスクリプトで最後に依頼した番号です。"
+    en: "Yes, it can also be done before the cancel. Please match the results by the number of each request. By the way, last is the number of the request this script sent last."
   u05-more-1:
-    ja: "cancel の前に「1秒待つ」を入れ、結果の変化を確認しよう。"
-    en: "Put \"wait 1 seconds\" before cancel and see how the result changes."
+    ja: "cancel の前の「1秒待つ」、もう一回入れてみる。結果がどう変わるか、この目で見たいもん。"
+    en: "I'll put \"wait 1 seconds\" before cancel once more. I want to see for myself how the result changes."
 figures:
   figures/05.svg:
     - ja: "1 を取り消す"

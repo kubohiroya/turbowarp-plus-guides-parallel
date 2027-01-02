@@ -57,53 +57,53 @@ strings:
   en: "Experiment 17: 30,000 dots all at once"
 lines:
   u17-motivation-0:
-    ja: "3万個の点を、1つずつ塗り直すの？ 日が暮れちゃうよ。"
-    en: "Paint 30,000 dots again, one by one? It'll be dark before we're done."
+    ja: "3万個の点を、1つずつ塗り直すの？ 日が暮れちゃうよ。晩ごはんも食べそこねる！"
+    en: "Paint 30,000 dots again, one by one? It'll be dark before we're done. I'll miss dinner!"
   u17-motivation-1:
-    ja: "「繰り返す」で12万回計算するのと、何が違う？"
-    en: "How is this different from calculating 120,000 times with \"repeat\"?"
+    ja: "晩ごはんには間に合わせましょう。今日の方法は、「繰り返す」で12万回計算するのと、何が違うでしょうか？"
+    en: "Let us be done before dinner. How is the way we use today different from calculating 120,000 times with \"repeat\"?"
   u17-motivation-2:
-    ja: "数ごとに別々に計算できるなら、手分けできそう。"
-    en: "If each number can be calculated separately, we could share the work."
+    ja: "数ごとに別々に計算できるなら、手分けできそう。ぼくの分は少なめで。"
+    en: "If each number can be calculated separately, we could share the work. A small share for me, please."
   u17-feature-0:
-    ja: "1つの数の計算だけを、関数に書くよ。それを12万個の数の全部に使い、Workerで手分けするんだ。"
+    ja: "1つの数の計算だけを、関数に書きます。それを12万個の数の全部に使い、Workerで手分けします。"
     en: [{"span": {"text": "Write only the calculation for one number in a function.", "style": "keyword"}}, " Then use it on all 120,000 numbers, and let Workers share the work."]
     figure:
       alt: {ja: "写真の数を2つのWorkerが手分けし、1つ1つを同じ関数で計算する。赤、緑、青は255から引いた数になり、番号を4で割った余りが3の不透明度は255のまま残る。", en: "2 Workers share the numbers of the photo, and calculate each one with the same function. Red, green and blue become 255 minus the number. The opacity, whose index leaves 3 when divided by 4, stays 255."}
       caption: {ja: "同じ関数を、全部の数に使う", en: "Use the same function on all numbers"}
   try-17:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u17-practice-0:
-    ja: "「実習スタート」を送ろう。色を逆にした写真が出るはずだけど、何が見えるかな。"
-    en: "Broadcast \"Start practice\". A photo with opposite colors should appear. What do you see?"
+    ja: "「実習スタート」を送ってください。色を逆にした写真が出るはずなのですが、何が見えるでしょうか？"
+    en: "Please broadcast \"Start practice\". A photo with opposite colors should appear. What do you see?"
   u17-practice-1:
-    ja: "写真が見えない！ 計算後の不透明度が0だ。不透明度まで逆にしたから、透明になったんだね。"
-    en: "I can't see the photo! The new opacity is 0. We turned the opacity around, too, so it became transparent."
+    ja: "写真が見えない！ なんで？ ……計算後の不透明度が0だ。不透明度まで逆にしちゃったから、透明になったんだね。"
+    en: "I can't see the photo! Why? ...The new opacity is 0. We turned the opacity around, too, so it became transparent."
   parallel-17-guide-1-ask:
-    ja: "関数 change は、4つに1つの不透明度を、変えずに残すつもりだよ。余りと比べる数を、ここで4から3にしてみよう。"
-    en: "The function change is meant to keep the opacity, one number in every 4. Change the number compared with the remainder here from 4 to 3."
+    ja: "関数 change は、4つに1つの不透明度を、変えずに残すつもりでした。余りとくらべる数を、ここで4から3にしてみてください。"
+    en: "The function change was meant to keep the opacity, one number in every 4. Please change the number compared with the remainder here from 4 to 3."
   parallel-17-guide-1-result:
-    ja: "出てきた！ 青空が茶色になったね。0番から数えると、4で割った余りは0、1、2、3。4つ目の不透明度は、余りが3の数なんだ。"
-    en: "There it is! The blue sky became brown. If you count from 0, the remainders after dividing by 4 are 0, 1, 2 and 3. The opacity is the 4th, so its remainder is 3."
+    ja: "出てきた！ 青空が、チョコみたいな茶色だ。0番から数えると、4で割った余りは0、1、2、3。4つ目の不透明度は、余りが3の数なんだね。"
+    en: "There it is! The blue sky is brown, like chocolate. If you count from 0, the remainders after dividing by 4 are 0, 1, 2 and 3. The opacity is the 4th, so its remainder is 3."
     figure:
       alt: {ja: "余りと比べる数が3で赤い枠。元の赤は143、計算後の赤は112、計算後の不透明度は255。", en: "The number compared with the remainder is 3 with a red frame. old red is 143, new red is 112, and new opacity is 255."}
       caption: {ja: "不透明度を残した後", en: "After keeping the opacity"}
   parallel-17-guide-2-ask:
-    ja: "次は写真を明るくしよう。掛ける数を−1から1に、足す数を255から60に変えてね。余りの3は、そのままだよ。"
-    en: "Now let's make the photo brighter. Change the factor from −1 to 1, and the number to add from 255 to 60. Leave the 3 for the remainder as it is."
+    ja: "次は写真を明るくしましょう。掛ける数を−1から1に、足す数を255から60に変えてください。念のため、余りの3はそのままですよ。"
+    en: "Now let us make the photo brighter. Please change the factor from −1 to 1, and the number to add from 255 to 60. Be sure to leave the 3 for the remainder as it is."
   parallel-17-guide-2-result:
-    ja: "空の赤が、143から203になったよ。255より大きくなった数は、色に変えるときに255で止まるんだって。"
-    en: "The red of the sky went from 143 to 203. Numbers above 255 stop at 255 when they're turned into colors."
+    ja: "空の赤が、143から203になったよ。255より大きくなった数は、色に変えるときに255で止まるんだって。あふれないの、助かる。"
+    en: "The red of the sky went from 143 to 203. Numbers above 255 stop at 255 when they're turned into colors. No spills. Good."
     figure:
       alt: {ja: "掛ける数が1、足す数が60で赤い枠。元の赤は143、計算後の赤は203、計算後の不透明度は255。", en: "The factor is 1 and the number to add is 60 with a red frame. old red is 143, new red is 203, and new opacity is 255."}
       caption: {ja: "明るくした後", en: "After making it brighter"}
   u17-more-0:
-    ja: "どの数も、ほかの数の答えを使わずに計算できる。だから、どう分けても、どの順でも、同じ写真になるよ。「繰り返す」は1つずつ順番に進むね。"
-    en: "Every number can be calculated without the answers of the others. So however you split them, and in whatever order, you get the same photo. \"repeat\" goes on one by one, in order."
+    ja: "どの数も、ほかの数の答えを使わずに計算できます。だから、どう分けても、どの順でも、同じ写真になるんです。一方「繰り返す」は、1つずつ順番に進みます。"
+    en: "Every number can be calculated without the answers of the others. So however you split them, and in whatever order, you get the same photo. \"repeat\", on the other hand, goes on one by one, in order."
   u17-more-1:
-    ja: "掛ける数を0.5、足す数を0にしたら、写真はどうなるかな。"
-    en: "What happens to the photo if the factor is 0.5 and the number to add is 0?"
+    ja: "日が暮れる前に終わった！ じゃあ、掛ける数を0.5、足す数を0にしたら、写真はどうなるかな。"
+    en: "Done before dark! So what happens to the photo if the factor is 0.5 and the number to add is 0?"
 figures:
   figures/17.svg:
     - ja: "同じ関数を、全部の数に使う"

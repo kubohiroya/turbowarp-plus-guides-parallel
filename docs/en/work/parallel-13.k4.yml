@@ -61,19 +61,19 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u13-motivation-0
-        text: 257 pixels can't be split evenly into groups of 8.
+        text: 257 pixels can't be split evenly into groups of 8. Why pick such an awkward number?
         styles:
           - moko
         waitFor: advance
     - Pura.say:
         anchor: u13-motivation-1
-        text: What do you do with the extra work at the edge?
+        text: It was on purpose, in fact. What should we do with the extra work at the edge?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u13-motivation-2
-        text: The last group uses only 1 column.
+        text: 257 in groups of 8... the last group uses only 1 column. It's like a last plate with just one dumpling on it.
         styles:
           - moko
         waitFor: advance
@@ -153,24 +153,24 @@ scenes:
         anchor: try-13
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u13-practice-0
-        text: With a width and height of 257, predict the number of groups, run gpu, and check mismatch.
+        text: With a width and height of 257, please predict the number of groups. Then run gpu and check mismatch.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u13-practice-1
-        text: What happens to the units outside the picture?
+        text: What happens to the units that stick out of the picture? Won't they draw in some weird place?
         styles:
           - moko
         waitFor: advance
     - Pura.say:
-        text: Let's run it with 257 first. This block asks the GPU. Click "broadcast Start practice" and look at mismatch and firstMismatch.
+        text: Let us run it with 257 first. This block asks the GPU. Please click "broadcast Start practice" and look at mismatch and firstMismatch.
         waitFor: advance
         anchor: parallel-13-guide-1-ask
         styles:
@@ -179,7 +179,7 @@ scenes:
           block: n5
           input: SIZE
     - Moko.say:
-        text: In this example, firstMismatch is 166,22. 166 across and 22 down is inside 257×257. So it isn't because a unit outside wrote something.
+        text: In this example, firstMismatch is 166,22. 166 across and 22 down is inside 257×257. So it doesn't look like the units that stick out did it.
         waitFor: advance
         anchor: parallel-13-guide-1-result
         styles:
@@ -189,7 +189,7 @@ scenes:
           alt: The gpu block has a red frame. status is done, same pixels is no, mismatch is 218, and firstMismatch is 166,22.
           caption: After running it with 257
     - Pura.say:
-        text: Next, set SIZE to 256 in both the baseline main and gpu. If you change only one, you'll compare pictures of different sizes.
+        text: "Next, please set SIZE to 256 in both the baseline main and gpu. Be careful: if you change only one, you will compare pictures of different sizes."
         waitFor: advance
         anchor: parallel-13-guide-2-ask
         styles:
@@ -198,7 +198,7 @@ scenes:
           block: n1
           input: SIZE
     - Moko.say:
-        text: 256 can be divided by 8, so nothing sticks out. Still, mismatch didn't become 0. Colors at the edge of the set can change with the precision of the decimals.
+        text: 256 divides by 8, so nothing sticks out. But mismatch still didn't become 0! Colors at the edge of the set can change when the decimals are less fine.
         waitFor: advance
         anchor: parallel-13-guide-2-result
         styles:
@@ -238,13 +238,13 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u13-more-0
-        text: There are 33 groups in each direction. If x or y is 257 or more, the unit returns before it writes. Colors at the edge of the set also differ because of decimal precision, so the number of different pixels alone doesn't prove that something went out of range.
+        text: With 257, there are 33 groups in each direction, which makes 1089 in all, and... never mind. If x or y is 257 or more, the unit returns before it writes. Colors at the edge of the set also differ because of decimal precision, so the number of different pixels alone does not prove that something went out of range.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u13-more-1
-        text: Change SIZE to 256 in both, and check that 32 groups in each direction are enough.
+        text: With SIZE at 256 in both, 32 groups in each direction should be just enough. I'll check.
         styles:
           - moko
         waitFor: advance

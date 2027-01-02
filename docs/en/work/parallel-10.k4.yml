@@ -61,19 +61,19 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u10-motivation-0
-        text: If number 4 arrives first, can we still get the total?
+        text: If number 4 arrives first, can we still get the total? I don't feel like putting them back in order.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
         anchor: u10-motivation-1
-        text: What if the same job arrives twice?
+        text: It would be nice not to have to. And what happens if the same job arrives twice?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u10-motivation-2
-        text: Number 4 has 21 rows. It looks like we can add them in any order.
+        text: Twice? That could be trouble. Well, number 4 has 21 rows. We can probably just add them in any order.
         styles:
           - moko
         waitFor: advance
@@ -152,31 +152,31 @@ scenes:
         anchor: try-10
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u10-practice-0
-        text: In the order 4, 2, 3, 1, the blocks subtract start from end and add the last item of the list. Follow them. This is just one possible order of arrival.
+        text: Please follow the blocks. In the order 4, 2, 3, 1, they subtract start from end and add the last item of the list. Please note that this is just one possible order of arrival.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u10-practice-1
-        text: If the total is 81, does that mean no repeats and no gaps?
+        text: The total is 81! So can I say there are no repeats and no gaps?
         styles:
           - moko
         waitFor: advance
     - Pura.say:
-        text: Scroll down in the code. Four blocks add to "row counts". Change number 1 to 2 in both the last end and the last start. What happens to the total?
+        text: Please scroll down in the code. Four blocks add to "row counts". If you change number 1 to 2 in both the last end and the last start, what happens to the total?
         waitFor: advance
         anchor: parallel-10-guide-1-ask
         styles:
           - pura
         point: code.workspace
     - Moko.say:
-        text: What? The total is still 81! Number 1 is missing and number 2 was added twice, but both have 20 rows, so you can't notice. Besides the total, we have to check that each number is there once.
+        text: What? The total is still 81! Number 1 is missing and number 2 was added twice, but both have 20 rows, so you can't notice. We have to check that each number is there once, not just the total.
         waitFor: advance
         anchor: parallel-10-guide-1-result
         styles:
@@ -216,13 +216,13 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u10-more-0
-        text: 21 + 20 + 20 + 20 is 81. But replacing number 1 with number 2 also gives 81. Always check that each number appears once, too.
+        text: 21 + 20 + 20 + 20 is 81, but replacing number 1 with number 2 also gives 81. Please always check that each number appears once, too. We can add in any order thanks to the commutative and associative laws, and... excuse me.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u10-more-1
-        text: Change the last two task 1 to task 2, and find the gap and the repeat.
+        text: So it's the right number of snacks, but the wrong ones. I'll change the last two task 1 to task 2, and hunt for the gap and the repeat.
         styles:
           - moko
         waitFor: advance

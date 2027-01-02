@@ -92,7 +92,7 @@
       {
         "Moko.say": {
           "anchor": "u11-motivation-0",
-          "text": "同じ計算を別の言葉で書いたら、答えも速さも同じかな。",
+          "text": "同じ計算を別の言葉で書いたら、答えも速さも同じかな。「おにぎり」も「rice ball」も、味は同じだけど。",
           "styles": [
             "moko"
           ],
@@ -102,7 +102,7 @@
       {
         "Pura.say": {
           "anchor": "u11-motivation-1",
-          "text": "初回と2回目で差が出る理由は？",
+          "text": "よいたとえですね。速さのほうは、測ってみましょう。初回と2回目で差が出る理由は、何だと思いますか？",
           "styles": [
             "pura"
           ],
@@ -112,7 +112,7 @@
       {
         "Moko.say": {
           "anchor": "u11-motivation-2",
-          "text": "初めて使うときだけ準備に時間がかかるかな。",
+          "text": "初めて使うときだけ、準備に時間がかかるとか？ ぼくも朝いちばんは遅いし。",
           "styles": [
             "moko"
           ],
@@ -180,9 +180,10 @@
             {
               "span": {
                 "style": "keyword",
-                "text": "AssemblyScriptを事前にWebAssemblyへ変換したものがここで使うWasmだよ。"
+                "text": "AssemblyScriptを事前にWebAssemblyへ変換したものが、ここで使うWasmです。"
               }
-            }
+            },
+            "命令を小さなバイナリにまとめた形で、中をのぞくと実に……あ、実行しましょう。"
           ],
           "styles": [
             "pura"
@@ -252,7 +253,7 @@
       {
         "Pura.say": {
           "anchor": "u11-practice-0",
-          "text": "dynamic と wasm-dynamic を4人、帯幅10で比べる。最初の値と後の3回は分けて書こう。",
+          "text": "dynamic と wasm-dynamic を4人、帯幅10でくらべてください。最初の値と、後の3回は分けて書きましょう。",
           "styles": [
             "pura"
           ],
@@ -262,7 +263,7 @@
       {
         "Moko.say": {
           "anchor": "u11-practice-1",
-          "text": "毎回Workerを作り直すなら、準備もやり直すね。",
+          "text": "毎回Workerを作り直すなら、準備も毎回やり直しだね。うわ、めんどくさそう。",
           "styles": [
             "moko"
           ],
@@ -326,7 +327,7 @@
       {
         "Pura.say": {
           "anchor": "u11-more-0",
-          "text": "測るのは初期化や通信を含む全体の時間。繰り返しただけで初期化が消えるとは限らない。画素一致も確かめよう。",
+          "text": "測るのは、初期化や通信を含む全体の時間です。念のため、繰り返しただけで初期化が消えるとは限りません。画素一致も確かめましょうね。",
           "styles": [
             "pura"
           ],
@@ -336,7 +337,7 @@
       {
         "Moko.say": {
           "anchor": "u11-more-1",
-          "text": "dynamic を static、wasm-dynamic を wasm-static にして再比較しよう。主だけなら main と wasm-main で試せるよ。",
+          "text": "dynamic を static、wasm-dynamic を wasm-static にして、もう一回くらべる。主だけなら、main と wasm-main で試せるんだね。",
           "styles": [
             "moko"
           ],

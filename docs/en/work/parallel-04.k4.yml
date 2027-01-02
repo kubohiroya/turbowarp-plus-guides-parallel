@@ -61,19 +61,19 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u04-motivation-0
-        text: If you ask for the calculation, what can the one in charge of the screen do?
+        text: If we get someone else to do the calculation, what can the one in charge of the screen do? Take a nap?
         styles:
           - moko
         waitFor: advance
     - Pura.say:
         anchor: u04-motivation-1
-        text: Does it feel different with the same picture?
+        text: Before the nap, there is something to check. Does it feel different to use, even with the same picture?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u04-motivation-2
-        text: Even if we ask only one, does the clock stop less?
+        text: I bet the clock stops less, even if we ask only one helper.
         styles:
           - moko
         waitFor: advance
@@ -112,7 +112,7 @@ scenes:
           - span:
               text: A Worker calculates in another place.
               style: keyword
-          - " The main thread can keep updating the screen after it asks."
+          - " So the main thread can keep updating the screen after it asks."
         styles:
           - pura
         waitFor: advance
@@ -153,24 +153,24 @@ scenes:
         anchor: try-04
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u04-practice-0
-        text: Check that workers is 1 in dynamic. Is it the same picture as the baseline?
+        text: Please check that workers is 1 in dynamic. To be safe, also check whether the picture is the same as the baseline.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u04-practice-1
-        text: I'll compare same pixels and the longest gap, and write down the total time, too.
+        text: Compare same pixels and the longest gap. Note the total time, too. It's a pain, but I'll write it all down.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
-        text: Here is the number of rows given to the Worker at a time. Change the 10 in band to 40 and run it.
+        text: Here is the number of rows given to the Worker at a time. Please change the 10 in band to 40 and run it.
         waitFor: advance
         anchor: parallel-04-guide-1-ask
         styles:
@@ -179,7 +179,7 @@ scenes:
           block: n7
           input: ROWS
     - Moko.say:
-        text: same pixels is still yes. Even with a different amount at a time, the picture is the same. What changes is how many times we ask, and the time it takes.
+        text: same pixels is still yes! A different amount at a time, but the same picture. What changes is how many times we ask, and the time it takes. It's like how many slices of pizza you carry at once.
         waitFor: advance
         anchor: parallel-04-guide-1-result
         styles:
@@ -219,13 +219,13 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u04-more-0
-        text: Even one Worker separates the screen from the calculation. Starting it and passing data take extra time, so it's not sure to end sooner.
+        text: Even one Worker separates the screen from the calculation. However, starting it and passing data take extra time, so there is no guarantee that it ends sooner. We talk to Workers by messages, which is a deep subject... excuse me.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u04-more-1
-        text: Change band from 10 to 40 and see how the number of exchanges matters.
+        text: Okay, stop there! I'll change band from 10 to 40 and see what the number of exchanges does.
         styles:
           - moko
         waitFor: advance

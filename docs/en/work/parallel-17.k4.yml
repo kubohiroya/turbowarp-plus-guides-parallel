@@ -61,19 +61,19 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u17-motivation-0
-        text: Paint 30,000 dots again, one by one? It'll be dark before we're done.
+        text: Paint 30,000 dots again, one by one? It'll be dark before we're done. I'll miss dinner!
         styles:
           - moko
         waitFor: advance
     - Pura.say:
         anchor: u17-motivation-1
-        text: How is this different from calculating 120,000 times with "repeat"?
+        text: Let us be done before dinner. How is the way we use today different from calculating 120,000 times with "repeat"?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u17-motivation-2
-        text: If each number can be calculated separately, we could share the work.
+        text: If each number can be calculated separately, we could share the work. A small share for me, please.
         styles:
           - moko
         waitFor: advance
@@ -153,24 +153,24 @@ scenes:
         anchor: try-17
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u17-practice-0
-        text: Broadcast "Start practice". A photo with opposite colors should appear. What do you see?
+        text: Please broadcast "Start practice". A photo with opposite colors should appear. What do you see?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u17-practice-1
-        text: I can't see the photo! The new opacity is 0. We turned the opacity around, too, so it became transparent.
+        text: I can't see the photo! Why? ...The new opacity is 0. We turned the opacity around, too, so it became transparent.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
-        text: The function change is meant to keep the opacity, one number in every 4. Change the number compared with the remainder here from 4 to 3.
+        text: The function change was meant to keep the opacity, one number in every 4. Please change the number compared with the remainder here from 4 to 3.
         waitFor: advance
         anchor: parallel-17-guide-1-ask
         styles:
@@ -179,7 +179,7 @@ scenes:
           block: n12
           input: OPERAND2
     - Moko.say:
-        text: There it is! The blue sky became brown. If you count from 0, the remainders after dividing by 4 are 0, 1, 2 and 3. The opacity is the 4th, so its remainder is 3.
+        text: There it is! The blue sky is brown, like chocolate. If you count from 0, the remainders after dividing by 4 are 0, 1, 2 and 3. The opacity is the 4th, so its remainder is 3.
         waitFor: advance
         anchor: parallel-17-guide-1-result
         styles:
@@ -189,7 +189,7 @@ scenes:
           alt: The number compared with the remainder is 3 with a red frame. old red is 143, new red is 112, and new opacity is 255.
           caption: After keeping the opacity
     - Pura.say:
-        text: Now let's make the photo brighter. Change the factor from −1 to 1, and the number to add from 255 to 60. Leave the 3 for the remainder as it is.
+        text: Now let us make the photo brighter. Please change the factor from −1 to 1, and the number to add from 255 to 60. Be sure to leave the 3 for the remainder as it is.
         waitFor: advance
         anchor: parallel-17-guide-2-ask
         styles:
@@ -198,7 +198,7 @@ scenes:
           block: n19
           input: NUM2
     - Moko.say:
-        text: The red of the sky went from 143 to 203. Numbers above 255 stop at 255 when they're turned into colors.
+        text: The red of the sky went from 143 to 203. Numbers above 255 stop at 255 when they're turned into colors. No spills. Good.
         waitFor: advance
         anchor: parallel-17-guide-2-result
         styles:
@@ -238,13 +238,13 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u17-more-0
-        text: Every number can be calculated without the answers of the others. So however you split them, and in whatever order, you get the same photo. "repeat" goes on one by one, in order.
+        text: Every number can be calculated without the answers of the others. So however you split them, and in whatever order, you get the same photo. "repeat", on the other hand, goes on one by one, in order.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u17-more-1
-        text: What happens to the photo if the factor is 0.5 and the number to add is 0?
+        text: Done before dark! So what happens to the photo if the factor is 0.5 and the number to add is 0?
         styles:
           - moko
         waitFor: advance

@@ -65,9 +65,9 @@ PHOTO_NOTES={16:"""<p>作品と拡張の提供元を確認し、信頼できる�
 <p>数は、ステージではなく「変数一覧」パネルに出ます。閉じているときは、メニューバーの「パネル」→「変数一覧」で開きます。2つの赤は、左から30、上から110の、家の壁の点です。MOVED で始まる理由は、その配列データを渡しきったことを表します。処理 ms と針が動いた回数は、端末や回によって変わります。</p>
 <p>再試行は緑の旗。初期値に戻すには作品を開き直します。</p></details>"""}
 
-def conversation(n,title,goal,question):
+def conversation(n,title,goal):
     if n==1:return lesson
-    unit,ask,answer,_l,_m,_r,predict,experiment,watch,solution,retry=dialogue[n-2]
+    unit,ask,answer,_l,_m,_r,predict,experiment,watch,solution,retry,question=dialogue[n-2]
     assert int(unit)==n
     book=deepcopy(lesson)
     book['variables'].update(title=title,summary=goal)
@@ -92,7 +92,7 @@ def conversation(n,title,goal,question):
 
 for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
     unit=f'{n:02}'
-    book=conversation(n,title,goal,q)
+    book=conversation(n,title,goal)
     assert book['kamishibai']=='4.0'
     if n in photo_labs:photo_labs[n](target,n,title)
     elif n>1:lab(target,n,title,url)
@@ -187,8 +187,8 @@ for n,(title,goal,act,q,rubric,device,requires,focus) in enumerate(rows,1):
         for action in scene:
             for key,value in action.items():
                 if key.endswith('.say') and isinstance(value['text'],str):
-                    value['text']=value['text'].replace('練習作品を開いて、緑の旗を押そう','「実習スタート」を送ろう').replace('緑の旗を押そう','「実習スタート」を送ろう').replace('緑の旗で','スタートで')
-    book['scenes']['practice'].insert(5,{'Pura.say':dict(anchor='try-'+unit,point={'block':'puraSend'},text='右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。'+('結果の数は、右上の「変数」に切り替えて見よう。' if n>1 else ''),styles=['pura'],waitFor='advance')})
+                    value['text']=value['text'].replace('練習作品を開いて、','').replace('緑の旗を押すよ','「実習スタート」を送るよ').replace('緑の旗を押して','「実習スタート」を送って').replace('緑の旗で','スタートで')
+    book['scenes']['practice'].insert(5,{'Pura.say':dict(anchor='try-'+unit,point={'block':'puraSend'},text='右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。'+('結果の数は、右上の「変数」に切り替えると見られますよ。' if n>1 else ''),styles=['pura'],waitFor='advance')})
     write_json(story/source,book)
     write_json(story/presentation,dict(version=1,id=ident,title=title,goal=goal,
         requires=requires,focus=focus,sequence=dialogue[n-2][3:6] if n>1 else ['Aの一歩','Bの一歩','同時に見える'],term=terms[n-1][0],definition=terms[n-1][1],part=parts[(n-1)//5],practice=act.replace('緑の旗','実習スタート'),question=q,rubric=rubric,device=device,

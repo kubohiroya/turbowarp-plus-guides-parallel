@@ -27,44 +27,44 @@ strings:
   en: "Experiment 02: Pura calculates, Moko stops!"
 lines:
   u02-motivation-0:
-    ja: "時計は勝手に進むはずなのに、表示が飛んだよ。"
-    en: "The clock should go on by itself, but the display jumped."
+    ja: "時計って勝手に進むはずなのに、表示が飛んだよ。居眠りしてたのかな。"
+    en: "A clock should just go on by itself, but the display jumped. Did it doze off?"
   u02-motivation-1:
-    ja: "時計の針が飛んだ理由は？"
-    en: "Why did the clock hand jump?"
+    ja: "居眠りではなさそうですよ。時計の針が飛んだ理由は、何だと思いますか？"
+    en: "I do not think it was asleep. Why do you think the clock hand jumped?"
   u02-motivation-2:
-    ja: "針が止まっても、時間は進んでいるはず。"
-    en: "Even if the hand stops, time must be going on."
+    ja: "うーん。針が止まってても、時間のほうは進んでるはずだよね。ぼくが寝ててもおやつの時間は来るし。"
+    en: "Hmm. Even if the hand stops, time must be going on. Snack time comes even when I'm asleep."
   u02-feature-0:
-    ja: "画面の更新も計算も同じメインスレッドを使うよ。長い計算の間に描き直せるかな。"
-    en: [{"span": {"text": "Updating the screen and calculating both use the same main thread.", "style": "keyword"}}, " Can it draw again during a long calculation?"]
+    ja: "画面の更新も計算も、同じメインスレッドを使います。では、長い計算をしている間に、画面を描き直せるでしょうか？"
+    en: [{"span": {"text": "Updating the screen and calculating both use the same main thread.", "style": "keyword"}}, " So can it draw again during a long calculation?"]
     figure:
       alt: {ja: "メインスレッドの時間の帯。描画のあとに長い計算が入り、終わるまで次の描画ができない。描画と描画の間が最大間隔frame。", en: "A time bar of the main thread. After drawing comes a long calculation, and the next drawing has to wait until it ends. The time from one drawing to the next is the longest gap, frame."}
       caption: {ja: "計算している間は、描き直せない", en: "While it calculates, it can't draw again"}
   try-02:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u02-practice-0:
-    ja: "mainでマンデルブロ集合の画像を作ろう。色を決める計算の上限が iterations だよ。"
-    en: "Let's make a picture of the Mandelbrot set with main. The limit of the calculation that decides a color is iterations."
+    ja: "mainでマンデルブロ集合の画像を作りましょう。ちなみに、色を決める計算の上限を表すのが iterations です。"
+    en: "Let us make a picture of the Mandelbrot set with main. By the way, iterations is the limit of the calculation that decides a color."
   u02-practice-1:
-    ja: "時計の数字と frame を見るね。frame は更新の最大間隔の目安だね。"
-    en: "I'll watch the clock's number and frame. frame shows roughly the longest gap between updates."
+    ja: "時計の数字と frame を見ればいいんだね。frame は、更新と更新がいちばん空いた長さの目安、っと。"
+    en: "So I watch the clock's number and frame. frame is roughly the longest gap between updates. Got it."
   parallel-02-guide-1-ask:
-    ja: "計算の上限はここ。最初の「基準」と、この「main」の1024を、両方とも256に変えて実行しよう。"
-    en: "Here is the limit of the calculation. Change 1024 to 256 in both the first \"baseline\" and this \"main\", and run it."
+    ja: "計算の上限はここです。最初の「基準」と、この「main」の1024を、両方とも256に変えて実行してください。"
+    en: "Here is the limit of the calculation. Please change 1024 to 256 in both the first \"baseline\" and this \"main\", and run it."
   parallel-02-guide-1-result:
-    ja: "main ms と frame が、ほとんど同じ長さになっている。計算している間ずっと描き直せないから、計算が長いほど、時計も長く止まるんだ。"
-    en: "main ms and frame are almost the same length. It can't draw at all while it calculates, so the longer the calculation, the longer the clock stops."
+    ja: "main ms と frame が、ほとんど同じ長さだ。計算してる間は、ずっと描き直せないんだ。じゃあ、計算が長いほど、時計も長く止まっちゃうね。"
+    en: "main ms and frame are almost the same length. It can't draw at all while it calculates. So the longer the calculation, the longer the clock is stuck."
     figure:
       alt: {ja: "基準とmainの iterations が256で赤い枠。main ms と frame がほぼ同じ値。", en: "iterations is 256 with red frames in the baseline and main. main ms and frame have almost the same value."}
       caption: {ja: "両方の上限を256にした後", en: "After setting both limits to 256"}
   u02-more-0:
-    ja: "計算の間に描き直せないと、次の表示までに何秒も進んで見える場合がある。総時間 ms と最大間隔 frame は別の量だよ。"
-    en: "If it can't draw during the calculation, the clock can seem to jump several seconds at the next picture. The total time ms and the longest gap frame are different things."
+    ja: "次の表示までに何秒も進んで見える場合があるのは、そのためです。1秒に60回描く画面なら1回の持ち時間は約17ミリ秒で……おっと。総時間 ms と最大間隔 frame は別の量ですよ。"
+    en: "That is why the clock can seem to jump several seconds at the next picture. A screen that draws 60 times a second has only about 17 milliseconds each time, and... oh, excuse me. The total time ms and the longest gap frame are different things."
   u02-more-1:
-    ja: "両方の iterations を1024から256に変えて試そう。"
-    en: "Change iterations from 1024 to 256 in both and try."
+    ja: "別々に見るんだね。両方の iterations を1024から256に変えて、もう一回くらべてみる。"
+    en: "So I look at them separately. I'll change iterations from 1024 to 256 in both and compare again."
 figures:
   figures/02.svg:
     - ja: "スレッド"

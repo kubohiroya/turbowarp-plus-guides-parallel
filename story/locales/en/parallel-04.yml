@@ -25,44 +25,44 @@ strings:
   en: "Experiment 04: Let's ask someone else to calculate"
 lines:
   u04-motivation-0:
-    ja: "計算を頼めば、画面の係は何ができるかな。"
-    en: "If you ask for the calculation, what can the one in charge of the screen do?"
+    ja: "計算を誰かに頼んじゃえば、画面の係は何ができるかな。お昼寝？"
+    en: "If we get someone else to do the calculation, what can the one in charge of the screen do? Take a nap?"
   u04-motivation-1:
-    ja: "同じ画像で操作感は変わる？"
-    en: "Does it feel different with the same picture?"
+    ja: "お昼寝の前に、確かめたいことがあります。同じ画像でも、操作感は変わるでしょうか？"
+    en: "Before the nap, there is something to check. Does it feel different to use, even with the same picture?"
   u04-motivation-2:
-    ja: "ひとりに頼むだけでも、時計は止まりにくくなる？"
-    en: "Even if we ask only one, does the clock stop less?"
+    ja: "ひとりに頼むだけでも、時計は止まりにくくなる気がする。"
+    en: "I bet the clock stops less, even if we ask only one helper."
   u04-feature-0:
-    ja: "Workerは別の場所で計算を進める。メインスレッドは依頼を出した後も画面の更新を続けられるよ。"
-    en: [{"span": {"text": "A Worker calculates in another place.", "style": "keyword"}}, " The main thread can keep updating the screen after it asks."]
+    ja: "Workerは別の場所で計算を進めます。ですからメインスレッドは、依頼を出した後も画面の更新を続けられるんです。"
+    en: [{"span": {"text": "A Worker calculates in another place.", "style": "keyword"}}, " So the main thread can keep updating the screen after it asks."]
     figure:
       alt: {ja: "メインスレッドがWorkerに計算を依頼し、計算中も描画を続け、終わったら結果を受け取る時間の帯。", en: "Time bars: the main thread asks a Worker to calculate, keeps drawing during the calculation, and receives the result at the end."}
       caption: {ja: "計算はWorker、画面はメインスレッド", en: "The Worker calculates, the main thread draws"}
   try-04:
-    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしよう。結果の数は、右上の「変数」に切り替えて見よう。"
-    en: "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
+    ja: "右上の「ステージ」に切り替えて、左上の「実習スタートを送る」ブロックをクリックしてください。結果の数は、右上の「変数」に切り替えると見られますよ。"
+    en: "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers."
   u04-practice-0:
-    ja: "dynamic の workers が1になっていることを確かめよう。基準と同じ絵になるかな。"
-    en: "Check that workers is 1 in dynamic. Is it the same picture as the baseline?"
+    ja: "dynamic の workers が1になっていることを確かめてください。念のため、基準と同じ絵になるかも見ておきましょう。"
+    en: "Please check that workers is 1 in dynamic. To be safe, also check whether the picture is the same as the baseline."
   u04-practice-1:
-    ja: "画素一致と最大間隔を比べて、総時間もメモするね。"
-    en: "I'll compare same pixels and the longest gap, and write down the total time, too."
+    ja: "画素一致と最大間隔をくらべるんだね。総時間もメモする。めんどくさいけど、ちゃんと書く。"
+    en: "Compare same pixels and the longest gap. Note the total time, too. It's a pain, but I'll write it all down."
   parallel-04-guide-1-ask:
-    ja: "Workerに一度に渡す行数はここ。band の10を40に変えて実行しよう。"
-    en: "Here is the number of rows given to the Worker at a time. Change the 10 in band to 40 and run it."
+    ja: "Workerに一度に渡す行数はここです。band の10を40に変えて実行してください。"
+    en: "Here is the number of rows given to the Worker at a time. Please change the 10 in band to 40 and run it."
   parallel-04-guide-1-result:
-    ja: "画素一致はyesのまま。渡す量を変えても、できる絵は同じ。変わるのは、頼む回数とかかる時間だね。"
-    en: "same pixels is still yes. Even with a different amount at a time, the picture is the same. What changes is how many times we ask, and the time it takes."
+    ja: "画素一致はyesのまま！ 渡す量を変えても、絵は同じなんだ。変わるのは、頼む回数とかかる時間。ピザを何切れずつ運ぶかみたいな話だ。"
+    en: "same pixels is still yes! A different amount at a time, but the same picture. What changes is how many times we ask, and the time it takes. It's like how many slices of pizza you carry at once."
     figure:
       alt: {ja: "dynamicの行数が40で赤い枠。画素一致はyes。", en: "The number of rows in dynamic is 40 with a red frame. same pixels is yes."}
       caption: {ja: "渡す行数を40にした後", en: "After setting the rows at a time to 40"}
   u04-more-0:
-    ja: "Workerを一つ使うだけでも画面と計算を分けられる。起動や受け渡しが増えるので、早く終わる保証はないよ。"
-    en: "Even one Worker separates the screen from the calculation. Starting it and passing data take extra time, so it's not sure to end sooner."
+    ja: "Workerを一つ使うだけでも、画面と計算を分けられます。ただし、起動や受け渡しが増えるので、早く終わる保証はありません。Workerとはメッセージで話し、これが奥深く……失礼しました。"
+    en: "Even one Worker separates the screen from the calculation. However, starting it and passing data take extra time, so there is no guarantee that it ends sooner. We talk to Workers by messages, which is a deep subject... excuse me."
   u04-more-1:
-    ja: "band を10から40に変え、やりとりの回数の影響を調べよう。"
-    en: "Change band from 10 to 40 and see how the number of exchanges matters."
+    ja: "はい、ストップ！ ぼくは band を10から40に変えて、やりとりの回数がどう効くか調べてくる。"
+    en: "Okay, stop there! I'll change band from 10 to 40 and see what the number of exchanges does."
 figures:
   figures/04.svg:
     - ja: "メイン"

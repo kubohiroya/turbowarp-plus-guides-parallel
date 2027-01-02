@@ -28,17 +28,17 @@
         {
           "id": "u18-motivation-0",
           "actor": "moko",
-          "text": "After making the photo brighter, I want to blur it. Will the clock stop meanwhile?"
+          "text": "After making the photo brighter, I want to blur it. Will the clock stop meanwhile? I need it to tell me when it's snack time."
         },
         {
           "id": "u18-motivation-1",
           "actor": "pura",
-          "text": "How can you use the photo again after you hand it over?"
+          "text": "That is important. Here is one more thing to think about. How can you use the photo again after you hand it over?"
         },
         {
           "id": "u18-motivation-2",
           "actor": "moko",
-          "text": "If a Worker does the blurring, too, I think the hand of the clock keeps moving."
+          "text": "Huh, after I gave it away? Well, if a Worker does the blurring, too, I think the hand of the clock keeps moving."
         }
       ]
     },
@@ -60,7 +60,7 @@
         {
           "id": "try-18",
           "actor": "pura",
-          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
           "point": {
             "block": "puraSend"
           }
@@ -68,17 +68,17 @@
         {
           "id": "u18-practice-0",
           "actor": "pura",
-          "text": "Broadcast \"Start practice\". The brighter photo appears, blurred. Can you read the red of the passed photo, too?"
+          "text": "Please broadcast \"Start practice\". The brighter photo appears, blurred. Check whether you can read the red of the passed photo, too."
         },
         {
           "id": "u18-practice-1",
           "actor": "moko",
-          "text": "The blurred photo appeared! But \"red of passed photo\" is empty. The reason is MOVED. We don't have the baton any more."
+          "text": "The blurred photo appeared! But \"red of passed photo\" is empty. The reason is MOVED. Oh, we don't have the baton any more."
         },
         {
           "id": "parallel-18-guide-1-ask",
           "actor": "pura",
-          "text": "We'd like to use the brighter photo after passing it, too. Take out only \"new photo\" here, and put it in place of the \"hand over\" block.",
+          "text": "You would like to use the brighter photo after passing it, too. Please take out only \"new photo\" here, and put it in place of the \"hand over\" block.",
           "point": {
             "block": "n36"
           }
@@ -86,12 +86,12 @@
         {
           "id": "parallel-18-guide-1-result",
           "actor": "moko",
-          "text": "Now \"red of passed photo\" is 255! If you put it in as it is, a copy of the array is passed. The blurred one is 251."
+          "text": "Now I can read \"red of passed photo\": 255! If you put it in as it is, a copy of the array is passed. The blurred one is 251."
         },
         {
           "id": "parallel-18-guide-2-ask",
           "actor": "pura",
-          "text": "Now let's make it a long calculation. Change the 3 in times to 1000, and watch the hand of the clock.",
+          "text": "Now let us make it a long calculation. Please change the 3 in times to 1000, and watch the hand of the clock.",
           "point": {
             "block": "n37",
             "input": "DATA"
@@ -100,7 +100,7 @@
         {
           "id": "parallel-18-guide-2-result",
           "actor": "moko",
-          "text": "It's so blurred that I can't tell what the photo was! But the hand kept moving during the blurring."
+          "text": "It's so blurred that I can't tell what the photo was! It looks like soup. But the hand kept moving the whole time."
         }
       ]
     },
@@ -111,12 +111,12 @@
         {
           "id": "u18-more-0",
           "actor": "pura",
-          "text": "If you hand over an array, it moves without a copy, but you can't use it any more. If you need it later, pass a copy. Either way a Worker does the blurring, so the hand keeps moving."
+          "text": "If you hand over an array, it moves without a copy, but you cannot use it any more. If you need it later, please pass a copy. Either way a Worker does the blurring, so the hand keeps moving."
         },
         {
           "id": "u18-more-1",
           "actor": "moko",
-          "text": "Keep passing a copy, and set times to 1. How blurred will it be?"
+          "text": "Now I won't miss snack time! If I keep passing a copy and set times to 1, how blurred will it be?"
         }
       ]
     }

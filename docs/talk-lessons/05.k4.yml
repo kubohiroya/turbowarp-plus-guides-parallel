@@ -92,7 +92,7 @@
       {
         "Moko.say": {
           "anchor": "u05-motivation-0",
-          "text": "頼み直したら、最初の返事を間違えて使わないかな。",
+          "text": "頼み直したら、最初の返事が後から来て、間違えて使っちゃわないかな。",
           "styles": [
             "moko"
           ],
@@ -102,7 +102,7 @@
       {
         "Pura.say": {
           "anchor": "u05-motivation-1",
-          "text": "古い返事をどう見分ける？",
+          "text": "起こりうることです。では、古い返事をどう見分けますか？",
           "styles": [
             "pura"
           ],
@@ -112,7 +112,7 @@
       {
         "Moko.say": {
           "anchor": "u05-motivation-2",
-          "text": "AとBに番号を付けたら見分けられるね。",
+          "text": "AとBに番号を付けといたら？ フードコートの呼び出し番号みたいに。",
           "styles": [
             "moko"
           ],
@@ -180,10 +180,10 @@
             {
               "span": {
                 "style": "keyword",
-                "text": "非同期の依頼は送った順に終わるとは限らない。"
+                "text": "非同期の依頼は、送った順に終わるとは限りません。"
               }
             },
-            "Comlinkで関数を呼ぶと、後で受け取る結果をPromiseで扱えるよ。"
+            "Comlinkで関数を呼ぶと、後で受け取る結果をPromiseで扱えます。"
           ],
           "styles": [
             "pura"
@@ -253,7 +253,7 @@
       {
         "Pura.say": {
           "anchor": "u05-practice-0",
-          "text": "最初の dynamic の直後でIDを保存して cancel、次の dynamic は wait で待つ順番を追おう。",
+          "text": "最初の dynamic の直後でIDを保存して cancel、次の dynamic は wait で待ちます。この順番を、ブロックで追ってみましょう。",
           "styles": [
             "pura"
           ],
@@ -263,7 +263,7 @@
       {
         "Moko.say": {
           "anchor": "u05-practice-1",
-          "text": "取消IDと再投入IDは違うかな。取消結果が done になる場合もある？",
+          "text": "取消IDと再投入ID、違う番号になるかな。あと、取り消したのに結果が done ってこともあるの？",
           "styles": [
             "moko"
           ],
@@ -327,7 +327,7 @@
       {
         "Pura.say": {
           "anchor": "u05-more-0",
-          "text": "取消前に完了する場合もある。依頼ごとの番号で結果を照合しよう。last は今のスクリプトで最後に依頼した番号だよ。",
+          "text": "はい、取消前に完了する場合もあります。依頼ごとの番号で結果を照合しましょう。ちなみに last は、今のスクリプトで最後に依頼した番号です。",
           "styles": [
             "pura"
           ],
@@ -337,7 +337,7 @@
       {
         "Moko.say": {
           "anchor": "u05-more-1",
-          "text": "cancel の前に「1秒待つ」を入れ、結果の変化を確認しよう。",
+          "text": "cancel の前の「1秒待つ」、もう一回入れてみる。結果がどう変わるか、この目で見たいもん。",
           "styles": [
             "moko"
           ],

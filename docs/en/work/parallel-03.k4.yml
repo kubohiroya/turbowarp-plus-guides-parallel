@@ -61,19 +61,19 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u03-motivation-0
-        text: If it goes back to the screen after every row, does the whole calculation end sooner, too?
+        text: If it goes back to the screen after every row, does the whole calculation end sooner, too? That'd be nice and easy.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
         anchor: u03-motivation-1
-        text: If the clock moves at short gaps, is it faster?
+        text: That is worth checking. If the clock moves at short gaps, can we say the calculation is faster, too?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u03-motivation-2
-        text: If it gives back often, the clock might move smoothly.
+        text: Dunno. But if it gives back often, the clock might move smoothly.
         styles:
           - moko
         waitFor: advance
@@ -112,7 +112,7 @@ scenes:
           - span:
               text: yield gives control back to the browser after every row.
               style: keyword
-          - " Each time, it also has to wait before it can go on."
+          - " However, each time it also has to wait before it can go on."
         styles:
           - pura
         waitFor: advance
@@ -153,24 +153,24 @@ scenes:
         anchor: try-03
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u03-practice-0
-        text: Write down the time and the longest gap of the baseline main and of yield, at the same size.
+        text: Please write down the time and the longest gap for the baseline main and for yield. When you compare, always use the same size.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u03-practice-1
-        text: Even if the time gets longer, frame may get smaller.
+        text: Even if the time gets longer, frame may get smaller. It's like cooking and stopping for a nibble every minute.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
-        text: Change the size here from 256 to 128. Don't forget to set the baseline to the same 128.
+        text: "Please change the size here from 256 to 128. One more time, because it matters: do not forget to set the baseline to the same 128."
         waitFor: advance
         anchor: parallel-03-guide-1-ask
         styles:
@@ -179,7 +179,7 @@ scenes:
           block: n7
           input: SIZE
     - Moko.say:
-        text: The pictures match, but yield's total time is much longer than the baseline. It waits to go on after every row. Look at "does it end soon" and "does the screen move" separately.
+        text: The pictures match. But yield's total time is much longer than the baseline! It's the wait after every row. "Does it end soon" and "does the screen move" are two different things.
         waitFor: advance
         anchor: parallel-03-guide-1-result
         styles:
@@ -219,13 +219,13 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u03-more-0
-        text: Giving back control gives more chances to update the screen. But the waits before going on also grow, so the total time can get longer.
+        text: That is right. Giving back control gives more chances to update the screen, but the waits also grow, so the total time can get longer. The event loop, which decides the order, is also... no, let us save that for another day.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u03-more-1
-        text: Set SIZE to 128 in both, and compare it with another record on the lab sheet.
+        text: Yeah, that'd take a while. I'll set SIZE to 128 in both, and compare it with another record on the lab sheet.
         styles:
           - moko
         waitFor: advance

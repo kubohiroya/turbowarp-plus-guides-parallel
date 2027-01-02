@@ -28,17 +28,17 @@
         {
           "id": "u09-motivation-0",
           "actor": "moko",
-          "text": "When the calculation ends, does the picture reach the screen right away?"
+          "text": "When the calculation ends, does the picture go straight to the screen? Like a food delivery?"
         },
         {
           "id": "u09-motivation-1",
           "actor": "pura",
-          "text": "Can you use the array again after you send it?"
+          "text": "Delivering takes some work, too. By the way, can you use the array again after you send it?"
         },
         {
           "id": "u09-motivation-2",
           "actor": "moko",
-          "text": "The picture is the same, but what's left in your hands after sending is different."
+          "text": "Oh, I see. It's the same picture, but what's left in my hands after sending is different."
         }
       ]
     },
@@ -49,7 +49,7 @@
         {
           "id": "u09-feature-0",
           "actor": "pura",
-          "text": "copy makes a duplicate for the receiver. With transfer, you hand over the buffer, and the sender can no longer use that memory."
+          "text": "copy makes a duplicate for the receiver. With transfer, on the other hand, you hand over the buffer, and the sender can no longer use that memory."
         }
       ]
     },
@@ -60,7 +60,7 @@
         {
           "id": "try-09",
           "actor": "pura",
-          "text": "Switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
+          "text": "Please switch to \"Stage\" at the upper right and click the \"broadcast Start practice\" block at the upper left. Then switch to \"Variables\" at the upper right to see the numbers.",
           "point": {
             "block": "puraSend"
           }
@@ -68,7 +68,7 @@
         {
           "id": "u09-practice-0",
           "actor": "pura",
-          "text": "Check send in the two dynamic blocks, and compare ms and the round trips. bytes is the amount of image data."
+          "text": "Please check send in the two dynamic blocks, and compare ms and the round trips. By the way, bytes is the amount of image data."
         },
         {
           "id": "u09-practice-1",
@@ -78,7 +78,7 @@
         {
           "id": "parallel-09-guide-1-ask",
           "actor": "pura",
-          "text": "Double SIZE from 320 to 640. Change all three places: the baseline, copy and dynamic.",
+          "text": "Let us double SIZE from 320 to 640. Please change all three places: the baseline, copy and dynamic.",
           "point": {
             "block": "n11",
             "input": "SIZE"
@@ -87,7 +87,7 @@
         {
           "id": "parallel-09-guide-1-result",
           "actor": "moko",
-          "text": "bytes is 1638400. When a side is twice as long, there are twice as many pixels both down and across, so the data is 4 times as big. Before, it was 409600."
+          "text": "bytes is 1638400. It was 409600 before. That's a lot more! Oh, twice the side means twice as many down and across, so 4 times the data. Just like pizza sizes."
         }
       ]
     },
@@ -98,12 +98,12 @@
         {
           "id": "u09-more-0",
           "actor": "pura",
-          "text": "The round trips also include the calculation, and times that ran side by side overlap. With size 320, the output is 320×320×4 bytes. It's the same size after a transfer."
+          "text": "The round trips also include the calculation, and times that ran side by side overlap. With size 320, the output is 320×320×4 bytes. The 4 is red, green, blue and opacity, and... yes, moving on. The output is the same size after a transfer."
         },
         {
           "id": "u09-more-1",
           "actor": "moko",
-          "text": "Set SIZE to 640 in all three and study the difference between the two ways."
+          "text": "Then I'll set SIZE to 640 in all three and see how big the difference between the two ways is!"
         }
       ]
     }

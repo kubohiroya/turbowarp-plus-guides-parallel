@@ -61,19 +61,19 @@ scenes:
                   - variable: motivation_title
     - Moko.say:
         anchor: u11-motivation-0
-        text: If you write the same calculation in another language, are the answer and the speed the same?
+        text: If you write the same calculation in another language, are the answer and the speed the same? "Onigiri" and "rice ball" taste the same.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
         anchor: u11-motivation-1
-        text: Why do the first and the second run differ?
+        text: That is a nice example. As for the speed, let us measure it. Why do you think the first and the second run differ?
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u11-motivation-2
-        text: Does it take time to get ready only the first time?
+        text: Maybe it takes time to get ready only the first time? I'm slow first thing in the morning, too.
         styles:
           - moko
         waitFor: advance
@@ -112,6 +112,7 @@ scenes:
           - span:
               text: The Wasm we use here is AssemblyScript converted to WebAssembly in advance.
               style: keyword
+          - " It packs the instructions into a small binary, and if you look inside, it is really... oh, let us run it."
         styles:
           - pura
         waitFor: advance
@@ -152,24 +153,24 @@ scenes:
         anchor: try-11
         point:
           block: puraSend
-        text: Switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
+        text: Please switch to "Stage" at the upper right and click the "broadcast Start practice" block at the upper left. Then switch to "Variables" at the upper right to see the numbers.
         styles:
           - pura
         waitFor: advance
     - Pura.say:
         anchor: u11-practice-0
-        text: Compare dynamic and wasm-dynamic with 4 workers and strips of 10. Write the first value and the 3 later ones separately.
+        text: Please compare dynamic and wasm-dynamic with 4 workers and strips of 10. Write the first value and the 3 later ones separately.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u11-practice-1
-        text: If it makes new Workers every time, it also has to get ready again every time.
+        text: If it makes new Workers every time, it has to get ready again every time, too. Ugh, what a pain.
         styles:
           - moko
         waitFor: advance
     - Pura.say:
-        text: Let's compare with another way of splitting. Change dynamic here to static, and the next wasm-dynamic to wasm-static.
+        text: Let us compare with another way of splitting. Please change dynamic here to static, and the next wasm-dynamic to wasm-static.
         waitFor: advance
         anchor: parallel-11-guide-1-ask
         styles:
@@ -178,7 +179,7 @@ scenes:
           block: n5
           input: MODE
     - Moko.say:
-        text: same pixels is yes. The answer is the same in another language and with another way of splitting. But the variable is still called "dynamic ms". If we don't write down what we changed, we'll mix them up.
+        text: same pixels is yes. Another language, another way of splitting, same answer! But the variable is still called "dynamic ms". I'd better write down what I changed, or I'll mix them up.
         waitFor: advance
         anchor: parallel-11-guide-1-result
         styles:
@@ -218,13 +219,13 @@ scenes:
                   - variable: more_title
     - Pura.say:
         anchor: u11-more-0
-        text: We measure the whole time, with setup and passing messages. Repeating doesn't always make the setup disappear. Check same pixels, too.
+        text: We measure the whole time, with setup and passing messages. Please note that repeating does not always make the setup disappear. Check same pixels, too.
         styles:
           - pura
         waitFor: advance
     - Moko.say:
         anchor: u11-more-1
-        text: Change dynamic to static and wasm-dynamic to wasm-static, and compare again. For the main thread alone, you can try main and wasm-main.
+        text: I'll change dynamic to static and wasm-dynamic to wasm-static, and compare again. For the main thread alone, I can try main and wasm-main.
         styles:
           - moko
         waitFor: advance

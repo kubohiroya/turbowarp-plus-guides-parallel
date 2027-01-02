@@ -17,3 +17,6 @@ article a,.answer summary{font-size:1rem}
 .Moko b:before{background-image:url(talk-lessons/assets/moko-think.svg)}
 
 header,footer{margin:auto;max-width:1760px;padding:1rem} .Pura,.Moko{color:#182743}.Pura strong{color:#194592} a.action{display:inline-block;padding:.45rem .8rem;background:var(--soft);border-radius:.5rem;font-weight:bold}table{overflow-wrap:anywhere}textarea{max-width:100%}
+/* ページの上と下のリンクが、詰めて書いてあっても離れて並ぶようにする。 */
+header nav,main>nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+main>b+a{display:table;margin-top:.5rem}
